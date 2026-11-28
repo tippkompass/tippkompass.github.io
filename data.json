@@ -1,5 +1,5 @@
 {
- "STAND": "2026-11-28T13:48:00+01:00",
+ "STAND": "2026-11-28T14:56:00+01:00",
  "SPIELE": [
   {
    "id": "b2",
@@ -551,19 +551,6 @@
     "u": 16.5,
     "a": 71.7
    }
-  },
-  {
-   "id": "o81c3faeaad",
-   "sport": "tennis",
-   "liga": "ATP Finals",
-   "zeit": "2026-11-21T13:30:00Z",
-   "h": "Carlos Alcaraz",
-   "a": "Ben Shelton",
-   "p": {
-    "h": 78.7,
-    "a": 21.3
-   },
-   "res": "h"
   },
   {
    "id": "of84a9da7ee",
@@ -2295,6 +2282,19 @@
     "a": 12.8
    },
    "res": "u"
+  },
+  {
+   "id": "o81c3faeaad",
+   "sport": "tennis",
+   "liga": "ATP Finals",
+   "zeit": "2026-11-21T13:30:00Z",
+   "h": "Carlos Alcaraz",
+   "a": "Ben Shelton",
+   "p": {
+    "h": 78.7,
+    "a": 21.3
+   },
+   "res": "h"
   }
  ]
 }

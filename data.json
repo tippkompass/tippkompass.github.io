@@ -1,76 +1,6 @@
 {
- "STAND": "2026-11-28T14:56:00+01:00",
+ "STAND": "2026-11-28T15:43:00+01:00",
  "SPIELE": [
-  {
-   "id": "b2",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-21T14:30:00Z",
-   "h": "Bayer Leverkusen",
-   "a": "SC Paderborn",
-   "p": {
-    "h": 73.6,
-    "u": 15,
-    "a": 11.4
-   },
-   "res": "h"
-  },
-  {
-   "id": "b3",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-21T14:30:00Z",
-   "h": "Eintracht Frankfurt",
-   "a": "TSG Hoffenheim",
-   "p": {
-    "h": 38.7,
-    "u": 23.6,
-    "a": 37.7
-   },
-   "res": "h"
-  },
-  {
-   "id": "b4",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-21T14:30:00Z",
-   "h": "Union Berlin",
-   "a": "RB Leipzig",
-   "p": {
-    "h": 16.2,
-    "u": 19.8,
-    "a": 64
-   },
-   "res": "a"
-  },
-  {
-   "id": "b5",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-21T14:30:00Z",
-   "h": "Gladbach",
-   "a": "Borussia Dortmund",
-   "p": {
-    "h": 17.9,
-    "u": 21.1,
-    "a": 61
-   },
-   "res": "a"
-  },
-  {
-   "id": "b6",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-21T14:30:00Z",
-   "h": "SV Elversberg",
-   "a": "SC Freiburg",
-   "p": {
-    "h": 26.7,
-    "u": 25.8,
-    "a": 47.5
-   },
-   "res": "a"
-  },
   {
    "id": "b7",
    "sport": "fussball",
@@ -1016,19 +946,9 @@
  ],
  "TOPS": [
   {
-   "id": "o3b025a029f",
-   "wahl": "a",
-   "text": "Bayern München hat 1 der letzten 1 Spiele gewonnen, Hamburger SV nur 1 von 2. Ich setze trotzdem auf den Auswärtssieg."
-  },
-  {
    "id": "o0bc17a3c7d",
    "wahl": "h",
    "text": "Leeds United hat 2 der letzten 2 Spiele gewonnen, Coventry City nur 1 von 2. Dazu der Heimvorteil."
-  },
-  {
-   "id": "o365e1a0090",
-   "wahl": "h",
-   "text": "FSV Mainz hat 0 der letzten 2 Spiele gewonnen, Union Berlin nur 0 von 2. Dazu der Heimvorteil."
   },
   {
    "id": "o4535d59d66",
@@ -1044,6 +964,11 @@
    "id": "oe9c2b74eca",
    "wahl": "h",
    "text": "Brighton hat 1 der letzten 2 Spiele gewonnen, Newcastle nur 0 von 2. Dazu der Heimvorteil."
+  },
+  {
+   "id": "ocd71180a37",
+   "wahl": "h",
+   "text": "RB Leipzig hat 3 der letzten 4 Spiele gewonnen, FSV Mainz nur 0 von 2. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -2295,6 +2220,76 @@
     "a": 21.3
    },
    "res": "h"
+  },
+  {
+   "id": "b2",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-21T14:30:00Z",
+   "h": "Bayer Leverkusen",
+   "a": "SC Paderborn",
+   "p": {
+    "h": 73.6,
+    "u": 15,
+    "a": 11.4
+   },
+   "res": "h"
+  },
+  {
+   "id": "b3",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-21T14:30:00Z",
+   "h": "Eintracht Frankfurt",
+   "a": "TSG Hoffenheim",
+   "p": {
+    "h": 38.7,
+    "u": 23.6,
+    "a": 37.7
+   },
+   "res": "h"
+  },
+  {
+   "id": "b4",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-21T14:30:00Z",
+   "h": "Union Berlin",
+   "a": "RB Leipzig",
+   "p": {
+    "h": 16.2,
+    "u": 19.8,
+    "a": 64
+   },
+   "res": "a"
+  },
+  {
+   "id": "b5",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-21T14:30:00Z",
+   "h": "Gladbach",
+   "a": "Borussia Dortmund",
+   "p": {
+    "h": 17.9,
+    "u": 21.1,
+    "a": 61
+   },
+   "res": "a"
+  },
+  {
+   "id": "b6",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-21T14:30:00Z",
+   "h": "SV Elversberg",
+   "a": "SC Freiburg",
+   "p": {
+    "h": 26.7,
+    "u": 25.8,
+    "a": 47.5
+   },
+   "res": "a"
   }
  ]
 }

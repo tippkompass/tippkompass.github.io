@@ -1,5 +1,5 @@
 {
- "STAND": "2026-11-28T18:36:00+01:00",
+ "STAND": "2026-11-28T20:44:00+01:00",
  "SPIELE": [
   {
    "id": "b8",
@@ -226,19 +226,6 @@
    "res": "u"
   },
   {
-   "id": "o50b42ea09e",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-11-21T19:30:00Z",
-   "h": "FC Sion",
-   "a": "Servette",
-   "p": {
-    "h": 56.8,
-    "u": 23.2,
-    "a": 20
-   }
-  },
-  {
    "id": "oeb0975c520",
    "sport": "fussball",
    "liga": "Super League",
@@ -376,19 +363,6 @@
    "res": "h"
   },
   {
-   "id": "o32e23a0b74",
-   "sport": "tennis",
-   "liga": "ATP Finals",
-   "zeit": "2026-11-21T19:30:00Z",
-   "h": "Alexander Zverev",
-   "a": "Daniil Medvedev",
-   "p": {
-    "h": 59.9,
-    "a": 40.1
-   },
-   "res": "h"
-  },
-  {
    "id": "o0bc17a3c7d",
    "sport": "fussball",
    "liga": "Premier League",
@@ -426,7 +400,8 @@
     "h": 27.9,
     "u": 25.4,
     "a": 46.7
-   }
+   },
+   "res": "u"
   },
   {
    "id": "of45e9062c2",
@@ -518,7 +493,8 @@
     "h": 52.9,
     "u": 21.6,
     "a": 25.5
-   }
+   },
+   "res": "u"
   },
   {
    "id": "o2aa9aa9515",
@@ -1767,6 +1743,20 @@
    "a": "Brentford",
    "hs": 0,
    "as": 4
+  },
+  {
+   "d": "2026-11-28",
+   "h": "Ipswich Town",
+   "a": "Aston Villa",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "d": "2026-11-28",
+   "h": "VfB Stuttgart",
+   "a": "Eintracht Frankfurt",
+   "hs": 2,
+   "as": 2
   }
  ],
  "ODDS_AT": "2026-11-28T17:36:55.745Z",
@@ -2449,6 +2439,33 @@
     "a": 13.2
    },
    "res": "x"
+  },
+  {
+   "id": "o50b42ea09e",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-11-21T19:30:00Z",
+   "h": "FC Sion",
+   "a": "Servette",
+   "p": {
+    "h": 56.8,
+    "u": 23.2,
+    "a": 20
+   },
+   "res": "x"
+  },
+  {
+   "id": "o32e23a0b74",
+   "sport": "tennis",
+   "liga": "ATP Finals",
+   "zeit": "2026-11-21T19:30:00Z",
+   "h": "Alexander Zverev",
+   "a": "Daniil Medvedev",
+   "p": {
+    "h": 59.9,
+    "a": 40.1
+   },
+   "res": "h"
   }
  ]
 }

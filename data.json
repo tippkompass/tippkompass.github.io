@@ -1,20 +1,6 @@
 {
- "STAND": "2026-11-28T17:39:00+01:00",
+ "STAND": "2026-11-28T18:36:00+01:00",
  "SPIELE": [
-  {
-   "id": "b7",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-21T17:30:00Z",
-   "h": "Schalke 04",
-   "a": "VfB Stuttgart",
-   "p": {
-    "h": 24.2,
-    "u": 23.8,
-    "a": 52
-   },
-   "res": "u"
-  },
   {
    "id": "b8",
    "sport": "fussball",
@@ -42,20 +28,6 @@
     "a": 17.9
    },
    "res": "h"
-  },
-  {
-   "id": "e7",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-21T17:30:00Z",
-   "h": "Newcastle",
-   "a": "Arsenal",
-   "p": {
-    "h": 16.2,
-    "u": 22.8,
-    "a": 61
-   },
-   "res": "u"
   },
   {
    "id": "e8",
@@ -254,32 +226,6 @@
    "res": "u"
   },
   {
-   "id": "o0248ebbc1e",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-11-21T17:00:00Z",
-   "h": "Young Boys",
-   "a": "FC Thun",
-   "p": {
-    "h": 69.9,
-    "u": 16,
-    "a": 14.1
-   }
-  },
-  {
-   "id": "o16118fac0e",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-11-21T17:00:00Z",
-   "h": "FC Lugano",
-   "a": "Grasshopper Zürich",
-   "p": {
-    "h": 69.5,
-    "u": 17.3,
-    "a": 13.2
-   }
-  },
-  {
    "id": "o50b42ea09e",
    "sport": "fussball",
    "liga": "Super League",
@@ -384,7 +330,8 @@
     "h": 42.2,
     "u": 25.3,
     "a": 32.5
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o2c30e2ebaf",
@@ -452,7 +399,8 @@
     "h": 64.2,
     "u": 21.2,
     "a": 14.6
-   }
+   },
+   "res": "h"
   },
   {
    "id": "of1a6ef3644",
@@ -489,8 +437,8 @@
    "a": "Liverpool",
    "p": {
     "h": 21.2,
-    "u": 24.4,
-    "a": 54.4
+    "u": 24.7,
+    "a": 54.1
    }
   },
   {
@@ -501,9 +449,9 @@
    "h": "Fulham",
    "a": "Bournemouth",
    "p": {
-    "h": 34.1,
+    "h": 34,
     "u": 27.5,
-    "a": 38.4
+    "a": 38.5
    }
   },
   {
@@ -514,8 +462,8 @@
    "h": "Brighton",
    "a": "Newcastle",
    "p": {
-    "h": 61.2,
-    "u": 21.1,
+    "h": 61.1,
+    "u": 21.2,
     "a": 17.7
    }
   },
@@ -527,9 +475,9 @@
    "h": "Crystal Palace",
    "a": "Hull City",
    "p": {
-    "h": 50.3,
+    "h": 50.2,
     "u": 25.4,
-    "a": 24.3
+    "a": 24.4
    }
   },
   {
@@ -540,9 +488,9 @@
    "h": "Sunderland",
    "a": "Tottenham",
    "p": {
-    "h": 24.1,
+    "h": 24.3,
     "u": 27.4,
-    "a": 48.5
+    "a": 48.3
    }
   },
   {
@@ -580,9 +528,9 @@
    "h": "SC Freiburg",
    "a": "RB Leipzig",
    "p": {
-    "h": 35.2,
-    "u": 24.9,
-    "a": 39.9
+    "h": 34.9,
+    "u": 25,
+    "a": 40.1
    }
   },
   {
@@ -593,8 +541,8 @@
    "h": "TSG Hoffenheim",
    "a": "FC Augsburg",
    "p": {
-    "h": 55.7,
-    "u": 20.9,
+    "h": 55.6,
+    "u": 21,
     "a": 23.4
    }
   },
@@ -619,9 +567,9 @@
    "h": "Servette",
    "a": "Lausanne-Sport",
    "p": {
-    "h": 47.7,
-    "u": 26.3,
-    "a": 26
+    "h": 47.8,
+    "u": 26.4,
+    "a": 25.8
    }
   },
   {
@@ -658,9 +606,9 @@
    "h": "FC Luzern",
    "a": "FC Lugano",
    "p": {
-    "h": 33.5,
+    "h": 33.4,
     "u": 24.2,
-    "a": 42.3
+    "a": 42.4
    }
   },
   {
@@ -671,9 +619,9 @@
    "h": "Arsenal",
    "a": "Manchester City",
    "p": {
-    "h": 47.8,
-    "u": 25.8,
-    "a": 26.4
+    "h": 47.4,
+    "u": 26,
+    "a": 26.6
    }
   },
   {
@@ -684,9 +632,9 @@
    "h": "FC Sion",
    "a": "Young Boys",
    "p": {
-    "h": 38.5,
+    "h": 38.6,
     "u": 24,
-    "a": 37.5
+    "a": 37.4
    }
   },
   {
@@ -697,9 +645,9 @@
    "h": "FC Thun",
    "a": "FC St Gallen",
    "p": {
-    "h": 30.4,
+    "h": 30.2,
     "u": 23.9,
-    "a": 45.7
+    "a": 45.9
    }
   },
   {
@@ -724,8 +672,8 @@
    "a": "Ipswich Town",
    "p": {
     "h": 42.2,
-    "u": 26.4,
-    "a": 31.4
+    "u": 26.5,
+    "a": 31.3
    }
   },
   {
@@ -764,9 +712,9 @@
    "h": "Bayern München",
    "a": "SC Paderborn",
    "p": {
-    "h": 87.8,
-    "u": 7.7,
-    "a": 4.5
+    "h": 80.8,
+    "u": 11.2,
+    "a": 8
    }
   },
   {
@@ -833,9 +781,9 @@
    "h": "FC Augsburg",
    "a": "1. FC Köln",
    "p": {
-    "h": 45,
-    "u": 24.5,
-    "a": 30.5
+    "h": 44.5,
+    "u": 24.6,
+    "a": 30.9
    }
   },
   {
@@ -846,9 +794,9 @@
    "h": "Bayer Leverkusen",
    "a": "Gladbach",
    "p": {
-    "h": 73.4,
-    "u": 15.5,
-    "a": 11.1
+    "h": 73.3,
+    "u": 15.4,
+    "a": 11.3
    }
   },
   {
@@ -872,9 +820,113 @@
    "h": "RB Leipzig",
    "a": "FSV Mainz",
    "p": {
-    "h": 60.6,
+    "h": 60.5,
     "u": 20,
-    "a": 19.4
+    "a": 19.5
+   }
+  },
+  {
+   "id": "o10abd18165",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-02T19:30:00Z",
+   "h": "Manchester City",
+   "a": "Leeds United",
+   "p": {
+    "h": 60.2,
+    "u": 21.8,
+    "a": 18
+   }
+  },
+  {
+   "id": "o9629fcc970",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-02T19:30:00Z",
+   "h": "Liverpool",
+   "a": "Sunderland",
+   "p": {
+    "h": 66.4,
+    "u": 19.6,
+    "a": 14
+   }
+  },
+  {
+   "id": "o5f5235df01",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-02T20:15:00Z",
+   "h": "Brentford",
+   "a": "Arsenal",
+   "p": {
+    "h": 22.3,
+    "u": 25.4,
+    "a": 52.3
+   }
+  },
+  {
+   "id": "o08bc048e18",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-05T14:30:00Z",
+   "h": "Union Berlin",
+   "a": "Hamburger SV",
+   "p": {
+    "h": 38.4,
+    "u": 27.1,
+    "a": 34.5
+   }
+  },
+  {
+   "id": "o2d1c66b6eb",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-05T14:30:00Z",
+   "h": "SC Freiburg",
+   "a": "TSG Hoffenheim",
+   "p": {
+    "h": 45.7,
+    "u": 24.6,
+    "a": 29.7
+   }
+  },
+  {
+   "id": "o550c0c298d",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-05T17:30:00Z",
+   "h": "Eintracht Frankfurt",
+   "a": "Werder Bremen",
+   "p": {
+    "h": 45.5,
+    "u": 24,
+    "a": 30.5
+   }
+  },
+  {
+   "id": "ocd4d6b19f7",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-06T14:30:00Z",
+   "h": "Schalke 04",
+   "a": "Borussia Dortmund",
+   "p": {
+    "h": 21.2,
+    "u": 23.3,
+    "a": 55.5
+   }
+  },
+  {
+   "id": "oa1b1684ab8",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-06T16:30:00Z",
+   "h": "Elversberg",
+   "a": "VfB Stuttgart",
+   "p": {
+    "h": 26,
+    "u": 22.2,
+    "a": 51.8
    }
   }
  ],
@@ -898,6 +950,16 @@
    "id": "ocd71180a37",
    "wahl": "h",
    "text": "RB Leipzig hat 3 der letzten 4 Spiele gewonnen, FSV Mainz nur 0 von 2. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o9629fcc970",
+   "wahl": "h",
+   "text": "Liverpool hat 3 der letzten 4 Spiele gewonnen, Sunderland nur 1 von 2. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o10abd18165",
+   "wahl": "h",
+   "text": "Manchester City hat 1 der letzten 4 Spiele gewonnen, Leeds United nur 3 von 3. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -1691,9 +1753,23 @@
    "a": "Schalke 04",
    "hs": 8,
    "as": 1
+  },
+  {
+   "d": "2026-11-28",
+   "h": "Leeds United",
+   "a": "Coventry City",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "d": "2026-11-28",
+   "h": "Manchester United",
+   "a": "Brentford",
+   "hs": 0,
+   "as": 4
   }
  ],
- "ODDS_AT": "2026-11-28T12:48:38.050Z",
+ "ODDS_AT": "2026-11-28T17:36:55.745Z",
  "ARCHIV": [
   {
    "id": "n1",
@@ -2317,6 +2393,62 @@
     "a": 15.9
    },
    "res": "h"
+  },
+  {
+   "id": "b7",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-21T17:30:00Z",
+   "h": "Schalke 04",
+   "a": "VfB Stuttgart",
+   "p": {
+    "h": 24.2,
+    "u": 23.8,
+    "a": 52
+   },
+   "res": "u"
+  },
+  {
+   "id": "e7",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-21T17:30:00Z",
+   "h": "Newcastle",
+   "a": "Arsenal",
+   "p": {
+    "h": 16.2,
+    "u": 22.8,
+    "a": 61
+   },
+   "res": "u"
+  },
+  {
+   "id": "o0248ebbc1e",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-11-21T17:00:00Z",
+   "h": "Young Boys",
+   "a": "FC Thun",
+   "p": {
+    "h": 69.9,
+    "u": 16,
+    "a": 14.1
+   },
+   "res": "x"
+  },
+  {
+   "id": "o16118fac0e",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-11-21T17:00:00Z",
+   "h": "FC Lugano",
+   "a": "Grasshopper Zürich",
+   "p": {
+    "h": 69.5,
+    "u": 17.3,
+    "a": 13.2
+   },
+   "res": "x"
   }
  ]
 }

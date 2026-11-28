@@ -1,5 +1,5 @@
 {
- "STAND": "2026-11-28T15:43:00+01:00",
+ "STAND": "2026-11-28T16:38:00+01:00",
  "SPIELE": [
   {
    "id": "b7",
@@ -40,76 +40,6 @@
     "h": 59.6,
     "u": 22.5,
     "a": 17.9
-   },
-   "res": "h"
-  },
-  {
-   "id": "e2",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-21T15:00:00Z",
-   "h": "Aston Villa",
-   "a": "Sunderland",
-   "p": {
-    "h": 54.7,
-    "u": 24.8,
-    "a": 20.5
-   },
-   "res": "u"
-  },
-  {
-   "id": "e3",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-21T15:00:00Z",
-   "h": "Bournemouth",
-   "a": "Nottingham Forest",
-   "p": {
-    "h": 49.6,
-    "u": 27.1,
-    "a": 23.3
-   },
-   "res": "h"
-  },
-  {
-   "id": "e4",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-21T15:00:00Z",
-   "h": "Chelsea",
-   "a": "Leeds United",
-   "p": {
-    "h": 47.2,
-    "u": 27.3,
-    "a": 25.5
-   },
-   "res": "a"
-  },
-  {
-   "id": "e5",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-21T15:00:00Z",
-   "h": "Coventry City",
-   "a": "Crystal Palace",
-   "p": {
-    "h": 37.7,
-    "u": 27.7,
-    "a": 34.6
-   },
-   "res": "h"
-  },
-  {
-   "id": "e6",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-21T15:00:00Z",
-   "h": "Tottenham",
-   "a": "Ipswich Town",
-   "p": {
-    "h": 63.5,
-    "u": 20.6,
-    "a": 15.9
    },
    "res": "h"
   },
@@ -945,11 +875,6 @@
   }
  ],
  "TOPS": [
-  {
-   "id": "o0bc17a3c7d",
-   "wahl": "h",
-   "text": "Leeds United hat 2 der letzten 2 Spiele gewonnen, Coventry City nur 1 von 2. Dazu der Heimvorteil."
-  },
   {
    "id": "o4535d59d66",
    "wahl": "h",
@@ -2290,6 +2215,76 @@
     "a": 47.5
    },
    "res": "a"
+  },
+  {
+   "id": "e2",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-21T15:00:00Z",
+   "h": "Aston Villa",
+   "a": "Sunderland",
+   "p": {
+    "h": 54.7,
+    "u": 24.8,
+    "a": 20.5
+   },
+   "res": "u"
+  },
+  {
+   "id": "e3",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-21T15:00:00Z",
+   "h": "Bournemouth",
+   "a": "Nottingham Forest",
+   "p": {
+    "h": 49.6,
+    "u": 27.1,
+    "a": 23.3
+   },
+   "res": "h"
+  },
+  {
+   "id": "e4",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-21T15:00:00Z",
+   "h": "Chelsea",
+   "a": "Leeds United",
+   "p": {
+    "h": 47.2,
+    "u": 27.3,
+    "a": 25.5
+   },
+   "res": "a"
+  },
+  {
+   "id": "e5",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-21T15:00:00Z",
+   "h": "Coventry City",
+   "a": "Crystal Palace",
+   "p": {
+    "h": 37.7,
+    "u": 27.7,
+    "a": 34.6
+   },
+   "res": "h"
+  },
+  {
+   "id": "e6",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-21T15:00:00Z",
+   "h": "Tottenham",
+   "a": "Ipswich Town",
+   "p": {
+    "h": 63.5,
+    "u": 20.6,
+    "a": 15.9
+   },
+   "res": "h"
   }
  ]
 }

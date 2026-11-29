@@ -1,5 +1,5 @@
 {
- "STAND": "2026-11-29T15:40:00+01:00",
+ "STAND": "2026-11-29T16:37:00+01:00",
  "SPIELE": [
   {
    "id": "b9",
@@ -196,32 +196,6 @@
     "a": 20.7
    },
    "res": "u"
-  },
-  {
-   "id": "o81d367b0e2",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-11-22T15:30:00Z",
-   "h": "FC Basel",
-   "a": "FC Luzern",
-   "p": {
-    "h": 42.6,
-    "u": 23.7,
-    "a": 33.7
-   }
-  },
-  {
-   "id": "o817d061912",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-11-22T15:30:00Z",
-   "h": "Lausanne-Sport",
-   "a": "FC Vaduz",
-   "p": {
-    "h": 48.3,
-    "u": 23.8,
-    "a": 27.9
-   }
   },
   {
    "id": "oa7c87fac9e",
@@ -2631,6 +2605,34 @@
     "a": 63.3
    },
    "res": "h"
+  },
+  {
+   "id": "o81d367b0e2",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-11-22T15:30:00Z",
+   "h": "FC Basel",
+   "a": "FC Luzern",
+   "p": {
+    "h": 42.6,
+    "u": 23.7,
+    "a": 33.7
+   },
+   "res": "x"
+  },
+  {
+   "id": "o817d061912",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-11-22T15:30:00Z",
+   "h": "Lausanne-Sport",
+   "a": "FC Vaduz",
+   "p": {
+    "h": 48.3,
+    "u": 23.8,
+    "a": 27.9
+   },
+   "res": "x"
   }
  ]
 }

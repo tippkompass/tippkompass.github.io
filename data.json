@@ -1,20 +1,6 @@
 {
- "STAND": "2026-11-29T14:34:00+01:00",
+ "STAND": "2026-11-29T15:40:00+01:00",
  "SPIELE": [
-  {
-   "id": "b8",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-22T14:30:00Z",
-   "h": "FC Augsburg",
-   "a": "FSV Mainz",
-   "p": {
-    "h": 34.6,
-    "u": 24.8,
-    "a": 40.6
-   },
-   "res": "h"
-  },
   {
    "id": "b9",
    "sport": "fussball",
@@ -26,20 +12,6 @@
     "h": 59.6,
     "u": 22.5,
     "a": 17.9
-   },
-   "res": "h"
-  },
-  {
-   "id": "e8",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-22T14:00:00Z",
-   "h": "Hull City",
-   "a": "Brighton",
-   "p": {
-    "h": 14.8,
-    "u": 21.9,
-    "a": 63.3
    },
    "res": "h"
   },
@@ -401,7 +373,8 @@
     "h": 20.8,
     "u": 24,
     "a": 55.2
-   }
+   },
+   "res": "u"
   },
   {
    "id": "o56ea91809f",
@@ -1061,11 +1034,6 @@
    "text": "Bayer Leverkusen hat 2 der letzten 2 Spiele gewonnen, Gladbach nur 0 von 2. Dazu der Heimvorteil."
   },
   {
-   "id": "oe9c2b74eca",
-   "wahl": "h",
-   "text": "Brighton hat 1 der letzten 2 Spiele gewonnen, Newcastle nur 0 von 2. Dazu der Heimvorteil."
-  },
-  {
    "id": "ocd71180a37",
    "wahl": "h",
    "text": "RB Leipzig hat 3 der letzten 4 Spiele gewonnen, FSV Mainz nur 0 von 2. Dazu der Heimvorteil."
@@ -1079,6 +1047,11 @@
    "id": "o10abd18165",
    "wahl": "h",
    "text": "Manchester City hat 1 der letzten 4 Spiele gewonnen, Leeds United nur 3 von 3. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o8763246408",
+   "wahl": "h",
+   "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, Slavia Praha nur 0 von 1. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -1900,6 +1873,13 @@
    "a": "Eintracht Frankfurt",
    "hs": 2,
    "as": 2
+  },
+  {
+   "d": "2026-11-29",
+   "h": "Everton",
+   "a": "Liverpool",
+   "hs": 1,
+   "as": 1
   }
  ],
  "ODDS_AT": "2026-11-29T12:16:15.851Z",
@@ -2623,6 +2603,34 @@
     "a": 46.4
    },
    "res": "x"
+  },
+  {
+   "id": "b8",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-22T14:30:00Z",
+   "h": "FC Augsburg",
+   "a": "FSV Mainz",
+   "p": {
+    "h": 34.6,
+    "u": 24.8,
+    "a": 40.6
+   },
+   "res": "h"
+  },
+  {
+   "id": "e8",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-22T14:00:00Z",
+   "h": "Hull City",
+   "a": "Brighton",
+   "p": {
+    "h": 14.8,
+    "u": 21.9,
+    "a": 63.3
+   },
+   "res": "h"
   }
  ]
 }

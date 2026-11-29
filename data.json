@@ -1,5 +1,5 @@
 {
- "STAND": "2026-11-29T17:38:00+01:00",
+ "STAND": "2026-11-29T18:38:00+01:00",
  "SPIELE": [
   {
    "id": "e10",
@@ -458,19 +458,6 @@
     "u": 26.4,
     "a": 25.8
    }
-  },
-  {
-   "id": "o61fd3eff03",
-   "sport": "tennis",
-   "liga": "ATP Finals",
-   "zeit": "2026-11-22T17:00:00Z",
-   "h": "Alexander Zverev",
-   "a": "Carlos Alcaraz",
-   "p": {
-    "h": 34.9,
-    "a": 65.1
-   },
-   "res": "a"
   },
   {
    "id": "o235169de70",
@@ -2764,6 +2751,19 @@
     "a": 23.8
    },
    "res": "h"
+  },
+  {
+   "id": "o61fd3eff03",
+   "sport": "tennis",
+   "liga": "ATP Finals",
+   "zeit": "2026-11-22T17:00:00Z",
+   "h": "Alexander Zverev",
+   "a": "Carlos Alcaraz",
+   "p": {
+    "h": 34.9,
+    "a": 65.1
+   },
+   "res": "a"
   }
  ]
 }

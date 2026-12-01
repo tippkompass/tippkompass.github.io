@@ -1,104 +1,6 @@
 {
- "STAND": "2026-12-01T19:22:00+01:00",
+ "STAND": "2026-12-01T21:34:00+01:00",
  "SPIELE": [
-  {
-   "id": "c3",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-24T20:00:00Z",
-   "h": "Arsenal",
-   "a": "Borussia Dortmund",
-   "p": {
-    "h": 65.8,
-    "u": 20.5,
-    "a": 13.7
-   },
-   "res": "u"
-  },
-  {
-   "id": "c4",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-24T20:00:00Z",
-   "h": "Como 1907",
-   "a": "AEK Athen",
-   "p": {
-    "h": 74.5,
-    "u": 15,
-    "a": 10.5
-   },
-   "res": "h"
-  },
-  {
-   "id": "c5",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-24T20:00:00Z",
-   "h": "Feyenoord",
-   "a": "FC Porto",
-   "p": {
-    "h": 28.7,
-    "u": 26.1,
-    "a": 45.2
-   },
-   "res": "a"
-  },
-  {
-   "id": "c6",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-24T20:00:00Z",
-   "h": "Manchester City",
-   "a": "SSC Napoli",
-   "p": {
-    "h": 75,
-    "u": 14.6,
-    "a": 10.4
-   },
-   "res": "u"
-  },
-  {
-   "id": "c7",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-24T20:00:00Z",
-   "h": "RB Leipzig",
-   "a": "RC Lens",
-   "p": {
-    "h": 71.3,
-    "u": 16.2,
-    "a": 12.5
-   },
-   "res": "h"
-  },
-  {
-   "id": "c8",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-24T20:00:00Z",
-   "h": "Real Madrid",
-   "a": "PSV Eindhoven",
-   "p": {
-    "h": 83.9,
-    "u": 9.8,
-    "a": 6.3
-   },
-   "res": "h"
-  },
-  {
-   "id": "c9",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-24T20:00:00Z",
-   "h": "Slovan Bratislava",
-   "a": "Real Betis",
-   "p": {
-    "h": 9.3,
-    "u": 14.7,
-    "a": 76
-   },
-   "res": "a"
-  },
   {
    "id": "c10",
    "sport": "fussball",
@@ -2853,6 +2755,104 @@
     "a": 43.2
    },
    "res": "h"
+  },
+  {
+   "id": "c3",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-24T20:00:00Z",
+   "h": "Arsenal",
+   "a": "Borussia Dortmund",
+   "p": {
+    "h": 65.8,
+    "u": 20.5,
+    "a": 13.7
+   },
+   "res": "u"
+  },
+  {
+   "id": "c4",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-24T20:00:00Z",
+   "h": "Como 1907",
+   "a": "AEK Athen",
+   "p": {
+    "h": 74.5,
+    "u": 15,
+    "a": 10.5
+   },
+   "res": "h"
+  },
+  {
+   "id": "c5",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-24T20:00:00Z",
+   "h": "Feyenoord",
+   "a": "FC Porto",
+   "p": {
+    "h": 28.7,
+    "u": 26.1,
+    "a": 45.2
+   },
+   "res": "a"
+  },
+  {
+   "id": "c6",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-24T20:00:00Z",
+   "h": "Manchester City",
+   "a": "SSC Napoli",
+   "p": {
+    "h": 75,
+    "u": 14.6,
+    "a": 10.4
+   },
+   "res": "u"
+  },
+  {
+   "id": "c7",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-24T20:00:00Z",
+   "h": "RB Leipzig",
+   "a": "RC Lens",
+   "p": {
+    "h": 71.3,
+    "u": 16.2,
+    "a": 12.5
+   },
+   "res": "h"
+  },
+  {
+   "id": "c8",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-24T20:00:00Z",
+   "h": "Real Madrid",
+   "a": "PSV Eindhoven",
+   "p": {
+    "h": 83.9,
+    "u": 9.8,
+    "a": 6.3
+   },
+   "res": "h"
+  },
+  {
+   "id": "c9",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-24T20:00:00Z",
+   "h": "Slovan Bratislava",
+   "a": "Real Betis",
+   "p": {
+    "h": 9.3,
+    "u": 14.7,
+    "a": 76
+   },
+   "res": "a"
   }
  ]
 }

@@ -1,20 +1,6 @@
 {
- "STAND": "2026-12-02T18:26:00+01:00",
+ "STAND": "2026-12-02T20:21:00+01:00",
  "SPIELE": [
-  {
-   "id": "c10",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-25T17:45:00Z",
-   "h": "Sabah",
-   "a": "FC Barcelona",
-   "p": {
-    "h": 3.6,
-    "u": 6.8,
-    "a": 89.6
-   },
-   "res": "a"
-  },
   {
    "id": "b10",
    "sport": "fussball",
@@ -28,20 +14,6 @@
     "a": 20.7
    },
    "res": "u"
-  },
-  {
-   "id": "oa7c87fac9e",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-25T17:45:00Z",
-   "h": "Slavia Praha",
-   "a": "Villarreal",
-   "p": {
-    "h": 31.1,
-    "u": 25.9,
-    "a": 43
-   },
-   "res": "a"
   },
   {
    "id": "o14007bc060",
@@ -2904,6 +2876,34 @@
     "h": 9.3,
     "u": 14.7,
     "a": 76
+   },
+   "res": "a"
+  },
+  {
+   "id": "c10",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-25T17:45:00Z",
+   "h": "Sabah",
+   "a": "FC Barcelona",
+   "p": {
+    "h": 3.6,
+    "u": 6.8,
+    "a": 89.6
+   },
+   "res": "a"
+  },
+  {
+   "id": "oa7c87fac9e",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-25T17:45:00Z",
+   "h": "Slavia Praha",
+   "a": "Villarreal",
+   "p": {
+    "h": 31.1,
+    "u": 25.9,
+    "a": 43
    },
    "res": "a"
   }

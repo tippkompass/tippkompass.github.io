@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-02T20:21:00+01:00",
+ "STAND": "2026-12-02T22:26:00+01:00",
  "SPIELE": [
   {
    "id": "b10",
@@ -12,20 +12,6 @@
     "h": 57.1,
     "u": 22.2,
     "a": 20.7
-   },
-   "res": "u"
-  },
-  {
-   "id": "o14007bc060",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-25T20:00:00Z",
-   "h": "Paris SG",
-   "a": "AS Roma",
-   "p": {
-    "h": 63.8,
-    "u": 19.7,
-    "a": 16.5
    },
    "res": "u"
   },
@@ -370,7 +356,8 @@
     "h": 59.9,
     "u": 21.5,
     "a": 18.6
-   }
+   },
+   "res": "h"
   },
   {
    "id": "oc7aff6bfea",
@@ -387,34 +374,6 @@
    "res": "h"
   },
   {
-   "id": "ob1af6789fe",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-25T20:00:00Z",
-   "h": "Atlético Madrid",
-   "a": "Viking FK",
-   "p": {
-    "h": 86.4,
-    "u": 9.1,
-    "a": 4.5
-   },
-   "res": "h"
-  },
-  {
-   "id": "o0ee2cfddf2",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-25T20:00:00Z",
-   "h": "Lille",
-   "a": "Bayern München",
-   "p": {
-    "h": 18.1,
-    "u": 23.8,
-    "a": 58.1
-   },
-   "res": "h"
-  },
-  {
    "id": "o4535d59d66",
    "sport": "fussball",
    "liga": "Bundesliga",
@@ -426,62 +385,6 @@
     "u": 10.9,
     "a": 7.8
    }
-  },
-  {
-   "id": "o99459b90f3",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-25T20:00:00Z",
-   "h": "Club Brugge",
-   "a": "Liverpool",
-   "p": {
-    "h": 22,
-    "u": 20.8,
-    "a": 57.2
-   },
-   "res": "a"
-  },
-  {
-   "id": "o49c66d76bc",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-25T20:00:00Z",
-   "h": "Shakhtar Donetsk",
-   "a": "Fenerbahce",
-   "p": {
-    "h": 35.8,
-    "u": 27.7,
-    "a": 36.5
-   },
-   "res": "a"
-  },
-  {
-   "id": "oe7e64568f6",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-25T20:00:00Z",
-   "h": "Inter Mailand",
-   "a": "VfB Stuttgart",
-   "p": {
-    "h": 68.7,
-    "u": 17.4,
-    "a": 13.9
-   },
-   "res": "h"
-  },
-  {
-   "id": "o01a61442fe",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-11-25T20:00:00Z",
-   "h": "Sporting Lisbon",
-   "a": "Manchester United",
-   "p": {
-    "h": 35.9,
-    "u": 25.8,
-    "a": 38.3
-   },
-   "res": "u"
   },
   {
    "id": "o5089643216",
@@ -546,7 +449,8 @@
     "h": 58.8,
     "u": 22.6,
     "a": 18.6
-   }
+   },
+   "res": "h"
   },
   {
    "id": "o9629fcc970",
@@ -1021,19 +925,19 @@
    "text": "RB Leipzig hat 3 der letzten 4 Spiele gewonnen, FSV Mainz nur 0 von 2. Dazu der Heimvorteil."
   },
   {
-   "id": "o9629fcc970",
-   "wahl": "h",
-   "text": "Liverpool hat 3 der letzten 4 Spiele gewonnen, Sunderland nur 1 von 2. Dazu der Heimvorteil."
-  },
-  {
-   "id": "o10abd18165",
-   "wahl": "h",
-   "text": "Manchester City hat 1 der letzten 4 Spiele gewonnen, Leeds United nur 3 von 3. Dazu der Heimvorteil."
-  },
-  {
    "id": "o8763246408",
    "wahl": "h",
    "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, Slavia Praha nur 0 von 1. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o0e4ac9baa8",
+   "wahl": "h",
+   "text": "Villarreal hat 1 der letzten 2 Spiele gewonnen. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o88d3582162",
+   "wahl": "h",
+   "text": "Bournemouth hat 3 der letzten 3 Spiele gewonnen, Hull City nur 2 von 3. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -1916,6 +1820,20 @@
    "d": "2026-12-01",
    "h": "Coventry City",
    "a": "Ipswich Town",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "d": "2026-12-02",
+   "h": "Chelsea",
+   "a": "Crystal Palace",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "d": "2026-12-02",
+   "h": "Manchester City",
+   "a": "Leeds United",
    "hs": 2,
    "as": 0
   }
@@ -2906,6 +2824,104 @@
     "a": 43
    },
    "res": "a"
+  },
+  {
+   "id": "o14007bc060",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-25T20:00:00Z",
+   "h": "Paris SG",
+   "a": "AS Roma",
+   "p": {
+    "h": 63.8,
+    "u": 19.7,
+    "a": 16.5
+   },
+   "res": "u"
+  },
+  {
+   "id": "ob1af6789fe",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-25T20:00:00Z",
+   "h": "Atlético Madrid",
+   "a": "Viking FK",
+   "p": {
+    "h": 86.4,
+    "u": 9.1,
+    "a": 4.5
+   },
+   "res": "h"
+  },
+  {
+   "id": "o0ee2cfddf2",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-25T20:00:00Z",
+   "h": "Lille",
+   "a": "Bayern München",
+   "p": {
+    "h": 18.1,
+    "u": 23.8,
+    "a": 58.1
+   },
+   "res": "h"
+  },
+  {
+   "id": "o99459b90f3",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-25T20:00:00Z",
+   "h": "Club Brugge",
+   "a": "Liverpool",
+   "p": {
+    "h": 22,
+    "u": 20.8,
+    "a": 57.2
+   },
+   "res": "a"
+  },
+  {
+   "id": "o49c66d76bc",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-25T20:00:00Z",
+   "h": "Shakhtar Donetsk",
+   "a": "Fenerbahce",
+   "p": {
+    "h": 35.8,
+    "u": 27.7,
+    "a": 36.5
+   },
+   "res": "a"
+  },
+  {
+   "id": "oe7e64568f6",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-25T20:00:00Z",
+   "h": "Inter Mailand",
+   "a": "VfB Stuttgart",
+   "p": {
+    "h": 68.7,
+    "u": 17.4,
+    "a": 13.9
+   },
+   "res": "h"
+  },
+  {
+   "id": "o01a61442fe",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-11-25T20:00:00Z",
+   "h": "Sporting Lisbon",
+   "a": "Manchester United",
+   "p": {
+    "h": 35.9,
+    "u": 25.8,
+    "a": 38.3
+   },
+   "res": "u"
   }
  ]
 }

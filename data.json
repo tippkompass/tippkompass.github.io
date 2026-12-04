@@ -1,34 +1,6 @@
 {
- "STAND": "2026-12-04T17:57:00+01:00",
+ "STAND": "2026-12-04T21:03:00+01:00",
  "SPIELE": [
-  {
-   "id": "b10",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-27T19:30:00Z",
-   "h": "Werder Bremen",
-   "a": "Gladbach",
-   "p": {
-    "h": 57.1,
-    "u": 22.2,
-    "a": 20.7
-   },
-   "res": "u"
-  },
-  {
-   "id": "o40d95e660c",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-27T20:00:00Z",
-   "h": "Nottingham Forest",
-   "a": "Chelsea",
-   "p": {
-    "h": 39.6,
-    "u": 27.7,
-    "a": 32.7
-   },
-   "res": "h"
-  },
   {
    "id": "oab87184803",
    "sport": "fussball",
@@ -1034,11 +1006,6 @@
  ],
  "TOPS": [
   {
-   "id": "o4535d59d66",
-   "wahl": "h",
-   "text": "Bayern München hat 1 der letzten 2 Spiele gewonnen, SC Paderborn nur 0 von 2. Dazu der Heimvorteil."
-  },
-  {
    "id": "oa7ef7acc02",
    "wahl": "h",
    "text": "Bayer Leverkusen hat 2 der letzten 2 Spiele gewonnen, Gladbach nur 0 von 2. Dazu der Heimvorteil."
@@ -1062,6 +1029,11 @@
    "id": "o88d3582162",
    "wahl": "h",
    "text": "Bournemouth hat 3 der letzten 3 Spiele gewonnen, Hull City nur 2 von 3. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o88589c7ac8",
+   "wahl": "h",
+   "text": "FC St Gallen ist laut den Wettanbietern klarer Favorit. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -3088,6 +3060,34 @@
     "a": 38.3
    },
    "res": "u"
+  },
+  {
+   "id": "b10",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-27T19:30:00Z",
+   "h": "Werder Bremen",
+   "a": "Gladbach",
+   "p": {
+    "h": 57.1,
+    "u": 22.2,
+    "a": 20.7
+   },
+   "res": "u"
+  },
+  {
+   "id": "o40d95e660c",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-27T20:00:00Z",
+   "h": "Nottingham Forest",
+   "a": "Chelsea",
+   "p": {
+    "h": 39.6,
+    "u": 27.7,
+    "a": 32.7
+   },
+   "res": "h"
   }
  ]
 }

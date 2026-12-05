@@ -1,34 +1,6 @@
 {
- "STAND": "2026-12-05T15:42:00+01:00",
+ "STAND": "2026-12-05T16:39:00+01:00",
  "SPIELE": [
-  {
-   "id": "oab87184803",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-28T15:00:00Z",
-   "h": "Manchester United",
-   "a": "Brentford",
-   "p": {
-    "h": 42.2,
-    "u": 25.3,
-    "a": 32.5
-   },
-   "res": "a"
-  },
-  {
-   "id": "o0bc17a3c7d",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-28T15:00:00Z",
-   "h": "Leeds United",
-   "a": "Coventry City",
-   "p": {
-    "h": 64.2,
-    "u": 21.2,
-    "a": 14.6
-   },
-   "res": "h"
-  },
   {
    "id": "of1a6ef3644",
    "sport": "fussball",
@@ -975,11 +947,6 @@
    "text": "Villarreal hat 1 der letzten 2 Spiele gewonnen. Dazu der Heimvorteil."
   },
   {
-   "id": "o88d3582162",
-   "wahl": "h",
-   "text": "Bournemouth hat 3 der letzten 3 Spiele gewonnen, Hull City nur 2 von 3. Dazu der Heimvorteil."
-  },
-  {
    "id": "o88589c7ac8",
    "wahl": "h",
    "text": "FC St Gallen ist laut den Wettanbietern klarer Favorit. Dazu der Heimvorteil."
@@ -990,9 +957,14 @@
    "text": "Borussia Dortmund hat 2 der letzten 4 Spiele gewonnen, FC Augsburg nur 2 von 3. Dazu der Heimvorteil."
   },
   {
-   "id": "od9b748c229",
+   "id": "oe9cb2da1dc",
+   "wahl": "a",
+   "text": "Young Boys ist laut den Wettanbietern klarer Favorit. Ich setze trotzdem auf den Auswärtssieg."
+  },
+  {
+   "id": "oc9c3058395",
    "wahl": "h",
-   "text": "Leeds United hat 3 der letzten 4 Spiele gewonnen, Ipswich Town nur 0 von 4. Dazu der Heimvorteil."
+   "text": "AS Roma hat 0 der letzten 1 Spiele gewonnen, Sporting Lisbon nur 0 von 1. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -3052,6 +3024,34 @@
     "h": 64.5,
     "u": 20.1,
     "a": 15.4
+   },
+   "res": "h"
+  },
+  {
+   "id": "oab87184803",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-28T15:00:00Z",
+   "h": "Manchester United",
+   "a": "Brentford",
+   "p": {
+    "h": 42.2,
+    "u": 25.3,
+    "a": 32.5
+   },
+   "res": "a"
+  },
+  {
+   "id": "o0bc17a3c7d",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-28T15:00:00Z",
+   "h": "Leeds United",
+   "a": "Coventry City",
+   "p": {
+    "h": 64.2,
+    "u": 21.2,
+    "a": 14.6
    },
    "res": "h"
   }

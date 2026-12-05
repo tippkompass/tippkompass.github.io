@@ -1,33 +1,6 @@
 {
- "STAND": "2026-12-05T17:42:00+01:00",
+ "STAND": "2026-12-05T18:40:00+01:00",
  "SPIELE": [
-  {
-   "id": "of1a6ef3644",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-11-28T17:00:00Z",
-   "h": "Grasshopper Zürich",
-   "a": "FC Basel",
-   "p": {
-    "h": 32,
-    "u": 25.5,
-    "a": 42.5
-   }
-  },
-  {
-   "id": "o9d23f6ad21",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-11-28T17:30:00Z",
-   "h": "Ipswich Town",
-   "a": "Aston Villa",
-   "p": {
-    "h": 27.9,
-    "u": 25.4,
-    "a": 46.7
-   },
-   "res": "u"
-  },
   {
    "id": "of45e9062c2",
    "sport": "fussball",
@@ -99,20 +72,6 @@
    "res": "a"
   },
   {
-   "id": "o5d838190a8",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-28T17:30:00Z",
-   "h": "VfB Stuttgart",
-   "a": "Eintracht Frankfurt",
-   "p": {
-    "h": 52.9,
-    "u": 21.6,
-    "a": 25.5
-   },
-   "res": "u"
-  },
-  {
    "id": "o2aa9aa9515",
    "sport": "fussball",
    "liga": "Bundesliga",
@@ -165,19 +124,6 @@
     "h": 47.8,
     "u": 26.4,
     "a": 25.8
-   }
-  },
-  {
-   "id": "o235169de70",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-11-28T17:00:00Z",
-   "h": "FC Vaduz",
-   "a": "FC Zürich",
-   "p": {
-    "h": 42.4,
-    "u": 23.8,
-    "a": 33.8
    }
   },
   {
@@ -755,7 +701,8 @@
     "h": 57.3,
     "u": 23.4,
     "a": 19.3
-   }
+   },
+   "res": "u"
   },
   {
    "id": "o88d3582162",
@@ -768,7 +715,8 @@
     "h": 69.4,
     "u": 18.9,
     "a": 11.7
-   }
+   },
+   "res": "a"
   },
   {
    "id": "odd58d91fd3",
@@ -833,7 +781,8 @@
     "h": 65.5,
     "u": 20.7,
     "a": 13.8
-   }
+   },
+   "res": "h"
   },
   {
    "id": "odfaf905afe",
@@ -1092,14 +1041,14 @@
    "text": "Borussia Dortmund hat 2 der letzten 4 Spiele gewonnen, FC Augsburg nur 2 von 3. Dazu der Heimvorteil."
   },
   {
-   "id": "oe9cb2da1dc",
-   "wahl": "a",
-   "text": "Young Boys ist laut den Wettanbietern klarer Favorit. Ich setze trotzdem auf den Auswärtssieg."
-  },
-  {
    "id": "oc9c3058395",
    "wahl": "h",
    "text": "AS Roma hat 0 der letzten 1 Spiele gewonnen, Sporting Lisbon nur 0 von 1. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o86f7326097",
+   "wahl": "h",
+   "text": "VfB Stuttgart hat 1 der letzten 4 Spiele gewonnen, Union Berlin nur 0 von 4. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -2025,6 +1974,27 @@
    "h": "SC Freiburg",
    "a": "TSG Hoffenheim",
    "hs": 1,
+   "as": 1
+  },
+  {
+   "d": "2026-12-05",
+   "h": "Bournemouth",
+   "a": "Hull City",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "d": "2026-12-05",
+   "h": "Aston Villa",
+   "a": "Crystal Palace",
+   "hs": 3,
+   "as": 3
+  },
+  {
+   "d": "2026-12-05",
+   "h": "Leeds United",
+   "a": "Ipswich Town",
+   "hs": 2,
    "as": 1
   }
  ],
@@ -3224,6 +3194,62 @@
     "a": 14.6
    },
    "res": "h"
+  },
+  {
+   "id": "of1a6ef3644",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-11-28T17:00:00Z",
+   "h": "Grasshopper Zürich",
+   "a": "FC Basel",
+   "p": {
+    "h": 32,
+    "u": 25.5,
+    "a": 42.5
+   },
+   "res": "x"
+  },
+  {
+   "id": "o9d23f6ad21",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-11-28T17:30:00Z",
+   "h": "Ipswich Town",
+   "a": "Aston Villa",
+   "p": {
+    "h": 27.9,
+    "u": 25.4,
+    "a": 46.7
+   },
+   "res": "u"
+  },
+  {
+   "id": "o5d838190a8",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-28T17:30:00Z",
+   "h": "VfB Stuttgart",
+   "a": "Eintracht Frankfurt",
+   "p": {
+    "h": 52.9,
+    "u": 21.6,
+    "a": 25.5
+   },
+   "res": "u"
+  },
+  {
+   "id": "o235169de70",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-11-28T17:00:00Z",
+   "h": "FC Vaduz",
+   "a": "FC Zürich",
+   "p": {
+    "h": 42.4,
+    "u": 23.8,
+    "a": 33.8
+   },
+   "res": "x"
   }
  ]
 }

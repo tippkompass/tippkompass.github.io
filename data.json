@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-05T13:21:00+01:00",
+ "STAND": "2026-12-05T15:42:00+01:00",
  "SPIELE": [
   {
    "id": "oab87184803",
@@ -14,48 +14,6 @@
     "a": 32.5
    },
    "res": "a"
-  },
-  {
-   "id": "o2c30e2ebaf",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-28T14:30:00Z",
-   "h": "1. FC Köln",
-   "a": "Elversberg",
-   "p": {
-    "h": 48.2,
-    "u": 25.1,
-    "a": 26.7
-   },
-   "res": "h"
-  },
-  {
-   "id": "o3b025a029f",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-28T14:30:00Z",
-   "h": "Hamburger SV",
-   "a": "Bayern München",
-   "p": {
-    "h": 11.8,
-    "u": 16.5,
-    "a": 71.7
-   },
-   "res": "u"
-  },
-  {
-   "id": "of84a9da7ee",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-28T14:30:00Z",
-   "h": "SC Paderborn",
-   "a": "Schalke 04",
-   "p": {
-    "h": 36.2,
-    "u": 27,
-    "a": 36.8
-   },
-   "res": "h"
   },
   {
    "id": "o0bc17a3c7d",
@@ -167,20 +125,6 @@
     "a": 48.9
    },
    "res": "a"
-  },
-  {
-   "id": "o365e1a0090",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-11-28T14:30:00Z",
-   "h": "FSV Mainz",
-   "a": "Union Berlin",
-   "p": {
-    "h": 64.5,
-    "u": 20.1,
-    "a": 15.4
-   },
-   "res": "h"
   },
   {
    "id": "o5d838190a8",
@@ -820,7 +764,8 @@
     "h": 27.9,
     "u": 24.8,
     "a": 47.3
-   }
+   },
+   "res": "h"
   },
   {
    "id": "oc1b32a69a9",
@@ -1020,16 +965,6 @@
  ],
  "TOPS": [
   {
-   "id": "oa7ef7acc02",
-   "wahl": "h",
-   "text": "Bayer Leverkusen hat 2 der letzten 2 Spiele gewonnen, Gladbach nur 0 von 2. Dazu der Heimvorteil."
-  },
-  {
-   "id": "ocd71180a37",
-   "wahl": "h",
-   "text": "RB Leipzig hat 3 der letzten 4 Spiele gewonnen, FSV Mainz nur 0 von 2. Dazu der Heimvorteil."
-  },
-  {
    "id": "o8763246408",
    "wahl": "h",
    "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, Slavia Praha nur 0 von 1. Dazu der Heimvorteil."
@@ -1048,6 +983,16 @@
    "id": "o88589c7ac8",
    "wahl": "h",
    "text": "FC St Gallen ist laut den Wettanbietern klarer Favorit. Dazu der Heimvorteil."
+  },
+  {
+   "id": "od8cb57580a",
+   "wahl": "h",
+   "text": "Borussia Dortmund hat 2 der letzten 4 Spiele gewonnen, FC Augsburg nur 2 von 3. Dazu der Heimvorteil."
+  },
+  {
+   "id": "od9b748c229",
+   "wahl": "h",
+   "text": "Leeds United hat 3 der letzten 4 Spiele gewonnen, Ipswich Town nur 0 von 4. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -1931,6 +1876,13 @@
    "h": "Bayern München",
    "a": "SC Paderborn",
    "hs": 1,
+   "as": 0
+  },
+  {
+   "d": "2026-12-05",
+   "h": "Chelsea",
+   "a": "Liverpool",
+   "hs": 3,
    "as": 0
   }
  ],
@@ -3044,6 +2996,62 @@
     "h": 39.6,
     "u": 27.7,
     "a": 32.7
+   },
+   "res": "h"
+  },
+  {
+   "id": "o2c30e2ebaf",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-28T14:30:00Z",
+   "h": "1. FC Köln",
+   "a": "Elversberg",
+   "p": {
+    "h": 48.2,
+    "u": 25.1,
+    "a": 26.7
+   },
+   "res": "h"
+  },
+  {
+   "id": "o3b025a029f",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-28T14:30:00Z",
+   "h": "Hamburger SV",
+   "a": "Bayern München",
+   "p": {
+    "h": 11.8,
+    "u": 16.5,
+    "a": 71.7
+   },
+   "res": "u"
+  },
+  {
+   "id": "of84a9da7ee",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-28T14:30:00Z",
+   "h": "SC Paderborn",
+   "a": "Schalke 04",
+   "p": {
+    "h": 36.2,
+    "u": 27,
+    "a": 36.8
+   },
+   "res": "h"
+  },
+  {
+   "id": "o365e1a0090",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-11-28T14:30:00Z",
+   "h": "FSV Mainz",
+   "a": "Union Berlin",
+   "p": {
+    "h": 64.5,
+    "u": 20.1,
+    "a": 15.4
    },
    "res": "h"
   }

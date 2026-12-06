@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-06T15:40:00+01:00",
+ "STAND": "2026-12-06T16:37:00+01:00",
  "SPIELE": [
   {
    "id": "o98dc79e394",
@@ -42,32 +42,6 @@
     "a": 26.3
    },
    "res": "u"
-  },
-  {
-   "id": "o0fcea858b2",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-11-29T15:30:00Z",
-   "h": "FC Sion",
-   "a": "Young Boys",
-   "p": {
-    "h": 38.6,
-    "u": 25.1,
-    "a": 36.3
-   }
-  },
-  {
-   "id": "o6d52fa06cc",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-11-29T15:30:00Z",
-   "h": "FC Thun",
-   "a": "FC St Gallen",
-   "p": {
-    "h": 29.6,
-    "u": 24.5,
-    "a": 45.9
-   }
   },
   {
    "id": "o836ad61878",
@@ -990,11 +964,6 @@
    "text": "Villarreal hat 1 der letzten 2 Spiele gewonnen. Dazu der Heimvorteil."
   },
   {
-   "id": "o88589c7ac8",
-   "wahl": "h",
-   "text": "FC St Gallen ist laut den Wettanbietern klarer Favorit. Dazu der Heimvorteil."
-  },
-  {
    "id": "od8cb57580a",
    "wahl": "h",
    "text": "Borussia Dortmund hat 2 der letzten 4 Spiele gewonnen, FC Augsburg nur 2 von 3. Dazu der Heimvorteil."
@@ -1008,6 +977,11 @@
    "id": "o86f7326097",
    "wahl": "h",
    "text": "VfB Stuttgart hat 1 der letzten 4 Spiele gewonnen, Union Berlin nur 0 von 4. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o6876137a77",
+   "wahl": "h",
+   "text": "Young Boys ist laut den Wettanbietern klarer Favorit. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -3349,6 +3323,34 @@
     "a": 37.9
    },
    "res": "u"
+  },
+  {
+   "id": "o0fcea858b2",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-11-29T15:30:00Z",
+   "h": "FC Sion",
+   "a": "Young Boys",
+   "p": {
+    "h": 38.6,
+    "u": 25.1,
+    "a": 36.3
+   },
+   "res": "x"
+  },
+  {
+   "id": "o6d52fa06cc",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-11-29T15:30:00Z",
+   "h": "FC Thun",
+   "a": "FC St Gallen",
+   "p": {
+    "h": 29.6,
+    "u": 24.5,
+    "a": 45.9
+   },
+   "res": "x"
   }
  ]
 }

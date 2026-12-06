@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-06T13:15:00+01:00",
+ "STAND": "2026-12-06T14:31:00+01:00",
  "SPIELE": [
   {
    "id": "o56ea91809f",
@@ -98,19 +98,6 @@
     "a": 30
    },
    "res": "a"
-  },
-  {
-   "id": "oe27e145f2c",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-11-29T13:00:00Z",
-   "h": "FC Luzern",
-   "a": "FC Lugano",
-   "p": {
-    "h": 37.6,
-    "u": 24.9,
-    "a": 37.5
-   }
   },
   {
    "id": "od20ede55e5",
@@ -3348,6 +3335,20 @@
     "a": 55.2
    },
    "res": "u"
+  },
+  {
+   "id": "oe27e145f2c",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-11-29T13:00:00Z",
+   "h": "FC Luzern",
+   "a": "FC Lugano",
+   "p": {
+    "h": 37.6,
+    "u": 24.9,
+    "a": 37.5
+   },
+   "res": "x"
   }
  ]
 }

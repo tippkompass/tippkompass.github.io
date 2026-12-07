@@ -136,6 +136,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gruen);border-co
 .langs{margin-top:10px}.langs a{color:var(--mut)}
 @media(max-width:380px){.lock{display:none}}
 [hidden]{display:none!important}
+.vgbtn{grid-column:1/-1}
+.vghint{margin-top:8px;background:var(--gruen-h);color:var(--gruen);border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.vgcard{cursor:pointer;border-color:#BFDCCB}
+.vglist{display:grid;gap:8px;margin-top:6px}
+.vgrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14.5px}
+.vgrow .tag{margin-left:0;margin-right:4px;display:inline-block;margin-top:4px}
+.vgrow b{display:block;margin-bottom:2px}
+.vgp{text-align:right;font-weight:700;white-space:nowrap}.vgp small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.vgspar{color:var(--gruen);font-size:12.5px;font-weight:600}
+.vgh{margin:16px 0 4px;font-size:15px}.vgh a{color:var(--mut);text-decoration:none}
 </style>
 </head>
 <body>
@@ -156,10 +166,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gruen);border-co
   </section>
   <div class="trust"><span data-i="t1">✓ 100% gratis</span><span data-i="t2">✓ abbonamenti illimitati</span><span data-i="t3">✓ nessun accesso bancario</span><span data-i="t4">✓ iPhone, Android, PC</span></div>
   <div class="iostip" id="iosTip" hidden><span data-i="iosTip">📲 Consiglio iPhone: aggiungi Abo-Klar alla schermata Home. Altrimenti Safari può cancellare i tuoi abbonamenti dopo qualche settimana senza visite.</span> <button class="b" id="iosTipBtn" data-i="iosTipBtn">Come fare</button></div>
-  <div class="tools" id="tools" hidden><button class="b" id="alleIcs" data-i="alleIcs">🔔 Tutte le scadenze nel calendario</button><button class="b" id="detektiv" data-i="detektivBtn">🔍 Trova abbonamenti dimenticati</button></div>
+  <div class="tools" id="tools" hidden><button class="b" id="alleIcs" data-i="alleIcs">🔔 Tutte le scadenze nel calendario</button><button class="b" id="detektiv" data-i="detektivBtn">🔍 Trova abbonamenti dimenticati</button><button class="b vgbtn" id="vglAlle" data-i="vgBtn">💸 Trova abbonamenti più economici</button></div>
 
   <div class="alarm" id="alarm"></div>
   <div id="sparBox"></div>
+  <div id="vgBox"></div>
 
   <h2><span data-i="deineAbos">I tuoi abbonamenti</span><span id="anz"></span></h2>
   <div class="liste" id="liste"></div>
@@ -385,6 +396,36 @@ en:{
 }
 };
 
+/* ---------- Preisvergleich (Dezember 2026) ---------- */
+Object.assign(I18N.de,{vgBtn:"💸 Günstigere Abos finden",vgH:"💸 Günstiger möglich?",vgP:"Aktuelle Schweizer Preise. So siehst du, ob es dasselbe günstiger gibt.",
+ vgStand:"Preise Stand {0}. Sie können sich ändern – prüfe den Preis beim Anbieter, bevor du wechselst.",vgQuelle:"Zum Anbieter / Vergleich ↗",vgDu:"Du zahlst",vgSpart:"spart {0}/Jahr",vgPers:"{0} pro Person",
+ vgHint:"💸 Günstiger: {0} für {1}/Monat – spart {2} im Jahr",vgTipp:"💡 Tipp: {0} ab {1}/Monat",vgKein:"Für dieses Abo haben wir noch keine Vergleichspreise.",bVgl:"💸 Vergleichen",
+ vgCard:"Mit günstigeren Tarifen sparst du bis {0} im Jahr",vgCardP:"Günstiger möglich bei: {0}",vgAnsehen:"Ansehen",vgAlle:"Alle Preise",
+ vgTag:{student:"nur Studierende",same:"gleiche Adresse",year:"Jahresabo",promo:"Aktion",free:"mit Werbung",ads:"mit Werbung",adr:"je nach Adresse",ca:"ca.-Preis"},
+ vgD:{unl:"unlimitiert",sunrise:"Sunrise-Netz",bind12:"12 Mt. Bindung",promo24:"24 Mt., danach CHF 29",mbit20:"20 Mbit/s",gb1:"1 GB",nowerb:"ohne Werbung"},
+ vgKat:{netflix:"Netflix",spotify:"Spotify",disney:"Disney+",youtube:"YouTube Premium",handy:"Handy-Abo",internet:"Internet zuhause"}});
+Object.assign(I18N.fr,{vgBtn:"💸 Trouver moins cher",vgH:"💸 Moins cher possible ?",vgP:"Prix suisses actuels. Tu vois si tu peux avoir la même chose pour moins cher.",
+ vgStand:"Prix état {0}. Ils peuvent changer – vérifie le prix chez le fournisseur avant de changer.",vgQuelle:"Vers le fournisseur / comparatif ↗",vgDu:"Tu paies",vgSpart:"économise {0}/an",vgPers:"{0} par personne",
+ vgHint:"💸 Moins cher : {0} pour {1}/mois – économise {2} par an",vgTipp:"💡 Astuce : {0} dès {1}/mois",vgKein:"Nous n'avons pas encore de prix comparatifs pour cet abonnement.",bVgl:"💸 Comparer",
+ vgCard:"Avec des tarifs moins chers, tu économises jusqu'à {0} par an",vgCardP:"Moins cher possible pour : {0}",vgAnsehen:"Voir",vgAlle:"Tous les prix",
+ vgTag:{student:"étudiants seulement",same:"même adresse",year:"abo annuel",promo:"promo",free:"avec pub",ads:"avec pub",adr:"selon l'adresse",ca:"prix env."},
+ vgD:{unl:"illimité",sunrise:"réseau Sunrise",bind12:"engagement 12 mois",promo24:"24 mois, ensuite CHF 29",mbit20:"20 Mbit/s",gb1:"1 Go",nowerb:"sans pub"},
+ vgKat:{netflix:"Netflix",spotify:"Spotify",disney:"Disney+",youtube:"YouTube Premium",handy:"Abo mobile",internet:"Internet à la maison"}});
+Object.assign(I18N.it,{vgBtn:"💸 Trova abbonamenti più economici",vgH:"💸 Più economico possibile?",vgP:"Prezzi svizzeri attuali. Così vedi se puoi avere lo stesso a meno.",
+ vgStand:"Prezzi aggiornati a {0}. Possono cambiare – controlla il prezzo presso il fornitore prima di cambiare.",vgQuelle:"Al fornitore / confronto ↗",vgDu:"Paghi",vgSpart:"risparmi {0}/anno",vgPers:"{0} a persona",
+ vgHint:"💸 Più economico: {0} a {1}/mese – risparmi {2} all'anno",vgTipp:"💡 Consiglio: {0} da {1}/mese",vgKein:"Per questo abbonamento non abbiamo ancora prezzi di confronto.",bVgl:"💸 Confronta",
+ vgCard:"Con tariffe più economiche risparmi fino a {0} all'anno",vgCardP:"Più economico possibile per: {0}",vgAnsehen:"Vedi",vgAlle:"Tutti i prezzi",
+ vgTag:{student:"solo studenti",same:"stesso indirizzo",year:"abbonamento annuale",promo:"promozione",free:"con pubblicità",ads:"con pubblicità",adr:"secondo l'indirizzo",ca:"prezzo indicativo"},
+ vgD:{unl:"illimitato",sunrise:"rete Sunrise",bind12:"vincolo 12 mesi",promo24:"24 mesi, poi CHF 29",mbit20:"20 Mbit/s",gb1:"1 GB",nowerb:"senza pubblicità"},
+ vgKat:{netflix:"Netflix",spotify:"Spotify",disney:"Disney+",youtube:"YouTube Premium",handy:"Abbonamento mobile",internet:"Internet a casa"}});
+Object.assign(I18N.en,{vgBtn:"💸 Find cheaper plans",vgH:"💸 Cheaper possible?",vgP:"Current Swiss prices. See whether you can get the same for less.",
+ vgStand:"Prices as of {0}. They can change – check the price with the provider before switching.",vgQuelle:"To provider / comparison ↗",vgDu:"You pay",vgSpart:"saves {0}/year",vgPers:"{0} per person",
+ vgHint:"💸 Cheaper: {0} for {1}/month – saves {2} a year",vgTipp:"💡 Tip: {0} from {1}/month",vgKein:"We don't have comparison prices for this subscription yet.",bVgl:"💸 Compare",
+ vgCard:"With cheaper plans you save up to {0} a year",vgCardP:"Cheaper possible for: {0}",vgAnsehen:"View",vgAlle:"All prices",
+ vgTag:{student:"students only",same:"same address",year:"yearly plan",promo:"promo",free:"with ads",ads:"with ads",adr:"depends on address",ca:"approx. price"},
+ vgD:{unl:"unlimited",sunrise:"Sunrise network",bind12:"12-month contract",promo24:"24 months, then CHF 29",mbit20:"20 Mbit/s",gb1:"1 GB",nowerb:"ad-free"},
+ vgKat:{netflix:"Netflix",spotify:"Spotify",disney:"Disney+",youtube:"YouTube Premium",handy:"Mobile plan",internet:"Home internet"}});
+
 (function(){
 "use strict";
 var KEY="aboklar_v1", LKEY="aboklar_lang";
@@ -464,6 +505,56 @@ function termin(a){
   return {ende:ende,bis:bis(ende)};
 }
 
+/* ---------- Preisvergleich: Schweizer Preise, Stand Dezember 2026 ----------
+   k = Bedingung (student, same, year, promo, ads, ca), pers = Personen, d = Zusatzinfos */
+var PREIS_STAND=new Date(2026,11,1);
+var PREISE={
+ netflix:{src:"https://www.netflix.com/ch-de/",o:[{n:"Netflix Basis",p:14.90},{n:"Netflix Standard",p:22.90},{n:"Netflix Premium",p:29.90}]},
+ spotify:{src:"https://www.spotify.com/ch-de/premium/",o:[{n:"Spotify Premium Student",p:8.95,k:"student"},{n:"Spotify Premium Individual",p:15.95},{n:"Spotify Premium Duo",p:21.95,pers:2,k:"same"},{n:"Spotify Premium Family",p:26.95,pers:6,k:"same"}]},
+ disney:{src:"https://www.disneyplus.com/de-ch",o:[{n:"Disney+ Standard",p:9.90,k:"ads"},{n:"Disney+ Standard",p:169/12,k:"year",d:["nowerb"]},{n:"Disney+ Standard",p:16.90,d:["nowerb"]},{n:"Disney+ Premium",p:234/12,k:"year"},{n:"Disney+ Premium",p:23.40}]},
+ youtube:{src:"https://www.youtube.com/premium",o:[{n:"YouTube Premium Student",p:11.90,k:"student",ca:1},{n:"YouTube Premium",p:17.90},{n:"YouTube Premium Family",p:33.90,pers:6,k:"same"}]},
+ handy:{src:"https://www.moneyland.ch/de/handy-abo-vergleich",o:[{n:"Quickline Mobile L",p:9,k:"promo",d:["unl","promo24"]},{n:"TalkTalk Mobile S",p:11.95,d:["unl","sunrise"]},{n:"GoMo+",p:12.95,d:["unl"]},{n:"Digital Republic Flat Mobile One",p:13,d:["unl"]}]},
+ internet:{src:"https://www.moneyland.ch/de/internet-abo-vergleich",o:[{n:"TeleKing KingFiber 20",p:14,k:"adr",d:["mbit20","bind12"]}]}
+};
+function kategorie(a){
+  if(a.vorlage&&PREISE[a.vorlage])return a.vorlage;
+  var v=vorlage(a.vorlage); if(v&&PREISE[v.id])return v.id;
+  var n=String(a.name||"").toLowerCase();
+  for(var k in PREISE){if(k!=="handy"&&k!=="internet"&&n.indexOf(k==="disney"?"disney":k)>=0)return k}
+  return null;
+}
+function effPreis(o){return o.pers?o.p/o.pers:o.p}
+function oName(o){var d=(o.d||[]).map(function(x){return S().vgD[x]}).join(", ");return o.n+(d?" ("+d+")":"")}
+function oTags(o){var t=[];if(o.k)t.push(S().vgTag[o.k]);if(o.ca)t.push(S().vgTag.ca);return t}
+function bestOhne(cat){var b=null;PREISE[cat].o.forEach(function(o){if(!o.k&&(!b||o.p<b.p))b=o});return b}
+function bestAlle(cat){var b=null;PREISE[cat].o.forEach(function(o){if(!b||effPreis(o)<effPreis(b))b=o});return b}
+/* Ersparnis pro Monat, wenn man zum günstigsten Tarif ohne Bedingung wechselt */
+function sparVgl(a){var c=kategorie(a);if(!c)return null;var cur=proMonat(a,1);if(cur<=0)return null;
+  var b=bestOhne(c);if(b&&cur-b.p>=1)return {cat:c,o:b,mon:cur-b.p,art:"gleich"};
+  var x=bestAlle(c);if(x&&cur-effPreis(x)>=1)return {cat:c,o:x,mon:cur-effPreis(x),art:"tipp"};
+  return null}
+function vglZeilen(cat,cur){
+  var l=PREISE[cat].o.slice().sort(function(x,y){return effPreis(x)-effPreis(y)});
+  return l.map(function(o){
+    var tags=oTags(o).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("");
+    var spar=cur>0&&cur-effPreis(o)>=0.5?'<div class="vgspar">'+esc(T("vgSpart",chf((cur-effPreis(o))*12,0)))+'</div>':"";
+    var pers=o.pers?'<small>'+esc(T("vgPers",chf(o.p/o.pers)))+'</small>':"";
+    return '<div class="vgrow"><div><b>'+esc(oName(o))+'</b>'+tags+'</div><div class="vgp num">'+esc(chf(o.p))+pers+spar+'</div></div>'}).join("");
+}
+function standText(){var m;try{m=PREIS_STAND.toLocaleDateString(S().loc,{month:"long",year:"numeric"})}catch(e){m="12/2026"}return T("vgStand",m)}
+function vergleich(cat,a){
+  var cur=a?proMonat(a,1):0;
+  oeffnen(kopf(esc(T("vgH"))+" "+esc(S().vgKat[cat]),esc(T("vgP")))+
+   (a&&cur>0?'<div class="tipp" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">'+esc(T("vgDu"))+': <b>'+esc(chf(cur))+'</b>'+esc(T("perMonth"))+' · '+esc(a.name)+'</div>':"")+
+   '<div class="vglist">'+vglZeilen(cat,cur)+'</div>'+
+   '<p class="hint" style="margin-top:12px">'+esc(standText())+'</p>'+
+   '<div class="row"><a class="b" style="text-decoration:none;text-align:center;flex:1;padding:13px" target="_blank" rel="noopener noreferrer" href="'+esc(PREISE[cat].src)+'">'+esc(T("vgQuelle"))+'</a></div>');
+}
+function vergleichAlle(){
+  var html=Object.keys(PREISE).map(function(c){return '<h4 class="vgh">'+esc(S().vgKat[c])+' <a target="_blank" rel="noopener noreferrer" href="'+esc(PREISE[c].src)+'">↗</a></h4><div class="vglist">'+vglZeilen(c,0)+'</div>'}).join("");
+  oeffnen(kopf(esc(T("vgH")),esc(T("vgP")))+html+'<p class="hint" style="margin-top:12px">'+esc(standText())+'</p>');
+}
+
 /* ---------- Statische Texte ---------- */
 function texte(){
   document.documentElement.lang=LANG;
@@ -501,6 +592,9 @@ function render(){
     ? '<div class="card spar"><div class="ic">💡</div><div><h3>'+esc(T("sparH","\u0001")).replace("\u0001",'<strong class="num">'+esc(chf(spar,0))+'</strong>')+'</h3><p>'+esc(unnoetig.length===1?T("sparP1",namen):T("sparP",unnoetig.length,namen))+'</p></div></div>'
     : '<div class="card spar"><div class="ic">👍</div><div><h3>'+esc(T("gutH"))+'</h3><p>'+esc(T("gutP"))+'</p></div></div>') : "";
 
+  var vgs=aktiv.map(function(a){var x=sparVgl(a);return x&&x.art==="gleich"?{a:a,x:x}:null}).filter(Boolean);
+  var vgSum=vgs.reduce(function(s,v){return s+v.x.mon*12},0);
+  $("vgBox").innerHTML=vgs.length?'<div class="card spar vgcard" id="vgCard"><div class="ic">💸</div><div><h3>'+esc(T("vgCard","\u0001")).replace("\u0001",'<strong class="num">'+esc(chf(vgSum,0))+'</strong>')+'</h3><p>'+esc(T("vgCardP",vgs.map(function(v){return v.a.name}).join(", ")))+'</p></div></div>':"";
   $("tools").hidden=!aktiv.length;
   $("iosTip").hidden=!(aktiv.length&&iosBrowser());
   $("anz").textContent=aktiv.length?aktiv.length:"";
@@ -511,7 +605,7 @@ function render(){
   $("gespart").textContent=weg.length?T("spart",chf(gespart,0)):"";
   $("wegListe").innerHTML=weg.map(function(a){
     var am=a.wegAm&&parse(a.wegAm);
-    return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+'</div><div class="sub">'+esc(am?T("gekAm",datum(am)):T("gek"))+'</div></div><div class="preis num">'+esc(chf(proMonat(a,1)))+'<small>'+esc(T("proMonat"))+'</small></div></div><div class="akt"><button class="b" data-zurueck="'+esc(a.id)+'">'+esc(T("wiederAktiv"))+'</button><button class="b" data-del="'+esc(a.id)+'">'+esc(T("entfernen"))+'</button></div></div>';
+  return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+'</div><div class="sub">'+esc(am?T("gekAm",datum(am)):T("gek"))+'</div></div><div class="preis num">'+esc(chf(proMonat(a,1)))+'<small>'+esc(T("proMonat"))+'</small></div></div><div class="akt"><button class="b" data-zurueck="'+esc(a.id)+'">'+esc(T("wiederAktiv"))+'</button><button class="b" data-del="'+esc(a.id)+'">'+esc(T("entfernen"))+'</button></div></div>';
   }).join("");
 }
 function karte(a){
@@ -523,9 +617,11 @@ function karte(a){
   var extra="";
   if(t&&t.test)extra+='<span class="tag test">'+esc(T("tagTest"))+'</span>';
   if(a.alt&&a.altAm&&a.preis>a.alt&&tageBis(parse(a.altAm)||heute())>-90)extra+='<span class="tag up">'+esc(T("teurer",chf(a.preis-a.alt)))+'</span>';
+  var sv=sparVgl(a), vgl="";
+  if(sv)vgl='<div class="vghint" data-vgl="'+id+'">'+esc(sv.art==="gleich"?T("vgHint",oName(sv.o),chf(sv.o.p),chf(sv.mon*12,0)):T("vgTipp",oName(sv.o)+" – "+oTags(sv.o).join(", "),sv.o.pers?T("vgPers",chf(effPreis(sv.o))):chf(effPreis(sv.o))))+'</div>';
   extra+=(a.n==="nie"?'<span class="tag nie">'+esc(T("nie"))+'</span>':a.n==="selten"?'<span class="tag selten">'+esc(T("selten"))+'</span>':"");
-  return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+extra+'</div><div class="sub">'+esc((a.r==="j"?T("jaehrlich",chf(a.preis)):T("monatlich"))+(t?T("verl",datum(t.ende)):""))+'</div></div><div class="preis num">'+esc(chf(proMonat(a,1)))+'<small>'+esc(t&&t.test?T("ab",datum(t.ende)):T("proMonat"))+'</small></div></div>'+pill+
-  '<div class="akt"><button class="b k" data-k="'+id+'">'+esc(T("bKuend"))+'</button><button class="b" data-ics="'+id+'">'+esc(T("bErinn"))+'</button><button class="b" data-edit="'+id+'">'+esc(T("bEdit"))+'</button><button class="b" data-weg="'+id+'">'+esc(T("bErl"))+'</button></div></div>';
+  return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+extra+'</div><div class="sub">'+esc((a.r==="j"?T("jaehrlich",chf(a.preis)):T("monatlich"))+(t?T("verl",datum(t.ende)):""))+'</div></div><div class="preis num">'+esc(chf(proMonat(a,1)))+'<small>'+esc(t&&t.test?T("ab",datum(t.ende)):T("proMonat"))+'</small></div></div>'+pill+vgl+
+  '<div class="akt"><button class="b k" data-k="'+id+'">'+esc(T("bKuend"))+'</button><button class="b" data-ics="'+id+'">'+esc(T("bErinn"))+'</button><button class="b" data-edit="'+id+'">'+esc(T("bEdit"))+'</button>'+(kategorie(a)?'<button class="b" data-vgl="'+id+'">'+esc(T("bVgl"))+'</button>':"")+'<button class="b" data-weg="'+id+'">'+esc(T("bErl"))+'</button></div></div>';
 }
 function chip(v,attr,on){return '<button class="chip'+(on?" on":"")+'" '+attr+'="'+v.id+'"><span>'+v.e+'</span>'+esc(vname(v))+'</button>'}
 function leer(){
@@ -668,10 +764,11 @@ function ics(a){
 
 /* ---------- Klicks ---------- */
 document.addEventListener("click",function(e){
-  var b=e.target.closest("[data-vor],[data-k],[data-ics],[data-edit],[data-weg],[data-zurueck],[data-del],[data-zu]"); if(!b)return;
+  var b=e.target.closest("[data-vgl],[data-vor],[data-k],[data-ics],[data-edit],[data-weg],[data-zurueck],[data-del],[data-zu]"); if(!b)return;
   var ds=b.dataset;
   if(ds.zu!==undefined)return zu();
   if(ds.vor){auswahl(ds.vor);return}
+  if(ds.vgl){var av=finde(ds.vgl);if(av&&kategorie(av))vergleich(kategorie(av),av);return}
   var a=finde(ds.k||ds.ics||ds.edit||ds.weg||ds.zurueck||ds.del); if(!a)return;
   if(ds.k)kuendigen(a);
   else if(ds.ics)ics(a);
@@ -681,6 +778,8 @@ document.addEventListener("click",function(e){
   else if(ds.del){if(!confirmZweimal(b))return;D.abos=D.abos.filter(function(x){return x.id!==a.id});speichern();render()}
 });
 $("neu").onclick=function(){auswahl()};
+$("vglAlle").onclick=vergleichAlle;
+$("vgBox").onclick=function(){var aktiv=D.abos.filter(function(a){return !a.weg&&sparVgl(a)});if(aktiv.length===1)vergleich(kategorie(aktiv[0]),aktiv[0]);else vergleichAlle()};
 $("sprache").onchange=function(){LANG=gueltig(this.value)||"de";try{localStorage.setItem(LKEY,LANG)}catch(e){}texte();render();zu()};
 $("alleIcs").onclick=function(){var evs=D.abos.filter(function(a){return !a.weg}).map(vevent).filter(Boolean);if(!evs.length){toast(T("iAlleKeine"));return}zaehle("kalender");speichereDatei(T("iAlleFile")+".ics",kal(evs),"text/calendar",T("iAlleOk",evs.length))};
 $("detektiv").onclick=function(){oeffnen(kopf(esc(T("dH")),esc(T("dP")))+'<ol class="det">'+S().d.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ol>'+

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abo-Klar – Alle Abos im Griff</title>
+<meta name="description" content="Sieh, was deine Abos wirklich kosten, verpasse keine Kündigungsfrist und erstelle deinen Kündigungsbrief mit einem Klick. Gratis, ohne Login, Daten bleiben auf deinem Gerät.">
+<meta name="theme-color" content="#F5F1E8">
+<style>
+:root{
+  --bg:#F5F1E8; --card:#FFFDF8; --ink:#16211C; --mut:#6B726D; --line:#E4DED1;
+  --gruen:#1F6B4F; --gruen-h:#E3F0E9; --rot:#D9472F; --rot-h:#FBE5E0; --gelb:#B9780F; --gelb-h:#FBF0D9;
+  --r:18px; --sh:0 1px 2px rgba(22,33,28,.05),0 6px 20px rgba(22,33,28,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 120px}
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 18px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:18px}
+.lock{white-space:nowrap;font-size:12.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+.num{font-variant-numeric:tabular-nums}
+.hero{background:var(--ink);color:#F5F1E8;border-radius:24px;padding:22px 22px 20px;position:relative;overflow:hidden}
+.hero small{opacity:.7;font-size:14px}
+.hero .gross{white-space:nowrap;font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:4px 0 2px}
+.hero .gross span{font-size:18px;font-weight:600;opacity:.7;letter-spacing:0}
+.hero .jahr{font-size:15px;opacity:.85}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .chips b{font-weight:600;font-size:13px;background:rgba(255,255,255,.1);padding:6px 10px;border-radius:99px}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#2E8A66 0,transparent 70%);opacity:.6}
+.alarm{margin-top:12px;display:grid;gap:8px}
+.alarm div{background:var(--rot-h);color:#7E2414;border-radius:14px;padding:11px 14px;font-size:14.5px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.alarm div.gelb{background:var(--gelb-h);color:#6E4706}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.spar{margin-top:14px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.spar .ic{font-size:26px}
+.spar h3{margin:0;font-size:16px}
+.spar p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.spar strong{color:var(--gruen)}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:26px 4px 10px;font-weight:700;display:flex;justify-content:space-between}
+.liste{display:grid;gap:10px}
+.abo{padding:14px 14px 12px}
+.abo .top{display:flex;gap:12px;align-items:center}
+.abo .em{width:42px;height:42px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:21px;flex:none}
+.abo .nm{font-weight:700;font-size:16.5px}
+.abo .sub{color:var(--mut);font-size:13.5px}
+.abo .preis{margin-left:auto;text-align:right;font-weight:700}
+.abo .preis small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;margin-top:10px}
+.pill.g{background:var(--gruen-h);color:var(--gruen)} .pill.y{background:var(--gelb-h);color:#7A4F07} .pill.r{background:var(--rot-h);color:#9B2B18}
+.tag{font-size:12px;font-weight:600;padding:4px 8px;border-radius:99px;background:var(--bg);color:var(--mut);margin-left:6px}
+.tag.nie{background:var(--rot-h);color:#9B2B18}.tag.selten{background:var(--gelb-h);color:#7A4F07}
+.akt{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0}
+.b{background:var(--bg);color:var(--ink);padding:9px 10px;border-radius:11px;font-size:13.5px;font-weight:600}
+.b:hover{background:#ECE6D8}
+.b.k{background:var(--rot);color:#fff}.b.k:hover{background:#C23C26}
+.b.pri{background:var(--ink);color:#fff}.b.pri:hover{background:#000}
+.b.gr{background:var(--gruen);color:#fff}
+.weg .abo{opacity:.65}
+.weg .nm{text-decoration:line-through}
+.leer{text-align:center;padding:30px 20px}
+.leer h3{margin:6px 0 4px;font-size:20px}
+.leer p{color:var(--mut);margin:0 0 16px}
+.fab{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:15px 26px;border-radius:99px;box-shadow:0 10px 30px rgba(22,33,28,.3);z-index:5}
+.chipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 10px;text-align:left;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.chip:hover{border-color:var(--ink)}
+.foot{color:var(--mut);font-size:13px;text-align:center;margin-top:34px;line-height:1.6}
+.foot button{background:none;color:var(--ink);text-decoration:underline;font-size:13px;padding:0 4px}
+/* Sheet */
+.ov{position:fixed;inset:0;background:rgba(22,33,28,.45);display:none;z-index:10;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:hoch .22s ease}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+@keyframes hoch{from{transform:translateY(30px);opacity:0}}
+.sheet h3{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.sheet .hint{color:var(--mut);font-size:14px;margin:0 0 16px}
+.shkopf{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.x{background:var(--card);border:1px solid var(--line);width:36px;height:36px;border-radius:50%;font-size:18px;flex:none}
+label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gruen);border-color:transparent}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{flex:1;background:none;padding:8px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.tipp{background:var(--gelb-h);color:#6E4706;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:14px}
+.brief{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;font:14.5px/1.55 Georgia,"Times New Roman",serif;white-space:pre-wrap;margin-top:14px}
+.row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.row .b{flex:1;padding:13px;text-align:center}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:20;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+@media print{
+  body *{visibility:hidden}
+  #druck,#druck *{visibility:visible}
+  #druck{position:absolute;left:0;top:0;width:100%;padding:2cm;font:12pt/1.6 Georgia,serif;white-space:pre-wrap;border:0}
+}
+#druck{display:none}
+@media print{#druck{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i>✓</i>Abo-Klar</div>
+    <div class="lock">🔒 Kein Login nötig</div>
+  </header>
+
+  <section class="hero">
+    <small>Deine Abos kosten dich</small>
+    <div class="gross num" id="monat">CHF 0<span> / Monat</span></div>
+    <div class="jahr num" id="jahr">Das sind CHF 0 im Jahr.</div>
+    <div class="chips" id="heroChips"></div>
+  </section>
+
+  <div class="alarm" id="alarm"></div>
+  <div id="sparBox"></div>
+
+  <h2><span>Deine Abos</span><span id="anz"></span></h2>
+  <div class="liste" id="liste"></div>
+
+  <div id="wegWrap" class="weg" hidden>
+    <h2><span>Gekündigt</span><span id="gespart"></span></h2>
+    <div class="liste" id="wegListe"></div>
+  </div>
+
+  <div class="foot">🔒 Deine Daten bleiben nur auf diesem Gerät. Kein Konto, keine Bank-Verbindung.<br>
+    Abo-Klar ersetzt keine Rechtsberatung. Prüfe Fristen immer in deinem Vertrag.<br>
+    <button id="exp">Backup speichern</button>·<button id="imp">Backup laden</button>·<button id="reset">Alles löschen</button>
+    <input type="file" id="impFile" accept="application/json" hidden>
+  </div>
+</div>
+
+<button class="fab" id="neu">＋ Abo hinzufügen</button>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<div id="druck"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="aboklar_v1";
+var VORLAGEN=[
+ {n:"Netflix",e:"🎬",k:"Streaming",r:"m",f:0,fe:"t",w:"Online im Konto kündigen. Läuft bis Ende der bezahlten Periode."},
+ {n:"Spotify",e:"🎧",k:"Musik",r:"m",f:0,fe:"t",w:"Online im Konto kündigen. Wenn über iPhone bezahlt: in den iPhone-Einstellungen."},
+ {n:"Disney+",e:"✨",k:"Streaming",r:"m",f:0,fe:"t",w:"Online im Konto kündigen."},
+ {n:"YouTube Premium",e:"▶️",k:"Streaming",r:"m",f:0,fe:"t",w:"In YouTube unter «Kostenpflichtige Mitgliedschaften»."},
+ {n:"Amazon Prime",e:"📦",k:"Shopping",r:"j",f:0,fe:"t",w:"Online im Amazon-Konto kündigen."},
+ {n:"iCloud / Apple",e:"☁️",k:"Speicher",r:"m",f:0,fe:"t",w:"iPhone: Einstellungen → dein Name → Abonnements."},
+ {n:"ChatGPT / KI",e:"🤖",k:"Software",r:"m",f:0,fe:"t",w:"Im Konto unter Einstellungen kündigen. Bei App-Kauf über Apple/Google."},
+ {n:"Game Pass / PS Plus",e:"🎮",k:"Gaming",r:"m",f:0,fe:"t",w:"Im Konto oder auf der Konsole kündigen."},
+ {n:"Handy-Abo",e:"📱",k:"Telefon",r:"m",f:2,fe:"m",w:"Oft schriftlich oder im Kundenkonto. Mindestlaufzeit prüfen!"},
+ {n:"Internet / TV",e:"📡",k:"Internet",r:"m",f:2,fe:"m",w:"Oft schriftlich. Geräte (Router, Box) danach zurückschicken."},
+ {n:"Fitness-Abo",e:"💪",k:"Sport",r:"j",f:2,fe:"m",w:"Meist schriftlich. Viele Abos verlängern sich automatisch um 1 Jahr!"},
+ {n:"Zeitung / Magazin",e:"📰",k:"Medien",r:"j",f:1,fe:"m",w:"Online oder schriftlich beim Verlag."},
+ {n:"Halbtax / GA",e:"🚆",k:"ÖV",r:"j",f:0,fe:"t",w:"Im SwissPass-Konto die automatische Verlängerung ausschalten."},
+ {n:"Zusatzversicherung",e:"🩺",k:"Versicherung",r:"j",f:3,fe:"m",w:"Schriftlich, oft per Einschreiben. Häufig nur auf Jahresende kündbar."},
+ {n:"Anderes Abo",e:"🔁",k:"Anderes",r:"m",f:1,fe:"m",w:""}
+];
+var MON=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."];
+
+/* ---------- Speicher ---------- */
+var mem=null;
+function laden(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s);}catch(e){} return mem||{abos:[],ich:{}};}
+function speichern(){mem=D;try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var D=laden(); if(!D.abos)D.abos=[]; if(!D.ich)D.ich={};
+
+/* ---------- Helfer ---------- */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function chf(x,d){var n=Number(x)||0;return "CHF "+n.toLocaleString("de-CH",{minimumFractionDigits:d===0?0:2,maximumFractionDigits:d===0?0:2})}
+function heute(){var d=new Date();d.setHours(0,0,0,0);return d}
+function parse(s){if(!s)return null;var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function plusMonate(d,m){var t=new Date(d.getFullYear(),d.getMonth()+m,1);var letzter=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d.getDate(),letzter));return t}
+function plusTage(d,n){var t=new Date(d);t.setDate(t.getDate()+n);return t}
+function periode(d,r){return plusMonate(d,r==="j"?12:1)}
+function datum(d){return d.getDate()+". "+MON[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?" "+d.getFullYear():"")}
+function tageBis(d){return Math.round((d-heute())/864e5)}
+function proMonat(a){var p=Number(a.preis)||0;return a.r==="j"?p/12:p}
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2200)}
+function vorlage(n){for(var i=0;i<VORLAGEN.length;i++)if(VORLAGEN[i].n===n)return VORLAGEN[i];return null}
+
+/* Nächster Termin, an dem man noch kündigen kann */
+function termin(a){
+  var ende=parse(a.ende); if(!ende)return null;
+  var frist=Number(a.f)||0, h=heute(), sicher=0;
+  function bis(e){return a.fe==="m"?plusMonate(e,-frist):plusTage(e,-frist)}
+  while(bis(ende)<h && sicher<400){ende=periode(ende,a.r);sicher++;}
+  return {ende:ende,bis:bis(ende)};
+}
+
+/* ---------- Anzeige ---------- */
+function render(){
+  var aktiv=D.abos.filter(function(a){return !a.weg});
+  var weg=D.abos.filter(function(a){return a.weg});
+  var mon=aktiv.reduce(function(s,a){return s+proMonat(a)},0);
+  $("monat").innerHTML=esc(chf(mon))+"<span> / Monat</span>";
+  $("jahr").textContent="Das sind "+chf(mon*12,0)+" im Jahr.";
+  aktiv.forEach(function(a){a._t=termin(a)});
+  aktiv.sort(function(x,y){return (x._t?x._t.bis:9e15)-(y._t?y._t.bis:9e15)});
+
+  var bald=aktiv.filter(function(a){return a._t&&tageBis(a._t.bis)<=30});
+  var chips=[aktiv.length+(aktiv.length===1?" Abo":" Abos")];
+  if(bald.length)chips.push(bald.length+" bald kündbar");
+  if(mon>0)chips.push("≈ "+chf(mon/30)+" pro Tag");
+  $("heroChips").innerHTML=chips.map(function(c){return "<b>"+esc(c)+"</b>"}).join("");
+
+  // Alarm
+  var al="";
+  aktiv.forEach(function(a){
+    if(!a._t)return; var t=tageBis(a._t.bis);
+    if(t<=14) al+='<div class="'+(t<=7?"":"gelb")+'" data-k="'+a.id+'">⏰ <span><b>'+esc(a.name)+'</b>: '+(t===0?"heute letzter Tag":"noch "+t+(t===1?" Tag":" Tage"))+' zum Kündigen</span></div>';
+  });
+  $("alarm").innerHTML=al;
+
+  // Spar-Check
+  var unnoetig=aktiv.filter(function(a){return a.n==="nie"||a.n==="selten"});
+  var spar=unnoetig.reduce(function(s,a){return s+proMonat(a)*12},0);
+  $("sparBox").innerHTML=aktiv.length? (spar>0
+    ? '<div class="card spar"><div class="ic">💡</div><div><h3>Du könntest <strong class="num">'+esc(chf(spar,0))+'</strong> im Jahr sparen</h3><p>'+unnoetig.length+' Abo'+(unnoetig.length>1?"s":"")+' nutzt du selten oder nie: '+unnoetig.map(function(a){return esc(a.name)}).join(", ")+'.</p></div></div>'
+    : '<div class="card spar"><div class="ic">👍</div><div><h3>Sieht gut aus</h3><p>Du nutzt alle Abos oft. Trotzdem: Fristen im Blick behalten.</p></div></div>') : "";
+
+  $("anz").textContent=aktiv.length?aktiv.length:"";
+  $("liste").innerHTML=aktiv.length?aktiv.map(karte).join(""):leer();
+
+  $("wegWrap").hidden=!weg.length;
+  var gespart=weg.reduce(function(s,a){return s+proMonat(a)*12},0);
+  $("gespart").textContent=weg.length?"spart "+chf(gespart,0)+"/Jahr":"";
+  $("wegListe").innerHTML=weg.map(function(a){
+    return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+'</div><div class="sub">gekündigt'+(a.wegAm?" am "+esc(datum(parse(a.wegAm))):"")+'</div></div><div class="preis num">'+esc(chf(proMonat(a)))+'<small>pro Monat</small></div></div><div class="akt"><button class="b" data-zurueck="'+a.id+'">Wieder aktiv</button><button class="b" data-del="'+a.id+'">Entfernen</button></div></div>';
+  }).join("");
+}
+function karte(a){
+  var t=a._t, pill="";
+  if(t){var d=tageBis(t.bis),cls=d<=7?"r":d<=30?"y":"g";
+    pill='<span class="pill '+cls+'">'+(cls==="g"?"✓":"⏰")+' Kündigen bis '+esc(datum(t.bis))+' <span style="opacity:.7;font-weight:500">('+(d===0?"heute":d===1?"morgen":"in "+d+" Tagen")+')</span></span>';}
+  else pill='<span class="pill y">Datum fehlt – tippe auf Bearbeiten</span>';
+  var nutz=a.n==="nie"?'<span class="tag nie">nie genutzt</span>':a.n==="selten"?'<span class="tag selten">selten genutzt</span>':"";
+  return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+nutz+'</div><div class="sub">'+esc(a.r==="j"?chf(a.preis)+" jährlich":"monatlich")+(t?" · verlängert sich am "+esc(datum(t.ende)):"")+'</div></div><div class="preis num">'+esc(chf(proMonat(a)))+'<small>pro Monat</small></div></div>'+pill+
+  '<div class="akt"><button class="b k" data-k="'+a.id+'">Kündigen</button><button class="b" data-ics="'+a.id+'">🔔 Erinnern</button><button class="b" data-edit="'+a.id+'">Bearbeiten</button><button class="b" data-weg="'+a.id+'">✓ Erledigt</button></div></div>';
+}
+function leer(){
+  return '<div class="card leer"><div style="font-size:40px">🧾</div><h3>Wie viele Abos hast du wirklich?</h3><p>Die meisten finden mindestens eines, das sie vergessen haben. Tippe einfach an, was du hast:</p><div class="chipgrid">'+
+  VORLAGEN.slice(0,8).map(function(v){return '<button class="chip" data-v="'+esc(v.n)+'"><span>'+v.e+'</span>'+esc(v.n)+'</button>'}).join("")+
+  '</div><p style="margin-top:14px;font-size:13px">Weitere wie Handy, Fitness oder Versicherung unter «Abo hinzufügen».</p></div>';
+}
+
+/* ---------- Sheet ---------- */
+function oeffnen(html){$("sheet").innerHTML=html;$("ov").classList.add("on");document.body.style.overflow="hidden";var f=$("sheet").querySelector("[autofocus]");if(f&&window.innerWidth>700)f.focus();}
+function zu(){$("ov").classList.remove("on");document.body.style.overflow="";}
+$("ov").addEventListener("click",function(e){if(e.target.id==="ov")zu()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")zu()});
+function kopf(t,h){return '<div class="shkopf"><div><h3>'+t+'</h3>'+(h?'<p class="hint">'+h+'</p>':"")+'</div><button class="x" data-zu>✕</button></div>'}
+
+function auswahl(){
+  oeffnen(kopf("Abo hinzufügen","Wähle eines aus oder erstelle ein eigenes.")+'<div class="chipgrid">'+
+  VORLAGEN.map(function(v){return '<button class="chip" data-v="'+esc(v.n)+'"><span>'+v.e+'</span>'+esc(v.n)+'</button>'}).join("")+'</div>');
+}
+function formular(a,neu){
+  var v=vorlage(a.vorlage)||{};
+  oeffnen(kopf((neu?"Neu: ":"")+esc(a.e||"")+" "+esc(a.name||"Abo"),"Ein Datum reicht. Wir rechnen die Frist für dich aus.")+
+  '<label>Name</label><input id="fName" value="'+esc(a.name)+'" '+(a.vorlage==="Anderes Abo"?"autofocus":"")+' placeholder="z.B. Swisscom blue">'+
+  '<div class="zwei"><div><label>Preis (CHF)</label><input id="fPreis" type="number" inputmode="decimal" step="0.05" min="0" value="'+esc(a.preis||"")+'" placeholder="z.B. 15.90" '+(a.vorlage!=="Anderes Abo"?"autofocus":"")+'></div>'+
+  '<div><label>Bezahlt</label><div class="seg" id="fR"><button data-r="m" class="'+(a.r!=="j"?"on":"")+'">monatlich</button><button data-r="j" class="'+(a.r==="j"?"on":"")+'">jährlich</button></div></div></div>'+
+  '<label>Nächste Verlängerung / Vertragsende</label><input id="fEnde" type="date" value="'+esc(a.ende||"")+'">'+
+  '<div class="hint" style="margin:6px 0 0;font-size:12.5px">Weisst du es nicht genau? Nimm das Datum deiner letzten Abbuchung.</div>'+
+  '<div class="zwei"><div><label>Kündigungsfrist</label><input id="fF" type="number" min="0" value="'+esc(a.f==null?1:a.f)+'"></div>'+
+  '<div><label>&nbsp;</label><select id="fFe"><option value="t"'+(a.fe==="t"?" selected":"")+'>Tage vorher</option><option value="m"'+(a.fe!=="t"?" selected":"")+'>Monate vorher</option></select></div></div>'+
+  '<label>Wie oft nutzt du es?</label><div class="seg" id="fN"><button data-n="oft" class="'+(!a.n||a.n==="oft"?"on":"")+'">oft</button><button data-n="selten" class="'+(a.n==="selten"?"on":"")+'">selten</button><button data-n="nie" class="'+(a.n==="nie"?"on":"")+'">nie</button></div>'+
+  (v.w?'<div class="tipp">💡 '+esc(v.w)+'</div>':"")+
+  '<div class="row">'+(neu?"":'<button class="b" id="fDel">Löschen</button>')+'<button class="b pri" id="fOk">'+(neu?"Hinzufügen":"Speichern")+'</button></div>');
+  var r=a.r||"m",n=a.n||"oft";
+  $("fR").onclick=function(e){var b=e.target.closest("button");if(!b)return;r=b.dataset.r;[].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)})};
+  $("fN").onclick=function(e){var b=e.target.closest("button");if(!b)return;n=b.dataset.n;[].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)})};
+  $("fOk").onclick=function(){
+    var name=$("fName").value.trim(); if(!name){$("fName").focus();toast("Bitte einen Namen eingeben");return}
+    a.name=name;a.preis=Math.max(0,parseFloat(String($("fPreis").value).replace(",","."))||0);a.r=r;a.ende=$("fEnde").value;
+    a.f=Math.max(0,parseInt($("fF").value,10)||0);a.fe=$("fFe").value;a.n=n;
+    if(neu){a.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);D.abos.push(a)}
+    speichern();zu();render();toast(neu?"Abo hinzugefügt":"Gespeichert");
+  };
+  if($("fDel"))$("fDel").onclick=function(){if(!confirmZweimal(this))return;D.abos=D.abos.filter(function(x){return x.id!==a.id});speichern();zu();render();toast("Gelöscht")};
+}
+function confirmZweimal(btn){if(btn.dataset.sicher){return true}btn.dataset.sicher=1;btn.textContent="Sicher? Nochmals tippen";btn.style.background="var(--rot)";btn.style.color="#fff";return false}
+
+function finde(id){for(var i=0;i<D.abos.length;i++)if(D.abos[i].id===id)return D.abos[i]}
+
+/* ---------- Kündigungsbrief ---------- */
+function briefText(a){
+  var i=D.ich, t=termin(a), h=new Date();
+  var ort=(i.ort||"[PLZ Ort]").replace(/^\d{4}\s*/,"");
+  return (i.name||"[Dein Name]")+"\n"+(i.strasse||"[Strasse Nr.]")+"\n"+(i.ort||"[PLZ Ort]")+"\n\n\n"+
+  (a.firma||"[Firma "+a.name+"]")+"\n"+(a.adr||"[Adresse der Firma]")+"\n\n\n"+
+  ort+", "+h.getDate()+". "+["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][h.getMonth()]+" "+h.getFullYear()+"\n\n"+
+  "Kündigung "+a.name+(a.kd?" – Kundennummer "+a.kd:"")+"\n\n"+
+  "Sehr geehrte Damen und Herren\n\n"+
+  "Hiermit kündige ich mein Abonnement «"+a.name+"»"+(a.kd?" (Kundennummer "+a.kd+")":"")+" fristgerecht auf den nächstmöglichen Termin"+(t?", voraussichtlich auf den "+t.ende.getDate()+"."+(t.ende.getMonth()+1)+"."+t.ende.getFullYear():"")+".\n\n"+
+  "Bitte bestätigen Sie mir die Kündigung sowie das genaue Vertragsende schriftlich. Allfällige Belastungen nach diesem Datum bitte ich zu unterlassen. Einer Verlängerung oder einem neuen Angebot stimme ich nicht zu.\n\n"+
+  "Freundliche Grüsse\n\n\n"+(i.name||"[Dein Name]");
+}
+function kuendigen(a){
+  var v=vorlage(a.vorlage)||{}, t=termin(a);
+  var frist=t?'<div class="tipp" style="background:'+(tageBis(t.bis)<=7?"var(--rot-h);color:#7E2414":"var(--gruen-h);color:var(--gruen)")+'">📅 Damit es rechtzeitig ankommt: spätestens am <b>'+esc(datum(t.bis))+'</b> beim Anbieter. Per Post 3 Tage früher abschicken.</div>':"";
+  oeffnen(kopf("✉️ "+esc(a.name)+" kündigen","Fülle aus, was du weisst. Dein Name wird für nächstes Mal gespeichert.")+frist+
+  (v.w?'<div class="tipp">💡 '+esc(v.w)+'</div>':"")+
+  '<label>Dein Name</label><input id="kN" value="'+esc(D.ich.name)+'" placeholder="Vorname Nachname">'+
+  '<div class="zwei"><div><label>Strasse Nr.</label><input id="kS" value="'+esc(D.ich.strasse)+'"></div><div><label>PLZ Ort</label><input id="kO" value="'+esc(D.ich.ort)+'" placeholder="8640 Rapperswil"></div></div>'+
+  '<label>Kundennummer (falls bekannt)</label><input id="kK" value="'+esc(a.kd)+'">'+
+  '<div class="zwei"><div><label>Firma</label><input id="kF" value="'+esc(a.firma)+'" placeholder="'+esc(a.name)+' AG"></div><div><label>Adresse der Firma</label><input id="kA" value="'+esc(a.adr)+'" placeholder="Strasse, PLZ Ort"></div></div>'+
+  '<div class="brief" id="kBrief"></div>'+
+  '<div class="row"><button class="b" id="kCopy">📋 Kopieren</button><button class="b" id="kMail">📧 Per E-Mail</button><button class="b pri" id="kPrint">🖨️ Drucken</button></div>'+
+  '<div class="tipp" style="background:var(--card);border:1px solid var(--line);color:var(--mut)">Am sichersten: ausdrucken, unterschreiben und per <b>Einschreiben</b> schicken. Dann kannst du beweisen, dass es angekommen ist.</div>'+
+  '<div class="row"><button class="b gr" id="kWeg">✓ Habe gekündigt</button></div>');
+  function upd(){D.ich.name=$("kN").value;D.ich.strasse=$("kS").value;D.ich.ort=$("kO").value;a.kd=$("kK").value;a.firma=$("kF").value;a.adr=$("kA").value;speichern();$("kBrief").textContent=briefText(a)}
+  ["kN","kS","kO","kK","kF","kA"].forEach(function(id){$(id).addEventListener("input",upd)});upd();
+  $("kCopy").onclick=function(){var t=briefText(a);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Brief kopiert")},function(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Brief kopiert")}catch(e){toast("Bitte markieren und kopieren")}ta.remove()})};
+  $("kMail").onclick=function(){window.location.href="mailto:?subject="+encodeURIComponent("Kündigung "+a.name+(a.kd?" – Kundennummer "+a.kd:""))+"&body="+encodeURIComponent(briefText(a))};
+  $("kPrint").onclick=function(){$("druck").textContent=briefText(a);window.print()};
+  $("kWeg").onclick=function(){a.weg=1;a.wegAm=iso(new Date());speichern();zu();render();toast("Super! Du sparst "+chf(proMonat(a)*12,0)+" im Jahr 🎉")};
+}
+
+/* Datei speichern: im Artifact-Viewer über claude.use("downloads"), sonst normaler Download */
+var dlP=null;
+function dlNs(){if(!dlP){dlP=(window.claude&&typeof window.claude.use==="function")?window.claude.use("downloads").catch(function(){return null}):Promise.resolve(null)}return dlP}
+function speichereDatei(name,inhalt,typ,okText){
+  dlNs().then(function(ns){
+    if(ns){return ns.save({filename:name,data:inhalt}).then(function(){toast(okText)},function(){toast("Speichern abgebrochen")})}
+    var url=URL.createObjectURL(new Blob([inhalt],{type:typ}));var l=document.createElement("a");l.href=url;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000);toast(okText);
+  });
+}
+dlNs();
+
+/* ---------- Kalender-Erinnerung (.ics) ---------- */
+function ics(a){
+  var t=termin(a); if(!t){toast("Zuerst ein Datum eintragen");formular(a,false);return}
+  var tag=plusTage(t.bis,-7); if(tag<heute())tag=heute();
+  function f(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")}
+  var txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Abo-Klar//DE","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+    "UID:"+a.id+"-"+f(tag)+"@aboklar","DTSTAMP:"+f(new Date())+"T000000Z","DTSTART;VALUE=DATE:"+f(tag),"DTEND;VALUE=DATE:"+f(plusTage(tag,1)),
+    "SUMMARY:"+("Abo-Klar: "+a.name+" kündigen? (bis "+t.bis.getDate()+"."+(t.bis.getMonth()+1)+".)").replace(/[,;]/g," "),
+    "DESCRIPTION:Letzter Tag zum Kündigen: "+t.bis.getDate()+"."+(t.bis.getMonth()+1)+"."+t.bis.getFullYear()+". Sonst verlängert es sich.",
+    "BEGIN:VALARM","TRIGGER:PT9H","ACTION:DISPLAY","DESCRIPTION:"+a.name.replace(/[,;]/g," ")+" kündigen?","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  speichereDatei("Erinnerung-"+a.name.replace(/[^\wäöüÄÖÜ-]+/g,"-")+".ics",txt,"text/calendar","Erinnerung für "+datum(tag)+" gespeichert – Datei öffnen, dann ist sie im Kalender");
+}
+
+/* ---------- Klicks ---------- */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-v],[data-k],[data-ics],[data-edit],[data-weg],[data-zurueck],[data-del],[data-zu]"); if(!b)return;
+  var ds=b.dataset;
+  if(ds.zu!==undefined)return zu();
+  if(ds.v){var v=vorlage(ds.v);var h=heute();
+    formular({vorlage:v.n,name:v.n==="Anderes Abo"?"":v.n,e:v.e,r:v.r,f:v.f,fe:v.fe,ende:iso(v.n==="Zusatzversicherung"?new Date(h.getFullYear(),11,31):periode(h,v.r)),n:"oft"},true);return}
+  var a=finde(ds.k||ds.ics||ds.edit||ds.weg||ds.zurueck||ds.del); if(!a)return;
+  if(ds.k)kuendigen(a);
+  else if(ds.ics)ics(a);
+  else if(ds.edit)formular(a,false);
+  else if(ds.weg){a.weg=1;a.wegAm=iso(new Date());speichern();render();toast("Super! Du sparst "+chf(proMonat(a)*12,0)+" im Jahr 🎉")}
+  else if(ds.zurueck){a.weg=0;speichern();render()}
+  else if(ds.del){if(!confirmZweimal(b))return;D.abos=D.abos.filter(function(x){return x.id!==a.id});speichern();render()}
+});
+$("neu").onclick=auswahl;
+
+/* Backup */
+$("exp").onclick=function(){speichereDatei("abo-klar-backup.json",JSON.stringify(D,null,1),"application/json","Backup gespeichert")};
+$("imp").onclick=function(){$("impFile").click()};
+$("impFile").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(!Array.isArray(x.abos))throw 0;D=x;if(!D.ich)D.ich={};speichern();render();toast("Backup geladen")}catch(e){toast("Diese Datei passt nicht")}};r.readAsText(f);this.value=""};
+$("reset").onclick=function(){if(!confirmZweimal(this))return;D={abos:[],ich:{}};speichern();render();this.textContent="Alles löschen";delete this.dataset.sicher;this.style.cssText="";toast("Alles gelöscht")};
+
+render();
+})();
+</script>
+</body>
+</html>

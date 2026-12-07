@@ -201,10 +201,11 @@ function vorlage(n){for(var i=0;i<VORLAGEN.length;i++)if(VORLAGEN[i].n===n)retur
 
 /* Nächster Termin, an dem man noch kündigen kann */
 function termin(a){
-  var ende=parse(a.ende); if(!ende)return null;
-  var frist=Number(a.f)||0, h=heute(), sicher=0;
+  var start=parse(a.ende); if(!start)return null;
+  var frist=Number(a.f)||0, h=heute(), k=0, step=a.r==="j"?12:1, ende=start;
   function bis(e){return a.fe==="m"?plusMonate(e,-frist):plusTage(e,-frist)}
-  while(bis(ende)<h && sicher<400){ende=periode(ende,a.r);sicher++;}
+  /* immer vom Originaldatum aus rechnen, damit der 31. nicht zum 28. wird */
+  while(bis(ende)<h && k<1200){k++;ende=plusMonate(start,k*step);}
   return {ende:ende,bis:bis(ende)};
 }
 

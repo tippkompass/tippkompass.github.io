@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abo-Klar – Zahlen</title>
+<style>
+body{margin:0;background:#F5F1E8;color:#16211C;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}.mut{color:#6B726D;font-size:13.5px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0}
+.k{background:#FFFDF8;border:1px solid #E4DED1;border-radius:16px;padding:14px}
+.k b{display:block;font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.k span{color:#6B726D;font-size:13px}
+.seg{display:flex;gap:6px;margin:6px 0 14px}.seg button{font:inherit;border:1px solid #E4DED1;background:#FFFDF8;border-radius:99px;padding:6px 12px;cursor:pointer}.seg .on{background:#16211C;color:#fff;border-color:#16211C}
+.chart{background:#FFFDF8;border:1px solid #E4DED1;border-radius:16px;padding:16px 14px 10px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:160px}
+.bar{flex:1;background:#1F6B4F;border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bar:hover{background:#16211C}
+.ax{display:flex;justify-content:space-between;color:#6B726D;font-size:12px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:#FFFDF8;border:1px solid #E4DED1;border-radius:16px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #EEE8DC;font-size:14px}th:first-child,td:first-child{text-align:left}th{color:#6B726D;font-weight:600;font-size:12.5px}
+.err{background:#FBE5E0;color:#7E2414;border-radius:12px;padding:12px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Abo-Klar – Zahlen</h1>
+  <div class="mut">Anonym gezählt pro Tag. Keine Cookies, keine Abos, keine Namen. Quelle: Firebase (Sammlung «zaehler»).</div>
+  <div class="kpi" id="kpi"></div>
+  <div class="seg" id="seg"><button data-d="7">7 Tage</button><button data-d="30" class="on">30 Tage</button><button data-d="365">Alles</button></div>
+  <div class="chart"><div class="mut" style="margin-bottom:8px">Besuche pro Tag</div><div class="bars" id="bars"></div><div class="ax"><span id="ax1"></span><span id="ax2"></span></div></div>
+  <table><thead><tr><th>Tag</th><th>Besuche</th><th>Neu</th><th>Abos erfasst</th><th>Briefe</th><th>Gekündigt</th><th>Kalender</th></tr></thead><tbody id="tb"></tbody></table>
+  <div id="err"></div>
+</div>
+<script>
+(function(){
+var URL_="https://firestore.googleapis.com/v1/projects/tipkompass/databases/(default)/documents/zaehler?pageSize=1000&key=AIzaSyB1s_gUsDwx5kgW8cxbJEX-ReOm6tec5kk";
+var F=["besuche","neu","abos","briefe","gekuendigt","kalender","de","fr","it","en"], rows=[], tage=30;
+function $(i){return document.getElementById(i)}
+function n(x){return Number(x||0).toLocaleString("de-CH")}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function zeigen(){
+  var ab=new Date();ab.setDate(ab.getDate()-tage+1);var abIso=iso(ab);
+  var r=rows.filter(function(x){return tage>=365||x.tag>=abIso});
+  var s={};F.forEach(function(f){s[f]=r.reduce(function(a,x){return a+(x[f]||0)},0)});
+  var k=[["besuche","Besuche"],["neu","Neue Geräte"],["abos","Abos erfasst"],["briefe","Kündigungsbriefe"],["gekuendigt","Als gekündigt markiert"],["kalender","Kalender-Erinnerungen"]];
+  $("kpi").innerHTML=k.map(function(x){return '<div class="k"><b>'+n(s[x[0]])+'</b><span>'+x[1]+'</span></div>'}).join("")+
+    '<div class="k"><b style="font-size:18px">DE '+n(s.de)+' · FR '+n(s.fr)+'<br>IT '+n(s.it)+' · EN '+n(s.en)+'</b><span>Besuche nach Sprache</span></div>';
+  // Balken: jeden Tag im Zeitraum, auch leere
+  var tg=Math.min(tage, tage>=365? Math.max(1,r.length?Math.ceil((new Date()-new Date(r[0].tag))/864e5)+1:1):tage), map={};
+  rows.forEach(function(x){map[x.tag]=x});
+  var liste=[];for(var i=tg-1;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var t=iso(d);liste.push({tag:t,v:(map[t]&&map[t].besuche)||0})}
+  var max=Math.max.apply(null,liste.map(function(x){return x.v}).concat([1]));
+  $("bars").innerHTML=liste.map(function(x){return '<div class="bar" title="'+x.tag+': '+x.v+'" style="height:'+(x.v/max*100)+'%"></div>'}).join("");
+  $("ax1").textContent=liste.length?liste[0].tag:"";$("ax2").textContent=liste.length?liste[liste.length-1].tag:"";
+  $("tb").innerHTML=r.slice().reverse().map(function(x){return "<tr><td>"+x.tag+"</td>"+["besuche","neu","abos","briefe","gekuendigt","kalender"].map(function(f){return "<td>"+n(x[f])+"</td>"}).join("")+"</tr>"}).join("")||'<tr><td colspan="7" style="text-align:center;color:#6B726D">Noch keine Daten</td></tr>';
+}
+$("seg").onclick=function(e){var b=e.target.closest("button");if(!b)return;tage=+b.dataset.d;[].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)});zeigen()};
+fetch(URL_).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(j){
+  rows=(j.documents||[]).map(function(d){var id=d.name.split("/").pop();if(id.indexOf("aboklar-")!==0)return null;var o={tag:id.slice(8)};
+    F.forEach(function(f){var v=d.fields&&d.fields[f];o[f]=v?Number(v.integerValue||v.doubleValue||0):0});return o}).filter(Boolean)
+    .sort(function(a,b){return a.tag<b.tag?-1:1});
+  zeigen();
+}).catch(function(e){$("err").innerHTML='<div class="err">Konnte die Zahlen nicht laden ('+String(e.message).replace(/[<>&]/g,"")+'). Sind die neuen Firebase-Regeln veröffentlicht?</div>';zeigen()});
+})();
+</script>
+</body>
+</html>

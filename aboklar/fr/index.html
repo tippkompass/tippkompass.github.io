@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abo-Klar – Gérer et résilier ses abonnements (Suisse) | Modèle de résiliation gratuit</title>
+<meta name="description" content="Vois combien tes abonnements te coûtent vraiment, ne rate plus aucun délai de résiliation et crée ta lettre de résiliation en un clic. Gratuit, sans inscription, tes données restent sur ton appareil.">
+<meta name="theme-color" content="#F5F1E8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abo-Klar">
+<link rel="canonical" href="https://tippkompass.github.io/aboklar/fr/">
+<link rel="alternate" hreflang="de" href="https://tippkompass.github.io/aboklar/">
+<link rel="alternate" hreflang="fr" href="https://tippkompass.github.io/aboklar/fr/">
+<link rel="alternate" hreflang="it" href="https://tippkompass.github.io/aboklar/it/">
+<link rel="alternate" hreflang="en" href="https://tippkompass.github.io/aboklar/en/">
+<link rel="alternate" hreflang="x-default" href="https://tippkompass.github.io/aboklar/">
+<meta property="og:title" content="Abo-Klar – Combien paies-tu vraiment pour tes abonnements ?">
+<meta property="og:description" content="Vois combien tes abonnements te coûtent vraiment, ne rate plus aucun délai de résiliation et crée ta lettre de résiliation en un clic. Gratuit, sans inscription, tes données restent sur ton appareil.">
+<meta property="og:url" content="https://tippkompass.github.io/aboklar/fr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Abo-Klar", "url": "https://tippkompass.github.io/aboklar/fr/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "fr-CH", "description": "Vois combien tes abonnements te coûtent vraiment, ne rate plus aucun délai de résiliation et crée ta lettre de résiliation en un clic. Gratuit, sans inscription, tes données restent sur ton appareil.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CHF"}}</script>
+<style>
+:root{
+  --bg:#F5F1E8; --card:#FFFDF8; --ink:#16211C; --mut:#6B726D; --line:#E4DED1;
+  --gruen:#1F6B4F; --gruen-h:#E3F0E9; --rot:#D9472F; --rot-h:#FBE5E0; --gelb:#B9780F; --gelb-h:#FBF0D9;
+  --r:18px; --sh:0 1px 2px rgba(22,33,28,.05),0 6px 20px rgba(22,33,28,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 120px}
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 18px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:18px}
+.lock{white-space:nowrap;font-size:12.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+.num{font-variant-numeric:tabular-nums}
+.hero{background:var(--ink);color:#F5F1E8;border-radius:24px;padding:22px 22px 20px;position:relative;overflow:hidden}
+.hero small{opacity:.7;font-size:14px}
+.hero .gross{white-space:nowrap;font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:4px 0 2px}
+.hero .gross span{font-size:18px;font-weight:600;opacity:.7;letter-spacing:0}
+.hero .jahr{font-size:15px;opacity:.85}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .chips b{font-weight:600;font-size:13px;background:rgba(255,255,255,.1);padding:6px 10px;border-radius:99px}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#2E8A66 0,transparent 70%);opacity:.6}
+.alarm{margin-top:12px;display:grid;gap:8px}
+.alarm div{background:var(--rot-h);color:#7E2414;border-radius:14px;padding:11px 14px;font-size:14.5px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.alarm div.gelb{background:var(--gelb-h);color:#6E4706}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.spar{margin-top:14px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.spar .ic{font-size:26px}
+.spar h3{margin:0;font-size:16px}
+.spar p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.spar strong{color:var(--gruen)}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:26px 4px 10px;font-weight:700;display:flex;justify-content:space-between}
+.liste{display:grid;gap:10px}
+.abo{padding:14px 14px 12px}
+.abo .top{display:flex;gap:12px;align-items:center}
+.abo .em{width:42px;height:42px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:21px;flex:none}
+.abo .nm{font-weight:700;font-size:16.5px}
+.abo .sub{color:var(--mut);font-size:13.5px}
+.abo .preis{margin-left:auto;text-align:right;font-weight:700}
+.abo .preis small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;margin-top:10px}
+.pill.g{background:var(--gruen-h);color:var(--gruen)} .pill.y{background:var(--gelb-h);color:#7A4F07} .pill.r{background:var(--rot-h);color:#9B2B18}
+.tag{font-size:12px;font-weight:600;padding:4px 8px;border-radius:99px;background:var(--bg);color:var(--mut);margin-left:6px}
+.tag.nie{background:var(--rot-h);color:#9B2B18}.tag.selten{background:var(--gelb-h);color:#7A4F07}
+.akt{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0}
+.b{background:var(--bg);color:var(--ink);padding:9px 10px;border-radius:11px;font-size:13.5px;font-weight:600}
+.b:hover{background:#ECE6D8}
+.b.k{background:var(--rot);color:#fff}.b.k:hover{background:#C23C26}
+.b.pri{background:var(--ink);color:#fff}.b.pri:hover{background:#000}
+.b.gr{background:var(--gruen);color:#fff}
+.weg .abo{opacity:.65}
+.weg .nm{text-decoration:line-through}
+.leer{text-align:center;padding:30px 20px}
+.leer h3{margin:6px 0 4px;font-size:20px}
+.leer p{color:var(--mut);margin:0 0 16px}
+.fab{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:15px 26px;border-radius:99px;box-shadow:0 10px 30px rgba(22,33,28,.3);z-index:5}
+.chipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 10px;text-align:left;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.trust{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0 0}
+.trust span{font-size:12.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:5px 9px;border-radius:99px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tools .b{padding:12px;text-align:center;background:var(--card);border:1px solid var(--line)}
+.qrow{display:grid;grid-template-columns:1fr 92px 96px;gap:8px;align-items:center;margin-top:8px}
+.qrow b{font-size:15px}
+.qrow input,.qrow select{padding:9px 10px;font-size:15px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--gruen)}
+.det li{margin:0 0 10px}.det{padding-left:20px;font-size:14.5px}
+.tag.test{background:#E6E4FB;color:#3F37A8}.tag.up{background:var(--rot-h);color:#9B2B18}
+.foot{color:var(--mut);font-size:13px;text-align:center;margin-top:34px;line-height:1.6}
+.foot button{background:none;color:var(--ink);text-decoration:underline;font-size:13px;padding:0 4px}
+/* Sheet */
+.ov{position:fixed;inset:0;background:rgba(22,33,28,.45);display:none;z-index:10;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:hoch .22s ease}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+@keyframes hoch{from{transform:translateY(30px);opacity:0}}
+.sheet h3{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.sheet .hint{color:var(--mut);font-size:14px;margin:0 0 16px}
+.shkopf{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.x{background:var(--card);border:1px solid var(--line);width:36px;height:36px;border-radius:50%;font-size:18px;flex:none}
+label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gruen);border-color:transparent}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{flex:1;background:none;padding:8px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.tipp{background:var(--gelb-h);color:#6E4706;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:14px}
+.brief{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;font:14.5px/1.55 Georgia,"Times New Roman",serif;white-space:pre-wrap;margin-top:14px}
+.row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.row .b{flex:1;padding:13px;text-align:center}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:20;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+@media print{
+  body *{visibility:hidden}
+  #druck,#druck *{visibility:visible}
+  #druck{position:absolute;left:0;top:0;width:100%;padding:2cm;font:12pt/1.6 Georgia,serif;white-space:pre-wrap;border:0}
+}
+#druck{display:none}
+@media print{#druck{display:block}}
+.lang{width:auto;padding:6px 8px;font-size:13px;font-weight:700;border-radius:99px;background:var(--card)}
+.iostip{margin-top:12px;background:#E6E4FB;color:#2F2A7A;border-radius:14px;padding:11px 14px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.iostip .b{background:#fff;flex:none}
+.faq{margin-top:30px;padding:18px 20px;font-size:14.5px;color:var(--mut)}
+.faq h3{margin:0 0 8px;color:var(--ink);font-size:17px}.faq p{margin:0 0 10px}.faq p:last-child{margin:0}.faq b{color:var(--ink)}
+.langs{margin-top:10px}.langs a{color:var(--mut)}
+@media(max-width:380px){.lock{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i>✓</i>Abo-Klar</div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <select id="sprache" aria-label="Sprache / Langue / Lingua / Language" class="lang"><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option><option value="en">EN</option></select>
+      <div class="lock" data-i="lock">🔒 Sans inscription</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <small data-i="heroLbl">Tes abonnements te coûtent</small>
+    <div class="gross num" id="monat">CHF 0</div>
+    <div class="jahr num" id="jahr"></div>
+    <div class="chips" id="heroChips"></div>
+  </section>
+  <div class="trust"><span data-i="t1">✓ 100% gratuit</span><span data-i="t2">✓ abonnements illimités</span><span data-i="t3">✓ sans accès bancaire</span><span data-i="t4">✓ iPhone, Android, PC</span></div>
+  <div class="iostip" id="iosTip" hidden><span data-i="iosTip">📲 Astuce iPhone : ajoute Abo-Klar à l'écran d'accueil. Sinon, Safari peut effacer tes abonnements après quelques semaines sans visite.</span> <button class="b" id="iosTipBtn" data-i="iosTipBtn">Comment faire</button></div>
+  <div class="tools" id="tools" hidden><button class="b" id="alleIcs" data-i="alleIcs">🔔 Tous les délais dans l'agenda</button><button class="b" id="detektiv" data-i="detektivBtn">🔍 Trouver les abos oubliés</button></div>
+
+  <div class="alarm" id="alarm"></div>
+  <div id="sparBox"></div>
+
+  <h2><span data-i="deineAbos">Tes abonnements</span><span id="anz"></span></h2>
+  <div class="liste" id="liste"></div>
+
+  <div id="wegWrap" class="weg" hidden>
+    <h2><span data-i="gekuendigtH">Résiliés</span><span id="gespart"></span></h2>
+    <div class="liste" id="wegListe"></div>
+  </div>
+
+  <section class="card faq">
+    <h3 data-i="faqH">Résilier un abonnement en Suisse – en bref</h3>
+    <p data-i="faq1">Avec Abo-Klar, tu vois tous tes abonnements au même endroit : streaming comme Netflix ou Spotify, abonnement mobile, internet, fitness, journal ou assurance complémentaire. Tu vois tout de suite combien ils coûtent par mois et par an, et jusqu'à quand tu dois résilier.</p>
+    <p><b data-i="faq2b">Pourquoi c'est important :</b> <span data-i="faq2">En Suisse, il n'existe pas de bouton de résiliation obligatoire et beaucoup d'abonnements se renouvellent automatiquement. Si tu rates le délai de résiliation, tu paies souvent une année de plus.</span></p>
+    <p><b data-i="faq3b">Modèle de résiliation gratuit :</b> <span data-i="faq3">Abo-Klar te prépare une lettre de résiliation prête à l'emploi, que tu peux copier, envoyer par e-mail ou imprimer. Le plus sûr est de l'envoyer en recommandé.</span></p>
+    <p><b data-i="faq4b">Protection des données :</b> <span data-i="faq4">Pas de compte, pas de lien bancaire. Tes abonnements sont enregistrés uniquement dans ton navigateur. Nous comptons seulement de façon anonyme combien de fois le site est utilisé – sans cookies et sans tes abonnements.</span></p>
+  </section>
+  <div class="foot"><span data-i="foot1">🔒 Tes données restent uniquement sur cet appareil. Pas de compte, pas de lien bancaire.</span><br><span data-i="foot2">Abo-Klar ne remplace pas un conseil juridique. Vérifie toujours les délais dans ton contrat.</span><br>
+    <button id="install" data-i="install">📲 Installer comme app</button>·<button id="transfer" data-i="transfer">Vers un autre appareil</button>·<button id="exp" data-i="exp">Sauvegarder</button>·<button id="imp" data-i="imp">Restaurer</button>·<button id="reset" data-i="reset">Tout effacer</button>
+    <input type="file" id="impFile" accept="application/json" hidden>
+    <div class="langs"><a href="../">Deutsch</a> · <a href="../fr/">Français</a> · <a href="../it/">Italiano</a> · <a href="../en/">English</a></div>
+  </div>
+</div>
+
+<button class="fab" id="neu" data-i="fab">＋ Ajouter un abo</button>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="druck"></div>
+<script>
+/* Abo-Klar – Texte in vier Sprachen. {0}, {1} … werden ersetzt. */
+var I18N={
+de:{
+ loc:"de-CH",lock:"🔒 Kein Login nötig",heroLbl:"Deine Abos kosten dich",perMonth:" / Monat",perYearTxt:"Das sind {0} im Jahr.",
+ t1:"✓ 100% gratis",t2:"✓ unbegrenzt viele Abos",t3:"✓ kein Bankzugang",t4:"✓ iPhone, Android, PC",
+ alleIcs:"🔔 Alle Fristen in den Kalender",detektivBtn:"🔍 Vergessene Abos finden",deineAbos:"Deine Abos",gekuendigtH:"Gekündigt",
+ faqH:"Abos kündigen in der Schweiz – kurz erklärt",
+ faq1:"Mit Abo-Klar siehst du alle deine Abos an einem Ort: Streaming wie Netflix oder Spotify, Handy-Abo, Internet, Fitness-Abo, Zeitung oder Zusatzversicherung. Du siehst sofort, was sie pro Monat und pro Jahr kosten und bis wann du kündigen musst.",
+ faq2b:"Warum das wichtig ist:",faq2:"In der Schweiz gibt es keinen gesetzlichen Kündigungsknopf und viele Abos verlängern sich automatisch. Wer die Kündigungsfrist verpasst, zahlt oft ein ganzes weiteres Jahr.",
+ faq3b:"Kündigungsvorlage gratis:",faq3:"Abo-Klar erstellt dir einen fertigen Kündigungsbrief, den du kopieren, per E-Mail senden oder ausdrucken kannst. Am sichersten schickst du ihn per Einschreiben.",
+ faq4b:"Datenschutz:",faq4:"Kein Konto, keine Bank-Verbindung. Deine Abos werden nur in deinem Browser gespeichert. Wir zählen nur anonym, wie oft die Seite benutzt wird – ohne Cookies und ohne deine Abos.",
+ foot1:"🔒 Deine Daten bleiben nur auf diesem Gerät. Kein Konto, keine Bank-Verbindung.",foot2:"Abo-Klar ersetzt keine Rechtsberatung. Prüfe Fristen immer in deinem Vertrag.",
+ install:"📲 Als App speichern",transfer:"Auf anderes Gerät",exp:"Backup speichern",imp:"Backup laden",reset:"Alles löschen",fab:"＋ Abo hinzufügen",
+ iosTip:"📲 iPhone-Tipp: Speichere Abo-Klar als App auf dem Home-Bildschirm. Sonst kann Safari deine Abos nach ein paar Wochen ohne Besuch löschen.",iosTipBtn:"So geht's",
+ abo1:"1 Abo",aboN:"{0} Abos",baldK:"{0} bald kündbar",proTag:"≈ {0} pro Tag",
+ alarmHeute:"heute letzter Tag",alarmNoch1:"noch 1 Tag",alarmNoch:"noch {0} Tage",alarmTest:" – dann ist der Gratis-Test vorbei",alarmK:" zum Kündigen",
+ sparH:"Du könntest {0} im Jahr sparen",sparP1:"1 Abo nutzt du selten oder nie: {0}.",sparP:"{0} Abos nutzt du selten oder nie: {1}.",gutH:"Sieht gut aus",gutP:"Du nutzt alle Abos oft. Trotzdem: Fristen im Blick behalten.",
+ spart:"spart {0}/Jahr",gekAm:"gekündigt am {0}",gek:"gekündigt",proMonat:"pro Monat",wiederAktiv:"Wieder aktiv",entfernen:"Entfernen",
+ testBis:" Test kündigen bis ",kBis:" Kündigen bis ",heute:"heute",morgen:"morgen",inTagen:"in {0} Tagen",datFehlt:"Datum fehlt – tippe auf Bearbeiten",datGesch:"Datum geschätzt – bitte prüfen",
+ tagTest:"🎁 Gratis-Test",teurer:"↑ {0} teurer",nie:"nie genutzt",selten:"selten genutzt",jaehrlich:"{0} jährlich",monatlich:"monatlich",verl:" · verlängert sich am {0}",ab:"ab {0}",
+ bKuend:"Kündigen",bErinn:"🔔 Erinnern",bEdit:"Bearbeiten",bErl:"✓ Erledigt",
+ leerH:"Wie viele Abos hast du wirklich?",leerP:"Die meisten finden mindestens eines, das sie vergessen haben. Tippe einfach an, was du hast:",leerMehr:"Weitere wie Handy, Fitness oder Versicherung unter «Abo hinzufügen».",
+ addH:"Abo hinzufügen",addP:"Tippe alle an, die du hast. Du kannst mehrere wählen.",weiter1:"Weiter →",weiterN:"{0} Abos hinzufügen →",waehle:"Wähle mindestens eines",
+ qH:"Was kostet es?",qP:"Nur den Preis eintragen. Datum und Frist kannst du später mit «Bearbeiten» genauer machen.",qMon:"pro Monat",qJahr:"pro Jahr",qOk:"Alle speichern",qToast:"{0} Abos hinzugefügt – tippe «Bearbeiten» für genaue Daten",
+ fNeu:"Neu: ",fP:"Ein Datum reicht. Wir rechnen die Frist für dich aus.",fName:"Name",fNamePh:"z.B. Swisscom blue",fPreis:"Preis (CHF)",fPreisPh:"z.B. 15.90",fBez:"Bezahlt",fMon:"monatlich",fJahr:"jährlich",
+ fEnde:"Nächste Verlängerung / Vertragsende",fEndeH:"Weisst du es nicht genau? Nimm das Datum deiner letzten Abbuchung.",fFrist:"Kündigungsfrist",fTage:"Tage vorher",fMonate:"Monate vorher",
+ fTest:"🎁 Das ist ein Gratis-Test / Probeabo",fTestH:"Dann ist das Datum oben das Ende vom Test. Danach kostet es den Preis oben.",fNutz:"Wie oft nutzt du es?",oft:"oft",selten2:"selten",nie2:"nie",
+ fDel:"Löschen",fAdd:"Hinzufügen",fSave:"Speichern",fNameErr:"Bitte einen Namen eingeben",tAdded:"Abo hinzugefügt",tSaved:"Gespeichert",tDel:"Gelöscht",sicher:"Sicher? Nochmals tippen",
+ lName:"[Dein Name]",lStr:"[Strasse Nr.]",lOrt:"[PLZ Ort]",lFirma:"[Firma {0}]",lAdr:"[Adresse der Firma]",lBetreff:"Kündigung {0}",lKd:" – Kundennummer {0}",lAnrede:"Sehr geehrte Damen und Herren",
+ lText1:"Hiermit kündige ich mein Abonnement «{0}»{1} fristgerecht auf den nächstmöglichen Termin{2}.",lKdK:" (Kundennummer {0})",lVor:", voraussichtlich auf den {0}",
+ lText2:"Bitte bestätigen Sie mir die Kündigung sowie das genaue Vertragsende schriftlich. Allfällige Belastungen nach diesem Datum bitte ich zu unterlassen. Einer Verlängerung oder einem neuen Angebot stimme ich nicht zu.",lGruss:"Freundliche Grüsse",
+ kH:"✉️ {0} kündigen",kP:"Fülle aus, was du weisst. Dein Name wird für nächstes Mal gespeichert.",kFrist:"📅 Damit es rechtzeitig ankommt: spätestens am <b>{0}</b> beim Anbieter. Per Post 3 Tage früher abschicken.",
+ kName:"Dein Name",kNamePh:"Vorname Nachname",kStr:"Strasse Nr.",kOrt:"PLZ Ort",kOrtPh:"8640 Rapperswil",kKd:"Kundennummer (falls bekannt)",kFirma:"Firma",kFirmaPh:"{0} AG",kAdr:"Adresse der Firma",kAdrPh:"Strasse, PLZ Ort",
+ kCopy:"📋 Kopieren",kMail:"📧 Per E-Mail",kPrint:"🖨️ Drucken",kEinschr:"Am sichersten: ausdrucken, unterschreiben und per <b>Einschreiben</b> schicken. Dann kannst du beweisen, dass es angekommen ist.",kWeg:"✓ Habe gekündigt",
+ tCopied:"Brief kopiert",tCopyErr:"Bitte markieren und kopieren",tSpar:"Super! Du sparst {0} im Jahr 🎉",tAbbr:"Speichern abgebrochen",
+ iSum:"⏰ Letzter Tag: {0} kündigen",iSumTest:"⏰ Letzter Tag: {0} Gratis-Test kündigen",iDesc:"Heute ({0}) ist der letzte Tag zum Kündigen. Sonst {1}. Kündigungsbrief: {2}",iVerl:"verlängert es sich",iKost:"kostet es ab dann {0}",iImJahr:" im Jahr",iImMon:" im Monat",
+ i7:"{0}: noch 7 Tage zum Kündigen",i1:"{0}: morgen letzter Tag zum Kündigen",i0:"{0}: heute letzter Tag zum Kündigen!",iErst:"Zuerst ein Datum eintragen",
+ iOk:"Termin am {0} mit Erinnerung 7 Tage und 1 Tag vorher – Datei öffnen",iAlleKeine:"Trage zuerst Daten ein",iAlleOk:"{0} Fristen gespeichert – Datei öffnen, dann sind alle im Kalender",iFile:"Erinnerung",iAlleFile:"Abo-Klar-alle-Fristen",
+ dH:"🔍 Vergessene Abos finden",dP:"Die meisten finden hier 1–3 Abos, an die sie nicht mehr gedacht haben. Schau diese Orte durch:",
+ d:["<b>iPhone:</b> Einstellungen → dein Name oben → <b>Abonnements</b>. Dort stehen alle Abos, die über Apple laufen.","<b>Android:</b> Play Store öffnen → Profilbild → <b>Zahlungen und Abos</b> → Abos.","<b>Kontoauszug / E-Banking:</b> Suche nach Beträgen, die jeden Monat gleich sind. Schau die letzten 3 Monate an, Jahres-Abos auch 12 Monate zurück.","<b>Kreditkarte:</b> Viele Streaming- und App-Abos laufen über die Kreditkarte, nicht übers Konto.","<b>PayPal und TWINT:</b> In PayPal unter Einstellungen → Zahlungen → <b>Automatische Zahlungen</b>.","<b>Handyrechnung:</b> Achte auf «Drittanbieter» oder «Mehrwertdienste». Dort verstecken sich oft Abo-Fallen. Diese Dienste kannst du bei deinem Handy-Anbieter sperren lassen.","<b>E-Mail-Postfach:</b> Suche nach «Abo», «Rechnung», «subscription», «Verlängerung» oder «trial»."],
+ dBtn:"Abo gefunden? Hier schliessen und hinzufügen",
+ inH:"📲 Abo-Klar als App",inP:"So hast du es wie eine App auf dem Startbildschirm. Ganz ohne App Store.",
+ inL:["<b>iPhone (Safari):</b> Unten auf das Teilen-Symbol ⬆️ tippen → <b>«Zum Home-Bildschirm»</b>.","<b>Android (Chrome):</b> Oben rechts auf ⋮ tippen → <b>«App installieren»</b> oder «Zum Startbildschirm hinzufügen».","<b>Computer:</b> Seite als Lesezeichen speichern: {0}"],
+ inTipp:"Deine Abos bleiben im Browser gespeichert. Öffne Abo-Klar immer im gleichen Browser.",
+ trNone:"Noch keine Abos zum Übertragen",trH:"📱 Auf anderes Gerät übertragen",trP:"Öffne diesen Link auf dem anderen Handy oder Computer. Deine Abos werden dort übernommen.",trCopy:"📋 Link kopieren",
+ trTipp:"Im Link stehen nur deine Abos, nicht dein Name oder deine Adresse. Schick ihn nur an dich selbst, zum Beispiel per WhatsApp an dich oder per E-Mail.",tLink:"Link kopiert",tLinkErr:"Bitte Link markieren und kopieren",
+ imBroken:"Der Übertragungs-Link ist kaputt",imAll:"Alle Abos sind schon da",imH:"📥 {0} Abos übernehmen?",imP:"Diese Abos kommen von deinem anderen Gerät:",nein:"Nein",imOk:"Ja, übernehmen",imToast:"{0} Abos übernommen",
+ bkOk:"Backup gespeichert",bkLoaded:"Backup geladen",bkBad:"Diese Datei passt nicht",resetDone:"Alles gelöscht",
+ v:{netflix:["Netflix","Online im Konto kündigen. Läuft bis Ende der bezahlten Periode."],spotify:["Spotify","Online im Konto kündigen. Wenn über iPhone bezahlt: in den iPhone-Einstellungen."],disney:["Disney+","Online im Konto kündigen."],youtube:["YouTube Premium","In YouTube unter «Kostenpflichtige Mitgliedschaften»."],amazon:["Amazon Prime","Online im Amazon-Konto kündigen."],icloud:["iCloud / Apple","iPhone: Einstellungen → dein Name → Abonnements."],ki:["ChatGPT / KI","Im Konto unter Einstellungen kündigen. Bei App-Kauf über Apple/Google."],gaming:["Game Pass / PS Plus","Im Konto oder auf der Konsole kündigen."],handy:["Handy-Abo","Oft schriftlich oder im Kundenkonto. Mindestlaufzeit prüfen!"],internet:["Internet / TV","Oft schriftlich. Geräte (Router, Box) danach zurückschicken."],fitness:["Fitness-Abo","Meist schriftlich. Viele Abos verlängern sich automatisch um 1 Jahr!"],zeitung:["Zeitung / Magazin","Online oder schriftlich beim Verlag."],oev:["Halbtax / GA","Im SwissPass-Konto die automatische Verlängerung ausschalten."],vers:["Zusatzversicherung","Schriftlich, oft per Einschreiben. Häufig nur auf Jahresende kündbar."],andere:["Anderes Abo",""]}
+},
+fr:{
+ loc:"fr-CH",lock:"🔒 Sans inscription",heroLbl:"Tes abonnements te coûtent",perMonth:" / mois",perYearTxt:"Soit {0} par an.",
+ t1:"✓ 100% gratuit",t2:"✓ abonnements illimités",t3:"✓ sans accès bancaire",t4:"✓ iPhone, Android, PC",
+ alleIcs:"🔔 Tous les délais dans l'agenda",detektivBtn:"🔍 Trouver les abos oubliés",deineAbos:"Tes abonnements",gekuendigtH:"Résiliés",
+ faqH:"Résilier un abonnement en Suisse – en bref",
+ faq1:"Avec Abo-Klar, tu vois tous tes abonnements au même endroit : streaming comme Netflix ou Spotify, abonnement mobile, internet, fitness, journal ou assurance complémentaire. Tu vois tout de suite combien ils coûtent par mois et par an, et jusqu'à quand tu dois résilier.",
+ faq2b:"Pourquoi c'est important :",faq2:"En Suisse, il n'existe pas de bouton de résiliation obligatoire et beaucoup d'abonnements se renouvellent automatiquement. Si tu rates le délai de résiliation, tu paies souvent une année de plus.",
+ faq3b:"Modèle de résiliation gratuit :",faq3:"Abo-Klar te prépare une lettre de résiliation prête à l'emploi, que tu peux copier, envoyer par e-mail ou imprimer. Le plus sûr est de l'envoyer en recommandé.",
+ faq4b:"Protection des données :",faq4:"Pas de compte, pas de lien bancaire. Tes abonnements sont enregistrés uniquement dans ton navigateur. Nous comptons seulement de façon anonyme combien de fois le site est utilisé – sans cookies et sans tes abonnements.",
+ foot1:"🔒 Tes données restent uniquement sur cet appareil. Pas de compte, pas de lien bancaire.",foot2:"Abo-Klar ne remplace pas un conseil juridique. Vérifie toujours les délais dans ton contrat.",
+ install:"📲 Installer comme app",transfer:"Vers un autre appareil",exp:"Sauvegarder",imp:"Restaurer",reset:"Tout effacer",fab:"＋ Ajouter un abo",
+ iosTip:"📲 Astuce iPhone : ajoute Abo-Klar à l'écran d'accueil. Sinon, Safari peut effacer tes abonnements après quelques semaines sans visite.",iosTipBtn:"Comment faire",
+ abo1:"1 abo",aboN:"{0} abos",baldK:"{0} bientôt résiliable(s)",proTag:"≈ {0} par jour",
+ alarmHeute:"dernier jour aujourd'hui",alarmNoch1:"encore 1 jour",alarmNoch:"encore {0} jours",alarmTest:" – ensuite l'essai gratuit est terminé",alarmK:" pour résilier",
+ sparH:"Tu pourrais économiser {0} par an",sparP1:"Tu utilises 1 abo rarement ou jamais : {0}.",sparP:"Tu utilises {0} abos rarement ou jamais : {1}.",gutH:"Tout va bien",gutP:"Tu utilises souvent tous tes abos. Garde quand même un œil sur les délais.",
+ spart:"économise {0}/an",gekAm:"résilié le {0}",gek:"résilié",proMonat:"par mois",wiederAktiv:"Réactiver",entfernen:"Supprimer",
+ testBis:" Résilier l'essai avant le ",kBis:" Résilier avant le ",heute:"aujourd'hui",morgen:"demain",inTagen:"dans {0} jours",datFehlt:"Date manquante – touche Modifier",datGesch:"Date estimée – à vérifier",
+ tagTest:"🎁 Essai gratuit",teurer:"↑ {0} plus cher",nie:"jamais utilisé",selten:"rarement utilisé",jaehrlich:"{0} par an",monatlich:"mensuel",verl:" · se renouvelle le {0}",ab:"dès le {0}",
+ bKuend:"Résilier",bErinn:"🔔 Rappel",bEdit:"Modifier",bErl:"✓ Fait",
+ leerH:"Combien d'abonnements as-tu vraiment ?",leerP:"La plupart des gens en trouvent au moins un qu'ils avaient oublié. Touche simplement ceux que tu as :",leerMehr:"D'autres comme mobile, fitness ou assurance sous «Ajouter un abo».",
+ addH:"Ajouter un abo",addP:"Touche tous ceux que tu as. Tu peux en choisir plusieurs.",weiter1:"Continuer →",weiterN:"Ajouter {0} abos →",waehle:"Choisis-en au moins un",
+ qH:"Combien ça coûte ?",qP:"Indique seulement le prix. Tu pourras préciser la date et le délai plus tard avec «Modifier».",qMon:"par mois",qJahr:"par an",qOk:"Tout enregistrer",qToast:"{0} abos ajoutés – touche «Modifier» pour les dates exactes",
+ fNeu:"Nouveau : ",fP:"Une date suffit. Nous calculons le délai pour toi.",fName:"Nom",fNamePh:"p. ex. Swisscom blue",fPreis:"Prix (CHF)",fPreisPh:"p. ex. 15.90",fBez:"Payé",fMon:"par mois",fJahr:"par an",
+ fEnde:"Prochain renouvellement / fin du contrat",fEndeH:"Tu ne sais pas exactement ? Prends la date de ton dernier prélèvement.",fFrist:"Délai de résiliation",fTage:"jours avant",fMonate:"mois avant",
+ fTest:"🎁 C'est un essai gratuit",fTestH:"La date ci-dessus est alors la fin de l'essai. Ensuite, il coûte le prix indiqué.",fNutz:"Tu l'utilises à quelle fréquence ?",oft:"souvent",selten2:"rarement",nie2:"jamais",
+ fDel:"Supprimer",fAdd:"Ajouter",fSave:"Enregistrer",fNameErr:"Merci d'indiquer un nom",tAdded:"Abo ajouté",tSaved:"Enregistré",tDel:"Supprimé",sicher:"Sûr ? Touche encore",
+ lName:"[Ton nom]",lStr:"[Rue n°]",lOrt:"[NPA Localité]",lFirma:"[Entreprise {0}]",lAdr:"[Adresse de l'entreprise]",lBetreff:"Résiliation {0}",lKd:" – numéro client {0}",lAnrede:"Madame, Monsieur,",
+ lText1:"Par la présente, je résilie mon abonnement «{0}»{1} dans les délais pour la prochaine échéance possible{2}.",lKdK:" (numéro client {0})",lVor:", vraisemblablement le {0}",
+ lText2:"Je vous prie de me confirmer par écrit la résiliation ainsi que la date exacte de fin du contrat, et de ne plus effectuer de prélèvement après cette date. Je n'accepte ni prolongation ni nouvelle offre.",lGruss:"Avec mes meilleures salutations",
+ kH:"✉️ Résilier {0}",kP:"Remplis ce que tu sais. Ton nom sera enregistré pour la prochaine fois.",kFrist:"📅 Pour arriver à temps : au plus tard le <b>{0}</b> chez le fournisseur. Par la poste, envoie-la 3 jours avant.",
+ kName:"Ton nom",kNamePh:"Prénom Nom",kStr:"Rue n°",kOrt:"NPA Localité",kOrtPh:"1003 Lausanne",kKd:"Numéro client (si connu)",kFirma:"Entreprise",kFirmaPh:"{0} SA",kAdr:"Adresse de l'entreprise",kAdrPh:"Rue, NPA Localité",
+ kCopy:"📋 Copier",kMail:"📧 Par e-mail",kPrint:"🖨️ Imprimer",kEinschr:"Le plus sûr : imprimer, signer et envoyer en <b>recommandé</b>. Ainsi tu peux prouver qu'elle est arrivée.",kWeg:"✓ J'ai résilié",
+ tCopied:"Lettre copiée",tCopyErr:"Sélectionne et copie le texte",tSpar:"Bravo ! Tu économises {0} par an 🎉",tAbbr:"Enregistrement annulé",
+ iSum:"⏰ Dernier jour : résilier {0}",iSumTest:"⏰ Dernier jour : résilier l'essai {0}",iDesc:"Aujourd'hui ({0}) est le dernier jour pour résilier. Sinon {1}. Lettre de résiliation : {2}",iVerl:"l'abonnement se renouvelle",iKost:"il coûtera {0}",iImJahr:" par an",iImMon:" par mois",
+ i7:"{0} : encore 7 jours pour résilier",i1:"{0} : demain dernier jour pour résilier",i0:"{0} : dernier jour pour résilier aujourd'hui !",iErst:"Indique d'abord une date",
+ iOk:"Rendez-vous le {0} avec rappel 7 jours et 1 jour avant – ouvre le fichier",iAlleKeine:"Indique d'abord des dates",iAlleOk:"{0} délais enregistrés – ouvre le fichier pour les ajouter à ton agenda",iFile:"Rappel",iAlleFile:"Abo-Klar-tous-les-delais",
+ dH:"🔍 Trouver les abos oubliés",dP:"La plupart des gens trouvent ici 1 à 3 abonnements oubliés. Vérifie ces endroits :",
+ d:["<b>iPhone :</b> Réglages → ton nom en haut → <b>Abonnements</b>. Tous les abos payés via Apple y figurent.","<b>Android :</b> ouvrir le Play Store → photo de profil → <b>Paiements et abonnements</b> → Abonnements.","<b>Relevé bancaire / e-banking :</b> cherche les montants identiques chaque mois. Regarde les 3 derniers mois, et 12 mois pour les abos annuels.","<b>Carte de crédit :</b> beaucoup d'abos de streaming et d'apps passent par la carte de crédit, pas par le compte.","<b>PayPal et TWINT :</b> dans PayPal, Paramètres → Paiements → <b>Paiements automatiques</b>.","<b>Facture mobile :</b> repère «services de tiers» ou «services à valeur ajoutée». Les pièges à abonnement s'y cachent souvent. Tu peux faire bloquer ces services chez ton opérateur.","<b>Boîte e-mail :</b> cherche «abonnement», «facture», «subscription», «renouvellement» ou «trial»."],
+ dBtn:"Trouvé un abo ? Fermer et l'ajouter",
+ inH:"📲 Abo-Klar comme app",inP:"Ainsi tu l'as comme une app sur ton écran d'accueil. Sans App Store.",
+ inL:["<b>iPhone (Safari) :</b> touche l'icône Partager ⬆️ en bas → <b>«Sur l'écran d'accueil»</b>.","<b>Android (Chrome) :</b> touche ⋮ en haut à droite → <b>«Installer l'application»</b> ou «Ajouter à l'écran d'accueil».","<b>Ordinateur :</b> ajoute la page à tes favoris : {0}"],
+ inTipp:"Tes abonnements restent enregistrés dans le navigateur. Ouvre toujours Abo-Klar dans le même navigateur.",
+ trNone:"Pas encore d'abos à transférer",trH:"📱 Transférer vers un autre appareil",trP:"Ouvre ce lien sur l'autre téléphone ou ordinateur. Tes abonnements y seront repris.",trCopy:"📋 Copier le lien",
+ trTipp:"Le lien contient seulement tes abonnements, pas ton nom ni ton adresse. Envoie-le uniquement à toi-même, par exemple par WhatsApp ou e-mail.",tLink:"Lien copié",tLinkErr:"Sélectionne et copie le lien",
+ imBroken:"Le lien de transfert est invalide",imAll:"Tous les abos sont déjà là",imH:"📥 Reprendre {0} abos ?",imP:"Ces abonnements viennent de ton autre appareil :",nein:"Non",imOk:"Oui, reprendre",imToast:"{0} abos repris",
+ bkOk:"Sauvegarde enregistrée",bkLoaded:"Sauvegarde restaurée",bkBad:"Ce fichier ne convient pas",resetDone:"Tout est effacé",
+ v:{netflix:["Netflix","Résilier en ligne dans le compte. Court jusqu'à la fin de la période payée."],spotify:["Spotify","Résilier en ligne dans le compte. Si payé via iPhone : dans les réglages de l'iPhone."],disney:["Disney+","Résilier en ligne dans le compte."],youtube:["YouTube Premium","Dans YouTube sous «Abonnements payants»."],amazon:["Amazon Prime","Résilier en ligne dans le compte Amazon."],icloud:["iCloud / Apple","iPhone : Réglages → ton nom → Abonnements."],ki:["ChatGPT / IA","Résilier dans les paramètres du compte. Si acheté dans l'app : via Apple/Google."],gaming:["Game Pass / PS Plus","Résilier dans le compte ou sur la console."],handy:["Abo mobile","Souvent par écrit ou dans l'espace client. Vérifie la durée minimale !"],internet:["Internet / TV","Souvent par écrit. Renvoie ensuite les appareils (routeur, box)."],fitness:["Abo fitness","Généralement par écrit. Beaucoup se renouvellent automatiquement d'un an !"],zeitung:["Journal / magazine","En ligne ou par écrit auprès de l'éditeur."],oev:["Demi-tarif / AG","Désactive le renouvellement automatique dans ton compte SwissPass."],vers:["Assurance complémentaire","Par écrit, souvent en recommandé. Souvent résiliable seulement pour la fin de l'année."],andere:["Autre abo",""]}
+},
+it:{
+ loc:"it-CH",lock:"🔒 Senza registrazione",heroLbl:"I tuoi abbonamenti ti costano",perMonth:" / mese",perYearTxt:"Sono {0} all'anno.",
+ t1:"✓ 100% gratis",t2:"✓ abbonamenti illimitati",t3:"✓ nessun accesso bancario",t4:"✓ iPhone, Android, PC",
+ alleIcs:"🔔 Tutte le scadenze nel calendario",detektivBtn:"🔍 Trova abbonamenti dimenticati",deineAbos:"I tuoi abbonamenti",gekuendigtH:"Disdetti",
+ faqH:"Disdire un abbonamento in Svizzera – in breve",
+ faq1:"Con Abo-Klar vedi tutti i tuoi abbonamenti in un unico posto: streaming come Netflix o Spotify, abbonamento mobile, internet, fitness, giornale o assicurazione complementare. Vedi subito quanto costano al mese e all'anno e entro quando devi disdire.",
+ faq2b:"Perché è importante:",faq2:"In Svizzera non esiste un pulsante di disdetta obbligatorio e molti abbonamenti si rinnovano automaticamente. Chi manca il termine di disdetta spesso paga un altro anno intero.",
+ faq3b:"Modello di disdetta gratuito:",faq3:"Abo-Klar ti prepara una lettera di disdetta pronta, che puoi copiare, inviare per e-mail o stampare. La cosa più sicura è spedirla per raccomandata.",
+ faq4b:"Protezione dei dati:",faq4:"Nessun account, nessun collegamento bancario. I tuoi abbonamenti sono salvati solo nel tuo browser. Contiamo solo in modo anonimo quante volte il sito viene usato – senza cookie e senza i tuoi abbonamenti.",
+ foot1:"🔒 I tuoi dati restano solo su questo dispositivo. Nessun account, nessun collegamento bancario.",foot2:"Abo-Klar non sostituisce una consulenza legale. Controlla sempre i termini nel tuo contratto.",
+ install:"📲 Salva come app",transfer:"Su un altro dispositivo",exp:"Salva backup",imp:"Carica backup",reset:"Cancella tutto",fab:"＋ Aggiungi abbonamento",
+ iosTip:"📲 Consiglio iPhone: aggiungi Abo-Klar alla schermata Home. Altrimenti Safari può cancellare i tuoi abbonamenti dopo qualche settimana senza visite.",iosTipBtn:"Come fare",
+ abo1:"1 abbonamento",aboN:"{0} abbonamenti",baldK:"{0} disdicibili a breve",proTag:"≈ {0} al giorno",
+ alarmHeute:"oggi ultimo giorno",alarmNoch1:"ancora 1 giorno",alarmNoch:"ancora {0} giorni",alarmTest:" – poi finisce la prova gratuita",alarmK:" per disdire",
+ sparH:"Potresti risparmiare {0} all'anno",sparP1:"Usi 1 abbonamento raramente o mai: {0}.",sparP:"Usi {0} abbonamenti raramente o mai: {1}.",gutH:"Tutto a posto",gutP:"Usi spesso tutti i tuoi abbonamenti. Tieni comunque d'occhio le scadenze.",
+ spart:"risparmia {0}/anno",gekAm:"disdetto il {0}",gek:"disdetto",proMonat:"al mese",wiederAktiv:"Riattiva",entfernen:"Rimuovi",
+ testBis:" Disdire la prova entro il ",kBis:" Disdire entro il ",heute:"oggi",morgen:"domani",inTagen:"tra {0} giorni",datFehlt:"Data mancante – tocca Modifica",datGesch:"Data stimata – da verificare",
+ tagTest:"🎁 Prova gratuita",teurer:"↑ {0} più caro",nie:"mai usato",selten:"usato raramente",jaehrlich:"{0} all'anno",monatlich:"mensile",verl:" · si rinnova il {0}",ab:"dal {0}",
+ bKuend:"Disdire",bErinn:"🔔 Promemoria",bEdit:"Modifica",bErl:"✓ Fatto",
+ leerH:"Quanti abbonamenti hai davvero?",leerP:"Quasi tutti ne trovano almeno uno che avevano dimenticato. Tocca semplicemente quelli che hai:",leerMehr:"Altri come cellulare, fitness o assicurazione sotto «Aggiungi abbonamento».",
+ addH:"Aggiungi abbonamento",addP:"Tocca tutti quelli che hai. Puoi sceglierne più di uno.",weiter1:"Avanti →",weiterN:"Aggiungi {0} abbonamenti →",waehle:"Scegline almeno uno",
+ qH:"Quanto costa?",qP:"Inserisci solo il prezzo. Data e termine li puoi precisare dopo con «Modifica».",qMon:"al mese",qJahr:"all'anno",qOk:"Salva tutti",qToast:"{0} abbonamenti aggiunti – tocca «Modifica» per le date esatte",
+ fNeu:"Nuovo: ",fP:"Basta una data. Calcoliamo noi il termine.",fName:"Nome",fNamePh:"p. es. Swisscom blue",fPreis:"Prezzo (CHF)",fPreisPh:"p. es. 15.90",fBez:"Pagato",fMon:"al mese",fJahr:"all'anno",
+ fEnde:"Prossimo rinnovo / fine del contratto",fEndeH:"Non lo sai di preciso? Usa la data dell'ultimo addebito.",fFrist:"Termine di disdetta",fTage:"giorni prima",fMonate:"mesi prima",
+ fTest:"🎁 È una prova gratuita",fTestH:"La data sopra è allora la fine della prova. Dopo costa il prezzo indicato.",fNutz:"Quanto spesso lo usi?",oft:"spesso",selten2:"raramente",nie2:"mai",
+ fDel:"Elimina",fAdd:"Aggiungi",fSave:"Salva",fNameErr:"Inserisci un nome",tAdded:"Abbonamento aggiunto",tSaved:"Salvato",tDel:"Eliminato",sicher:"Sicuro? Tocca di nuovo",
+ lName:"[Il tuo nome]",lStr:"[Via n.]",lOrt:"[NPA Località]",lFirma:"[Ditta {0}]",lAdr:"[Indirizzo della ditta]",lBetreff:"Disdetta {0}",lKd:" – numero cliente {0}",lAnrede:"Gentili Signore e Signori,",
+ lText1:"con la presente disdico il mio abbonamento «{0}»{1} nei termini per la prossima scadenza possibile{2}.",lKdK:" (numero cliente {0})",lVor:", presumibilmente il {0}",
+ lText2:"Vi prego di confermarmi per iscritto la disdetta e la data esatta di fine del contratto, e di non effettuare addebiti dopo tale data. Non accetto rinnovi né nuove offerte.",lGruss:"Distinti saluti",
+ kH:"✉️ Disdire {0}",kP:"Compila quello che sai. Il tuo nome verrà salvato per la prossima volta.",kFrist:"📅 Per arrivare in tempo: al più tardi il <b>{0}</b> presso il fornitore. Per posta, spediscila 3 giorni prima.",
+ kName:"Il tuo nome",kNamePh:"Nome Cognome",kStr:"Via n.",kOrt:"NPA Località",kOrtPh:"6900 Lugano",kKd:"Numero cliente (se noto)",kFirma:"Ditta",kFirmaPh:"{0} SA",kAdr:"Indirizzo della ditta",kAdrPh:"Via, NPA Località",
+ kCopy:"📋 Copia",kMail:"📧 Per e-mail",kPrint:"🖨️ Stampa",kEinschr:"La cosa più sicura: stampare, firmare e spedire per <b>raccomandata</b>. Così puoi provare che è arrivata.",kWeg:"✓ Ho disdetto",
+ tCopied:"Lettera copiata",tCopyErr:"Seleziona e copia il testo",tSpar:"Ottimo! Risparmi {0} all'anno 🎉",tAbbr:"Salvataggio annullato",
+ iSum:"⏰ Ultimo giorno: disdire {0}",iSumTest:"⏰ Ultimo giorno: disdire la prova {0}",iDesc:"Oggi ({0}) è l'ultimo giorno per disdire. Altrimenti {1}. Lettera di disdetta: {2}",iVerl:"l'abbonamento si rinnova",iKost:"costerà {0}",iImJahr:" all'anno",iImMon:" al mese",
+ i7:"{0}: ancora 7 giorni per disdire",i1:"{0}: domani ultimo giorno per disdire",i0:"{0}: oggi ultimo giorno per disdire!",iErst:"Inserisci prima una data",
+ iOk:"Appuntamento il {0} con promemoria 7 giorni e 1 giorno prima – apri il file",iAlleKeine:"Inserisci prima le date",iAlleOk:"{0} scadenze salvate – apri il file per aggiungerle al calendario",iFile:"Promemoria",iAlleFile:"Abo-Klar-tutte-le-scadenze",
+ dH:"🔍 Trova abbonamenti dimenticati",dP:"Quasi tutti trovano qui 1–3 abbonamenti dimenticati. Controlla questi posti:",
+ d:["<b>iPhone:</b> Impostazioni → il tuo nome in alto → <b>Abbonamenti</b>. Lì ci sono tutti gli abbonamenti pagati tramite Apple.","<b>Android:</b> apri il Play Store → foto del profilo → <b>Pagamenti e abbonamenti</b> → Abbonamenti.","<b>Estratto conto / e-banking:</b> cerca importi uguali ogni mese. Guarda gli ultimi 3 mesi, per gli abbonamenti annuali anche 12 mesi.","<b>Carta di credito:</b> molti abbonamenti di streaming e app passano dalla carta di credito, non dal conto.","<b>PayPal e TWINT:</b> in PayPal, Impostazioni → Pagamenti → <b>Pagamenti automatici</b>.","<b>Fattura del cellulare:</b> cerca «servizi di terzi» o «servizi a valore aggiunto». Spesso lì si nascondono le trappole. Puoi farli bloccare dal tuo operatore.","<b>Casella e-mail:</b> cerca «abbonamento», «fattura», «subscription», «rinnovo» o «trial»."],
+ dBtn:"Trovato un abbonamento? Chiudi e aggiungilo",
+ inH:"📲 Abo-Klar come app",inP:"Così lo hai come un'app nella schermata Home. Senza App Store.",
+ inL:["<b>iPhone (Safari):</b> tocca l'icona Condividi ⬆️ in basso → <b>«Aggiungi alla schermata Home»</b>.","<b>Android (Chrome):</b> tocca ⋮ in alto a destra → <b>«Installa app»</b> o «Aggiungi a schermata Home».","<b>Computer:</b> salva la pagina nei preferiti: {0}"],
+ inTipp:"I tuoi abbonamenti restano salvati nel browser. Apri Abo-Klar sempre nello stesso browser.",
+ trNone:"Ancora nessun abbonamento da trasferire",trH:"📱 Trasferisci su un altro dispositivo",trP:"Apri questo link sull'altro telefono o computer. I tuoi abbonamenti verranno ripresi.",trCopy:"📋 Copia link",
+ trTipp:"Il link contiene solo i tuoi abbonamenti, non il tuo nome né il tuo indirizzo. Mandalo solo a te stesso, per esempio via WhatsApp o e-mail.",tLink:"Link copiato",tLinkErr:"Seleziona e copia il link",
+ imBroken:"Il link di trasferimento non è valido",imAll:"Tutti gli abbonamenti ci sono già",imH:"📥 Riprendere {0} abbonamenti?",imP:"Questi abbonamenti arrivano dal tuo altro dispositivo:",nein:"No",imOk:"Sì, riprendi",imToast:"{0} abbonamenti ripresi",
+ bkOk:"Backup salvato",bkLoaded:"Backup caricato",bkBad:"Questo file non va bene",resetDone:"Tutto cancellato",
+ v:{netflix:["Netflix","Disdire online nell'account. Vale fino alla fine del periodo pagato."],spotify:["Spotify","Disdire online nell'account. Se pagato tramite iPhone: nelle impostazioni dell'iPhone."],disney:["Disney+","Disdire online nell'account."],youtube:["YouTube Premium","In YouTube sotto «Abbonamenti a pagamento»."],amazon:["Amazon Prime","Disdire online nell'account Amazon."],icloud:["iCloud / Apple","iPhone: Impostazioni → il tuo nome → Abbonamenti."],ki:["ChatGPT / IA","Disdire nelle impostazioni dell'account. Se acquistato nell'app: tramite Apple/Google."],gaming:["Game Pass / PS Plus","Disdire nell'account o sulla console."],handy:["Abbonamento mobile","Spesso per iscritto o nell'area clienti. Controlla la durata minima!"],internet:["Internet / TV","Spesso per iscritto. Poi rispedisci gli apparecchi (router, box)."],fitness:["Abbonamento fitness","Di solito per iscritto. Molti si rinnovano automaticamente di 1 anno!"],zeitung:["Giornale / rivista","Online o per iscritto presso l'editore."],oev:["Metà-prezzo / AG","Disattiva il rinnovo automatico nel tuo account SwissPass."],vers:["Assicurazione complementare","Per iscritto, spesso per raccomandata. Spesso disdicibile solo per fine anno."],andere:["Altro abbonamento",""]}
+},
+en:{
+ loc:"en-GB",lock:"🔒 No sign-up needed",heroLbl:"Your subscriptions cost you",perMonth:" / month",perYearTxt:"That's {0} a year.",
+ t1:"✓ 100% free",t2:"✓ unlimited subscriptions",t3:"✓ no bank access",t4:"✓ iPhone, Android, PC",
+ alleIcs:"🔔 All deadlines to calendar",detektivBtn:"🔍 Find forgotten subscriptions",deineAbos:"Your subscriptions",gekuendigtH:"Cancelled",
+ faqH:"Cancelling subscriptions in Switzerland – in short",
+ faq1:"Abo-Klar shows all your subscriptions in one place: streaming like Netflix or Spotify, mobile plan, internet, gym, newspaper or supplementary insurance. You instantly see what they cost per month and per year, and the last day you can cancel.",
+ faq2b:"Why it matters:",faq2:"Switzerland has no legal cancel button, and many subscriptions renew automatically. Miss the notice period and you often pay for another full year.",
+ faq3b:"Free cancellation letter:",faq3:"Abo-Klar writes a ready-made cancellation letter you can copy, email or print. The safest way is to send it by registered mail.",
+ faq4b:"Privacy:",faq4:"No account, no bank connection. Your subscriptions are saved only in your browser. We only count anonymously how often the site is used – no cookies and none of your subscriptions.",
+ foot1:"🔒 Your data stays on this device only. No account, no bank connection.",foot2:"Abo-Klar is not legal advice. Always check deadlines in your contract.",
+ install:"📲 Save as app",transfer:"To another device",exp:"Save backup",imp:"Load backup",reset:"Delete everything",fab:"＋ Add subscription",
+ iosTip:"📲 iPhone tip: add Abo-Klar to your Home Screen. Otherwise Safari may delete your subscriptions after a few weeks without a visit.",iosTipBtn:"How to",
+ abo1:"1 subscription",aboN:"{0} subscriptions",baldK:"{0} due soon",proTag:"≈ {0} a day",
+ alarmHeute:"last day today",alarmNoch1:"1 day left",alarmNoch:"{0} days left",alarmTest:" – then the free trial ends",alarmK:" to cancel",
+ sparH:"You could save {0} a year",sparP1:"You rarely or never use 1 subscription: {0}.",sparP:"You rarely or never use {0} subscriptions: {1}.",gutH:"Looking good",gutP:"You use all your subscriptions often. Still, keep an eye on the deadlines.",
+ spart:"saves {0}/year",gekAm:"cancelled on {0}",gek:"cancelled",proMonat:"per month",wiederAktiv:"Reactivate",entfernen:"Remove",
+ testBis:" Cancel trial by ",kBis:" Cancel by ",heute:"today",morgen:"tomorrow",inTagen:"in {0} days",datFehlt:"Date missing – tap Edit",datGesch:"Estimated date – please check",
+ tagTest:"🎁 Free trial",teurer:"↑ {0} more expensive",nie:"never used",selten:"rarely used",jaehrlich:"{0} yearly",monatlich:"monthly",verl:" · renews on {0}",ab:"from {0}",
+ bKuend:"Cancel",bErinn:"🔔 Remind me",bEdit:"Edit",bErl:"✓ Done",
+ leerH:"How many subscriptions do you really have?",leerP:"Most people find at least one they forgot about. Just tap the ones you have:",leerMehr:"More like mobile, gym or insurance under «Add subscription».",
+ addH:"Add subscription",addP:"Tap all the ones you have. You can pick several.",weiter1:"Next →",weiterN:"Add {0} subscriptions →",waehle:"Pick at least one",
+ qH:"What does it cost?",qP:"Just enter the price. You can set the exact date and notice period later with «Edit».",qMon:"per month",qJahr:"per year",qOk:"Save all",qToast:"{0} subscriptions added – tap «Edit» for exact dates",
+ fNeu:"New: ",fP:"One date is enough. We work out the deadline for you.",fName:"Name",fNamePh:"e.g. Swisscom blue",fPreis:"Price (CHF)",fPreisPh:"e.g. 15.90",fBez:"Billed",fMon:"monthly",fJahr:"yearly",
+ fEnde:"Next renewal / end of contract",fEndeH:"Not sure? Use the date of your last payment.",fFrist:"Notice period",fTage:"days before",fMonate:"months before",
+ fTest:"🎁 This is a free trial",fTestH:"Then the date above is when the trial ends. After that it costs the price above.",fNutz:"How often do you use it?",oft:"often",selten2:"rarely",nie2:"never",
+ fDel:"Delete",fAdd:"Add",fSave:"Save",fNameErr:"Please enter a name",tAdded:"Subscription added",tSaved:"Saved",tDel:"Deleted",sicher:"Sure? Tap again",
+ lName:"[Your name]",lStr:"[Street No.]",lOrt:"[Postcode Town]",lFirma:"[Company {0}]",lAdr:"[Company address]",lBetreff:"Cancellation {0}",lKd:" – customer number {0}",lAnrede:"Dear Sir or Madam",
+ lText1:"I hereby cancel my subscription «{0}»{1} with due notice at the earliest possible date{2}.",lKdK:" (customer number {0})",lVor:", expected to be {0}",
+ lText2:"Please confirm the cancellation and the exact end date of the contract in writing, and make no further charges after that date. I do not agree to any renewal or new offer.",lGruss:"Kind regards",
+ kH:"✉️ Cancel {0}",kP:"Fill in what you know. Your name is saved for next time.",kFrist:"📅 To arrive in time: at the provider by <b>{0}</b> at the latest. By post, send it 3 days earlier.",
+ kName:"Your name",kNamePh:"First Last",kStr:"Street No.",kOrt:"Postcode Town",kOrtPh:"8001 Zürich",kKd:"Customer number (if known)",kFirma:"Company",kFirmaPh:"{0} Ltd",kAdr:"Company address",kAdrPh:"Street, Postcode Town",
+ kCopy:"📋 Copy",kMail:"📧 By email",kPrint:"🖨️ Print",kEinschr:"Safest: print, sign and send by <b>registered mail</b>. Then you can prove it arrived.",kWeg:"✓ I cancelled it",
+ tCopied:"Letter copied",tCopyErr:"Please select and copy",tSpar:"Great! You save {0} a year 🎉",tAbbr:"Saving cancelled",
+ iSum:"⏰ Last day: cancel {0}",iSumTest:"⏰ Last day: cancel {0} free trial",iDesc:"Today ({0}) is the last day to cancel. Otherwise {1}. Cancellation letter: {2}",iVerl:"it renews",iKost:"it will cost {0}",iImJahr:" a year",iImMon:" a month",
+ i7:"{0}: 7 days left to cancel",i1:"{0}: last day to cancel is tomorrow",i0:"{0}: last day to cancel today!",iErst:"Enter a date first",
+ iOk:"Event on {0} with reminders 7 days and 1 day before – open the file",iAlleKeine:"Enter dates first",iAlleOk:"{0} deadlines saved – open the file to add them all to your calendar",iFile:"Reminder",iAlleFile:"Abo-Klar-all-deadlines",
+ dH:"🔍 Find forgotten subscriptions",dP:"Most people find 1–3 subscriptions here they had forgotten. Check these places:",
+ d:["<b>iPhone:</b> Settings → your name at the top → <b>Subscriptions</b>. Everything billed through Apple is there.","<b>Android:</b> open the Play Store → profile picture → <b>Payments & subscriptions</b> → Subscriptions.","<b>Bank statement / e-banking:</b> look for amounts that are the same every month. Check the last 3 months, and 12 months for yearly ones.","<b>Credit card:</b> many streaming and app subscriptions are charged to the credit card, not the bank account.","<b>PayPal and TWINT:</b> in PayPal, Settings → Payments → <b>Automatic payments</b>.","<b>Mobile bill:</b> look for «third-party» or «value-added services». Subscription traps often hide there. You can ask your provider to block them.","<b>Email inbox:</b> search for «subscription», «invoice», «renewal», «Abo» or «trial»."],
+ dBtn:"Found one? Close and add it",
+ inH:"📲 Abo-Klar as an app",inP:"This way it sits on your home screen like an app. No App Store needed.",
+ inL:["<b>iPhone (Safari):</b> tap the Share icon ⬆️ at the bottom → <b>«Add to Home Screen»</b>.","<b>Android (Chrome):</b> tap ⋮ at the top right → <b>«Install app»</b> or «Add to Home screen».","<b>Computer:</b> bookmark the page: {0}"],
+ inTipp:"Your subscriptions are saved in the browser. Always open Abo-Klar in the same browser.",
+ trNone:"No subscriptions to transfer yet",trH:"📱 Transfer to another device",trP:"Open this link on the other phone or computer. Your subscriptions will be copied there.",trCopy:"📋 Copy link",
+ trTipp:"The link only contains your subscriptions, not your name or address. Only send it to yourself, e.g. via WhatsApp or email.",tLink:"Link copied",tLinkErr:"Please select and copy the link",
+ imBroken:"The transfer link is broken",imAll:"All subscriptions are already here",imH:"📥 Import {0} subscriptions?",imP:"These subscriptions come from your other device:",nein:"No",imOk:"Yes, import",imToast:"{0} subscriptions imported",
+ bkOk:"Backup saved",bkLoaded:"Backup loaded",bkBad:"This file doesn't fit",resetDone:"Everything deleted",
+ v:{netflix:["Netflix","Cancel online in your account. Runs until the end of the paid period."],spotify:["Spotify","Cancel online in your account. If paid via iPhone: in the iPhone settings."],disney:["Disney+","Cancel online in your account."],youtube:["YouTube Premium","In YouTube under «Paid memberships»."],amazon:["Amazon Prime","Cancel online in your Amazon account."],icloud:["iCloud / Apple","iPhone: Settings → your name → Subscriptions."],ki:["ChatGPT / AI","Cancel in the account settings. If bought in the app: via Apple/Google."],gaming:["Game Pass / PS Plus","Cancel in your account or on the console."],handy:["Mobile plan","Often in writing or in the customer account. Check the minimum term!"],internet:["Internet / TV","Often in writing. Return the devices (router, box) afterwards."],fitness:["Gym membership","Usually in writing. Many renew automatically for 1 year!"],zeitung:["Newspaper / magazine","Online or in writing to the publisher."],oev:["Half Fare / GA","Turn off automatic renewal in your SwissPass account."],vers:["Supplementary insurance","In writing, often by registered mail. Often only cancellable for year-end."],andere:["Other subscription",""]}
+}
+};
+
+(function(){
+"use strict";
+var KEY="aboklar_v1", LKEY="aboklar_lang";
+var BASE="https://tippkompass.github.io/aboklar/";
+/* Vorlagen: sprachunabhängige Daten. alt = früherer deutscher Name (für gespeicherte Abos) */
+var VORLAGEN=[
+ {id:"netflix",e:"🎬",r:"m",f:0,fe:"t",alt:"Netflix"},{id:"spotify",e:"🎧",r:"m",f:0,fe:"t",alt:"Spotify"},
+ {id:"disney",e:"✨",r:"m",f:0,fe:"t",alt:"Disney+"},{id:"youtube",e:"▶️",r:"m",f:0,fe:"t",alt:"YouTube Premium"},
+ {id:"amazon",e:"📦",r:"j",f:0,fe:"t",alt:"Amazon Prime"},{id:"icloud",e:"☁️",r:"m",f:0,fe:"t",alt:"iCloud / Apple"},
+ {id:"ki",e:"🤖",r:"m",f:0,fe:"t",alt:"ChatGPT / KI"},{id:"gaming",e:"🎮",r:"m",f:0,fe:"t",alt:"Game Pass / PS Plus"},
+ {id:"handy",e:"📱",r:"m",f:2,fe:"m",alt:"Handy-Abo"},{id:"internet",e:"📡",r:"m",f:2,fe:"m",alt:"Internet / TV"},
+ {id:"fitness",e:"💪",r:"j",f:2,fe:"m",alt:"Fitness-Abo"},{id:"zeitung",e:"📰",r:"j",f:1,fe:"m",alt:"Zeitung / Magazin"},
+ {id:"oev",e:"🚆",r:"j",f:0,fe:"t",alt:"Halbtax / GA"},{id:"vers",e:"🩺",r:"j",f:3,fe:"m",alt:"Zusatzversicherung"},
+ {id:"andere",e:"🔁",r:"m",f:1,fe:"m",alt:"Anderes Abo"}
+];
+
+/* ---------- Sprache ---------- */
+function gueltig(l){return l&&I18N[l]?l:null}
+var seitenSprache=gueltig(document.documentElement.getAttribute("data-lang"));
+var LANG=(function(){var s=null;try{s=localStorage.getItem(LKEY)}catch(e){}
+  if(gueltig(s))return s; if(seitenSprache&&seitenSprache!=="de")return seitenSprache;
+  var n=(navigator.languages&&navigator.languages[0])||navigator.language||"de"; n=n.slice(0,2).toLowerCase();
+  return gueltig(n)||seitenSprache||"de";})();
+function S(){return I18N[LANG]}
+function T(k){var s=S()[k]; if(s==null)s=I18N.de[k]; if(s==null)return k; var a=arguments; return String(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
+function CAN(){return BASE+(LANG==="de"?"":LANG+"/")}
+function vname(v){return S().v[v.id][0]}
+function vhint(v){return S().v[v.id][1]}
+
+/* ---------- Speicher ---------- */
+var mem=null;
+function laden(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s);}catch(e){} return mem||{abos:[],ich:{}};}
+function speichern(){mem=D;try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var D=laden(); if(!D.abos)D.abos=[]; if(!D.ich)D.ich={};
+
+/* ---------- Anonyme Zählung (nur auf der echten Seite, ohne Cookies, ohne Abo-Daten) ---------- */
+var ZF={besuche:1,neu:1,abos:1,briefe:1,gekuendigt:1,kalender:1,de:1,fr:1,it:1,en:1};
+function zaehle(){
+  if(location.hostname!=="tippkompass.github.io")return;
+  var f=[].slice.call(arguments).filter(function(x){return ZF[x]}); if(!f.length)return;
+  var d=new Date(), tag=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  var body={writes:[{transform:{document:"projects/tipkompass/databases/(default)/documents/zaehler/aboklar-"+tag,
+    fieldTransforms:f.map(function(x){return {fieldPath:x,increment:{integerValue:"1"}}})}}]};
+  try{fetch("https://firestore.googleapis.com/v1/projects/tipkompass/databases/(default)/documents:commit?key=AIzaSyB1s_gUsDwx5kgW8cxbJEX-ReOm6tec5kk",
+    {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true,credentials:"omit",referrerPolicy:"no-referrer"}).catch(function(){})}catch(e){}
+}
+
+/* ---------- Helfer ---------- */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function chf(x,d){var n=Number(x)||0;return "CHF "+n.toLocaleString("de-CH",{minimumFractionDigits:d===0?0:2,maximumFractionDigits:d===0?0:2})}
+function heute(){var d=new Date();d.setHours(0,0,0,0);return d}
+function parse(s){if(!s)return null;var p=s.split("-");if(p.length!==3)return null;var d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d)?null:d}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function plusMonate(d,m){var t=new Date(d.getFullYear(),d.getMonth()+m,1);var letzter=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d.getDate(),letzter));return t}
+function plusTage(d,n){var t=new Date(d);t.setDate(t.getDate()+n);return t}
+function periode(d,r){return plusMonate(d,r==="j"?12:1)}
+function datum(d){var o={day:"numeric",month:"short"};if(d.getFullYear()!==new Date().getFullYear())o.year="numeric";try{return d.toLocaleDateString(S().loc,o)}catch(e){return iso(d)}}
+function datumLang(d){try{return d.toLocaleDateString(S().loc,{day:"numeric",month:"long",year:"numeric"})}catch(e){return iso(d)}}
+function datumKurz(d){return d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear()}
+function tageBis(d){return Math.round((d-heute())/864e5)}
+function imTest(a){var e=parse(a.ende);return !!(a.test&&e&&e>=heute())}
+function proMonat(a,roh){if(!roh&&imTest(a))return 0;var p=Number(a.preis)||0;return a.r==="j"?p/12:p}
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2600)}
+function vorlage(x){for(var i=0;i<VORLAGEN.length;i++){var v=VORLAGEN[i];if(v.id===x||v.alt===x)return v}return null}
+function neueId(i){return Date.now().toString(36)+(i||"")+Math.random().toString(36).slice(2,6)}
+
+/* Nächster Termin, an dem man noch kündigen kann */
+function termin(a){
+  var start=parse(a.ende); if(!start)return null;
+  var frist=Number(a.f)||0;
+  function bis(e){return a.fe==="m"?plusMonate(e,-frist):plusTage(e,-frist)}
+  if(imTest(a))return {ende:start,bis:bis(start),test:1};
+  var h=heute(), k=0, step=a.r==="j"?12:1, ende=start;
+  /* immer vom Originaldatum aus rechnen, damit der 31. nicht zum 28. wird */
+  while(bis(ende)<h && k<1200){k++;ende=plusMonate(start,k*step);}
+  return {ende:ende,bis:bis(ende)};
+}
+
+/* ---------- Statische Texte ---------- */
+function texte(){
+  document.documentElement.lang=LANG;
+  [].forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=T(el.getAttribute("data-i"))});
+  $("sprache").value=LANG;
+}
+
+/* ---------- Anzeige ---------- */
+function render(){
+  var aktiv=D.abos.filter(function(a){return !a.weg});
+  var weg=D.abos.filter(function(a){return a.weg});
+  var mon=aktiv.reduce(function(s,a){return s+proMonat(a)},0);
+  $("monat").innerHTML=esc(chf(mon))+"<span>"+esc(T("perMonth"))+"</span>";
+  $("jahr").textContent=T("perYearTxt",chf(mon*12,0));
+  aktiv.forEach(function(a){a._t=termin(a)});
+  aktiv.sort(function(x,y){return (x._t?x._t.bis:9e15)-(y._t?y._t.bis:9e15)});
+
+  var bald=aktiv.filter(function(a){return a._t&&tageBis(a._t.bis)<=30});
+  var chips=[aktiv.length===1?T("abo1"):T("aboN",aktiv.length)];
+  if(bald.length)chips.push(T("baldK",bald.length));
+  if(mon>0)chips.push(T("proTag",chf(mon/30)));
+  $("heroChips").innerHTML=chips.map(function(c){return "<b>"+esc(c)+"</b>"}).join("");
+
+  var al="";
+  aktiv.forEach(function(a){
+    if(!a._t)return; var t=tageBis(a._t.bis);
+    if(t<=14) al+='<div class="'+(t<=7?"":"gelb")+'" data-k="'+esc(a.id)+'">⏰ <span><b>'+esc(a.name)+'</b>: '+esc(t===0?T("alarmHeute"):t===1?T("alarmNoch1"):T("alarmNoch",t))+esc(a._t.test?T("alarmTest"):T("alarmK"))+'</span></div>';
+  });
+  $("alarm").innerHTML=al;
+
+  var unnoetig=aktiv.filter(function(a){return a.n==="nie"||a.n==="selten"});
+  var spar=unnoetig.reduce(function(s,a){return s+proMonat(a,1)*12},0);
+  var namen=unnoetig.map(function(a){return a.name}).join(", ");
+  $("sparBox").innerHTML=aktiv.length? (spar>0
+    ? '<div class="card spar"><div class="ic">💡</div><div><h3>'+esc(T("sparH","\u0001")).replace("\u0001",'<strong class="num">'+esc(chf(spar,0))+'</strong>')+'</h3><p>'+esc(unnoetig.length===1?T("sparP1",namen):T("sparP",unnoetig.length,namen))+'</p></div></div>'
+    : '<div class="card spar"><div class="ic">👍</div><div><h3>'+esc(T("gutH"))+'</h3><p>'+esc(T("gutP"))+'</p></div></div>') : "";
+
+  $("tools").hidden=!aktiv.length;
+  $("iosTip").hidden=!(aktiv.length&&iosBrowser());
+  $("anz").textContent=aktiv.length?aktiv.length:"";
+  $("liste").innerHTML=aktiv.length?aktiv.map(karte).join(""):leer();
+
+  $("wegWrap").hidden=!weg.length;
+  var gespart=weg.reduce(function(s,a){return s+proMonat(a,1)*12},0);
+  $("gespart").textContent=weg.length?T("spart",chf(gespart,0)):"";
+  $("wegListe").innerHTML=weg.map(function(a){
+    var am=a.wegAm&&parse(a.wegAm);
+    return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+'</div><div class="sub">'+esc(am?T("gekAm",datum(am)):T("gek"))+'</div></div><div class="preis num">'+esc(chf(proMonat(a,1)))+'<small>'+esc(T("proMonat"))+'</small></div></div><div class="akt"><button class="b" data-zurueck="'+esc(a.id)+'">'+esc(T("wiederAktiv"))+'</button><button class="b" data-del="'+esc(a.id)+'">'+esc(T("entfernen"))+'</button></div></div>';
+  }).join("");
+}
+function karte(a){
+  var t=a._t, pill="", id=esc(a.id);
+  if(t){var d=tageBis(t.bis),cls=d<=7?"r":d<=30?"y":"g";
+    pill='<span class="pill '+cls+'">'+(cls==="g"?"✓":"⏰")+esc(t.test?T("testBis"):T("kBis"))+esc(datum(t.bis))+' <span style="opacity:.7;font-weight:500">('+esc(d===0?T("heute"):d===1?T("morgen"):T("inTagen",d))+')</span></span>';}
+  else pill='<span class="pill y">'+esc(T("datFehlt"))+'</span>';
+  if(a.geschaetzt)pill+=' <span class="pill y" style="font-weight:500">'+esc(T("datGesch"))+'</span>';
+  var extra="";
+  if(t&&t.test)extra+='<span class="tag test">'+esc(T("tagTest"))+'</span>';
+  if(a.alt&&a.altAm&&a.preis>a.alt&&tageBis(parse(a.altAm)||heute())>-90)extra+='<span class="tag up">'+esc(T("teurer",chf(a.preis-a.alt)))+'</span>';
+  extra+=(a.n==="nie"?'<span class="tag nie">'+esc(T("nie"))+'</span>':a.n==="selten"?'<span class="tag selten">'+esc(T("selten"))+'</span>':"");
+  return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+extra+'</div><div class="sub">'+esc((a.r==="j"?T("jaehrlich",chf(a.preis)):T("monatlich"))+(t?T("verl",datum(t.ende)):""))+'</div></div><div class="preis num">'+esc(chf(proMonat(a,1)))+'<small>'+esc(t&&t.test?T("ab",datum(t.ende)):T("proMonat"))+'</small></div></div>'+pill+
+  '<div class="akt"><button class="b k" data-k="'+id+'">'+esc(T("bKuend"))+'</button><button class="b" data-ics="'+id+'">'+esc(T("bErinn"))+'</button><button class="b" data-edit="'+id+'">'+esc(T("bEdit"))+'</button><button class="b" data-weg="'+id+'">'+esc(T("bErl"))+'</button></div></div>';
+}
+function chip(v,attr,on){return '<button class="chip'+(on?" on":"")+'" '+attr+'="'+v.id+'"><span>'+v.e+'</span>'+esc(vname(v))+'</button>'}
+function leer(){
+  return '<div class="card leer"><div style="font-size:40px">🧾</div><h3>'+esc(T("leerH"))+'</h3><p>'+esc(T("leerP"))+'</p><div class="chipgrid">'+
+  VORLAGEN.slice(0,8).map(function(v){return chip(v,"data-vor")}).join("")+
+  '</div><p style="margin-top:14px;font-size:13px">'+esc(T("leerMehr"))+'</p></div>';
+}
+function iosBrowser(){var u=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);return ios&&!standalone}
+
+/* ---------- Sheet ---------- */
+function oeffnen(html){$("sheet").innerHTML=html;$("ov").classList.add("on");document.body.style.overflow="hidden";var f=$("sheet").querySelector("[autofocus]");if(f&&window.innerWidth>700)f.focus();}
+function zu(){$("ov").classList.remove("on");document.body.style.overflow="";}
+$("ov").addEventListener("click",function(e){if(e.target.id==="ov")zu()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")zu()});
+function kopf(t,h){return '<div class="shkopf"><div><h3>'+t+'</h3>'+(h?'<p class="hint">'+h+'</p>':"")+'</div><button class="x" data-zu aria-label="✕">✕</button></div>'}
+
+function auswahl(vor){
+  var sel={}; if(vor)sel[vor]=1;
+  oeffnen(kopf(esc(T("addH")),esc(T("addP")))+'<div class="chipgrid" id="selGrid">'+
+  VORLAGEN.map(function(v){return chip(v,"data-s",sel[v.id])}).join("")+'</div>'+
+  '<div class="row"><button class="b pri" id="selOk" disabled></button></div>');
+  function upd(){var n=Object.keys(sel).length;$("selOk").disabled=!n;$("selOk").textContent=n?(n===1?T("weiter1"):T("weiterN",n)):T("waehle");}
+  $("selGrid").onclick=function(e){var c=e.target.closest("[data-s]");if(!c)return;var n=c.dataset.s;if(sel[n])delete sel[n];else sel[n]=1;c.classList.toggle("on",!!sel[n]);upd()};
+  $("selOk").onclick=function(){var l=Object.keys(sel);if(l.length===1)formular(neuAus(vorlage(l[0])),true);else schnell(l.map(vorlage))};
+  upd();
+}
+function startDatum(v,r){var h=heute();return iso(v.id==="vers"?new Date(h.getFullYear(),11,31):periode(h,r))}
+function neuAus(v){return {vorlage:v.id,name:v.id==="andere"?"":vname(v),e:v.e,r:v.r,f:v.f,fe:v.fe,ende:startDatum(v,v.r),n:"oft",geschaetzt:1}}
+function preisWert(x){return Math.max(0,Math.min(1e6,parseFloat(String(x).replace(",","."))||0))}
+function schnell(liste){
+  oeffnen(kopf(esc(T("qH")),esc(T("qP")))+
+  liste.map(function(v,i){return '<div class="qrow"><b>'+v.e+' '+esc(vname(v))+'</b><input type="number" inputmode="decimal" step="0.05" min="0" placeholder="CHF" id="q'+i+'"><select id="qr'+i+'"><option value="m"'+(v.r==="m"?" selected":"")+'>'+esc(T("qMon"))+'</option><option value="j"'+(v.r==="j"?" selected":"")+'>'+esc(T("qJahr"))+'</option></select></div>'}).join("")+
+  '<div class="row"><button class="b pri" id="qOk">'+esc(T("qOk"))+'</button></div>');
+  $("qOk").onclick=function(){
+    liste.forEach(function(v,i){var a=neuAus(v);a.preis=preisWert($("q"+i).value);a.r=$("qr"+i).value;a.ende=startDatum(v,a.r);if(!a.name)a.name=vname(v);a.id=neueId(i);D.abos.push(a)});
+    speichern();zu();render();zaehle("abos");toast(T("qToast",liste.length));
+  };
+}
+function formular(a,neu){
+  var v=vorlage(a.vorlage);
+  oeffnen(kopf(esc((neu?T("fNeu"):"")+(a.e||"")+" "+(a.name||"")),esc(T("fP")))+
+  '<label for="fName">'+esc(T("fName"))+'</label><input id="fName" maxlength="60" value="'+esc(a.name)+'" '+(a.vorlage==="andere"?"autofocus":"")+' placeholder="'+esc(T("fNamePh"))+'">'+
+  '<div class="zwei"><div><label for="fPreis">'+esc(T("fPreis"))+'</label><input id="fPreis" type="number" inputmode="decimal" step="0.05" min="0" value="'+esc(a.preis||"")+'" placeholder="'+esc(T("fPreisPh"))+'" '+(a.vorlage!=="andere"?"autofocus":"")+'></div>'+
+  '<div><label>'+esc(T("fBez"))+'</label><div class="seg" id="fR"><button data-r="m" class="'+(a.r!=="j"?"on":"")+'">'+esc(T("fMon"))+'</button><button data-r="j" class="'+(a.r==="j"?"on":"")+'">'+esc(T("fJahr"))+'</button></div></div></div>'+
+  '<label for="fEnde">'+esc(T("fEnde"))+'</label><input id="fEnde" type="date" value="'+esc(a.ende||"")+'">'+
+  '<div class="hint" style="margin:6px 0 0;font-size:12.5px">'+esc(T("fEndeH"))+'</div>'+
+  '<div class="zwei"><div><label for="fF">'+esc(T("fFrist"))+'</label><input id="fF" type="number" min="0" max="36" value="'+esc(a.f==null?1:a.f)+'"></div>'+
+  '<div><label>&nbsp;</label><select id="fFe"><option value="t"'+(a.fe==="t"?" selected":"")+'>'+esc(T("fTage"))+'</option><option value="m"'+(a.fe!=="t"?" selected":"")+'>'+esc(T("fMonate"))+'</option></select></div></div>'+
+  '<label class="chk"><input type="checkbox" id="fTest"'+(a.test?" checked":"")+'> '+esc(T("fTest"))+'</label>'+
+  '<div class="hint" style="margin:4px 0 0;font-size:12.5px">'+esc(T("fTestH"))+'</div>'+
+  '<label>'+esc(T("fNutz"))+'</label><div class="seg" id="fN"><button data-n="oft" class="'+(!a.n||a.n==="oft"?"on":"")+'">'+esc(T("oft"))+'</button><button data-n="selten" class="'+(a.n==="selten"?"on":"")+'">'+esc(T("selten2"))+'</button><button data-n="nie" class="'+(a.n==="nie"?"on":"")+'">'+esc(T("nie2"))+'</button></div>'+
+  (v&&vhint(v)?'<div class="tipp">💡 '+esc(vhint(v))+'</div>':"")+
+  '<div class="row">'+(neu?"":'<button class="b" id="fDel">'+esc(T("fDel"))+'</button>')+'<button class="b pri" id="fOk">'+esc(neu?T("fAdd"):T("fSave"))+'</button></div>');
+  var r=a.r||"m",n=a.n||"oft";
+  $("fR").onclick=function(e){var b=e.target.closest("button");if(!b)return;r=b.dataset.r;[].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)})};
+  $("fN").onclick=function(e){var b=e.target.closest("button");if(!b)return;n=b.dataset.n;[].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)})};
+  $("fOk").onclick=function(){
+    var name=$("fName").value.trim(); if(!name){$("fName").focus();toast(T("fNameErr"));return}
+    var alt=Number(a.preis)||0;
+    a.name=name.slice(0,60);a.preis=preisWert($("fPreis").value);a.r=r;a.ende=parse($("fEnde").value)?$("fEnde").value:"";
+    a.f=Math.max(0,Math.min(36,parseInt($("fF").value,10)||0));a.fe=$("fFe").value;a.n=n;a.test=$("fTest").checked?1:0;
+    if(!neu&&alt>0&&a.preis>alt){a.alt=alt;a.altAm=iso(new Date())}
+    if(a.ende)delete a.geschaetzt;
+    if(neu){a.id=neueId();D.abos.push(a);zaehle("abos")}
+    speichern();zu();render();toast(neu?T("tAdded"):T("tSaved"));
+  };
+  if($("fDel"))$("fDel").onclick=function(){if(!confirmZweimal(this))return;D.abos=D.abos.filter(function(x){return x.id!==a.id});speichern();zu();render();toast(T("tDel"))};
+}
+function confirmZweimal(btn){if(btn.dataset.sicher){return true}btn.dataset.sicher=1;btn.textContent=T("sicher");btn.style.background="var(--rot)";btn.style.color="#fff";return false}
+function finde(id){for(var i=0;i<D.abos.length;i++)if(D.abos[i].id===id)return D.abos[i]}
+function erledigt(a){a.weg=1;a.wegAm=iso(new Date());speichern();render();zaehle("gekuendigt");toast(T("tSpar",chf(proMonat(a,1)*12,0)))}
+
+/* ---------- Kündigungsbrief ---------- */
+function briefText(a){
+  var i=D.ich, t=termin(a);
+  var ort=(i.ort||T("lOrt")).replace(/^\d{4}\s*/,"");
+  return (i.name||T("lName"))+"\n"+(i.strasse||T("lStr"))+"\n"+(i.ort||T("lOrt"))+"\n\n\n"+
+  (a.firma||T("lFirma",a.name))+"\n"+(a.adr||T("lAdr"))+"\n\n\n"+
+  ort+", "+datumLang(new Date())+"\n\n"+
+  T("lBetreff",a.name)+(a.kd?T("lKd",a.kd):"")+"\n\n"+T("lAnrede")+"\n\n"+
+  T("lText1",a.name,a.kd?T("lKdK",a.kd):"",t?T("lVor",datumKurz(t.ende)):"")+"\n\n"+T("lText2")+"\n\n"+T("lGruss")+"\n\n\n"+(i.name||T("lName"));
+}
+function kuendigen(a){
+  var v=vorlage(a.vorlage), t=termin(a), gezaehlt=false;
+  function brief(){if(!gezaehlt){gezaehlt=true;zaehle("briefe")}}
+  var frist=t?'<div class="tipp" style="background:'+(tageBis(t.bis)<=7?"var(--rot-h);color:#7E2414":"var(--gruen-h);color:var(--gruen)")+'">'+esc(T("kFrist","\u0001")).replace("&lt;b&gt;\u0001&lt;/b&gt;","<b>"+esc(datum(t.bis))+"</b>")+'</div>':"";
+  oeffnen(kopf(esc(T("kH",a.name)),esc(T("kP")))+frist+
+  (v&&vhint(v)?'<div class="tipp">💡 '+esc(vhint(v))+'</div>':"")+
+  '<label for="kN">'+esc(T("kName"))+'</label><input id="kN" autocomplete="name" value="'+esc(D.ich.name)+'" placeholder="'+esc(T("kNamePh"))+'">'+
+  '<div class="zwei"><div><label for="kS">'+esc(T("kStr"))+'</label><input id="kS" autocomplete="street-address" value="'+esc(D.ich.strasse)+'"></div><div><label for="kO">'+esc(T("kOrt"))+'</label><input id="kO" value="'+esc(D.ich.ort)+'" placeholder="'+esc(T("kOrtPh"))+'"></div></div>'+
+  '<label for="kK">'+esc(T("kKd"))+'</label><input id="kK" value="'+esc(a.kd)+'">'+
+  '<div class="zwei"><div><label for="kF">'+esc(T("kFirma"))+'</label><input id="kF" value="'+esc(a.firma)+'" placeholder="'+esc(T("kFirmaPh",a.name))+'"></div><div><label for="kA">'+esc(T("kAdr"))+'</label><input id="kA" value="'+esc(a.adr)+'" placeholder="'+esc(T("kAdrPh"))+'"></div></div>'+
+  '<div class="brief" id="kBrief"></div>'+
+  '<div class="row"><button class="b" id="kCopy">'+esc(T("kCopy"))+'</button><button class="b" id="kMail">'+esc(T("kMail"))+'</button><button class="b pri" id="kPrint">'+esc(T("kPrint"))+'</button></div>'+
+  '<div class="tipp" style="background:var(--card);border:1px solid var(--line);color:var(--mut)">'+esc(T("kEinschr")).replace("&lt;b&gt;","<b>").replace("&lt;/b&gt;","</b>")+'</div>'+
+  '<div class="row"><button class="b gr" id="kWeg">'+esc(T("kWeg"))+'</button></div>');
+  function upd(){D.ich.name=$("kN").value;D.ich.strasse=$("kS").value;D.ich.ort=$("kO").value;a.kd=$("kK").value;a.firma=$("kF").value;a.adr=$("kA").value;speichern();$("kBrief").textContent=briefText(a)}
+  ["kN","kS","kO","kK","kF","kA"].forEach(function(id){$(id).addEventListener("input",upd)});upd();
+  $("kCopy").onclick=function(){brief();var t=briefText(a);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(T("tCopied"))},function(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(T("tCopied"))}catch(e){toast(T("tCopyErr"))}ta.remove()})};
+  $("kMail").onclick=function(){brief();window.location.href="mailto:?subject="+encodeURIComponent(T("lBetreff",a.name)+(a.kd?T("lKd",a.kd):""))+"&body="+encodeURIComponent(briefText(a))};
+  $("kPrint").onclick=function(){brief();$("druck").textContent=briefText(a);window.print()};
+  $("kWeg").onclick=function(){zu();erledigt(a)};
+}
+
+/* Datei speichern: im Artifact-Viewer über claude.use("downloads"), sonst normaler Download */
+var dlP=null;
+function dlNs(){if(!dlP){dlP=(window.claude&&typeof window.claude.use==="function")?Promise.resolve(window.claude.use("downloads")).catch(function(){return null}):Promise.resolve(null)}return dlP}
+function speichereDatei(name,inhalt,typ,okText){
+  dlNs().then(function(ns){
+    if(ns){return ns.save({filename:name,data:inhalt}).then(function(){toast(okText)},function(){toast(T("tAbbr"))})}
+    var url=URL.createObjectURL(new Blob([inhalt],{type:typ}));var l=document.createElement("a");l.href=url;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000);toast(okText);
+  });
+}
+dlNs();
+
+/* ---------- Kalender-Erinnerung (.ics) ---------- */
+function f8(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")}
+function icsTxt(t){return String(t).replace(/\\/g,"\\\\").replace(/[,;]/g,function(c){return "\\"+c}).replace(/\r?\n/g,"\\n")}
+function vevent(a){
+  var t=termin(a); if(!t)return null;
+  var tag=t.bis<heute()?heute():t.bis;
+  var folge=t.test?T("iKost",chf(a.preis)+(a.r==="j"?T("iImJahr"):T("iImMon"))):T("iVerl");
+  var L=["BEGIN:VEVENT","UID:"+String(a.id).replace(/[^\w-]/g,"")+"-"+f8(tag)+"@aboklar","DTSTAMP:"+f8(new Date())+"T000000Z","DTSTART;VALUE=DATE:"+f8(tag),"DTEND;VALUE=DATE:"+f8(plusTage(tag,1)),
+    "SUMMARY:"+icsTxt(t.test?T("iSumTest",a.name):T("iSum",a.name)),
+    "DESCRIPTION:"+icsTxt(T("iDesc",datumKurz(t.bis),folge,CAN())),"URL:"+CAN()];
+  if(tageBis(tag)>=7)L.push("BEGIN:VALARM","TRIGGER:-P6DT15H","ACTION:DISPLAY","DESCRIPTION:"+icsTxt(T("i7",a.name)),"END:VALARM");
+  if(tageBis(tag)>=1)L.push("BEGIN:VALARM","TRIGGER:-PT15H","ACTION:DISPLAY","DESCRIPTION:"+icsTxt(T("i1",a.name)),"END:VALARM");
+  L.push("BEGIN:VALARM","TRIGGER:PT9H","ACTION:DISPLAY","DESCRIPTION:"+icsTxt(T("i0",a.name)),"END:VALARM","END:VEVENT");
+  return L.join("\r\n");
+}
+function kal(evs){return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Abo-Klar//"+LANG.toUpperCase(),"CALSCALE:GREGORIAN","METHOD:PUBLISH"].concat(evs,["END:VCALENDAR"]).join("\r\n")}
+function dateiname(s){return String(s).replace(/[^\wäöüÄÖÜàâéèêëîïôùûçÀÉÈ-]+/g,"-").slice(0,40)}
+function ics(a){
+  var ev=vevent(a); if(!ev){toast(T("iErst"));formular(a,false);return}
+  var t=termin(a), tag=t.bis<heute()?heute():t.bis;
+  zaehle("kalender");
+  speichereDatei(T("iFile")+"-"+dateiname(a.name)+".ics",kal([ev]),"text/calendar",T("iOk",datum(tag)));
+}
+
+/* ---------- Klicks ---------- */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-vor],[data-k],[data-ics],[data-edit],[data-weg],[data-zurueck],[data-del],[data-zu]"); if(!b)return;
+  var ds=b.dataset;
+  if(ds.zu!==undefined)return zu();
+  if(ds.vor){auswahl(ds.vor);return}
+  var a=finde(ds.k||ds.ics||ds.edit||ds.weg||ds.zurueck||ds.del); if(!a)return;
+  if(ds.k)kuendigen(a);
+  else if(ds.ics)ics(a);
+  else if(ds.edit)formular(a,false);
+  else if(ds.weg)erledigt(a);
+  else if(ds.zurueck){a.weg=0;speichern();render()}
+  else if(ds.del){if(!confirmZweimal(b))return;D.abos=D.abos.filter(function(x){return x.id!==a.id});speichern();render()}
+});
+$("neu").onclick=function(){auswahl()};
+$("sprache").onchange=function(){LANG=gueltig(this.value)||"de";try{localStorage.setItem(LKEY,LANG)}catch(e){}texte();render();zu()};
+$("alleIcs").onclick=function(){var evs=D.abos.filter(function(a){return !a.weg}).map(vevent).filter(Boolean);if(!evs.length){toast(T("iAlleKeine"));return}zaehle("kalender");speichereDatei(T("iAlleFile")+".ics",kal(evs),"text/calendar",T("iAlleOk",evs.length))};
+$("detektiv").onclick=function(){oeffnen(kopf(esc(T("dH")),esc(T("dP")))+'<ol class="det">'+S().d.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ol>'+
+ '<div class="row"><button class="b pri" data-zu>'+esc(T("dBtn"))+'</button></div>')};
+function installSheet(){oeffnen(kopf(esc(T("inH")),esc(T("inP")))+'<ol class="det">'+S().inL.map(function(x){return "<li>"+x.replace("{0}",esc(CAN()))+"</li>"}).join("")+'</ol>'+
+ '<div class="tipp">'+esc(T("inTipp"))+'</div>')}
+$("install").onclick=installSheet; $("iosTipBtn").onclick=installSheet;
+function b64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)))}
+$("transfer").onclick=function(){
+  var abos=D.abos.map(function(a){var c={};for(var k in a)if(k!=="kd"&&k.charAt(0)!=="_")c[k]=a[k];return c});
+  if(!abos.length){toast(T("trNone"));return}
+  var link=CAN()+"#uebertragen="+b64(JSON.stringify({v:1,abos:abos}));
+  oeffnen(kopf(esc(T("trH")),esc(T("trP")))+
+   '<textarea id="tLink" rows="4" readonly style="font-size:12px">'+esc(link)+'</textarea>'+
+   '<div class="row"><button class="b pri" id="tCopy">'+esc(T("trCopy"))+'</button></div>'+
+   '<div class="tipp">'+esc(T("trTipp"))+'</div>');
+  $("tCopy").onclick=function(){var ta=$("tLink");(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){toast(T("tLink"))},function(){ta.select();try{document.execCommand("copy");toast(T("tLink"))}catch(e){toast(T("tLinkErr"))}})};
+};
+function sauber(a){ /* nur erwartete Felder mit erwarteten Typen übernehmen */
+  if(!a||typeof a!=="object"||typeof a.name!=="string"||!a.name.trim())return null;
+  var c={id:String(a.id||neueId()).slice(0,40),name:a.name.slice(0,60),e:typeof a.e==="string"?a.e.slice(0,8):"🔁",preis:preisWert(a.preis),
+    r:a.r==="j"?"j":"m",ende:parse(a.ende)?a.ende:"",f:Math.max(0,Math.min(36,parseInt(a.f,10)||0)),fe:a.fe==="t"?"t":"m",
+    n:["oft","selten","nie"].indexOf(a.n)>=0?a.n:"oft",test:a.test?1:0};
+  if(typeof a.vorlage==="string")c.vorlage=a.vorlage.slice(0,40);
+  if(a.weg){c.weg=1;if(parse(a.wegAm))c.wegAm=a.wegAm}
+  if(a.geschaetzt)c.geschaetzt=1;
+  if(a.alt&&parse(a.altAm)){c.alt=preisWert(a.alt);c.altAm=a.altAm}
+  ["firma","adr","kd"].forEach(function(k){if(typeof a[k]==="string")c[k]=a[k].slice(0,120)});
+  return c;
+}
+function importLink(){
+  var h=location.hash||""; if(h.indexOf("#uebertragen=")!==0)return;
+  var x; try{x=JSON.parse(unb64(h.slice(13)));if(!Array.isArray(x.abos))throw 0}catch(e){toast(T("imBroken"));return}
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  var ids={};D.abos.forEach(function(a){ids[a.id]=1});
+  var neu=x.abos.slice(0,200).map(sauber).filter(function(a){return a&&!ids[a.id]});
+  if(!neu.length){toast(T("imAll"));return}
+  oeffnen(kopf(esc(T("imH",neu.length)),esc(T("imP")))+
+   '<ul class="det">'+neu.map(function(a){return "<li>"+esc(a.e)+" "+esc(a.name)+"</li>"}).join("")+'</ul>'+
+   '<div class="row"><button class="b" data-zu>'+esc(T("nein"))+'</button><button class="b pri" id="uOk">'+esc(T("imOk"))+'</button></div>');
+  $("uOk").onclick=function(){neu.forEach(function(a){D.abos.push(a)});speichern();zu();render();toast(T("imToast",neu.length))};
+}
+window.addEventListener("hashchange",importLink);
+
+/* Backup */
+$("exp").onclick=function(){speichereDatei("abo-klar-backup.json",JSON.stringify(D,null,1),"application/json",T("bkOk"))};
+$("imp").onclick=function(){$("impFile").click()};
+$("impFile").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(!Array.isArray(x.abos))throw 0;var abos=x.abos.map(sauber).filter(Boolean);var ich=x.ich&&typeof x.ich==="object"?x.ich:{};D={abos:abos,ich:{name:String(ich.name||"").slice(0,80),strasse:String(ich.strasse||"").slice(0,80),ort:String(ich.ort||"").slice(0,80)}};speichern();render();toast(T("bkLoaded"))}catch(e){toast(T("bkBad"))}};r.readAsText(f);this.value=""};
+$("reset").onclick=function(){if(!confirmZweimal(this))return;D={abos:[],ich:{}};speichern();render();this.textContent=T("reset");delete this.dataset.sicher;this.style.cssText="";toast(T("resetDone"))};
+
+texte();
+render();
+setTimeout(importLink,0);
+/* Zählung: Besuch + Sprache, erster Besuch auf diesem Gerät als "neu" */
+(function(){var neu=false;try{if(!localStorage.getItem("aboklar_da")){localStorage.setItem("aboklar_da","1");neu=true}}catch(e){}
+  if(neu)zaehle("besuche",LANG,"neu");else zaehle("besuche",LANG);})();
+})();
+
+</script>
+</body>
+</html>

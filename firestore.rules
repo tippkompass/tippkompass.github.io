@@ -87,6 +87,28 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Abo-Klar: anonymer Tageszähler. Jeder darf nur +1 zählen, lesen ist öffentlich (keine persönlichen Daten).
+    function zFelder() { return ['besuche','neu','abos','briefe','gekuendigt','kalender','de','fr','it','en']; }
+    function zNeu(n) { return !(n in request.resource.data) || request.resource.data[n] == 1; }
+    function zPlus(n) {
+      return !(n in request.resource.data)
+        || (n in resource.data
+              ? (request.resource.data[n] == resource.data[n] || request.resource.data[n] == resource.data[n] + 1)
+              : request.resource.data[n] == 1);
+    }
+    match /zaehler/{tag} {
+      allow read: if true;
+      allow create: if tag.matches('aboklar-[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.keys().hasOnly(zFelder())
+        && zNeu('besuche') && zNeu('neu') && zNeu('abos') && zNeu('briefe') && zNeu('gekuendigt')
+        && zNeu('kalender') && zNeu('de') && zNeu('fr') && zNeu('it') && zNeu('en');
+      allow update: if tag.matches('aboklar-[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.keys().hasOnly(zFelder())
+        && zPlus('besuche') && zPlus('neu') && zPlus('abos') && zPlus('briefe') && zPlus('gekuendigt')
+        && zPlus('kalender') && zPlus('de') && zPlus('fr') && zPlus('it') && zPlus('en');
+      allow delete: if false;
+    }
+
     // Alles andere ist gesperrt
     match /{document=**} {
       allow read, write: if false;

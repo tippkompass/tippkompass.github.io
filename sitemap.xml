@@ -3,4 +3,7 @@
   <url><loc>https://tippkompass.github.io/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://tippkompass.github.io/datenschutz.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://tippkompass.github.io/aboklar/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tippkompass.github.io/aboklar/fr/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tippkompass.github.io/aboklar/it/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tippkompass.github.io/aboklar/en/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

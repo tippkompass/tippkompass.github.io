@@ -6,6 +6,11 @@
 <title>Abo-Klar – Abos verwalten &amp; kündigen (Schweiz) | Gratis Kündigungsvorlage</title>
 <meta name="description" content="Sieh, was deine Abos wirklich kosten, verpasse keine Kündigungsfrist und erstelle deinen Kündigungsbrief mit einem Klick. Gratis, ohne Login, Daten bleiben auf deinem Gerät.">
 <meta name="theme-color" content="#F5F1E8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abo-Klar">
 <link rel="canonical" href="https://tippkompass.github.io/aboklar/">
 <meta property="og:title" content="Abo-Klar – Wie viel zahlst du wirklich für Abos?">
 <meta property="og:description" content="Alle Abos auf einen Blick, Kündigungsfristen nie mehr verpassen, Kündigungsbrief mit einem Klick. Gratis und ohne Login.">
@@ -74,6 +79,18 @@ button{font:inherit;cursor:pointer;border:0}
 .chipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 10px;text-align:left;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
 .chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.trust{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0 0}
+.trust span{font-size:12.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:5px 9px;border-radius:99px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tools .b{padding:12px;text-align:center;background:var(--card);border:1px solid var(--line)}
+.qrow{display:grid;grid-template-columns:1fr 92px 96px;gap:8px;align-items:center;margin-top:8px}
+.qrow b{font-size:15px}
+.qrow input,.qrow select{padding:9px 10px;font-size:15px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14.5px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--gruen)}
+.det li{margin:0 0 10px}.det{padding-left:20px;font-size:14.5px}
+.tag.test{background:#E6E4FB;color:#3F37A8}.tag.up{background:var(--rot-h);color:#9B2B18}
 .foot{color:var(--mut);font-size:13px;text-align:center;margin-top:34px;line-height:1.6}
 .foot button{background:none;color:var(--ink);text-decoration:underline;font-size:13px;padding:0 4px}
 /* Sheet */
@@ -121,6 +138,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gruen);border-co
     <div class="jahr num" id="jahr">Das sind CHF 0 im Jahr.</div>
     <div class="chips" id="heroChips"></div>
   </section>
+  <div class="trust"><span>✓ 100% gratis</span><span>✓ unbegrenzt viele Abos</span><span>✓ kein Bankzugang</span><span>✓ iPhone, Android, PC</span></div>
+  <div class="tools" id="tools" hidden><button class="b" id="alleIcs">🔔 Alle Fristen in den Kalender</button><button class="b" id="detektiv">🔍 Vergessene Abos finden</button></div>
 
   <div class="alarm" id="alarm"></div>
   <div id="sparBox"></div>
@@ -143,7 +162,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gruen);border-co
   </section>
   <div class="foot">🔒 Deine Daten bleiben nur auf diesem Gerät. Kein Konto, keine Bank-Verbindung.<br>
     Abo-Klar ersetzt keine Rechtsberatung. Prüfe Fristen immer in deinem Vertrag.<br>
-    <button id="exp">Backup speichern</button>·<button id="imp">Backup laden</button>·<button id="reset">Alles löschen</button>
+    <button id="install">📲 Als App speichern</button>·<button id="transfer">Auf anderes Gerät</button>·<button id="exp">Backup speichern</button>·<button id="imp">Backup laden</button>·<button id="reset">Alles löschen</button>
     <input type="file" id="impFile" accept="application/json" hidden>
   </div>
 </div>
@@ -195,13 +214,16 @@ function plusTage(d,n){var t=new Date(d);t.setDate(t.getDate()+n);return t}
 function periode(d,r){return plusMonate(d,r==="j"?12:1)}
 function datum(d){return d.getDate()+". "+MON[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?" "+d.getFullYear():"")}
 function tageBis(d){return Math.round((d-heute())/864e5)}
-function proMonat(a){var p=Number(a.preis)||0;return a.r==="j"?p/12:p}
+function imTest(a){var e=parse(a.ende);return !!(a.test&&e&&e>=heute())}
+function proMonat(a,roh){if(!roh&&imTest(a))return 0;var p=Number(a.preis)||0;return a.r==="j"?p/12:p}
+var CAN="https://tippkompass.github.io/aboklar/";
 function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2200)}
 function vorlage(n){for(var i=0;i<VORLAGEN.length;i++)if(VORLAGEN[i].n===n)return VORLAGEN[i];return null}
 
 /* Nächster Termin, an dem man noch kündigen kann */
 function termin(a){
   var start=parse(a.ende); if(!start)return null;
+  if(imTest(a)){var fr=Number(a.f)||0;return {ende:start,bis:a.fe==="m"?plusMonate(start,-fr):plusTage(start,-fr),test:1}}
   var frist=Number(a.f)||0, h=heute(), k=0, step=a.r==="j"?12:1, ende=start;
   function bis(e){return a.fe==="m"?plusMonate(e,-frist):plusTage(e,-frist)}
   /* immer vom Originaldatum aus rechnen, damit der 31. nicht zum 28. wird */
@@ -229,7 +251,7 @@ function render(){
   var al="";
   aktiv.forEach(function(a){
     if(!a._t)return; var t=tageBis(a._t.bis);
-    if(t<=14) al+='<div class="'+(t<=7?"":"gelb")+'" data-k="'+a.id+'">⏰ <span><b>'+esc(a.name)+'</b>: '+(t===0?"heute letzter Tag":"noch "+t+(t===1?" Tag":" Tage"))+' zum Kündigen</span></div>';
+    if(t<=14) al+='<div class="'+(t<=7?"":"gelb")+'" data-k="'+a.id+'">⏰ <span><b>'+esc(a.name)+'</b>: '+(t===0?"heute letzter Tag":"noch "+t+(t===1?" Tag":" Tage"))+(a._t.test?' – dann ist der Gratis-Test vorbei':' zum Kündigen')+'</span></div>';
   });
   $("alarm").innerHTML=al;
 
@@ -240,6 +262,7 @@ function render(){
     ? '<div class="card spar"><div class="ic">💡</div><div><h3>Du könntest <strong class="num">'+esc(chf(spar,0))+'</strong> im Jahr sparen</h3><p>'+unnoetig.length+' Abo'+(unnoetig.length>1?"s":"")+' nutzt du selten oder nie: '+unnoetig.map(function(a){return esc(a.name)}).join(", ")+'.</p></div></div>'
     : '<div class="card spar"><div class="ic">👍</div><div><h3>Sieht gut aus</h3><p>Du nutzt alle Abos oft. Trotzdem: Fristen im Blick behalten.</p></div></div>') : "";
 
+  $("tools").hidden=!aktiv.length;
   $("anz").textContent=aktiv.length?aktiv.length:"";
   $("liste").innerHTML=aktiv.length?aktiv.map(karte).join(""):leer();
 
@@ -253,15 +276,19 @@ function render(){
 function karte(a){
   var t=a._t, pill="";
   if(t){var d=tageBis(t.bis),cls=d<=7?"r":d<=30?"y":"g";
-    pill='<span class="pill '+cls+'">'+(cls==="g"?"✓":"⏰")+' Kündigen bis '+esc(datum(t.bis))+' <span style="opacity:.7;font-weight:500">('+(d===0?"heute":d===1?"morgen":"in "+d+" Tagen")+')</span></span>';}
+    pill='<span class="pill '+cls+'">'+(cls==="g"?"✓":"⏰")+(t.test?' Test kündigen bis ':' Kündigen bis ')+esc(datum(t.bis))+' <span style="opacity:.7;font-weight:500">('+(d===0?"heute":d===1?"morgen":"in "+d+" Tagen")+')</span></span>';}
   else pill='<span class="pill y">Datum fehlt – tippe auf Bearbeiten</span>';
-  var nutz=a.n==="nie"?'<span class="tag nie">nie genutzt</span>':a.n==="selten"?'<span class="tag selten">selten genutzt</span>':"";
-  return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+nutz+'</div><div class="sub">'+esc(a.r==="j"?chf(a.preis)+" jährlich":"monatlich")+(t?" · verlängert sich am "+esc(datum(t.ende)):"")+'</div></div><div class="preis num">'+esc(chf(proMonat(a)))+'<small>pro Monat</small></div></div>'+pill+
+  if(a.geschaetzt)pill+=' <span class="pill y" style="font-weight:500">Datum geschätzt – bitte prüfen</span>';
+  var extra="";
+  if(t&&t.test)extra+='<span class="tag test">🎁 Gratis-Test</span>';
+  if(a.alt&&a.altAm&&tageBis(parse(a.altAm))>-90)extra+='<span class="tag up">↑ '+esc(chf(a.preis-a.alt))+' teurer</span>';
+  var nutz=extra+(a.n==="nie"?'<span class="tag nie">nie genutzt</span>':a.n==="selten"?'<span class="tag selten">selten genutzt</span>':"");
+  return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+nutz+'</div><div class="sub">'+esc(a.r==="j"?chf(a.preis)+" jährlich":"monatlich")+(t?" · verlängert sich am "+esc(datum(t.ende)):"")+'</div></div><div class="preis num">'+esc(chf(proMonat(a,1)))+'<small>'+(t&&t.test?'ab '+esc(datum(t.ende)):'pro Monat')+'</small></div></div>'+pill+
   '<div class="akt"><button class="b k" data-k="'+a.id+'">Kündigen</button><button class="b" data-ics="'+a.id+'">🔔 Erinnern</button><button class="b" data-edit="'+a.id+'">Bearbeiten</button><button class="b" data-weg="'+a.id+'">✓ Erledigt</button></div></div>';
 }
 function leer(){
   return '<div class="card leer"><div style="font-size:40px">🧾</div><h3>Wie viele Abos hast du wirklich?</h3><p>Die meisten finden mindestens eines, das sie vergessen haben. Tippe einfach an, was du hast:</p><div class="chipgrid">'+
-  VORLAGEN.slice(0,8).map(function(v){return '<button class="chip" data-v="'+esc(v.n)+'"><span>'+v.e+'</span>'+esc(v.n)+'</button>'}).join("")+
+  VORLAGEN.slice(0,8).map(function(v){return '<button class="chip" data-vor="'+esc(v.n)+'"><span>'+v.e+'</span>'+esc(v.n)+'</button>'}).join("")+
   '</div><p style="margin-top:14px;font-size:13px">Weitere wie Handy, Fitness oder Versicherung unter «Abo hinzufügen».</p></div>';
 }
 
@@ -272,9 +299,25 @@ $("ov").addEventListener("click",function(e){if(e.target.id==="ov")zu()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")zu()});
 function kopf(t,h){return '<div class="shkopf"><div><h3>'+t+'</h3>'+(h?'<p class="hint">'+h+'</p>':"")+'</div><button class="x" data-zu>✕</button></div>'}
 
-function auswahl(){
-  oeffnen(kopf("Abo hinzufügen","Wähle eines aus oder erstelle ein eigenes.")+'<div class="chipgrid">'+
-  VORLAGEN.map(function(v){return '<button class="chip" data-v="'+esc(v.n)+'"><span>'+v.e+'</span>'+esc(v.n)+'</button>'}).join("")+'</div>');
+function auswahl(vor){
+  var sel={}; if(vor)sel[vor]=1;
+  oeffnen(kopf("Abo hinzufügen","Tippe alle an, die du hast. Du kannst mehrere wählen.")+'<div class="chipgrid" id="selGrid">'+
+  VORLAGEN.map(function(v){return '<button class="chip'+(sel[v.n]?" on":"")+'" data-s="'+esc(v.n)+'"><span>'+v.e+'</span>'+esc(v.n)+'</button>'}).join("")+'</div>'+
+  '<div class="row"><button class="b pri" id="selOk" disabled>Weiter</button></div>');
+  function upd(){var n=Object.keys(sel).length;$("selOk").disabled=!n;$("selOk").textContent=n?(n===1?"Weiter →":n+" Abos hinzufügen →"):"Wähle mindestens eines";}
+  $("selGrid").onclick=function(e){var c=e.target.closest("[data-s]");if(!c)return;var n=c.dataset.s;if(sel[n])delete sel[n];else sel[n]=1;c.classList.toggle("on",!!sel[n]);upd()};
+  $("selOk").onclick=function(){var l=Object.keys(sel);if(l.length===1)formular(neuAus(vorlage(l[0])),true);else schnell(l.map(function(n){return vorlage(n)}))};
+  upd();
+}
+function neuAus(v){var h=heute();return {vorlage:v.n,name:v.n==="Anderes Abo"?"":v.n,e:v.e,r:v.r,f:v.f,fe:v.fe,ende:iso(v.n==="Zusatzversicherung"?new Date(h.getFullYear(),11,31):periode(h,v.r)),n:"oft",geschaetzt:1}}
+function schnell(liste){
+  oeffnen(kopf("Was kostet es?","Nur den Preis eintragen. Datum und Frist kannst du später mit «Bearbeiten» genauer machen.")+
+  liste.map(function(v,i){return '<div class="qrow"><b>'+v.e+' '+esc(v.n)+'</b><input type="number" inputmode="decimal" step="0.05" min="0" placeholder="CHF" id="q'+i+'"><select id="qr'+i+'"><option value="m"'+(v.r==="m"?" selected":"")+'>pro Monat</option><option value="j"'+(v.r==="j"?" selected":"")+'>pro Jahr</option></select></div>'}).join("")+
+  '<div class="row"><button class="b pri" id="qOk">Alle speichern</button></div>');
+  $("qOk").onclick=function(){
+    liste.forEach(function(v,i){var a=neuAus(v);a.preis=Math.max(0,parseFloat(String($("q"+i).value).replace(",","."))||0);a.r=$("qr"+i).value;a.ende=iso(v.n==="Zusatzversicherung"?new Date(heute().getFullYear(),11,31):periode(heute(),a.r));if(!a.name)a.name="Anderes Abo";a.id=Date.now().toString(36)+i+Math.random().toString(36).slice(2,6);D.abos.push(a)});
+    speichern();zu();render();toast(liste.length+" Abos hinzugefügt – tippe «Bearbeiten» für genaue Daten");
+  };
 }
 function formular(a,neu){
   var v=vorlage(a.vorlage)||{};
@@ -286,6 +329,8 @@ function formular(a,neu){
   '<div class="hint" style="margin:6px 0 0;font-size:12.5px">Weisst du es nicht genau? Nimm das Datum deiner letzten Abbuchung.</div>'+
   '<div class="zwei"><div><label>Kündigungsfrist</label><input id="fF" type="number" min="0" value="'+esc(a.f==null?1:a.f)+'"></div>'+
   '<div><label>&nbsp;</label><select id="fFe"><option value="t"'+(a.fe==="t"?" selected":"")+'>Tage vorher</option><option value="m"'+(a.fe!=="t"?" selected":"")+'>Monate vorher</option></select></div></div>'+
+  '<label class="chk"><input type="checkbox" id="fTest"'+(a.test?" checked":"")+'> 🎁 Das ist ein Gratis-Test / Probeabo</label>'+
+  '<div class="hint" style="margin:4px 0 0;font-size:12.5px">Dann ist das Datum oben das Ende vom Test. Danach kostet es den Preis oben.</div>'+
   '<label>Wie oft nutzt du es?</label><div class="seg" id="fN"><button data-n="oft" class="'+(!a.n||a.n==="oft"?"on":"")+'">oft</button><button data-n="selten" class="'+(a.n==="selten"?"on":"")+'">selten</button><button data-n="nie" class="'+(a.n==="nie"?"on":"")+'">nie</button></div>'+
   (v.w?'<div class="tipp">💡 '+esc(v.w)+'</div>':"")+
   '<div class="row">'+(neu?"":'<button class="b" id="fDel">Löschen</button>')+'<button class="b pri" id="fOk">'+(neu?"Hinzufügen":"Speichern")+'</button></div>');
@@ -294,8 +339,11 @@ function formular(a,neu){
   $("fN").onclick=function(e){var b=e.target.closest("button");if(!b)return;n=b.dataset.n;[].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)})};
   $("fOk").onclick=function(){
     var name=$("fName").value.trim(); if(!name){$("fName").focus();toast("Bitte einen Namen eingeben");return}
+    var alt=Number(a.preis)||0;
     a.name=name;a.preis=Math.max(0,parseFloat(String($("fPreis").value).replace(",","."))||0);a.r=r;a.ende=$("fEnde").value;
-    a.f=Math.max(0,parseInt($("fF").value,10)||0);a.fe=$("fFe").value;a.n=n;
+    a.f=Math.max(0,parseInt($("fF").value,10)||0);a.fe=$("fFe").value;a.n=n;a.test=$("fTest").checked?1:0;
+    if(!neu&&alt>0&&a.preis>alt){a.alt=alt;a.altAm=iso(new Date())}
+    if(a.ende)delete a.geschaetzt;
     if(neu){a.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);D.abos.push(a)}
     speichern();zu();render();toast(neu?"Abo hinzugefügt":"Gespeichert");
   };
@@ -351,26 +399,35 @@ function speichereDatei(name,inhalt,typ,okText){
 dlNs();
 
 /* ---------- Kalender-Erinnerung (.ics) ---------- */
+function f8(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")}
+function icsTxt(t){return String(t).replace(/\\/g,"\\\\").replace(/[,;]/g,function(c){return "\\"+c}).replace(/\n/g,"\\n")}
+function vevent(a){
+  var t=termin(a); if(!t)return null;
+  var tag=t.bis; if(tag<heute())tag=heute();
+  var bis=t.bis.getDate()+"."+(t.bis.getMonth()+1)+"."+t.bis.getFullYear();
+  var L=["BEGIN:VEVENT","UID:"+a.id+"-"+f8(tag)+"@aboklar","DTSTAMP:"+f8(new Date())+"T000000Z","DTSTART;VALUE=DATE:"+f8(tag),"DTEND;VALUE=DATE:"+f8(plusTage(tag,1)),
+    "SUMMARY:"+icsTxt("⏰ Letzter Tag: "+a.name+(t.test?" Gratis-Test":"")+" kündigen"),
+    "DESCRIPTION:"+icsTxt("Heute ("+bis+") ist der letzte Tag zum Kündigen. Sonst "+(t.test?"kostet es ab dann "+chf(a.preis)+(a.r==="j"?" im Jahr":" im Monat"):"verlängert es sich")+". Kündigungsbrief: "+CAN),
+    "URL:"+CAN];
+  if(tageBis(tag)>=7)L.push("BEGIN:VALARM","TRIGGER:-P6DT15H","ACTION:DISPLAY","DESCRIPTION:"+icsTxt(a.name+": noch 7 Tage zum Kündigen"),"END:VALARM");
+  if(tageBis(tag)>=1)L.push("BEGIN:VALARM","TRIGGER:-PT15H","ACTION:DISPLAY","DESCRIPTION:"+icsTxt(a.name+": morgen letzter Tag zum Kündigen"),"END:VALARM");
+  L.push("BEGIN:VALARM","TRIGGER:PT9H","ACTION:DISPLAY","DESCRIPTION:"+icsTxt(a.name+": heute letzter Tag zum Kündigen!"),"END:VALARM","END:VEVENT");
+  return L.join("\r\n");
+}
+function kal(evs){return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Abo-Klar//DE","CALSCALE:GREGORIAN","METHOD:PUBLISH"].concat(evs,["END:VCALENDAR"]).join("\r\n")}
 function ics(a){
-  var t=termin(a); if(!t){toast("Zuerst ein Datum eintragen");formular(a,false);return}
-  var tag=plusTage(t.bis,-7); if(tag<heute())tag=heute();
-  function f(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")}
-  var txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Abo-Klar//DE","CALSCALE:GREGORIAN","BEGIN:VEVENT",
-    "UID:"+a.id+"-"+f(tag)+"@aboklar","DTSTAMP:"+f(new Date())+"T000000Z","DTSTART;VALUE=DATE:"+f(tag),"DTEND;VALUE=DATE:"+f(plusTage(tag,1)),
-    "SUMMARY:"+("Abo-Klar: "+a.name+" kündigen? (bis "+t.bis.getDate()+"."+(t.bis.getMonth()+1)+".)").replace(/[,;]/g," "),
-    "DESCRIPTION:Letzter Tag zum Kündigen: "+t.bis.getDate()+"."+(t.bis.getMonth()+1)+"."+t.bis.getFullYear()+". Sonst verlängert es sich.",
-    "BEGIN:VALARM","TRIGGER:PT9H","ACTION:DISPLAY","DESCRIPTION:"+a.name.replace(/[,;]/g," ")+" kündigen?","END:VALARM",
-    "END:VEVENT","END:VCALENDAR"].join("\r\n");
-  speichereDatei("Erinnerung-"+a.name.replace(/[^\wäöüÄÖÜ-]+/g,"-")+".ics",txt,"text/calendar","Erinnerung für "+datum(tag)+" gespeichert – Datei öffnen, dann ist sie im Kalender");
+  var ev=vevent(a); if(!ev){toast("Zuerst ein Datum eintragen");formular(a,false);return}
+  var t=termin(a), tag=t.bis<heute()?heute():t.bis, txt=kal([ev]);
+  speichereDatei("Erinnerung-"+a.name.replace(/[^\wäöüÄÖÜ-]+/g,"-")+".ics",txt,"text/calendar","Termin am "+datum(tag)+" mit Erinnerung 7 Tage und 1 Tag vorher – Datei öffnen");
 }
 
 /* ---------- Klicks ---------- */
 document.addEventListener("click",function(e){
-  var b=e.target.closest("[data-v],[data-k],[data-ics],[data-edit],[data-weg],[data-zurueck],[data-del],[data-zu]"); if(!b)return;
+  var b=e.target.closest("[data-v],[data-vor],[data-k],[data-ics],[data-edit],[data-weg],[data-zurueck],[data-del],[data-zu]"); if(!b)return;
   var ds=b.dataset;
   if(ds.zu!==undefined)return zu();
-  if(ds.v){var v=vorlage(ds.v);var h=heute();
-    formular({vorlage:v.n,name:v.n==="Anderes Abo"?"":v.n,e:v.e,r:v.r,f:v.f,fe:v.fe,ende:iso(v.n==="Zusatzversicherung"?new Date(h.getFullYear(),11,31):periode(h,v.r)),n:"oft"},true);return}
+  if(ds.v){formular(neuAus(vorlage(ds.v)),true);return}
+  if(ds.vor){auswahl(ds.vor);return}
   var a=finde(ds.k||ds.ics||ds.edit||ds.weg||ds.zurueck||ds.del); if(!a)return;
   if(ds.k)kuendigen(a);
   else if(ds.ics)ics(a);
@@ -379,7 +436,48 @@ document.addEventListener("click",function(e){
   else if(ds.zurueck){a.weg=0;speichern();render()}
   else if(ds.del){if(!confirmZweimal(b))return;D.abos=D.abos.filter(function(x){return x.id!==a.id});speichern();render()}
 });
-$("neu").onclick=auswahl;
+$("neu").onclick=function(){auswahl()};
+$("alleIcs").onclick=function(){var evs=D.abos.filter(function(a){return !a.weg}).map(vevent).filter(Boolean);if(!evs.length){toast("Trage zuerst Daten ein");return}speichereDatei("Abo-Klar-alle-Fristen.ics",kal(evs),"text/calendar",evs.length+" Fristen gespeichert – Datei öffnen, dann sind alle im Kalender")};
+$("detektiv").onclick=function(){oeffnen(kopf("🔍 Vergessene Abos finden","Die meisten finden hier 1–3 Abos, an die sie nicht mehr gedacht haben. Schau diese Orte durch:")+
+ '<ol class="det"><li><b>iPhone:</b> Einstellungen → dein Name oben → <b>Abonnements</b>. Dort stehen alle Abos, die über Apple laufen.</li>'+
+ '<li><b>Android:</b> Play Store öffnen → Profilbild → <b>Zahlungen und Abos</b> → Abos.</li>'+
+ '<li><b>Kontoauszug / E-Banking:</b> Suche nach Beträgen, die jeden Monat gleich sind. Schau die letzten 3 Monate an, Jahres-Abos auch 12 Monate zurück.</li>'+
+ '<li><b>Kreditkarte:</b> Viele Streaming- und App-Abos laufen über die Kreditkarte, nicht übers Konto.</li>'+
+ '<li><b>PayPal und TWINT:</b> In PayPal unter Einstellungen → Zahlungen → <b>Automatische Zahlungen</b>.</li>'+
+ '<li><b>Handyrechnung:</b> Achte auf «Drittanbieter» oder «Mehrwertdienste». Dort verstecken sich oft Abo-Fallen. Diese Dienste kannst du bei deinem Handy-Anbieter sperren lassen.</li>'+
+ '<li><b>E-Mail-Postfach:</b> Suche nach «Abo», «Rechnung», «subscription», «Verlängerung» oder «trial».</li></ol>'+
+ '<div class="row"><button class="b pri" data-zu>Abo gefunden? Hier schliessen und hinzufügen</button></div>')};
+$("install").onclick=function(){oeffnen(kopf("📲 Abo-Klar als App","So hast du es wie eine App auf dem Startbildschirm. Ganz ohne App Store.")+
+ '<ol class="det"><li><b>iPhone (Safari):</b> Unten auf das Teilen-Symbol ⬆️ tippen → <b>«Zum Home-Bildschirm»</b>.</li>'+
+ '<li><b>Android (Chrome):</b> Oben rechts auf ⋮ tippen → <b>«App installieren»</b> oder «Zum Startbildschirm hinzufügen».</li>'+
+ '<li><b>Computer:</b> Seite als Lesezeichen speichern: '+esc(CAN)+'</li></ol>'+
+ '<div class="tipp">Deine Abos bleiben im Browser gespeichert. Öffne Abo-Klar immer im gleichen Browser.</div>')};
+function b64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)))}
+$("transfer").onclick=function(){
+  var abos=D.abos.map(function(a){var c={};for(var k in a)if(k!=="kd"&&k.charAt(0)!=="_")c[k]=a[k];return c});
+  if(!abos.length){toast("Noch keine Abos zum Übertragen");return}
+  var link=CAN+"#uebertragen="+b64(JSON.stringify({v:1,abos:abos}));
+  oeffnen(kopf("📱 Auf anderes Gerät übertragen","Öffne diesen Link auf dem anderen Handy oder Computer. Deine Abos werden dort übernommen.")+
+   '<textarea id="tLink" rows="4" readonly style="font-size:12px">'+esc(link)+'</textarea>'+
+   '<div class="row"><button class="b pri" id="tCopy">📋 Link kopieren</button></div>'+
+   '<div class="tipp">Im Link stehen nur deine Abos, nicht dein Name oder deine Adresse. Schick ihn nur an dich selbst, zum Beispiel per WhatsApp an dich oder per E-Mail.</div>');
+  $("tCopy").onclick=function(){var ta=$("tLink");(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){toast("Link kopiert")},function(){ta.select();try{document.execCommand("copy");toast("Link kopiert")}catch(e){toast("Bitte Link markieren und kopieren")}})};
+};
+function importLink(){
+  var h=location.hash||""; if(h.indexOf("#uebertragen=")!==0)return;
+  var x; try{x=JSON.parse(unb64(h.slice(13)));if(!Array.isArray(x.abos))throw 0}catch(e){toast("Der Übertragungs-Link ist kaputt");return}
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  var ids={};D.abos.forEach(function(a){ids[a.id]=1});
+  var neu=x.abos.filter(function(a){return a&&a.id&&!ids[a.id]&&typeof a.name==="string"});
+  if(!neu.length){toast("Alle Abos sind schon da");return}
+  oeffnen(kopf("📥 "+neu.length+" Abos übernehmen?","Diese Abos kommen von deinem anderen Gerät:")+
+   '<ul class="det">'+neu.map(function(a){return "<li>"+esc(a.e||"🔁")+" "+esc(a.name)+"</li>"}).join("")+'</ul>'+
+   '<div class="row"><button class="b" data-zu>Nein</button><button class="b pri" id="uOk">Ja, übernehmen</button></div>');
+  $("uOk").onclick=function(){neu.forEach(function(a){a.preis=Number(a.preis)||0;D.abos.push(a)});speichern();zu();render();toast(neu.length+" Abos übernommen")};
+}
+window.addEventListener("hashchange",importLink);
+setTimeout(importLink,0);
 
 /* Backup */
 $("exp").onclick=function(){speichereDatei("abo-klar-backup.json",JSON.stringify(D,null,1),"application/json","Backup gespeichert")};

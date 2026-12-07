@@ -25,160 +25,217 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Abo-Klar", "url": "https://tippkompass.github.io/aboklar/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "de-CH", "description": "Sieh, was deine Abos wirklich kosten, verpasse keine Kündigungsfrist und erstelle deinen Kündigungsbrief mit einem Klick. Gratis, ohne Login, Daten bleiben auf deinem Gerät.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CHF"}}</script>
 <style>
 :root{
-  --bg:#F5F1E8; --card:#FFFDF8; --ink:#16211C; --mut:#6B726D; --line:#E4DED1;
-  --gruen:#1F6B4F; --gruen-h:#E3F0E9; --rot:#D9472F; --rot-h:#FBE5E0; --gelb:#B9780F; --gelb-h:#FBF0D9;
-  --r:18px; --sh:0 1px 2px rgba(22,33,28,.05),0 6px 20px rgba(22,33,28,.06);
+  --bg:#F4F5F2; --card:#FFFFFF; --ink:#15201B; --mut:#5A635E; --line:#E1E4DF;
+  --gruen:#13684A; --gruen-d:#0E5139; --gruen-h:#E4F2EA; --rot:#B93A25; --rot-d:#9C2F1D; --rot-h:#FBE8E3; --gelb:#8A5A00; --gelb-h:#FBF1DC;
+  --r:16px; --sh:0 1px 2px rgba(21,32,27,.04),0 4px 16px rgba(21,32,27,.05); --fs:17px;
 }
+html.gross{--fs:20px}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:640px;margin:0 auto;padding:18px 16px 120px}
-header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 18px}
-.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
-.logo i{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:18px}
-.lock{white-space:nowrap;font-size:12.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+body{background:var(--bg);color:var(--ink);font:400 var(--fs)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+main.wrap{padding-bottom:40px}
 .num{font-variant-numeric:tabular-nums}
-.hero{background:var(--ink);color:#F5F1E8;border-radius:24px;padding:22px 22px 20px;position:relative;overflow:hidden}
-.hero small{opacity:.7;font-size:14px}
-.hero .gross{white-space:nowrap;font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:4px 0 2px}
-.hero .gross span{font-size:18px;font-weight:600;opacity:.7;letter-spacing:0}
-.hero .jahr{font-size:15px;opacity:.85}
-.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.hero .chips b{font-weight:600;font-size:13px;background:rgba(255,255,255,.1);padding:6px 10px;border-radius:99px}
-.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#2E8A66 0,transparent 70%);opacity:.6}
-.alarm{margin-top:12px;display:grid;gap:8px}
-.alarm div{background:var(--rot-h);color:#7E2414;border-radius:14px;padding:11px 14px;font-size:14.5px;display:flex;gap:10px;align-items:center;cursor:pointer}
-.alarm div.gelb{background:var(--gelb-h);color:#6E4706}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:50;background:#fff;padding:10px;border-radius:8px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--gruen);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Kopfzeile */
+.top{background:rgba(244,245,242,.92);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15em;letter-spacing:-.02em;white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--gruen);color:#fff;display:grid;place-items:center;font-style:normal;font-size:17px}
+.top-r{display:flex;gap:8px;align-items:center}
+.aplus{height:40px;min-width:48px;padding:0 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:16px}
+.aplus[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lang{height:40px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:15px;font-weight:700;color:var(--ink)}
+
+h1{font-size:1.65em;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:1.2em;letter-spacing:-.01em;margin:34px 2px 12px;display:flex;align-items:baseline;gap:10px}
+h2 .anz{font-size:.75em;color:var(--mut);font-weight:600}
+.gruen-t{color:var(--gruen)!important}
+
+/* Hero */
+.hero{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;box-shadow:var(--sh);border-top:6px solid var(--gruen)}
+.hero-lbl{font-weight:700;color:var(--gruen);font-size:.95em;text-transform:uppercase;letter-spacing:.06em}
+.hero-zahl{font-size:2.5em;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 8px;color:var(--ink)}
+.hz-klein{font-size:.45em;font-weight:700;color:var(--mut);letter-spacing:0;margin-left:6px;white-space:nowrap}
+.hero p{margin:0 0 16px;color:var(--mut)}
+.hero .hero-klein{margin:14px 0 0;font-size:.92em}
+.hero-ok{border-top-color:var(--gruen)}
+.hero-start{border-top:6px solid var(--gruen)}
+.steps{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:center;font-weight:600}
+.steps span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gruen-h);color:var(--gruen);display:grid;place-items:center;font-weight:800}
+.frei{margin:12px 0 0!important;text-align:center;font-size:.9em}
+
+/* Knöpfe */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:650;font-size:.95em;text-decoration:none;color:var(--ink);line-height:1.25;text-align:center}
+.b:hover{background:#EAECE8}
+.b.pri{background:var(--ink);color:#fff;border-color:var(--ink)}.b.pri:hover{background:#000}
+.b.gr{background:var(--gruen);color:#fff;border-color:var(--gruen)}.b.gr:hover{background:var(--gruen-d)}
+.b.k{background:var(--rot);color:#fff;border-color:var(--rot)}.b.k:hover{background:var(--rot-d)}
+.b.ghost{background:transparent}
+.b.xl{width:100%;min-height:56px;font-size:1em;border-radius:14px}
+.b.big{width:100%;min-height:52px;margin-top:14px}
+.b.sm{min-height:40px;padding:6px 12px;font-size:.85em}
+.b.wide{flex:1}
+.b.add{width:100%;margin-top:10px;min-height:56px;background:transparent;border:2px dashed #C9CEC7;color:var(--mut)}
+.b.add:hover{border-color:var(--gruen);color:var(--gruen);background:var(--gruen-h)}
+.b.mehr{width:100%;background:transparent}
+
+/* Aktionen */
+.tun{display:grid;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
-.spar{margin-top:14px;padding:16px 18px;display:flex;gap:14px;align-items:center}
-.spar .ic{font-size:26px}
-.spar h3{margin:0;font-size:16px}
-.spar p{margin:2px 0 0;color:var(--mut);font-size:14px}
-.spar strong{color:var(--gruen)}
-h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:26px 4px 10px;font-weight:700;display:flex;justify-content:space-between}
-.liste{display:grid;gap:10px}
-.abo{padding:14px 14px 12px}
-.abo .top{display:flex;gap:12px;align-items:center}
-.abo .em{width:42px;height:42px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:21px;flex:none}
-.abo .nm{font-weight:700;font-size:16.5px}
-.abo .sub{color:var(--mut);font-size:13.5px}
-.abo .preis{margin-left:auto;text-align:right;font-weight:700}
-.abo .preis small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;margin-top:10px}
-.pill.g{background:var(--gruen-h);color:var(--gruen)} .pill.y{background:var(--gelb-h);color:#7A4F07} .pill.r{background:var(--rot-h);color:#9B2B18}
-.tag{font-size:12px;font-weight:600;padding:4px 8px;border-radius:99px;background:var(--bg);color:var(--mut);margin-left:6px}
-.tag.nie{background:var(--rot-h);color:#9B2B18}.tag.selten{background:var(--gelb-h);color:#7A4F07}
-.akt{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
-button{font:inherit;cursor:pointer;border:0}
-.b{background:var(--bg);color:var(--ink);padding:9px 10px;border-radius:11px;font-size:13.5px;font-weight:600}
-.b:hover{background:#ECE6D8}
-.b.k{background:var(--rot);color:#fff}.b.k:hover{background:#C23C26}
-.b.pri{background:var(--ink);color:#fff}.b.pri:hover{background:#000}
-.b.gr{background:var(--gruen);color:#fff}
-.weg .abo{opacity:.65}
-.weg .nm{text-decoration:line-through}
-.leer{text-align:center;padding:30px 20px}
-.leer h3{margin:6px 0 4px;font-size:20px}
-.leer p{color:var(--mut);margin:0 0 16px}
-.fab{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:15px 26px;border-radius:99px;box-shadow:0 10px 30px rgba(22,33,28,.3);z-index:5}
-.chipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 10px;text-align:left;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.akt-card{padding:18px}
+.akt-top{display:flex;gap:14px}
+.akt-ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:22px}
+.akt-body h3{margin:0 0 4px;font-size:1.05em;line-height:1.3}
+.akt-body p{margin:0;color:var(--mut)}
+.badge{display:inline-block;margin-top:8px;font-size:.85em;font-weight:700;padding:4px 10px;border-radius:99px}
+.badge.r{background:var(--rot-h);color:var(--rot-d)}.badge.y{background:var(--gelb-h);color:var(--gelb)}.badge.g{background:var(--gruen-h);color:var(--gruen)}
+
+/* Liste */
+.liste{overflow:hidden}
+.zeile{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;background:none;text-align:left;border-bottom:1px solid var(--line);min-height:72px}
+.zeile:last-child{border-bottom:0}
+button.zeile:hover{background:#FAFBF9}
+.em{flex:none;width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:21px}
+.z-mid{flex:1;min-width:0}
+.nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{font-size:.88em;font-weight:600;color:var(--mut)}
+.st.r{color:var(--rot)}.st.y{color:var(--gelb)}.st.g{color:var(--gruen)}.st.g2{color:var(--gruen)}
+.st.g::before{content:"✓ "}
+.st.g2::before{content:"💸 "}
+.z-r{text-align:right;flex:none}
+.z-r b{display:block}.z-r small{color:var(--mut);font-size:.8em}
+.weg-z .z-r{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.weg-z .nm{text-decoration:line-through;color:var(--mut)}
+.chev{color:#A3AAA5;font-size:1.6em;line-height:1;flex:none}
+
+/* Werkzeuge */
+.werk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kachel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;font-weight:650;min-height:96px;box-shadow:var(--sh)}
+.kachel:hover{border-color:var(--gruen)}
+.k-ic{font-size:24px}
+
+.iostip{margin-top:14px;background:#E8E7FA;color:#2B2670;border-radius:14px;padding:12px 14px;font-size:.92em;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.iostip .b{background:#fff;flex:none}
+
+.faq{margin-top:34px;padding:20px;font-size:.95em;color:var(--mut)}
+.faq h3{margin:0 0 10px;color:var(--ink);font-size:1.1em}.faq p{margin:0 0 10px}.faq p:last-child{margin:0}.faq b{color:var(--ink)}
+.foot{color:var(--mut);font-size:.85em;text-align:center;margin-top:28px;line-height:1.6}
+.foot p{margin:0 0 8px}
+.foot button{background:none;text-decoration:underline;padding:4px;font-size:1em;color:var(--mut)}
+.langs a{color:var(--mut)}
+
+/* Sheet */
+.ov{position:fixed;inset:0;background:rgba(21,32,27,.5);display:none;z-index:10;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px calc(26px + env(safe-area-inset-bottom));animation:hoch .2s ease}
+@media(min-width:720px){.ov{align-items:center}.sheet{border-radius:24px}}
+@keyframes hoch{from{transform:translateY(24px);opacity:0}}
+.sheet h3{margin:0 0 4px;font-size:1.35em;letter-spacing:-.01em;line-height:1.25}
+.sheet .hint{color:var(--mut);font-size:.92em;margin:0 0 14px}
+.shkopf{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.x{background:var(--card);border:1px solid var(--line);width:44px;height:44px;border-radius:50%;font-size:18px;flex:none}
+.stack{display:grid;gap:10px;margin-top:16px}
+.kvbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:10px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:0}.kv span{color:var(--mut)}.kv b{text-align:right}
+.rot-t{color:var(--rot)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.95em}
+.info.rot{background:var(--rot-h);border-color:#F1C9BF;color:var(--rot-d)}
+.info.gruen{background:var(--gruen-h);border-color:#C5E2D2;color:var(--gruen-d);font-weight:600}
+.block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.block h4{margin:0 0 6px;font-size:1.05em;display:inline}
+details.block summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+details.block summary::after{content:"▾";color:var(--mut)}
+details[open].block summary::after{content:"▴"}
+details.block summary::-webkit-details-marker{display:none}
+details.block[open] summary{margin-bottom:8px}
+.nachher p{margin:0 0 10px;color:var(--mut)}
+.txtlink{color:var(--gruen);font-weight:650}
+label{display:block;font-size:.88em;font-weight:650;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;font-size:max(16px,1em);padding:12px;border:1px solid #CDD2CB;border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gruen);border-color:transparent}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;background:var(--card);border:1px solid #CDD2CB;border-radius:12px;padding:3px}
+.seg button{flex:1;background:none;padding:10px 6px;border-radius:9px;font-size:.92em;font-weight:650;color:var(--mut);min-height:44px}
+.seg button.on{background:var(--ink);color:#fff}
+.tipp{background:var(--gelb-h);color:#5E3F00;border-radius:12px;padding:12px 14px;font-size:.92em;margin-top:14px}
+.brief{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;font:15px/1.55 Georgia,"Times New Roman",serif;white-space:pre-wrap;margin-top:14px}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.row .b{flex:1}
+.chipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;font-size:.92em;font-weight:650;display:flex;gap:8px;align-items:center;min-height:52px}
 .chip:hover{border-color:var(--ink)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.trust{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0 0}
-.trust span{font-size:12.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:5px 9px;border-radius:99px}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.tools .b{padding:12px;text-align:center;background:var(--card);border:1px solid var(--line)}
-.qrow{display:grid;grid-template-columns:1fr 92px 96px;gap:8px;align-items:center;margin-top:8px}
-.qrow b{font-size:15px}
-.qrow input,.qrow select{padding:9px 10px;font-size:15px}
-.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14.5px;font-weight:600}
-.chk input{width:20px;height:20px;accent-color:var(--gruen)}
-.det li{margin:0 0 10px}.det{padding-left:20px;font-size:14.5px}
-.tag.test{background:#E6E4FB;color:#3F37A8}.tag.up{background:var(--rot-h);color:#9B2B18}
-.foot{color:var(--mut);font-size:13px;text-align:center;margin-top:34px;line-height:1.6}
-.foot button{background:none;color:var(--ink);text-decoration:underline;font-size:13px;padding:0 4px}
-/* Sheet */
-.ov{position:fixed;inset:0;background:rgba(22,33,28,.45);display:none;z-index:10;align-items:flex-end;justify-content:center}
-.ov.on{display:flex}
-.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:hoch .22s ease}
-@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
-@keyframes hoch{from{transform:translateY(30px);opacity:0}}
-.sheet h3{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
-.sheet .hint{color:var(--mut);font-size:14px;margin:0 0 16px}
-.shkopf{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.x{background:var(--card);border:1px solid var(--line);width:36px;height:36px;border-radius:50%;font-size:18px;flex:none}
-label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 5px}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gruen);border-color:transparent}
-.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
-.seg button{flex:1;background:none;padding:8px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut)}
-.seg button.on{background:var(--ink);color:#fff}
-.tipp{background:var(--gelb-h);color:#6E4706;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:14px}
-.brief{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;font:14.5px/1.55 Georgia,"Times New Roman",serif;white-space:pre-wrap;margin-top:14px}
-.row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.row .b{flex:1;padding:13px;text-align:center}
-.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:20;opacity:0;transition:.2s;pointer-events:none}
+.qrow{display:grid;grid-template-columns:1fr 100px 110px;gap:8px;align-items:center;margin-top:10px}
+.qrow input,.qrow select{padding:10px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:.95em;font-weight:650}
+.chk input{width:22px;height:22px;accent-color:var(--gruen)}
+.det{padding-left:22px;margin:8px 0}.det li{margin:0 0 12px}
+.tag{font-size:.78em;font-weight:650;padding:3px 8px;border-radius:99px;background:var(--bg);color:var(--mut);margin:4px 4px 0 0;display:inline-block}
+.vglist{display:grid;gap:8px;margin-top:10px}
+.vgrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.vgl b{display:block;line-height:1.3}
+.vgzum{display:inline-block;margin-top:8px;color:var(--gruen);font-weight:700;text-decoration:none;font-size:.92em;padding:4px 0}
+.vgzum:hover{text-decoration:underline}
+.vgp{text-align:right;font-weight:800;white-space:nowrap}.vgp small{display:block;color:var(--mut);font-weight:500;font-size:.75em}
+.vgspar{color:var(--gruen);font-size:.8em;font-weight:700;margin-top:2px}
+.vgh{margin:22px 0 4px;font-size:1.05em}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:.92em;z-index:20;opacity:0;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
-@media print{
-  body *{visibility:hidden}
-  #druck,#druck *{visibility:visible}
-  #druck{position:absolute;left:0;top:0;width:100%;padding:2cm;font:12pt/1.6 Georgia,serif;white-space:pre-wrap;border:0}
-}
+@media(max-width:380px){.werk{grid-template-columns:1fr}.qrow{grid-template-columns:1fr 90px}.qrow select{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}*{scroll-behavior:auto!important}}
+@media print{body *{visibility:hidden}#druck,#druck *{visibility:visible}#druck{position:absolute;left:0;top:0;width:100%;padding:2cm;font:12pt/1.6 Georgia,serif;white-space:pre-wrap;display:block!important}}
 #druck{display:none}
-@media print{#druck{display:block}}
-.lang{width:auto;padding:6px 8px;font-size:13px;font-weight:700;border-radius:99px;background:var(--card)}
-.iostip{margin-top:12px;background:#E6E4FB;color:#2F2A7A;border-radius:14px;padding:11px 14px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.iostip .b{background:#fff;flex:none}
-.faq{margin-top:30px;padding:18px 20px;font-size:14.5px;color:var(--mut)}
-.faq h3{margin:0 0 8px;color:var(--ink);font-size:17px}.faq p{margin:0 0 10px}.faq p:last-child{margin:0}.faq b{color:var(--ink)}
-.langs{margin-top:10px}.langs a{color:var(--mut)}
-@media(max-width:380px){.lock{display:none}}
-[hidden]{display:none!important}
-.vgbtn{grid-column:1/-1}
-.vghint{margin-top:8px;background:var(--gruen-h);color:var(--gruen);border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
-.vgcard{cursor:pointer;border-color:#BFDCCB}
-.vglist{display:grid;gap:8px;margin-top:6px}
-.vgrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14.5px}
-.vgrow .tag{margin-left:0;margin-right:4px;display:inline-block;margin-top:4px}
-.vgrow b{display:block;margin-bottom:2px}
-.vgp{text-align:right;font-weight:700;white-space:nowrap}.vgp small{display:block;color:var(--mut);font-weight:500;font-size:12px}
-.vgspar{color:var(--gruen);font-size:12.5px;font-weight:600}
-.vgh{margin:16px 0 4px;font-size:15px}.vgh a{color:var(--mut);text-decoration:none}
 </style>
+
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo"><i>✓</i>Abo-Klar</div>
-    <div style="display:flex;gap:6px;align-items:center">
-      <select id="sprache" aria-label="Sprache / Langue / Lingua / Language" class="lang"><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option><option value="en">EN</option></select>
-      <div class="lock" data-i="lock">🔒 Kein Login nötig</div>
+<a class="skip" href="#main" data-i="skip">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="logo"><i aria-hidden="true">✓</i><span>Abo-Klar</span></div>
+    <div class="top-r">
+      <button class="aplus" id="aplus" aria-pressed="false" data-i-title="aplusT">A+</button>
+      <select id="sprache" class="lang" aria-label="Sprache / Langue / Lingua / Language"><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option><option value="en">EN</option></select>
     </div>
-  </header>
-
-  <section class="hero">
-    <small data-i="heroLbl">Deine Abos kosten dich</small>
-    <div class="gross num" id="monat">CHF 0</div>
-    <div class="jahr num" id="jahr"></div>
-    <div class="chips" id="heroChips"></div>
-  </section>
-  <div class="trust"><span data-i="t1">✓ 100% gratis</span><span data-i="t2">✓ unbegrenzt viele Abos</span><span data-i="t3">✓ kein Bankzugang</span><span data-i="t4">✓ iPhone, Android, PC</span></div>
-  <div class="iostip" id="iosTip" hidden><span data-i="iosTip">📲 iPhone-Tipp: Speichere Abo-Klar als App auf dem Home-Bildschirm. Sonst kann Safari deine Abos nach ein paar Wochen ohne Besuch löschen.</span> <button class="b" id="iosTipBtn" data-i="iosTipBtn">So geht's</button></div>
-  <div class="tools" id="tools" hidden><button class="b" id="alleIcs" data-i="alleIcs">🔔 Alle Fristen in den Kalender</button><button class="b" id="detektiv" data-i="detektivBtn">🔍 Vergessene Abos finden</button><button class="b vgbtn" id="vglAlle" data-i="vgBtn">💸 Günstigere Abos finden</button></div>
-
-  <div class="alarm" id="alarm"></div>
-  <div id="sparBox"></div>
-  <div id="vgBox"></div>
-
-  <h2><span data-i="deineAbos">Deine Abos</span><span id="anz"></span></h2>
-  <div class="liste" id="liste"></div>
-
-  <div id="wegWrap" class="weg" hidden>
-    <h2><span data-i="gekuendigtH">Gekündigt</span><span id="gespart"></span></h2>
-    <div class="liste" id="wegListe"></div>
   </div>
+</header>
+
+<main class="wrap" id="main">
+  <section id="hero"></section>
+  <div class="iostip" id="iosTip" hidden><span data-i="iosTip">📲 iPhone-Tipp: Speichere Abo-Klar als App auf dem Home-Bildschirm. Sonst kann Safari deine Abos nach ein paar Wochen ohne Besuch löschen.</span> <button class="b sm" id="iosTipBtn" data-i="iosTipBtn">So geht's</button></div>
+
+  <section id="tunWrap" hidden>
+    <h2 data-i="tunH">Das kannst du jetzt tun</h2>
+    <div id="tun" class="tun"></div>
+  </section>
+
+  <section id="meineWrap" hidden>
+    <h2><span data-i="meineH">Deine Abos</span> <span class="anz" id="anz"></span></h2>
+    <div class="card liste" id="liste"></div>
+    <button class="b add" data-add><span aria-hidden="true">＋</span> <span data-i="fab">Abo hinzufügen</span></button>
+  </section>
+
+  <section id="wegWrap" class="weg" hidden>
+    <h2><span data-i="gekuendigtH">Gekündigt</span> <span class="anz gruen-t" id="gespart"></span></h2>
+    <div class="card liste" id="wegListe"></div>
+  </section>
+
+  <section id="werkWrap">
+    <h2 data-i="werkH">Hilfe &amp; Werkzeuge</h2>
+    <div class="werk">
+      <button class="kachel" id="detektiv"><span class="k-ic">🔍</span><span data-i="detektivBtn">🔍 Vergessene Abos finden</span></button>
+      <button class="kachel" id="vglAlle"><span class="k-ic">💸</span><span data-i="vgAlle2">Preise vergleichen</span></button>
+      <button class="kachel" id="alleIcs"><span class="k-ic">🔔</span><span data-i="alleIcs2">Alle Fristen in den Kalender</span></button>
+      <button class="kachel" id="install"><span class="k-ic">📲</span><span data-i="install2">Als App speichern</span></button>
+    </div>
+  </section>
 
   <section class="card faq">
     <h3 data-i="faqH">Abos kündigen in der Schweiz – kurz erklärt</h3>
@@ -187,14 +244,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gruen);border-co
     <p><b data-i="faq3b">Kündigungsvorlage gratis:</b> <span data-i="faq3">Abo-Klar erstellt dir einen fertigen Kündigungsbrief, den du kopieren, per E-Mail senden oder ausdrucken kannst. Am sichersten schickst du ihn per Einschreiben.</span></p>
     <p><b data-i="faq4b">Datenschutz:</b> <span data-i="faq4">Kein Konto, keine Bank-Verbindung. Deine Abos werden nur in deinem Browser gespeichert. Wir zählen nur anonym, wie oft die Seite benutzt wird – ohne Cookies und ohne deine Abos.</span></p>
   </section>
-  <div class="foot"><span data-i="foot1">🔒 Deine Daten bleiben nur auf diesem Gerät. Kein Konto, keine Bank-Verbindung.</span><br><span data-i="foot2">Abo-Klar ersetzt keine Rechtsberatung. Prüfe Fristen immer in deinem Vertrag.</span><br>
-    <button id="install" data-i="install">📲 Als App speichern</button>·<button id="transfer" data-i="transfer">Auf anderes Gerät</button>·<button id="exp" data-i="exp">Backup speichern</button>·<button id="imp" data-i="imp">Backup laden</button>·<button id="reset" data-i="reset">Alles löschen</button>
-    <input type="file" id="impFile" accept="application/json" hidden>
-    <div class="langs"><a href="./">Deutsch</a> · <a href="fr/">Français</a> · <a href="it/">Italiano</a> · <a href="en/">English</a></div>
-  </div>
-</div>
 
-<button class="fab" id="neu" data-i="fab">＋ Abo hinzufügen</button>
+  <footer class="foot">
+    <p data-i="foot1">🔒 Deine Daten bleiben nur auf diesem Gerät. Kein Konto, keine Bank-Verbindung.</p>
+    <p data-i="foot2">Abo-Klar ersetzt keine Rechtsberatung. Prüfe Fristen immer in deinem Vertrag.</p>
+    <p class="foot-links"><button id="transfer" data-i="transfer">Auf anderes Gerät</button> · <button id="exp" data-i="exp">Backup speichern</button> · <button id="imp" data-i="imp">Backup laden</button> · <button id="reset" data-i="reset">Alles löschen</button></p>
+    <input type="file" id="impFile" accept="application/json" hidden>
+    <p class="langs"><a href="./">Deutsch</a> · <a href="fr/">Français</a> · <a href="it/">Italiano</a> · <a href="en/">English</a></p>
+  </footer>
+</main>
 
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -426,6 +484,68 @@ Object.assign(I18N.en,{vgBtn:"💸 Find cheaper plans",vgH:"💸 Cheaper possibl
  vgD:{unl:"unlimited",sunrise:"Sunrise network",bind12:"12-month contract",promo24:"24 months, then CHF 29",mbit20:"20 Mbit/s",gb1:"1 GB",nowerb:"ad-free"},
  vgKat:{netflix:"Netflix",spotify:"Spotify",disney:"Disney+",youtube:"YouTube Premium",handy:"Mobile plan",internet:"Home internet"}});
 
+/* ---------- Neues Design: Sparen im Mittelpunkt ---------- */
+Object.assign(I18N.de,{skip:"Zum Inhalt springen",aplusT:"Schrift grösser",fab:"Abo hinzufügen",
+ hPotLbl:"Dein Sparpotenzial",hPotJahr:"{0} pro Jahr",hPotTxt:"So viel kannst du sparen, wenn du unnötige Abos kündigst oder günstiger wechselst.",hPotBtn:"Jetzt sparen",
+ hOkLbl:"Alles im grünen Bereich",hOkTxt:"Wir haben keine unnötigen Kosten gefunden. Wir helfen dir, keine Frist zu verpassen.",hKosten:"Deine {0} Abos kosten zusammen {1} im Monat.",hKosten1:"Dein Abo kostet {0} im Monat.",
+ obH:"Finde heraus, wo du bei deinen Abos sparen kannst",obS1:"Tippe an, welche Abos du hast",obS2:"Sieh, wo du sparen kannst",obS3:"Kündige oder wechsle mit einem Klick",obBtn:"Meine Abos eintragen",obFree:"Gratis · ohne Anmeldung · ohne Bankzugang",
+ tunH:"Das kannst du jetzt tun",tunAlle:"Alle {0} Vorschläge anzeigen",
+ akKuendT:"{0} kündigen?",akNie:"Du nutzt es nie. Kündigen spart {0} im Jahr.",akSelten:"Du nutzt es selten. Kündigen spart {0} im Jahr.",
+ akWechselT:"{0} günstiger bekommen",akWechsel:"{0} kostet nur {1} im Monat. Du sparst {2} im Jahr.",akTippT:"Spar-Tipp für {0}",akTipp:"{0} – ab {1} im Monat.",
+ akFristT:"{0}: Frist läuft bald ab",akFrist:"Behalten oder kündigen? Entscheide bis {0}.",akBadge:"Frist in {0} Tagen",akBadge0:"Frist endet heute",akBadge1:"Frist endet morgen",
+ btnKuend:"Jetzt kündigen",btnVgl:"Günstigere Angebote ansehen",btnEnts:"Jetzt entscheiden",
+ meineH:"Deine Abos",stOk:"Alles in Ordnung",stFrist:"Kündigen bis {0}",stNie:"Nie genutzt – kündigen?",stSelten:"Selten genutzt",stGuenstiger:"Günstiger möglich",stTest:"Gratis-Test bis {0}",
+ werkH:"Hilfe & Werkzeuge",vgAlle2:"Preise vergleichen",alleIcs2:"Alle Fristen in den Kalender",install2:"Als App speichern",
+ vwKosten:"Kosten",vwKostenTxt:"{0} pro Monat · {1} im Jahr",vwVerl:"Verlängert sich am",vwBis:"Kündigen bis",
+ vwKuend:"✂️ Kündigen",vwVgl:"💸 Günstigeres Angebot suchen",vwErinn:"🔔 Erinnerung in den Kalender",vwEdit:"✏️ Angaben ändern",vwErl:"✓ Ich habe schon gekündigt",
+ kOnlineH:"Am schnellsten: online kündigen",kOnlineBtn:"Zur Kündigung bei {0} ↗",kOnlineTxt:"Melde dich dort mit deinem Konto an und folge den Schritten.",kApp:"Über das Handy bezahlt? Dann hier kündigen:",
+ kBriefH:"Oder: Kündigungsbrief erstellen",kNachher:"Erledigt? Dann markiere es hier. So siehst du, wie viel du sparst.",vgZum:"Zum Angebot ↗"});
+Object.assign(I18N.fr,{skip:"Aller au contenu",aplusT:"Agrandir le texte",fab:"Ajouter un abonnement",
+ hPotLbl:"Ton potentiel d'économies",hPotJahr:"{0} par an",hPotTxt:"C'est ce que tu peux économiser en résiliant les abonnements inutiles ou en passant à moins cher.",hPotBtn:"Économiser maintenant",
+ hOkLbl:"Tout est en ordre",hOkTxt:"Nous n'avons trouvé aucun coût inutile. Nous t'aidons à ne manquer aucun délai.",hKosten:"Tes {0} abonnements coûtent au total {1} par mois.",hKosten1:"Ton abonnement coûte {0} par mois.",
+ obH:"Découvre où tu peux économiser sur tes abonnements",obS1:"Touche les abonnements que tu as",obS2:"Vois où tu peux économiser",obS3:"Résilie ou change en un clic",obBtn:"Saisir mes abonnements",obFree:"Gratuit · sans inscription · sans accès bancaire",
+ tunH:"Ce que tu peux faire maintenant",tunAlle:"Voir les {0} propositions",
+ akKuendT:"Résilier {0} ?",akNie:"Tu ne l'utilises jamais. Résilier économise {0} par an.",akSelten:"Tu l'utilises rarement. Résilier économise {0} par an.",
+ akWechselT:"{0} moins cher",akWechsel:"{0} coûte seulement {1} par mois. Tu économises {2} par an.",akTippT:"Astuce pour {0}",akTipp:"{0} – dès {1} par mois.",
+ akFristT:"{0} : le délai expire bientôt",akFrist:"Garder ou résilier ? Décide d'ici le {0}.",akBadge:"Délai dans {0} jours",akBadge0:"Le délai expire aujourd'hui",akBadge1:"Le délai expire demain",
+ btnKuend:"Résilier maintenant",btnVgl:"Voir les offres moins chères",btnEnts:"Décider maintenant",
+ meineH:"Tes abonnements",stOk:"Tout est en ordre",stFrist:"Résilier avant le {0}",stNie:"Jamais utilisé – résilier ?",stSelten:"Rarement utilisé",stGuenstiger:"Moins cher possible",stTest:"Essai gratuit jusqu'au {0}",
+ werkH:"Aide & outils",vgAlle2:"Comparer les prix",alleIcs2:"Tous les délais dans l'agenda",install2:"Installer comme app",
+ vwKosten:"Coût",vwKostenTxt:"{0} par mois · {1} par an",vwVerl:"Se renouvelle le",vwBis:"Résilier avant le",
+ vwKuend:"✂️ Résilier",vwVgl:"💸 Chercher une offre moins chère",vwErinn:"🔔 Rappel dans l'agenda",vwEdit:"✏️ Modifier",vwErl:"✓ J'ai déjà résilié",
+ kOnlineH:"Le plus rapide : résilier en ligne",kOnlineBtn:"Vers la résiliation chez {0} ↗",kOnlineTxt:"Connecte-toi avec ton compte et suis les étapes.",kApp:"Payé via ton téléphone ? Résilie ici :",
+ kBriefH:"Ou : créer une lettre de résiliation",kNachher:"C'est fait ? Marque-le ici pour voir combien tu économises.",vgZum:"Voir l'offre ↗"});
+Object.assign(I18N.it,{skip:"Vai al contenuto",aplusT:"Testo più grande",fab:"Aggiungi abbonamento",
+ hPotLbl:"Il tuo potenziale di risparmio",hPotJahr:"{0} all'anno",hPotTxt:"Questo è quanto puoi risparmiare disdicendo abbonamenti inutili o passando a uno più economico.",hPotBtn:"Risparmia ora",
+ hOkLbl:"Tutto a posto",hOkTxt:"Non abbiamo trovato costi inutili. Ti aiutiamo a non perdere nessuna scadenza.",hKosten:"I tuoi {0} abbonamenti costano in tutto {1} al mese.",hKosten1:"Il tuo abbonamento costa {0} al mese.",
+ obH:"Scopri dove puoi risparmiare sui tuoi abbonamenti",obS1:"Tocca gli abbonamenti che hai",obS2:"Vedi dove puoi risparmiare",obS3:"Disdici o cambia con un clic",obBtn:"Inserisci i miei abbonamenti",obFree:"Gratis · senza registrazione · senza accesso bancario",
+ tunH:"Cosa puoi fare adesso",tunAlle:"Mostra tutte le {0} proposte",
+ akKuendT:"Disdire {0}?",akNie:"Non lo usi mai. Disdire fa risparmiare {0} all'anno.",akSelten:"Lo usi raramente. Disdire fa risparmiare {0} all'anno.",
+ akWechselT:"{0} a meno",akWechsel:"{0} costa solo {1} al mese. Risparmi {2} all'anno.",akTippT:"Consiglio per {0}",akTipp:"{0} – da {1} al mese.",
+ akFristT:"{0}: la scadenza si avvicina",akFrist:"Tenere o disdire? Decidi entro il {0}.",akBadge:"Scadenza tra {0} giorni",akBadge0:"La scadenza è oggi",akBadge1:"La scadenza è domani",
+ btnKuend:"Disdici ora",btnVgl:"Vedi le offerte più economiche",btnEnts:"Decidi ora",
+ meineH:"I tuoi abbonamenti",stOk:"Tutto a posto",stFrist:"Disdire entro il {0}",stNie:"Mai usato – disdire?",stSelten:"Usato raramente",stGuenstiger:"Più economico possibile",stTest:"Prova gratuita fino al {0}",
+ werkH:"Aiuto e strumenti",vgAlle2:"Confronta i prezzi",alleIcs2:"Tutte le scadenze nel calendario",install2:"Salva come app",
+ vwKosten:"Costo",vwKostenTxt:"{0} al mese · {1} all'anno",vwVerl:"Si rinnova il",vwBis:"Disdire entro il",
+ vwKuend:"✂️ Disdire",vwVgl:"💸 Cerca un'offerta più economica",vwErinn:"🔔 Promemoria nel calendario",vwEdit:"✏️ Modifica",vwErl:"✓ Ho già disdetto",
+ kOnlineH:"Il modo più rapido: disdire online",kOnlineBtn:"Alla disdetta su {0} ↗",kOnlineTxt:"Accedi con il tuo account e segui i passaggi.",kApp:"Pagato tramite il telefono? Disdici qui:",
+ kBriefH:"Oppure: crea una lettera di disdetta",kNachher:"Fatto? Segnalo qui per vedere quanto risparmi.",vgZum:"Vai all'offerta ↗"});
+Object.assign(I18N.en,{skip:"Skip to content",aplusT:"Larger text",fab:"Add subscription",
+ hPotLbl:"Your savings potential",hPotJahr:"{0} a year",hPotTxt:"This is what you can save by cancelling subscriptions you don't need or switching to a cheaper plan.",hPotBtn:"Start saving",
+ hOkLbl:"All good",hOkTxt:"We found no unnecessary costs. We'll help you not miss any deadline.",hKosten:"Your {0} subscriptions cost {1} a month in total.",hKosten1:"Your subscription costs {0} a month.",
+ obH:"Find out where you can save on your subscriptions",obS1:"Tap the subscriptions you have",obS2:"See where you can save",obS3:"Cancel or switch in one click",obBtn:"Add my subscriptions",obFree:"Free · no sign-up · no bank access",
+ tunH:"What you can do now",tunAlle:"Show all {0} suggestions",
+ akKuendT:"Cancel {0}?",akNie:"You never use it. Cancelling saves {0} a year.",akSelten:"You rarely use it. Cancelling saves {0} a year.",
+ akWechselT:"Get {0} for less",akWechsel:"{0} costs only {1} a month. You save {2} a year.",akTippT:"Saving tip for {0}",akTipp:"{0} – from {1} a month.",
+ akFristT:"{0}: deadline coming up",akFrist:"Keep or cancel? Decide by {0}.",akBadge:"Deadline in {0} days",akBadge0:"Deadline is today",akBadge1:"Deadline is tomorrow",
+ btnKuend:"Cancel now",btnVgl:"See cheaper offers",btnEnts:"Decide now",
+ meineH:"Your subscriptions",stOk:"All good",stFrist:"Cancel by {0}",stNie:"Never used – cancel?",stSelten:"Rarely used",stGuenstiger:"Cheaper possible",stTest:"Free trial until {0}",
+ werkH:"Help & tools",vgAlle2:"Compare prices",alleIcs2:"All deadlines to calendar",install2:"Save as app",
+ vwKosten:"Cost",vwKostenTxt:"{0} a month · {1} a year",vwVerl:"Renews on",vwBis:"Cancel by",
+ vwKuend:"✂️ Cancel",vwVgl:"💸 Find a cheaper offer",vwErinn:"🔔 Calendar reminder",vwEdit:"✏️ Edit details",vwErl:"✓ I've already cancelled",
+ kOnlineH:"Fastest: cancel online",kOnlineBtn:"Go to cancellation at {0} ↗",kOnlineTxt:"Sign in with your account there and follow the steps.",kApp:"Paid through your phone? Cancel here:",
+ kBriefH:"Or: create a cancellation letter",kNachher:"Done? Mark it here to see how much you save.",vgZum:"View offer ↗"});
+
 (function(){
 "use strict";
 var KEY="aboklar_v1", LKEY="aboklar_lang";
@@ -450,7 +570,7 @@ var LANG=(function(){var s=null;try{s=localStorage.getItem(LKEY)}catch(e){}
   var n=(navigator.languages&&navigator.languages[0])||navigator.language||"de"; n=n.slice(0,2).toLowerCase();
   return gueltig(n)||seitenSprache||"de";})();
 function S(){return I18N[LANG]}
-function T(k){var s=S()[k]; if(s==null)s=I18N.de[k]; if(s==null)return k; var a=arguments; return String(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
+function T(k){var s=S()[k]; if(s==null)s=I18N.de[k]; if(s==null)return k; var a=arguments; return String(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1]}).replace(/\.\.(\s|$)/g,".$1")}
 function CAN(){return BASE+(LANG==="de"?"":LANG+"/")}
 function vname(v){return S().v[v.id][0]}
 function vhint(v){return S().v[v.id][1]}
@@ -506,129 +626,146 @@ function termin(a){
 }
 
 /* ---------- Preisvergleich: Schweizer Preise, Stand Dezember 2026 ----------
-   k = Bedingung (student, same, year, promo, ads, ca), pers = Personen, d = Zusatzinfos */
+   k = Bedingung (student, same, year, promo, ads, adr), ca = ungefähr, pers = Personen, d = Zusatzinfos, u = Link zum Angebot */
 var PREIS_STAND=new Date(2026,11,1);
 var PREISE={
- netflix:{src:"https://www.netflix.com/ch-de/",o:[{n:"Netflix Basis",p:14.90},{n:"Netflix Standard",p:22.90},{n:"Netflix Premium",p:29.90}]},
- spotify:{src:"https://www.spotify.com/ch-de/premium/",o:[{n:"Spotify Premium Student",p:8.95,k:"student"},{n:"Spotify Premium Individual",p:15.95},{n:"Spotify Premium Duo",p:21.95,pers:2,k:"same"},{n:"Spotify Premium Family",p:26.95,pers:6,k:"same"}]},
- disney:{src:"https://www.disneyplus.com/de-ch",o:[{n:"Disney+ Standard",p:9.90,k:"ads"},{n:"Disney+ Standard",p:169/12,k:"year",d:["nowerb"]},{n:"Disney+ Standard",p:16.90,d:["nowerb"]},{n:"Disney+ Premium",p:234/12,k:"year"},{n:"Disney+ Premium",p:23.40}]},
- youtube:{src:"https://www.youtube.com/premium",o:[{n:"YouTube Premium Student",p:11.90,k:"student",ca:1},{n:"YouTube Premium",p:17.90},{n:"YouTube Premium Family",p:33.90,pers:6,k:"same"}]},
- handy:{src:"https://www.moneyland.ch/de/handy-abo-vergleich",o:[{n:"Quickline Mobile L",p:9,k:"promo",d:["unl","promo24"]},{n:"TalkTalk Mobile S",p:11.95,d:["unl","sunrise"]},{n:"GoMo+",p:12.95,d:["unl"]},{n:"Digital Republic Flat Mobile One",p:13,d:["unl"]}]},
- internet:{src:"https://www.moneyland.ch/de/internet-abo-vergleich",o:[{n:"TeleKing KingFiber 20",p:14,k:"adr",d:["mbit20","bind12"]}]}
+ netflix:{src:"https://www.netflix.com/ch-de/",o:[{n:"Netflix Basis",p:14.90,u:"https://www.netflix.com/ch-de/"},{n:"Netflix Standard",p:22.90,u:"https://www.netflix.com/ch-de/"},{n:"Netflix Premium",p:29.90,u:"https://www.netflix.com/ch-de/"}]},
+ spotify:{src:"https://www.spotify.com/ch-de/premium/",o:[{n:"Spotify Premium Student",p:8.95,k:"student",u:"https://www.spotify.com/ch-de/student/"},{n:"Spotify Premium Individual",p:15.95,u:"https://www.spotify.com/ch-de/premium/"},{n:"Spotify Premium Duo",p:21.95,pers:2,k:"same",u:"https://www.spotify.com/ch-de/duo/"},{n:"Spotify Premium Family",p:26.95,pers:6,k:"same",u:"https://www.spotify.com/ch-de/family/"}]},
+ disney:{src:"https://www.disneyplus.com/de-ch",o:[{n:"Disney+ Standard",p:9.90,k:"ads",u:"https://www.disneyplus.com/de-ch"},{n:"Disney+ Standard",p:169/12,k:"year",d:["nowerb"],u:"https://www.disneyplus.com/de-ch"},{n:"Disney+ Standard",p:16.90,d:["nowerb"],u:"https://www.disneyplus.com/de-ch"},{n:"Disney+ Premium",p:234/12,k:"year",u:"https://www.disneyplus.com/de-ch"},{n:"Disney+ Premium",p:23.40,u:"https://www.disneyplus.com/de-ch"}]},
+ youtube:{src:"https://www.youtube.com/premium",o:[{n:"YouTube Premium Student",p:11.90,k:"student",ca:1,u:"https://www.youtube.com/premium/student"},{n:"YouTube Premium",p:17.90,u:"https://www.youtube.com/premium"},{n:"YouTube Premium Family",p:33.90,pers:6,k:"same",u:"https://www.youtube.com/premium/family"}]},
+ handy:{src:"https://www.moneyland.ch/de/handy-abo-vergleich",o:[{n:"Quickline Mobile L",p:9,k:"promo",d:["unl","promo24"],u:"https://www.quickline.ch"},{n:"TalkTalk Mobile S",p:11.95,d:["unl","sunrise"],u:"https://www.talktalk.ch"},{n:"GoMo+",p:12.95,d:["unl"],u:"https://www.gomo.ch"},{n:"Digital Republic Flat Mobile One",p:13,d:["unl"],u:"https://www.digitalrepublic.ch"}]},
+ internet:{src:"https://www.moneyland.ch/de/internet-abo-vergleich",o:[{n:"TeleKing KingFiber 20",p:14,k:"adr",d:["mbit20","bind12"],u:"https://www.teleking.ch"}]}
 };
-function kategorie(a){
-  if(a.vorlage&&PREISE[a.vorlage])return a.vorlage;
-  var v=vorlage(a.vorlage); if(v&&PREISE[v.id])return v.id;
-  var n=String(a.name||"").toLowerCase();
-  for(var k in PREISE){if(k!=="handy"&&k!=="internet"&&n.indexOf(k==="disney"?"disney":k)>=0)return k}
-  return null;
-}
+/* Wo man online kündigt (Konto-Seite des Anbieters) */
+var KUEND={netflix:"https://www.netflix.com/cancelplan",spotify:"https://www.spotify.com/ch-de/account/overview/",disney:"https://www.disneyplus.com/account",
+  youtube:"https://www.youtube.com/paid_memberships",amazon:"https://www.amazon.de/gp/primecentral",icloud:"https://apps.apple.com/account/subscriptions",oev:"https://www.swisspass.ch"};
+var APPKAUF={netflix:1,spotify:1,disney:1,youtube:1,icloud:1,ki:1,gaming:1};
+function vid(a){var v=vorlage(a.vorlage);if(v)return v.id;var n=String(a.name||"").toLowerCase();
+  var m={netflix:"netflix",spotify:"spotify",disney:"disney",youtube:"youtube","prime":"amazon",icloud:"icloud",chatgpt:"ki"};for(var k in m)if(n.indexOf(k)>=0)return m[k];return null}
+function kategorie(a){var id=vid(a);return id&&PREISE[id]?id:null}
 function effPreis(o){return o.pers?o.p/o.pers:o.p}
 function oName(o){var d=(o.d||[]).map(function(x){return S().vgD[x]}).join(", ");return o.n+(d?" ("+d+")":"")}
 function oTags(o){var t=[];if(o.k)t.push(S().vgTag[o.k]);if(o.ca)t.push(S().vgTag.ca);return t}
 function bestOhne(cat){var b=null;PREISE[cat].o.forEach(function(o){if(!o.k&&(!b||o.p<b.p))b=o});return b}
 function bestAlle(cat){var b=null;PREISE[cat].o.forEach(function(o){if(!b||effPreis(o)<effPreis(b))b=o});return b}
-/* Ersparnis pro Monat, wenn man zum günstigsten Tarif ohne Bedingung wechselt */
 function sparVgl(a){var c=kategorie(a);if(!c)return null;var cur=proMonat(a,1);if(cur<=0)return null;
   var b=bestOhne(c);if(b&&cur-b.p>=1)return {cat:c,o:b,mon:cur-b.p,art:"gleich"};
   var x=bestAlle(c);if(x&&cur-effPreis(x)>=1)return {cat:c,o:x,mon:cur-effPreis(x),art:"tipp"};
   return null}
+function link(u,txt,cls){return '<a class="'+(cls||"b")+'" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(txt)+'</a>'}
 function vglZeilen(cat,cur){
   var l=PREISE[cat].o.slice().sort(function(x,y){return effPreis(x)-effPreis(y)});
   return l.map(function(o){
     var tags=oTags(o).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("");
     var spar=cur>0&&cur-effPreis(o)>=0.5?'<div class="vgspar">'+esc(T("vgSpart",chf((cur-effPreis(o))*12,0)))+'</div>':"";
     var pers=o.pers?'<small>'+esc(T("vgPers",chf(o.p/o.pers)))+'</small>':"";
-    return '<div class="vgrow"><div><b>'+esc(oName(o))+'</b>'+tags+'</div><div class="vgp num">'+esc(chf(o.p))+pers+spar+'</div></div>'}).join("");
+    return '<div class="vgrow"><div class="vgl"><b>'+esc(oName(o))+'</b>'+(tags?'<div>'+tags+'</div>':"")+(o.u?link(o.u,T("vgZum"),"vgzum"):"")+'</div><div class="vgp num">'+esc(chf(o.p))+'<small>'+esc(T("perMonth").replace(/^\s*\/\s*/,""))+'</small>'+pers+spar+'</div></div>'}).join("");
 }
 function standText(){var m;try{m=PREIS_STAND.toLocaleDateString(S().loc,{month:"long",year:"numeric"})}catch(e){m="12/2026"}return T("vgStand",m)}
 function vergleich(cat,a){
   var cur=a?proMonat(a,1):0;
-  oeffnen(kopf(esc(T("vgH"))+" "+esc(S().vgKat[cat]),esc(T("vgP")))+
-   (a&&cur>0?'<div class="tipp" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">'+esc(T("vgDu"))+': <b>'+esc(chf(cur))+'</b>'+esc(T("perMonth"))+' · '+esc(a.name)+'</div>':"")+
+  oeffnen(kopf(esc(S().vgKat[cat])+": "+esc(T("vgH")).replace(/^💸\s*/,""),esc(T("vgP")))+
+   (a&&cur>0?'<div class="info">'+esc(T("vgDu"))+': <b>'+esc(chf(cur))+'</b>'+esc(T("perMonth"))+'</div>':"")+
    '<div class="vglist">'+vglZeilen(cat,cur)+'</div>'+
-   '<p class="hint" style="margin-top:12px">'+esc(standText())+'</p>'+
-   '<div class="row"><a class="b" style="text-decoration:none;text-align:center;flex:1;padding:13px" target="_blank" rel="noopener noreferrer" href="'+esc(PREISE[cat].src)+'">'+esc(T("vgQuelle"))+'</a></div>');
+   '<p class="hint" style="margin-top:14px">'+esc(standText())+'</p>'+
+   '<div class="row">'+link(PREISE[cat].src,T("vgQuelle"),"b wide")+'</div>');
 }
 function vergleichAlle(){
-  var html=Object.keys(PREISE).map(function(c){return '<h4 class="vgh">'+esc(S().vgKat[c])+' <a target="_blank" rel="noopener noreferrer" href="'+esc(PREISE[c].src)+'">↗</a></h4><div class="vglist">'+vglZeilen(c,0)+'</div>'}).join("");
-  oeffnen(kopf(esc(T("vgH")),esc(T("vgP")))+html+'<p class="hint" style="margin-top:12px">'+esc(standText())+'</p>');
+  var html=Object.keys(PREISE).map(function(c){return '<h4 class="vgh">'+esc(S().vgKat[c])+'</h4><div class="vglist">'+vglZeilen(c,0)+'</div>'}).join("");
+  oeffnen(kopf(esc(T("vgH")),esc(T("vgP")))+html+'<p class="hint" style="margin-top:14px">'+esc(standText())+'</p>');
 }
 
 /* ---------- Statische Texte ---------- */
 function texte(){
   document.documentElement.lang=LANG;
   [].forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=T(el.getAttribute("data-i"))});
+  [].forEach.call(document.querySelectorAll("[data-i-title]"),function(el){var t=T(el.getAttribute("data-i-title"));el.title=t;el.setAttribute("aria-label",t)});
   $("sprache").value=LANG;
 }
 
 /* ---------- Anzeige ---------- */
+/* Was der Nutzer jetzt tun kann: Kündigen (selten/nie genutzt), Wechseln (gleiches günstiger), Tipp, Frist */
+function aktionen(aktiv){
+  var L=[];
+  aktiv.forEach(function(a){
+    var t=a._t, d=t?tageBis(t.bis):999, jahr=proMonat(a,1)*12, sv=sparVgl(a);
+    if(a.n==="nie"||a.n==="selten")L.push({a:a,typ:"kuend",spar:jahr,d:d});
+    else if(sv&&sv.art==="gleich")L.push({a:a,typ:"wechsel",spar:sv.mon*12,sv:sv,d:d});
+    else if(d<=21)L.push({a:a,typ:"frist",spar:0,d:d});
+    else if(sv)L.push({a:a,typ:"tipp",spar:sv.mon*12,sv:sv,d:d});
+  });
+  L.sort(function(x,y){var ux=x.d<=14?0:1,uy=y.d<=14?0:1;if(ux!==uy)return ux-uy;if(x.typ==="tipp"!==(y.typ==="tipp"))return x.typ==="tipp"?1:-1;return y.spar-x.spar});
+  return L;
+}
+function fristBadge(d){if(d>60)return "";var c=d<=7?"r":d<=21?"y":"g";return '<span class="badge '+c+'">⏰ '+esc(d<=0?T("akBadge0"):d===1?T("akBadge1"):T("akBadge",d))+'</span>'}
+function aktionKarte(x){
+  var a=x.a, id=esc(a.id), ic, titel, txt, btn;
+  if(x.typ==="kuend"){ic="✂️";titel=T("akKuendT",a.name);txt=T(a.n==="nie"?"akNie":"akSelten",chf(x.spar,0));btn='<button class="b k big" data-k="'+id+'">'+esc(T("btnKuend"))+'</button>'}
+  else if(x.typ==="wechsel"){ic="💸";titel=T("akWechselT",a.name);txt=T("akWechsel",oName(x.sv.o),chf(x.sv.o.p),chf(x.spar,0));btn='<button class="b gr big" data-vgl="'+id+'">'+esc(T("btnVgl"))+'</button>'}
+  else if(x.typ==="tipp"){ic="💡";titel=T("akTippT",a.name);txt=T("akTipp",oName(x.sv.o)+" ("+oTags(x.sv.o).join(", ")+")",x.sv.o.pers?T("vgPers",chf(effPreis(x.sv.o))):chf(x.sv.o.p));btn='<button class="b big" data-vgl="'+id+'">'+esc(T("btnVgl"))+'</button>'}
+  else {ic="⏰";titel=T("akFristT",a.name);txt=T("akFrist",datum(a._t.bis));btn='<button class="b pri big" data-open="'+id+'">'+esc(T("btnEnts"))+'</button>'}
+  return '<div class="card akt-card"><div class="akt-top"><div class="akt-ic">'+ic+'</div><div class="akt-body"><h3>'+esc(titel)+'</h3><p>'+esc(txt)+'</p>'+fristBadge(x.d)+'</div></div>'+btn+'</div>';
+}
+var alleAktionen=false;
 function render(){
   var aktiv=D.abos.filter(function(a){return !a.weg});
   var weg=D.abos.filter(function(a){return a.weg});
-  var mon=aktiv.reduce(function(s,a){return s+proMonat(a)},0);
-  $("monat").innerHTML=esc(chf(mon))+"<span>"+esc(T("perMonth"))+"</span>";
-  $("jahr").textContent=T("perYearTxt",chf(mon*12,0));
   aktiv.forEach(function(a){a._t=termin(a)});
   aktiv.sort(function(x,y){return (x._t?x._t.bis:9e15)-(y._t?y._t.bis:9e15)});
+  var mon=aktiv.reduce(function(s,a){return s+proMonat(a)},0);
+  var akt=aktionen(aktiv);
+  var pot=akt.filter(function(x){return x.typ==="kuend"||x.typ==="wechsel"}).reduce(function(s,x){return s+x.spar},0);
 
-  var bald=aktiv.filter(function(a){return a._t&&tageBis(a._t.bis)<=30});
-  var chips=[aktiv.length===1?T("abo1"):T("aboN",aktiv.length)];
-  if(bald.length)chips.push(T("baldK",bald.length));
-  if(mon>0)chips.push(T("proTag",chf(mon/30)));
-  $("heroChips").innerHTML=chips.map(function(c){return "<b>"+esc(c)+"</b>"}).join("");
-
-  var al="";
-  aktiv.forEach(function(a){
-    if(!a._t)return; var t=tageBis(a._t.bis);
-    if(t<=14) al+='<div class="'+(t<=7?"":"gelb")+'" data-k="'+esc(a.id)+'">⏰ <span><b>'+esc(a.name)+'</b>: '+esc(t===0?T("alarmHeute"):t===1?T("alarmNoch1"):T("alarmNoch",t))+esc(a._t.test?T("alarmTest"):T("alarmK"))+'</span></div>';
-  });
-  $("alarm").innerHTML=al;
-
-  var unnoetig=aktiv.filter(function(a){return a.n==="nie"||a.n==="selten"});
-  var spar=unnoetig.reduce(function(s,a){return s+proMonat(a,1)*12},0);
-  var namen=unnoetig.map(function(a){return a.name}).join(", ");
-  $("sparBox").innerHTML=aktiv.length? (spar>0
-    ? '<div class="card spar"><div class="ic">💡</div><div><h3>'+esc(T("sparH","\u0001")).replace("\u0001",'<strong class="num">'+esc(chf(spar,0))+'</strong>')+'</h3><p>'+esc(unnoetig.length===1?T("sparP1",namen):T("sparP",unnoetig.length,namen))+'</p></div></div>'
-    : '<div class="card spar"><div class="ic">👍</div><div><h3>'+esc(T("gutH"))+'</h3><p>'+esc(T("gutP"))+'</p></div></div>') : "";
-
-  var vgs=aktiv.map(function(a){var x=sparVgl(a);return x&&x.art==="gleich"?{a:a,x:x}:null}).filter(Boolean);
-  var vgSum=vgs.reduce(function(s,v){return s+v.x.mon*12},0);
-  $("vgBox").innerHTML=vgs.length?'<div class="card spar vgcard" id="vgCard"><div class="ic">💸</div><div><h3>'+esc(T("vgCard","\u0001")).replace("\u0001",'<strong class="num">'+esc(chf(vgSum,0))+'</strong>')+'</h3><p>'+esc(T("vgCardP",vgs.map(function(v){return v.a.name}).join(", ")))+'</p></div></div>':"";
-  $("tools").hidden=!aktiv.length;
+  // Hero
+  var h="";
+  if(!aktiv.length){
+    h='<div class="hero hero-start"><h1>'+esc(T("obH"))+'</h1><ol class="steps"><li><span>1</span>'+esc(T("obS1"))+'</li><li><span>2</span>'+esc(T("obS2"))+'</li><li><span>3</span>'+esc(T("obS3"))+'</li></ol>'+
+      '<button class="b gr xl" data-add>'+esc(T("obBtn"))+'</button><p class="frei">'+esc(T("obFree"))+'</p></div>';
+  } else if(pot>=1){
+    h='<div class="hero"><div class="hero-lbl">'+esc(T("hPotLbl"))+'</div><div class="hero-zahl num">'+esc(T("hPotJahr","\u0001")).replace("\u0001",esc(chf(pot,0))+'<span class="hz-klein">').replace(/$/,"</span>")+'</div><p>'+esc(T("hPotTxt"))+'</p>'+
+      '<button class="b gr xl" data-scroll="tun">'+esc(T("hPotBtn"))+' ↓</button><p class="hero-klein">'+esc(aktiv.length===1?T("hKosten1",chf(mon)):T("hKosten",aktiv.length,chf(mon)))+'</p></div>';
+  } else {
+    h='<div class="hero hero-ok"><div class="hero-lbl">✓ '+esc(T("hOkLbl"))+'</div><p>'+esc(T("hOkTxt"))+'</p><p class="hero-klein">'+esc(aktiv.length===1?T("hKosten1",chf(mon)):T("hKosten",aktiv.length,chf(mon)))+'</p></div>';
+  }
+  $("hero").innerHTML=h;
   $("iosTip").hidden=!(aktiv.length&&iosBrowser());
-  $("anz").textContent=aktiv.length?aktiv.length:"";
-  $("liste").innerHTML=aktiv.length?aktiv.map(karte).join(""):leer();
 
+  // Das kannst du jetzt tun
+  $("tunWrap").hidden=!akt.length;
+  var zeigen=alleAktionen?akt:akt.slice(0,4);
+  $("tun").innerHTML=zeigen.map(aktionKarte).join("")+(akt.length>4&&!alleAktionen?'<button class="b mehr" data-mehr>'+esc(T("tunAlle",akt.length))+'</button>':"");
+
+  // Deine Abos
+  $("meineWrap").hidden=!aktiv.length;
+  $("anz").textContent=aktiv.length?aktiv.length:"";
+  $("liste").innerHTML=aktiv.map(zeile).join("");
+
+  // Gekündigt
   $("wegWrap").hidden=!weg.length;
   var gespart=weg.reduce(function(s,a){return s+proMonat(a,1)*12},0);
   $("gespart").textContent=weg.length?T("spart",chf(gespart,0)):"";
   $("wegListe").innerHTML=weg.map(function(a){
     var am=a.wegAm&&parse(a.wegAm);
-  return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+'</div><div class="sub">'+esc(am?T("gekAm",datum(am)):T("gek"))+'</div></div><div class="preis num">'+esc(chf(proMonat(a,1)))+'<small>'+esc(T("proMonat"))+'</small></div></div><div class="akt"><button class="b" data-zurueck="'+esc(a.id)+'">'+esc(T("wiederAktiv"))+'</button><button class="b" data-del="'+esc(a.id)+'">'+esc(T("entfernen"))+'</button></div></div>';
+    return '<div class="zeile weg-z"><div class="em">'+esc(a.e||"🔁")+'</div><div class="z-mid"><div class="nm">'+esc(a.name)+'</div><div class="st">'+esc(am?T("gekAm",datum(am)):T("gek"))+'</div></div><div class="z-r"><button class="b sm" data-zurueck="'+esc(a.id)+'">'+esc(T("wiederAktiv"))+'</button><button class="b sm" data-del="'+esc(a.id)+'">'+esc(T("entfernen"))+'</button></div></div>';
   }).join("");
+  $("werkWrap").hidden=!aktiv.length&&!weg.length;
 }
-function karte(a){
-  var t=a._t, pill="", id=esc(a.id);
-  if(t){var d=tageBis(t.bis),cls=d<=7?"r":d<=30?"y":"g";
-    pill='<span class="pill '+cls+'">'+(cls==="g"?"✓":"⏰")+esc(t.test?T("testBis"):T("kBis"))+esc(datum(t.bis))+' <span style="opacity:.7;font-weight:500">('+esc(d===0?T("heute"):d===1?T("morgen"):T("inTagen",d))+')</span></span>';}
-  else pill='<span class="pill y">'+esc(T("datFehlt"))+'</span>';
-  if(a.geschaetzt)pill+=' <span class="pill y" style="font-weight:500">'+esc(T("datGesch"))+'</span>';
-  var extra="";
-  if(t&&t.test)extra+='<span class="tag test">'+esc(T("tagTest"))+'</span>';
-  if(a.alt&&a.altAm&&a.preis>a.alt&&tageBis(parse(a.altAm)||heute())>-90)extra+='<span class="tag up">'+esc(T("teurer",chf(a.preis-a.alt)))+'</span>';
-  var sv=sparVgl(a), vgl="";
-  if(sv)vgl='<div class="vghint" data-vgl="'+id+'">'+esc(sv.art==="gleich"?T("vgHint",oName(sv.o),chf(sv.o.p),chf(sv.mon*12,0)):T("vgTipp",oName(sv.o)+" – "+oTags(sv.o).join(", "),sv.o.pers?T("vgPers",chf(effPreis(sv.o))):chf(effPreis(sv.o))))+'</div>';
-  extra+=(a.n==="nie"?'<span class="tag nie">'+esc(T("nie"))+'</span>':a.n==="selten"?'<span class="tag selten">'+esc(T("selten"))+'</span>':"");
-  return '<div class="card abo"><div class="top"><div class="em">'+esc(a.e||"🔁")+'</div><div><div class="nm">'+esc(a.name)+extra+'</div><div class="sub">'+esc((a.r==="j"?T("jaehrlich",chf(a.preis)):T("monatlich"))+(t?T("verl",datum(t.ende)):""))+'</div></div><div class="preis num">'+esc(chf(proMonat(a,1)))+'<small>'+esc(t&&t.test?T("ab",datum(t.ende)):T("proMonat"))+'</small></div></div>'+pill+vgl+
-  '<div class="akt"><button class="b k" data-k="'+id+'">'+esc(T("bKuend"))+'</button><button class="b" data-ics="'+id+'">'+esc(T("bErinn"))+'</button><button class="b" data-edit="'+id+'">'+esc(T("bEdit"))+'</button>'+(kategorie(a)?'<button class="b" data-vgl="'+id+'">'+esc(T("bVgl"))+'</button>':"")+'<button class="b" data-weg="'+id+'">'+esc(T("bErl"))+'</button></div></div>';
+function status(a){
+  var t=a._t, d=t?tageBis(t.bis):999, sv=sparVgl(a);
+  if(t&&t.test)return {c:"y",t:T("stTest",datum(t.ende))};
+  if(d<=14)return {c:d<=7?"r":"y",t:T("stFrist",datum(t.bis))};
+  if(a.alt&&a.altAm&&a.preis>a.alt&&tageBis(parse(a.altAm)||heute())>-90)return {c:"y",t:T("teurer",chf(a.preis-a.alt))};
+  if(a.n==="nie")return {c:"r",t:T("stNie")};
+  if(a.n==="selten")return {c:"y",t:T("stSelten")};
+  if(sv&&sv.art==="gleich")return {c:"g2",t:T("stGuenstiger")};
+  if(!t)return {c:"y",t:T("datFehlt")};
+  return {c:"g",t:T("stOk")};
+}
+function zeile(a){
+  var s=status(a);
+  return '<button class="zeile" data-open="'+esc(a.id)+'"><div class="em">'+esc(a.e||"🔁")+'</div><div class="z-mid"><div class="nm">'+esc(a.name)+'</div><div class="st '+s.c+'">'+esc(s.t)+'</div></div><div class="z-r num"><b>'+esc(chf(proMonat(a,1)))+'</b><small>'+esc(T("proMonat"))+'</small></div><div class="chev">›</div></button>';
 }
 function chip(v,attr,on){return '<button class="chip'+(on?" on":"")+'" '+attr+'="'+v.id+'"><span>'+v.e+'</span>'+esc(vname(v))+'</button>'}
-function leer(){
-  return '<div class="card leer"><div style="font-size:40px">🧾</div><h3>'+esc(T("leerH"))+'</h3><p>'+esc(T("leerP"))+'</p><div class="chipgrid">'+
-  VORLAGEN.slice(0,8).map(function(v){return chip(v,"data-vor")}).join("")+
-  '</div><p style="margin-top:14px;font-size:13px">'+esc(T("leerMehr"))+'</p></div>';
-}
 function iosBrowser(){var u=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   var standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);return ios&&!standalone}
 
@@ -706,25 +843,45 @@ function briefText(a){
   T("lText1",a.name,a.kd?T("lKdK",a.kd):"",t?T("lVor",datumKurz(t.ende)):"")+"\n\n"+T("lText2")+"\n\n"+T("lGruss")+"\n\n\n"+(i.name||T("lName"));
 }
 function kuendigen(a){
-  var v=vorlage(a.vorlage), t=termin(a), gezaehlt=false;
+  var v=vorlage(a.vorlage), id=vid(a), t=termin(a), gezaehlt=false;
   function brief(){if(!gezaehlt){gezaehlt=true;zaehle("briefe")}}
-  var frist=t?'<div class="tipp" style="background:'+(tageBis(t.bis)<=7?"var(--rot-h);color:#7E2414":"var(--gruen-h);color:var(--gruen)")+'">'+esc(T("kFrist","\u0001")).replace("&lt;b&gt;\u0001&lt;/b&gt;","<b>"+esc(datum(t.bis))+"</b>")+'</div>':"";
-  oeffnen(kopf(esc(T("kH",a.name)),esc(T("kP")))+frist+
-  (v&&vhint(v)?'<div class="tipp">💡 '+esc(vhint(v))+'</div>':"")+
+  var frist=t?'<div class="info '+(tageBis(t.bis)<=7?"rot":"")+'">'+esc(T("kFrist","\u0001")).replace("&lt;b&gt;\u0001&lt;/b&gt;","<b>"+esc(datum(t.bis))+"</b>")+'</div>':"";
+  var online=id&&KUEND[id]?'<div class="block"><h4>1. '+esc(T("kOnlineH"))+'</h4><p class="hint">'+esc(T("kOnlineTxt"))+'</p>'+link(KUEND[id],T("kOnlineBtn",a.name),"b k xl")+
+     (APPKAUF[id]?'<p class="hint" style="margin-top:10px">'+esc(T("kApp"))+' '+link("https://apps.apple.com/account/subscriptions","iPhone ↗","txtlink")+' · '+link("https://play.google.com/store/account/subscriptions","Android ↗","txtlink")+'</p>':"")+'</div>':"";
+  var tipp=v&&vhint(v)?'<div class="info">💡 '+esc(vhint(v))+'</div>':"";
+  oeffnen(kopf(esc(T("kH",a.name)),"")+frist+online+tipp+
+  '<details class="block" '+(online?"":"open")+'><summary><h4>'+(online?"2. ":"")+esc(T("kBriefH"))+'</h4></summary><p class="hint">'+esc(T("kP"))+'</p>'+
   '<label for="kN">'+esc(T("kName"))+'</label><input id="kN" autocomplete="name" value="'+esc(D.ich.name)+'" placeholder="'+esc(T("kNamePh"))+'">'+
   '<div class="zwei"><div><label for="kS">'+esc(T("kStr"))+'</label><input id="kS" autocomplete="street-address" value="'+esc(D.ich.strasse)+'"></div><div><label for="kO">'+esc(T("kOrt"))+'</label><input id="kO" value="'+esc(D.ich.ort)+'" placeholder="'+esc(T("kOrtPh"))+'"></div></div>'+
   '<label for="kK">'+esc(T("kKd"))+'</label><input id="kK" value="'+esc(a.kd)+'">'+
   '<div class="zwei"><div><label for="kF">'+esc(T("kFirma"))+'</label><input id="kF" value="'+esc(a.firma)+'" placeholder="'+esc(T("kFirmaPh",a.name))+'"></div><div><label for="kA">'+esc(T("kAdr"))+'</label><input id="kA" value="'+esc(a.adr)+'" placeholder="'+esc(T("kAdrPh"))+'"></div></div>'+
   '<div class="brief" id="kBrief"></div>'+
   '<div class="row"><button class="b" id="kCopy">'+esc(T("kCopy"))+'</button><button class="b" id="kMail">'+esc(T("kMail"))+'</button><button class="b pri" id="kPrint">'+esc(T("kPrint"))+'</button></div>'+
-  '<div class="tipp" style="background:var(--card);border:1px solid var(--line);color:var(--mut)">'+esc(T("kEinschr")).replace("&lt;b&gt;","<b>").replace("&lt;/b&gt;","</b>")+'</div>'+
-  '<div class="row"><button class="b gr" id="kWeg">'+esc(T("kWeg"))+'</button></div>');
+  '<p class="hint" style="margin-top:12px">'+esc(T("kEinschr")).replace("&lt;b&gt;","<b>").replace("&lt;/b&gt;","</b>")+'</p></details>'+
+  '<div class="block nachher"><p>'+esc(T("kNachher"))+'</p><button class="b gr xl" id="kWeg">'+esc(T("kWeg"))+'</button></div>');
   function upd(){D.ich.name=$("kN").value;D.ich.strasse=$("kS").value;D.ich.ort=$("kO").value;a.kd=$("kK").value;a.firma=$("kF").value;a.adr=$("kA").value;speichern();$("kBrief").textContent=briefText(a)}
-  ["kN","kS","kO","kK","kF","kA"].forEach(function(id){$(id).addEventListener("input",upd)});upd();
-  $("kCopy").onclick=function(){brief();var t=briefText(a);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(T("tCopied"))},function(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(T("tCopied"))}catch(e){toast(T("tCopyErr"))}ta.remove()})};
+  ["kN","kS","kO","kK","kF","kA"].forEach(function(x){$(x).addEventListener("input",upd)});upd();
+  $("kCopy").onclick=function(){brief();var tx=briefText(a);(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){toast(T("tCopied"))},function(){var ta=document.createElement("textarea");ta.value=tx;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(T("tCopied"))}catch(e){toast(T("tCopyErr"))}ta.remove()})};
   $("kMail").onclick=function(){brief();window.location.href="mailto:?subject="+encodeURIComponent(T("lBetreff",a.name)+(a.kd?T("lKd",a.kd):""))+"&body="+encodeURIComponent(briefText(a))};
   $("kPrint").onclick=function(){brief();$("druck").textContent=briefText(a);window.print()};
   $("kWeg").onclick=function(){zu();erledigt(a)};
+}
+
+/* ---------- Ein Abo verwalten ---------- */
+function verwalten(a){
+  var t=termin(a), id=esc(a.id), sv=sparVgl(a), cat=kategorie(a), s;
+  a._t=t; s=status(a);
+  var rows='<div class="kv"><span>'+esc(T("vwKosten"))+'</span><b>'+esc(T("vwKostenTxt",chf(proMonat(a,1)),chf(proMonat(a,1)*12,0)))+'</b></div>'+
+    (t?'<div class="kv"><span>'+esc(T("vwVerl"))+'</span><b>'+esc(datumLang(t.ende))+'</b></div><div class="kv"><span>'+esc(T("vwBis"))+'</span><b class="'+(tageBis(t.bis)<=14?"rot-t":"")+'">'+esc(datumLang(t.bis))+'</b></div>':'<div class="kv"><span>'+esc(T("vwBis"))+'</span><b>'+esc(T("datFehlt"))+'</b></div>');
+  var spar=sv?'<div class="info gruen">'+esc(sv.art==="gleich"?T("vgHint",oName(sv.o),chf(sv.o.p),chf(sv.mon*12,0)):T("vgTipp",oName(sv.o)+" – "+oTags(sv.o).join(", "),sv.o.pers?T("vgPers",chf(effPreis(sv.o))):chf(effPreis(sv.o))))+'</div>':"";
+  oeffnen(kopf(esc((a.e||"🔁")+" "+a.name),'<span class="st '+s.c+'">'+esc(s.t)+'</span>')+
+   '<div class="kvbox">'+rows+'</div>'+spar+
+   '<div class="stack">'+
+   '<button class="b k xl" data-k="'+id+'">'+esc(T("vwKuend"))+'</button>'+
+   (cat?'<button class="b gr xl" data-vgl="'+id+'">'+esc(T("vwVgl"))+'</button>':"")+
+   '<button class="b xl" data-ics="'+id+'">'+esc(T("vwErinn"))+'</button>'+
+   '<button class="b xl" data-edit="'+id+'">'+esc(T("vwEdit"))+'</button>'+
+   '<button class="b xl ghost" data-weg="'+id+'">'+esc(T("vwErl"))+'</button></div>');
 }
 
 /* Datei speichern: im Artifact-Viewer über claude.use("downloads"), sonst normaler Download */
@@ -764,22 +921,29 @@ function ics(a){
 
 /* ---------- Klicks ---------- */
 document.addEventListener("click",function(e){
-  var b=e.target.closest("[data-vgl],[data-vor],[data-k],[data-ics],[data-edit],[data-weg],[data-zurueck],[data-del],[data-zu]"); if(!b)return;
+  var b=e.target.closest("[data-open],[data-add],[data-mehr],[data-scroll],[data-vgl],[data-vor],[data-k],[data-ics],[data-edit],[data-weg],[data-zurueck],[data-del],[data-zu]"); if(!b)return;
   var ds=b.dataset;
   if(ds.zu!==undefined)return zu();
   if(ds.vor){auswahl(ds.vor);return}
+  if(ds.add!==undefined){auswahl();return}
+  if(ds.mehr!==undefined){alleAktionen=true;render();return}
+  if(ds.scroll){var el=$(ds.scroll+"Wrap");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(ds.open){var ao=finde(ds.open);if(ao)verwalten(ao);return}
   if(ds.vgl){var av=finde(ds.vgl);if(av&&kategorie(av))vergleich(kategorie(av),av);return}
   var a=finde(ds.k||ds.ics||ds.edit||ds.weg||ds.zurueck||ds.del); if(!a)return;
   if(ds.k)kuendigen(a);
   else if(ds.ics)ics(a);
   else if(ds.edit)formular(a,false);
-  else if(ds.weg)erledigt(a);
+  else if(ds.weg){zu();erledigt(a)}
   else if(ds.zurueck){a.weg=0;speichern();render()}
   else if(ds.del){if(!confirmZweimal(b))return;D.abos=D.abos.filter(function(x){return x.id!==a.id});speichern();render()}
 });
-$("neu").onclick=function(){auswahl()};
+
 $("vglAlle").onclick=vergleichAlle;
-$("vgBox").onclick=function(){var aktiv=D.abos.filter(function(a){return !a.weg&&sparVgl(a)});if(aktiv.length===1)vergleich(kategorie(aktiv[0]),aktiv[0]);else vergleichAlle()};
+/* Schrift grösser (für alle, die besser lesen wollen) */
+function schrift(an){document.documentElement.classList.toggle("gross",!!an);$("aplus").setAttribute("aria-pressed",an?"true":"false");try{localStorage.setItem("aboklar_gross",an?"1":"")}catch(e){}}
+$("aplus").onclick=function(){schrift(!document.documentElement.classList.contains("gross"))};
+try{if(localStorage.getItem("aboklar_gross"))schrift(true)}catch(e){}
 $("sprache").onchange=function(){LANG=gueltig(this.value)||"de";try{localStorage.setItem(LKEY,LANG)}catch(e){}texte();render();zu()};
 $("alleIcs").onclick=function(){var evs=D.abos.filter(function(a){return !a.weg}).map(vevent).filter(Boolean);if(!evs.length){toast(T("iAlleKeine"));return}zaehle("kalender");speichereDatei(T("iAlleFile")+".ics",kal(evs),"text/calendar",T("iAlleOk",evs.length))};
 $("detektiv").onclick=function(){oeffnen(kopf(esc(T("dH")),esc(T("dP")))+'<ol class="det">'+S().d.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ol>'+

@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-08T16:56:00+01:00",
+ "STAND": "2026-12-08T19:14:00+01:00",
  "SPIELE": [
   {
    "id": "o836ad61878",
@@ -974,11 +974,6 @@
    "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, Slavia Praha nur 0 von 1. Dazu der Heimvorteil."
   },
   {
-   "id": "o0e4ac9baa8",
-   "wahl": "h",
-   "text": "Villarreal hat 1 der letzten 2 Spiele gewonnen. Dazu der Heimvorteil."
-  },
-  {
    "id": "od8cb57580a",
    "wahl": "h",
    "text": "Borussia Dortmund hat 2 der letzten 4 Spiele gewonnen, FC Augsburg nur 2 von 3. Dazu der Heimvorteil."
@@ -997,6 +992,11 @@
    "id": "o6876137a77",
    "wahl": "h",
    "text": "Young Boys ist laut den Wettanbietern klarer Favorit. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o5f1e91629b",
+   "wahl": "a",
+   "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, TSG Hoffenheim nur 1 von 4. Ich setze trotzdem auf den Auswärtssieg."
   }
  ],
  "RESULTATE": [

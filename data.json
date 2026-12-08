@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-08T19:14:00+01:00",
+ "STAND": "2026-12-08T21:45:00+01:00",
  "SPIELE": [
   {
    "id": "o836ad61878",
@@ -12,20 +12,6 @@
     "h": 59.9,
     "u": 21.5,
     "a": 18.6
-   },
-   "res": "h"
-  },
-  {
-   "id": "oc7aff6bfea",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-01T20:00:00Z",
-   "h": "Coventry City",
-   "a": "Ipswich Town",
-   "p": {
-    "h": 39.1,
-    "u": 27.6,
-    "a": 33.3
    },
    "res": "h"
   },
@@ -248,7 +234,8 @@
     "h": 45.1,
     "u": 23.8,
     "a": 31.1
-   }
+   },
+   "res": "h"
   },
   {
    "id": "o0e4ac9baa8",
@@ -261,7 +248,8 @@
     "h": 81.3,
     "u": 11.6,
     "a": 7.1
-   }
+   },
+   "res": "h"
   },
   {
    "id": "o9aeb221243",
@@ -470,9 +458,9 @@
    "h": "Real Betis",
    "a": "Como",
    "p": {
-    "h": 36.8,
+    "h": 36.9,
     "u": 25.1,
-    "a": 38.1
+    "a": 38
    }
   },
   {
@@ -484,8 +472,8 @@
    "a": "Shakhtar Donetsk",
    "p": {
     "h": 18.9,
-    "u": 22.9,
-    "a": 58.2
+    "u": 23,
+    "a": 58.1
    }
   },
   {
@@ -496,9 +484,9 @@
    "h": "Arsenal",
    "a": "Real Madrid",
    "p": {
-    "h": 43.4,
-    "u": 24.4,
-    "a": 32.2
+    "h": 44.1,
+    "u": 24.2,
+    "a": 31.7
    }
   },
   {
@@ -551,9 +539,9 @@
    "h": "Hamburger SV",
    "a": "Schalke 04",
    "p": {
-    "h": 41.4,
+    "h": 41.5,
     "u": 26.9,
-    "a": 31.7
+    "a": 31.6
    }
   },
   {
@@ -564,9 +552,9 @@
    "h": "1. FC Köln",
    "a": "RB Leipzig",
    "p": {
-    "h": 25.9,
+    "h": 25.8,
     "u": 22.8,
-    "a": 51.3
+    "a": 51.4
    }
   },
   {
@@ -577,9 +565,9 @@
    "h": "Borussia Dortmund",
    "a": "FC Augsburg",
    "p": {
-    "h": 63.9,
+    "h": 63.8,
     "u": 19.1,
-    "a": 17
+    "a": 17.1
    }
   },
   {
@@ -688,9 +676,9 @@
    "h": "Fulham",
    "a": "Brentford",
    "p": {
-    "h": 31.9,
+    "h": 31.7,
     "u": 27.1,
-    "a": 41
+    "a": 41.2
    }
   },
   {
@@ -702,8 +690,8 @@
    "a": "Newcastle",
    "p": {
     "h": 27.4,
-    "u": 26.3,
-    "a": 46.3
+    "u": 26.2,
+    "a": 46.4
    }
   },
   {
@@ -728,8 +716,8 @@
    "a": "Leeds United",
    "p": {
     "h": 52.8,
-    "u": 24.8,
-    "a": 22.4
+    "u": 24.9,
+    "a": 22.3
    }
   },
   {
@@ -741,8 +729,8 @@
    "a": "Chelsea",
    "p": {
     "h": 61.7,
-    "u": 20.4,
-    "a": 17.9
+    "u": 20.3,
+    "a": 18
    }
   },
   {
@@ -767,8 +755,8 @@
    "a": "Everton",
    "p": {
     "h": 57.5,
-    "u": 23.3,
-    "a": 19.2
+    "u": 23.4,
+    "a": 19.1
    }
   },
   {
@@ -779,8 +767,8 @@
    "h": "Sunderland",
    "a": "Nottingham Forest",
    "p": {
-    "h": 30.1,
-    "u": 30.4,
+    "h": 30,
+    "u": 30.5,
     "a": 39.5
    }
   },
@@ -792,9 +780,9 @@
    "h": "VfB Stuttgart",
    "a": "Union Berlin",
    "p": {
-    "h": 69.5,
+    "h": 69.6,
     "u": 17.1,
-    "a": 13.4
+    "a": 13.3
    }
   },
   {
@@ -818,9 +806,9 @@
    "h": "FSV Mainz",
    "a": "SC Freiburg",
    "p": {
-    "h": 39.1,
+    "h": 39,
     "u": 26.4,
-    "a": 34.5
+    "a": 34.6
    }
   },
   {
@@ -857,9 +845,9 @@
    "h": "FC St Gallen",
    "a": "FC Vaduz",
    "p": {
-    "h": 62.2,
+    "h": 62.3,
     "u": 19.5,
-    "a": 18.3
+    "a": 18.2
    }
   },
   {
@@ -870,9 +858,9 @@
    "h": "FC Zürich",
    "a": "Grasshopper Zürich",
    "p": {
-    "h": 52.7,
-    "u": 22.6,
-    "a": 24.7
+    "h": 52.8,
+    "u": 22.7,
+    "a": 24.5
    }
   },
   {
@@ -883,9 +871,9 @@
    "h": "Young Boys",
    "a": "Lausanne-Sport",
    "p": {
-    "h": 66.4,
-    "u": 17.3,
-    "a": 16.3
+    "h": 68,
+    "u": 17.7,
+    "a": 14.3
    }
   },
   {
@@ -909,9 +897,9 @@
    "h": "Crystal Palace",
    "a": "Manchester United",
    "p": {
-    "h": 28.8,
+    "h": 28.9,
     "u": 25.3,
-    "a": 45.9
+    "a": 45.8
    }
   },
   {
@@ -922,9 +910,9 @@
    "h": "FC Luzern",
    "a": "Servette",
    "p": {
-    "h": 45.9,
-    "u": 25,
-    "a": 29.1
+    "h": 46.1,
+    "u": 24.6,
+    "a": 29.3
    }
   },
   {
@@ -935,9 +923,9 @@
    "h": "FC Sion",
    "a": "FC Basel",
    "p": {
-    "h": 56.4,
-    "u": 22.1,
-    "a": 21.5
+    "h": 56.9,
+    "u": 21.9,
+    "a": 21.2
    }
   },
   {
@@ -948,9 +936,9 @@
    "h": "FC Lugano",
    "a": "FC Thun",
    "p": {
-    "h": 59.1,
-    "u": 20.8,
-    "a": 20.1
+    "h": 59.5,
+    "u": 20.5,
+    "a": 20
    }
   },
   {
@@ -965,23 +953,104 @@
     "u": 24.9,
     "a": 54.1
    }
+  },
+  {
+   "id": "o026080c40e",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-18T19:30:00Z",
+   "h": "Bayern München",
+   "a": "Werder Bremen",
+   "p": {
+    "h": 77.6,
+    "u": 12.7,
+    "a": 9.7
+   }
+  },
+  {
+   "id": "o30e9970879",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "PSV Eindhoven",
+   "a": "Atlético Madrid",
+   "p": {
+    "h": 28.3,
+    "u": 23.3,
+    "a": 48.4
+   }
+  },
+  {
+   "id": "oa0b196dc91",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "RC Lens",
+   "a": "Bodø/Glimt",
+   "p": {
+    "h": 40.2,
+    "u": 24.6,
+    "a": 35.2
+   }
+  },
+  {
+   "id": "o035ff956c7",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "Borussia Dortmund",
+   "a": "Inter Mailand",
+   "p": {
+    "h": 38,
+    "u": 25.2,
+    "a": 36.8
+   }
+  },
+  {
+   "id": "o1acb765b62",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "LASK",
+   "a": "Fenerbahce",
+   "p": {
+    "h": 33.6,
+    "u": 25.4,
+    "a": 41
+   }
+  },
+  {
+   "id": "o2de9daab88",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "VfB Stuttgart",
+   "a": "Lille",
+   "p": {
+    "h": 50.1,
+    "u": 23.9,
+    "a": 26
+   }
+  },
+  {
+   "id": "od4ac366d8f",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "Liverpool",
+   "a": "Porto",
+   "p": {
+    "h": 64.1,
+    "u": 20.2,
+    "a": 15.7
+   }
   }
  ],
  "TOPS": [
   {
-   "id": "o8763246408",
-   "wahl": "h",
-   "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, Slavia Praha nur 0 von 1. Dazu der Heimvorteil."
-  },
-  {
    "id": "od8cb57580a",
    "wahl": "h",
    "text": "Borussia Dortmund hat 2 der letzten 4 Spiele gewonnen, FC Augsburg nur 2 von 3. Dazu der Heimvorteil."
-  },
-  {
-   "id": "oc9c3058395",
-   "wahl": "h",
-   "text": "AS Roma hat 0 der letzten 1 Spiele gewonnen, Sporting Lisbon nur 0 von 1. Dazu der Heimvorteil."
   },
   {
    "id": "o86f7326097",
@@ -997,6 +1066,16 @@
    "id": "o5f1e91629b",
    "wahl": "a",
    "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, TSG Hoffenheim nur 1 von 4. Ich setze trotzdem auf den Auswärtssieg."
+  },
+  {
+   "id": "o026080c40e",
+   "wahl": "h",
+   "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, Werder Bremen nur 1 von 3. Dazu der Heimvorteil."
+  },
+  {
+   "id": "od4ac366d8f",
+   "wahl": "h",
+   "text": "Liverpool hat 2 der letzten 4 Spiele gewonnen. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -1930,9 +2009,23 @@
    "a": "VfB Stuttgart",
    "hs": 5,
    "as": 2
+  },
+  {
+   "d": "2026-12-08",
+   "h": "Viking FK",
+   "a": "Feyenoord",
+   "hs": 3,
+   "as": 2
+  },
+  {
+   "d": "2026-12-08",
+   "h": "Villarreal",
+   "a": "Sabah FK",
+   "hs": 4,
+   "as": 2
   }
  ],
- "ODDS_AT": "2026-12-08T15:56:05.308Z",
+ "ODDS_AT": "2026-12-08T20:45:39.838Z",
  "ARCHIV": [
   {
    "id": "n1",
@@ -3366,6 +3459,20 @@
     "a": 30
    },
    "res": "a"
+  },
+  {
+   "id": "oc7aff6bfea",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-01T20:00:00Z",
+   "h": "Coventry City",
+   "a": "Ipswich Town",
+   "p": {
+    "h": 39.1,
+    "u": 27.6,
+    "a": 33.3
+   },
+   "res": "h"
   }
  ]
 }

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://tippkompass.github.io/brueckentage/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brückentage Schweiz 2027 – Ferienhebel: mehr frei mit weniger Ferientagen</title>
+<meta name="description" content="Brückentage Schweiz 2027 für jeden Kanton: Finde heraus, mit welchen Ferientagen du am längsten frei hast. Gratis, ohne Anmeldung, mit Kalender-Export.">
+<meta name="theme-color" content="#1d3b6e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d3b6e'/%3E%3Cpath d='M10 44 Q32 14 54 44' fill='none' stroke='%23ffc94d' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M18 44v-9M32 44V27M46 44v-9' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f6fa;--karte:#fff;--ink:#14213d;--mut:#5b6478;--linie:#e3e7ef;--blau:#1d3b6e;--blau2:#2c5aa0;--gelb:#ffc94d;--gelbh:#fff4d6;--gruen:#1f8a5b;--gruenh:#e3f5ec;--rot:#c2412d;--r:18px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+[hidden]{display:none!important}
+a{color:var(--blau2)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+header{background:var(--blau);color:#fff;padding:14px 0 26px}
+.top{max-width:760px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;flex:none}
+.marke{font-weight:800;font-size:21px;letter-spacing:-.3px}
+.jahre{margin-left:auto;display:flex;gap:6px}
+.jahre button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.jahre button[aria-pressed=true]{background:var(--gelb);color:var(--blau)}
+.hero{max-width:760px;margin:0 auto;padding:18px 16px 0}
+h1{font-size:30px;line-height:1.15;margin:6px 0 10px;letter-spacing:-.5px}
+.lead{opacity:.9;margin:0 0 16px}
+.wahl{display:flex;gap:10px;flex-wrap:wrap}
+.wahl label{font-weight:700;width:100%;font-size:15px;opacity:.9}
+select{font:inherit;font-weight:700;font-size:18px;padding:12px 14px;border-radius:14px;border:0;min-width:240px;color:var(--ink);background:#fff}
+.karte{background:var(--karte);border-radius:var(--r);padding:18px;margin:16px 0;box-shadow:0 1px 2px rgba(20,33,61,.06),0 4px 16px rgba(20,33,61,.05)}
+.bilanz{margin-top:-14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+.bilanz div{background:#fff;border-radius:16px;padding:14px 6px;box-shadow:0 4px 16px rgba(20,33,61,.08)}
+.bilanz b{display:block;font-size:28px;line-height:1.1;color:var(--blau)}
+.bilanz span{font-size:13px;color:var(--mut)}
+h2{font-size:22px;margin:28px 0 6px;letter-spacing:-.3px}
+.sub{color:var(--mut);margin:0 0 10px;font-size:15px}
+.tipp{background:linear-gradient(135deg,var(--gelbh),#fff);border:2px solid var(--gelb)}
+.tipp .tag{display:inline-block;background:var(--gelb);color:var(--blau);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px}
+.brueck{display:grid;gap:12px}
+.br{padding:16px}
+.br .kopf{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.br .name{font-weight:800;font-size:19px}
+.br .dat{color:var(--mut);font-size:15px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;background:#f7f9fc;border:2px solid var(--linie);border-radius:14px;padding:11px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:#c9d3e6}
+.opt[aria-pressed=true]{border-color:var(--gruen);background:var(--gruenh)}
+.opt .zahl{flex:none;width:62px;text-align:center;line-height:1.1}
+.opt .zahl b{display:block;font-size:24px;color:var(--blau)}
+.opt .zahl small{font-size:12px;color:var(--mut)}
+.opt .txt{flex:1;font-size:15px}
+.opt .txt strong{font-size:16px}
+.opt .haken{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #c9d3e6;display:grid;place-items:center;font-weight:900;color:#fff}
+.opt[aria-pressed=true] .haken{background:var(--gruen);border-color:var(--gruen)}
+.faktor{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--gelbh);color:#8a5a00}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;border:2px solid var(--linie);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--blau);border-color:var(--blau);color:#fff}
+.chip i{font-style:normal;opacity:.7;font-size:12px;margin-left:4px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:8px 0}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.monate{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.mon h3{margin:0 0 6px;font-size:15px}
+.mon .g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:12px;text-align:center}
+.mon .g .wd{color:var(--mut);font-weight:700}
+.d{padding:4px 0;border-radius:7px}
+.d.we{background:#eef1f6;color:#8a93a6}
+.d.ft{background:var(--gruen);color:#fff;font-weight:800}
+.d.fe{background:var(--gelb);color:var(--blau);font-weight:800}
+.d.fr{box-shadow:inset 0 0 0 2px var(--gruen)}
+.plan{position:fixed;left:0;right:0;bottom:0;background:var(--blau);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.18);z-index:5}
+.plan .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.plan .t{flex:1;font-size:15px;line-height:1.3}
+.plan .t b{font-size:18px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 16px;cursor:pointer}
+.btn.g{background:var(--gelb);color:var(--blau)}
+.btn.w{background:rgba(255,255,255,.14);color:#fff}
+.btn.b{background:var(--blau);color:#fff}
+.budget{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.budget input{width:90px;font:inherit;font-size:20px;font-weight:800;padding:8px 10px;border-radius:12px;border:2px solid var(--linie);text-align:center}
+.faq details{border-bottom:1px solid var(--linie);padding:12px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0;color:#333c52}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px 140px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111a2e;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.gross body,.gross{font-size:19px}
+@media (max-width:520px){h1{font-size:26px}.bilanz b{font-size:24px}.plan .btn{padding:11px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2c5aa0"/><path d="M10 44 Q32 14 54 44" fill="none" stroke="#ffc94d" stroke-width="7" stroke-linecap="round"/><path d="M18 44v-9M32 44V27M46 44v-9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+    <span class="marke">Ferienhebel</span>
+    <div class="jahre" id="jahre"></div>
+  </div>
+  <div class="hero">
+    <h1>Brückentage <span id="jT"></span>: mehr frei mit weniger Ferientagen</h1>
+    <p class="lead">Wähle deinen Kanton. Wir zeigen dir, welche Ferientage dir am meisten freie Tage bringen.</p>
+    <div class="wahl">
+      <label for="kanton">Dein Kanton</label>
+      <select id="kanton"></select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bilanz" id="bilanz"></div>
+
+  <div class="karte tipp" id="topTipp"></div>
+
+  <h2>Deine Brücken</h2>
+  <p class="sub">Tippe eine Variante an, um sie in deinen Plan zu nehmen. Die Zahl links zeigt, wie viele Tage du am Stück frei hast.</p>
+  <div class="brueck" id="liste"></div>
+
+  <h2>Jahreskalender</h2>
+  <div class="leg"><span style="--c:var(--gruen)">Feiertag</span><span style="--c:var(--gelb)">Ferientag (dein Plan)</span><span style="--c:#eef1f6">Wochenende</span></div>
+  <div class="karte"><div class="monate" id="kal"></div></div>
+
+  <h2>Welche Feiertage hast du frei?</h2>
+  <p class="sub">Manche Tage sind nur in einzelnen Gemeinden oder bei manchen Arbeitgebern frei. Tippe an, was bei dir gilt.</p>
+  <div class="karte"><div class="chips" id="chips"></div>
+    <p class="sub" style="margin:12px 0 0">Grundlage: Verzeichnis der kantonalen Feiertage des SECO. Ohne Gewähr – im Zweifel gilt dein Arbeits- oder Lehrvertrag.</p></div>
+
+  <h2>Wie viele Ferientage hast du?</h2>
+  <div class="karte budget">
+    <input type="number" id="budget" min="0" max="60" inputmode="numeric" aria-label="Ferientage pro Jahr">
+    <span>Ferientage im Jahr. <span id="budgetInfo"></span></span>
+    <button class="btn b" id="auto">Besten Plan automatisch wählen</button>
+  </div>
+
+  <section class="faq">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Was ist ein Brückentag?</summary><p>Ein Werktag zwischen einem Feiertag und dem Wochenende. Wenn du dort einen Ferientag nimmst, hast du gleich mehrere Tage am Stück frei – zum Beispiel am Freitag nach Auffahrt.</p></details>
+    <details><summary>Warum hat jeder Kanton andere Feiertage?</summary><p>In der Schweiz bestimmen die Kantone ihre Feiertage selbst. Nur der 1. August gilt landesweit. Darum lohnt es sich, den eigenen Kanton zu wählen.</p></details>
+    <details><summary>Muss mir mein Arbeitgeber den Brückentag geben?</summary><p>Nein. Ferien musst du wie immer mit deinem Arbeitgeber oder Lehrbetrieb absprechen. Früh fragen lohnt sich, weil Brückentage beliebt sind.</p></details>
+    <details><summary>Werden meine Daten gespeichert?</summary><p>Nur auf deinem Gerät. Es gibt kein Konto, keine Anmeldung und keine Werbung.</p></details>
+  </section>
+</main>
+
+<footer>Ferienhebel · Brückentage Schweiz · Angaben ohne Gewähr</footer>
+
+<div class="plan" id="plan"><div class="in">
+  <div class="t" id="planT"></div>
+  <button class="btn w" id="teilen">Teilen</button>
+  <button class="btn g" id="ics">In Kalender</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var DATA={"K":{"zh":{"neu":"g","kar":"g","om":"g","tda":"g","auf":"g","pm":"g","bf":"g","wei":"g","ste":"g","bert":"t"},"be":{"neu":"g","bert":"g","kar":"g","om":"g","auf":"g","pm":"g","bf":"g","wei":"g","ste":"g"},"lu":{"neu":"g","kar":"g","auf":"g","fron":"g","bf":"g","mh":"g","ah":"g","wei":"g","ste":"g","bert":"t","jos":"t","om":"t","pm":"t","me":"u","pp":"t","leo":"t"},"ur":{"neu":"g","kar":"g","auf":"g","fron":"g","bf":"g","mh":"g","ah":"g","me":"g","wei":"g","dk":"u","jos":"u","om":"u","pm":"u","ste":"u"},"sz":{"neu":"g","kar":"g","auf":"g","fron":"g","bf":"g","mh":"g","ah":"g","wei":"g","jos":"g","dk":"u","om":"u","pm":"u","me":"u","ste":"u"},"ow":{"neu":"g","kar":"g","auf":"g","fron":"g","bf":"g","mh":"g","ah":"g","me":"g","wei":"g","bert":"t","om":"t","pm":"t","ste":"t","klaus":"u"},"nw":{"neu":"g","kar":"g","auf":"g","fron":"g","bf":"g","mh":"g","ah":"g","me":"g","wei":"g","bert":"t","jos":"u","om":"t","pm":"t","ste":"t"},"gl":{"neu":"g","kar":"g","om":"g","auf":"g","bf":"g","ah":"g","wei":"g","ste":"g","naef":"g","bert":"t","pm":"u"},"zg":{"neu":"g","kar":"g","auf":"g","fron":"g","bf":"g","mh":"g","ah":"g","me":"g","wei":"g","bert":"t","jos":"t","om":"t","pm":"t","ste":"t"},"fr":{"neu":"g","bert":"g","kar":"g","om":"g","auf":"g","pm":"g","fron":"g","bf":"g","mh":"g","ah":"g","me":"g","wei":"g","ste":"g"},"so":{"neu":"g","kar":"g","tda":"g","auf":"g","fron":"g","bf":"g","mh":"g","ah":"g","wei":"g","bert":"t","jos":"t","om":"t","pm":"t","me":"t","ste":"t","pp":"t","urs":"t"},"bs":{"neu":"g","kar":"g","om":"g","tda":"g","auf":"g","pm":"g","bf":"g","wei":"g","ste":"g"},"bl":{"neu":"g","kar":"g","om":"g","tda":"g","auf":"g","pm":"g","bf":"g","wei":"g","ste":"g","fron":"t","mh":"t","ah":"t"},"sh":{"neu":"g","kar":"g","om":"g","tda":"g","auf":"g","pm":"g","bf":"g","wei":"g","ste":"g","bert":"t"},"ar":{"neu":"g","kar":"g","om":"g","auf":"g","pm":"g","bf":"g","wei":"g","ste":"g"},"ai":{"neu":"g","kar":"g","om":"g","auf":"g","pm":"g","fron":"g","bf":"g","wei":"g","ste":"g","mh":"u","ah":"u","me":"u","maur":"u"},"sg":{"neu":"g","kar":"g","om":"g","auf":"g","pm":"g","bf":"g","ah":"g","wei":"g","ste":"g","bert":"t"},"gr":{"neu":"g","kar":"g","om":"g","auf":"g","pm":"g","bf":"g","wei":"g","ste":"g","bert":"t","dk":"t","jos":"t","fron":"t","mh":"t","ah":"t","me":"t","pp":"t"},"ag":{"neu":"g","bert":"g","kar":"g","om":"g","auf":"g","pm":"g","fron":"g","bf":"g","mh":"g","ah":"g","me":"g","wei":"g","ste":"g","tda":"t"},"tg":{"neu":"g","bert":"g","kar":"g","om":"g","auf":"g","pm":"g","bf":"g","wei":"g","ste":"g","tda":"u"},"ti":{"neu":"g","om":"g","auf":"g","bf":"g","mh":"g","ah":"g","wei":"g","ste":"g","dk":"g","jos":"u","tda":"u","pm":"u","fron":"u","me":"u","pp":"u"},"vd":{"neu":"g","bert":"g","kar":"g","om":"g","auf":"g","pm":"g","bf":"g","wei":"g","betm":"g","ste":"t"},"vs":{"neu":"g","auf":"g","fron":"g","bf":"g","mh":"g","ah":"g","me":"g","wei":"g","jos":"g","bert":"t","om":"t","pm":"t","ste":"t","betm":"t"},"ne":{"neu":"g","bert":"g","kar":"g","tda":"g","auf":"g","fron":"g","bf":"g","wei":"g","ste":"g","insne":"g","om":"t","pm":"t","betm":"t"},"ge":{"neu":"g","kar":"g","om":"g","auf":"g","pm":"g","bf":"g","wei":"g","gebet":"g","resge":"g","bert":"t"},"ju":{"neu":"g","kar":"g","om":"g","tda":"g","auf":"g","pm":"g","fron":"g","bf":"g","wei":"g","bert":"u","mh":"u","ah":"u","jura":"u"}},"N":{"neu":"Neujahr","bert":"Berchtoldstag","dk":"Dreikönigstag","jos":"Josefstag","kar":"Karfreitag","om":"Ostermontag","tda":"Tag der Arbeit","auf":"Auffahrt","pm":"Pfingstmontag","fron":"Fronleichnam","bf":"Bundesfeier","mh":"Mariä Himmelfahrt","ah":"Allerheiligen","me":"Mariä Empfängnis","wei":"Weihnachten","ste":"Stephanstag","insne":"Republikfeier Neuenburg","naef":"Näfelser Fahrt","gebet":"Genfer Bettag","resge":"Restauration Genf","betm":"Bettagsmontag","jura":"Jura-Unabhängigkeitstag","pp":"Peter und Paul","maur":"St. Mauritius","klaus":"Bruder Klaus","urs":"St. Ursen","leo":"St. Leodegar"},"R":{"neu":"1.1","bert":"2.1","dk":"6.1","jos":"19.3","kar":"E-2","om":"E+1","tda":"1.5","auf":"E+39","pm":"E+50","fron":"E+60","bf":"1.8","mh":"15.8","ah":"1.11","me":"8.12","wei":"25.12","ste":"26.12","insne":"1.3","naef":"NAEF","gebet":"GEBET","resge":"31.12","betm":"BETM","jura":"23.6","pp":"29.6","maur":"22.9","klaus":"25.9","urs":"30.9","leo":"2.10"}};
+var KN={zh:"Zürich",be:"Bern",lu:"Luzern",ur:"Uri",sz:"Schwyz",ow:"Obwalden",nw:"Nidwalden",gl:"Glarus",zg:"Zug",fr:"Freiburg",so:"Solothurn",bs:"Basel-Stadt",bl:"Basel-Landschaft",sh:"Schaffhausen",ar:"Appenzell Ausserrhoden",ai:"Appenzell Innerrhoden",sg:"St. Gallen",gr:"Graubünden",ag:"Aargau",tg:"Thurgau",ti:"Tessin",vd:"Waadt",vs:"Wallis",ne:"Neuenburg",ge:"Genf",ju:"Jura"};
+var JAHRE=[2027,2028];
+var WT=["So","Mo","Di","Mi","Do","Fr","Sa"],MO=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ---------- Speicher (nur auf dem Gerät) ---------- */
+var S={k:"sg",j:JAHRE[0],budget:25,aus:{},plan:{}};
+try{var g=JSON.parse(localStorage.getItem("ferienhebel_v1")||"null");if(g)for(var x in g)S[x]=g[x]}catch(e){}
+function sichern(){try{localStorage.setItem("ferienhebel_v1",JSON.stringify(S))}catch(e){}}
+/* Teilen-Link: ?k=sg&j=2027 */
+try{var q=new URLSearchParams(location.search);if(q.get("k")&&KN[q.get("k")])S.k=q.get("k");if(q.get("j")&&JAHRE.indexOf(+q.get("j"))>=0)S.j=+q.get("j")}catch(e){}
+
+/* ---------- Datum ---------- */
+function D(y,m,d){return new Date(Date.UTC(y,m,d))}
+function add(d,n){return new Date(d.getTime()+n*864e5)}
+function key(d){return d.toISOString().slice(0,10)}
+function ostern(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return D(y,mo-1,da)}
+function regelDatum(r,y){
+  var E=ostern(y);
+  if(/^E[+-]\d+$/.test(r))return add(E,parseInt(r.slice(1),10));
+  if(r==="NAEF"){var d=D(y,3,1);while(d.getUTCDay()!==4)d=add(d,1);if(d>=add(E,-7)&&d<=add(E,1))d=add(d,7);return d}
+  if(r==="GEBET"){var s=D(y,8,1);while(s.getUTCDay()!==0)s=add(s,1);return add(s,4)}
+  if(r==="BETM"){var b=D(y,8,1);while(b.getUTCDay()!==0)b=add(b,1);return add(b,15)}
+  var p=r.split(".");return D(y,+p[1]-1,+p[0]);
+}
+function fmt(d,mitWT){return (mitWT?WT[d.getUTCDay()]+" ":"")+d.getUTCDate()+". "+MO[d.getUTCMonth()].slice(0,3)+(MO[d.getUTCMonth()].length>4?".":"")}
+function fmtL(d){return WT[d.getUTCDay()]+" "+d.getUTCDate()+". "+MO[d.getUTCMonth()]}
+
+/* ---------- Feiertage ---------- */
+function standardAn(code,typ){return typ==="g"||typ==="u"||(typ==="t"&&/^(om|pm|ste)$/.test(code))}
+function aktiv(code){var st=DATA.K[S.k][code];if(!st)return false;var a=S.aus[S.k]||{};if(code in a)return a[code];return standardAn(code,st)}
+function feiertage(y){var m={};for(var code in DATA.K[S.k]){if(!aktiv(code))continue;var d=regelDatum(DATA.R[code],y);m[key(d)]=code}return m}
+var FT={};
+function frei(d){var w=d.getUTCDay();return w===0||w===6||!!FT[key(d)]}
+
+/* ---------- Brücken berechnen ---------- */
+function berechne(){
+  var y=S.j;FT={};
+  [y-1,y,y+1].forEach(function(j){var f=feiertage(j);for(var k in f)FT[k]=f[k]});
+  var start=D(y,0,1),ende=D(y,11,31);
+  /* freie Blöcke */
+  var bl=[],d=add(start,-14);
+  while(d<=add(ende,14)){
+    if(frei(d)){var a=d;while(frei(add(d,1)))d=add(d,1);bl.push({a:a,b:d});}
+    d=add(d,1);
+  }
+  var gruppen={};
+  for(var i=0;i<bl.length;i++){
+    for(var j=i;j<bl.length;j++){
+      var a=bl[i].a,b=bl[j].b,len=Math.round((b-a)/864e5)+1,arb=[],fts=[];
+      for(var t=a;t<=b;t=add(t,1)){if(!frei(t))arb.push(t);else if(FT[key(t)]&&t.getUTCDay()>0&&t.getUTCDay()<6)fts.push(key(t))}
+      if(arb.length>9)break;
+      if(!arb.length||!fts.length)continue;
+      if(arb[0].getUTCFullYear()!==y)continue;
+      /* Wert: nur Varianten, die sich lohnen */
+      if(len/arb.length<1.75)continue;
+      var gk=fts.join(",");
+      var g=gruppen[gk]||(gruppen[gk]={fts:fts,opts:{}});
+      var alt=g.opts[arb.length];
+      if(!alt||len>alt.len)g.opts[arb.length]={a:a,b:b,len:len,arb:arb};
+    }
+  }
+  /* Gruppen zusammenführen: Optionen pro Hauptfeiertag (erste Feiertag-Kombi mit 1 Feiertag zuerst) */
+  var liste=[];
+  for(var gk in gruppen){var g=gruppen[gk];var o=Object.keys(g.opts).map(function(k){return g.opts[k]}).sort(function(p,q){return p.arb.length-q.arb.length});
+    /* nur Varianten behalten, die mehr freie Tage bringen als die kleinere */
+    var o2=[],best=0;o.forEach(function(v){if(v.len>best){o2.push(v);best=v.len}});
+    liste.push({id:gk,fts:g.fts,opts:o2.slice(0,3),a:o2[0].a});}
+  liste.sort(function(p,q){return p.a-q.a});
+  /* Feiertage, die in mehreren Gruppen vorkommen: grosse Gruppen (über 2 Feiertage hinweg) nur behalten, wenn sie besser sind */
+  var gesehen={};
+  liste=liste.filter(function(g){if(g.fts.length===1){gesehen[g.fts[0]]=1;return true}
+    var e=g.opts[0];var allesGesehen=g.fts.every(function(f){return gesehen[f]});
+    return !allesGesehen||e.len/e.arb.length>=2.5});
+  return liste;
+}
+function gruppenName(g){
+  var n=[];g.fts.forEach(function(f){var c=FT[f];var nm=DATA.N[c];if(n.indexOf(nm)<0)n.push(nm)});
+  if(n.length>2)return n[0]+" bis "+n[n.length-1];
+  return n.join(" + ");
+}
+function optId(g,v){return g.id+"|"+v.arb.length}
+
+/* ---------- Plan ---------- */
+function planListe(){var L=[];for(var id in S.plan){var p=S.plan[id];if(p.j===S.j&&p.k===S.k)L.push(p)}return L}
+function planTage(){var s={};planListe().forEach(function(p){p.arb.forEach(function(t){s[t]=1})});return s}
+function planFrei(){var s={};planListe().forEach(function(p){for(var t=new Date(p.a);t<=new Date(p.b);t=add(t,1))s[key(t)]=1});return s}
+
+var LISTE=[];
+function render(){
+  $("jT").textContent=S.j;document.title="Brückentage Schweiz "+S.j+" – Ferienhebel: mehr frei mit weniger Ferientagen";
+  $("jahre").innerHTML=JAHRE.map(function(j){return '<button aria-pressed="'+(j===S.j)+'" data-j="'+j+'">'+j+'</button>'}).join("");
+  $("kanton").value=S.k;$("budget").value=S.budget;
+  LISTE=berechne();
+  /* Bilanz */
+  var nWT=0;for(var k in FT){var d=new Date(k);if(d.getUTCFullYear()===S.j&&d.getUTCDay()>0&&d.getUTCDay()<6)nWT++}
+  var pt=Object.keys(planTage()).length,pf=Object.keys(planFrei()).length;
+  $("bilanz").innerHTML='<div><b>'+nWT+'</b><span>Feiertage unter der Woche</span></div><div><b>'+LISTE.length+'</b><span>Brücken gefunden</span></div><div><b>'+(pt?pf:"–")+'</b><span>Tage frei mit deinem Plan</span></div>';
+  /* Top-Tipp: beste Effizienz mit 1–2 Tagen */
+  var top=null;LISTE.forEach(function(g){g.opts.forEach(function(v){if(v.arb.length<=2){var e=v.len/v.arb.length;if(!top||e>top.e||(e===top.e&&v.len>top.v.len))top={g:g,v:v,e:e}}})});
+  if(top){$("topTipp").hidden=false;$("topTipp").innerHTML='<span class="tag">⭐ Bester Brückentag '+S.j+' in '+esc(KN[S.k])+'</span><h2 style="margin:10px 0 4px">'+esc(gruppenName(top.g))+': '+top.v.len+' Tage frei für '+top.v.arb.length+' Ferientag'+(top.v.arb.length>1?'e':'')+'</h2><p style="margin:0">Nimm frei: <b>'+top.v.arb.map(function(t){return fmtL(t)}).join(", ")+'</b><br>Frei von '+fmtL(top.v.a)+' bis '+fmtL(top.v.b)+'.</p>'}
+  else $("topTipp").hidden=true;
+  /* Liste */
+  var plan=S.plan;
+  $("liste").innerHTML=LISTE.map(function(g){
+    var ft=g.fts.map(function(f){return fmt(new Date(f),true)}).join(", ");
+    return '<div class="karte br"><div class="kopf"><span class="name">'+esc(gruppenName(g))+'</span><span class="dat">'+esc(ft)+'</span></div><div class="opts">'+
+      g.opts.map(function(v){var id=optId(g,v);var on=!!(plan[id]&&plan[id].j===S.j&&plan[id].k===S.k);var e=v.len/v.arb.length;
+        var arbTxt=v.arb.length<=3?v.arb.map(function(t){return fmt(t,true)}).join(", "):fmt(v.arb[0],true)+" – "+fmt(v.arb[v.arb.length-1],true);
+        return '<button class="opt" aria-pressed="'+on+'" data-o="'+esc(id)+'"><span class="zahl"><b>'+v.len+'</b><small>Tage frei</small></span><span class="txt"><strong>'+v.arb.length+' Ferientag'+(v.arb.length>1?'e':'')+'</strong>'+(e>=3?'<span class="faktor">×'+(Math.round(e*10)/10)+'</span>':'')+'<br>Frei nehmen: '+esc(arbTxt)+'<br><span style="color:var(--mut)">'+fmt(v.a,true)+' bis '+fmt(v.b,true)+'</span></span><span class="haken">✓</span></button>'}).join("")+'</div></div>';
+  }).join("")||'<div class="karte">Keine Brücken gefunden. Prüfe, welche Feiertage du frei hast.</div>';
+  /* Chips */
+  var st=DATA.K[S.k],codes=Object.keys(st).sort(function(a,b){return regelDatum(DATA.R[a],S.j)-regelDatum(DATA.R[b],S.j)});
+  $("chips").innerHTML=codes.map(function(c){var d=regelDatum(DATA.R[c],S.j);var wt=d.getUTCDay();var hint=st[c]==="g"?"":(st[c]==="u"?"üblich":"oft frei");
+    return '<button class="chip" aria-pressed="'+aktiv(c)+'" data-c="'+c+'">'+esc(DATA.N[c])+' <i>'+fmt(d,true)+(hint?" · "+hint:"")+(wt===0||wt===6?" · Wochenende":"")+'</i></button>'}).join("");
+  /* Kalender */
+  var pT=planTage(),pF=planFrei(),h="";
+  for(var m=0;m<12;m++){var first=D(S.j,m,1),off=(first.getUTCDay()+6)%7;h+='<div class="mon"><h3>'+MO[m]+'</h3><div class="g">'+["Mo","Di","Mi","Do","Fr","Sa","So"].map(function(w){return '<span class="wd">'+w+'</span>'}).join("");
+    for(var i=0;i<off;i++)h+="<span></span>";
+    for(var d=first;d.getUTCMonth()===m;d=add(d,1)){var k=key(d),c="d";if(FT[k])c+=" ft";else if(pT[k])c+=" fe";else if(d.getUTCDay()%6===0)c+=" we";if(pF[k]&&!pT[k])c+=" fr";
+      h+='<span class="'+c+'" title="'+(FT[k]?esc(DATA.N[FT[k]]):"")+'">'+d.getUTCDate()+'</span>'}
+    h+="</div></div>"}
+  $("kal").innerHTML=h;
+  /* Plan-Leiste */
+  var rest=S.budget-pt;
+  $("planT").innerHTML=pt?'<b>'+pt+' Ferientag'+(pt>1?'e':'')+' → '+pf+' Tage frei</b><br>'+(rest>=0?rest+' Ferientage bleiben übrig':'<span style="color:#ffb4a6">'+(-rest)+' mehr als du hast</span>'):'<b>Dein Plan ist noch leer</b><br>Tippe unten eine Brücke an';
+  $("ics").disabled=!pt;$("ics").style.opacity=pt?1:.5;
+  $("budgetInfo").textContent=pt?"Davon verplant: "+pt+".":"";
+  sichern();
+}
+
+/* ---------- Automatisch: bester Plan fürs Budget (gierig nach Effizienz) ---------- */
+function autoPlan(){
+  var opts=[];LISTE.forEach(function(g){g.opts.forEach(function(v){opts.push({g:g,v:v,e:v.len/v.arb.length})})});
+  opts.sort(function(a,b){return b.e-a.e||b.v.len-a.v.len});
+  for(var id in S.plan)if(S.plan[id].j===S.j&&S.plan[id].k===S.k)delete S.plan[id];
+  var used={},budget=Math.min(S.budget,30),n=0,frei={};
+  opts.forEach(function(o){
+    if(o.e<2)return;
+    var tage=o.v.arb.map(key);if(n+tage.length>budget)return;
+    var kollision=false;for(var t=o.v.a;t<=o.v.b;t=add(t,1))if(frei[key(t)])kollision=true;if(kollision)return;
+    if(used[o.g.id])return;used[o.g.id]=1;n+=tage.length;
+    for(var t2=o.v.a;t2<=o.v.b;t2=add(t2,1))frei[key(t2)]=1;
+    S.plan[optId(o.g,o.v)]=planEintrag(o.g,o.v);
+  });
+  render();toast(n?"Plan erstellt: "+n+" Ferientage":"Keine passende Brücke gefunden");
+}
+function planEintrag(g,v){return{j:S.j,k:S.k,name:gruppenName(g),a:key(v.a),b:key(v.b),arb:v.arb.map(key)}}
+
+/* ---------- Kalender-Export (.ics) ---------- */
+var dlP=null;
+function dlNs(){if(!dlP){dlP=(window.claude&&typeof window.claude.use==="function")?Promise.resolve(window.claude.use("downloads")).catch(function(){return null}):Promise.resolve(null)}return dlP}
+function speichere(name,inhalt,typ,ok){dlNs().then(function(ns){
+  if(ns)return ns.save({filename:name,data:inhalt}).then(function(){toast(ok)},function(){toast("Abgebrochen")});
+  var u=URL.createObjectURL(new Blob([inhalt],{type:typ})),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast(ok)})}
+dlNs();
+function ics(){
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ferienhebel//DE","CALSCALE:GREGORIAN"],now=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  planListe().forEach(function(p,i){
+    var a=p.a.replace(/-/g,""),b=key(add(new Date(p.b),1)).replace(/-/g,"");
+    L.push("BEGIN:VEVENT","UID:fh-"+S.j+"-"+S.k+"-"+i+"-"+a+"@ferienhebel","DTSTAMP:"+now,"DTSTART;VALUE=DATE:"+a,"DTEND;VALUE=DATE:"+b,
+      "SUMMARY:Frei – "+p.name.replace(/[,;]/g," "),"DESCRIPTION:Ferientage: "+p.arb.map(function(t){return fmt(new Date(t),true)}).join(" ")+"\\nGeplant mit Ferienhebel","TRANSP:TRANSPARENT","END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  speichere("brueckentage-"+S.j+"-"+S.k+".ics",L.join("\r\n"),"text/calendar","Kalenderdatei gespeichert");
+}
+
+/* ---------- Ereignisse ---------- */
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("on")},2200)}
+$("kanton").innerHTML=Object.keys(KN).sort(function(a,b){return KN[a].localeCompare(KN[b],"de")}).map(function(k){return '<option value="'+k+'">'+KN[k]+'</option>'}).join("");
+$("kanton").onchange=function(){S.k=this.value;render()};
+$("jahre").onclick=function(e){var b=e.target.closest("[data-j]");if(b){S.j=+b.dataset.j;render()}};
+$("budget").oninput=function(){var v=parseInt(this.value,10);if(v>=0&&v<=60){S.budget=v;render()}};
+$("auto").onclick=autoPlan;
+$("ics").onclick=ics;
+$("teilen").onclick=function(){
+  var url=location.origin+location.pathname+"?k="+S.k+"&j="+S.j,txt="Brückentage "+S.j+" in "+KN[S.k]+": so hast du am meisten frei 👉 "+url;
+  if(navigator.share)navigator.share({title:"Ferienhebel",text:txt}).catch(function(){});
+  else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("Link kopiert")},function(){toast(txt)});
+  else toast(url);
+};
+$("liste").onclick=function(e){var b=e.target.closest("[data-o]");if(!b)return;var id=b.dataset.o;
+  if(S.plan[id]&&S.plan[id].j===S.j&&S.plan[id].k===S.k){delete S.plan[id];render();return}
+  var gk=id.split("|")[0],n=+id.split("|")[1];
+  LISTE.forEach(function(g){if(g.id!==gk)return;g.opts.forEach(function(v){if(v.arb.length===n){
+    /* andere Variante derselben Brücke entfernen */
+    for(var x in S.plan)if(x.split("|")[0]===gk)delete S.plan[x];
+    S.plan[id]=planEintrag(g,v);toast("Im Plan: "+v.len+" Tage frei")}})});
+  render()};
+$("chips").onclick=function(e){var b=e.target.closest("[data-c]");if(!b)return;var c=b.dataset.c;S.aus[S.k]=S.aus[S.k]||{};S.aus[S.k][c]=!aktiv(c);
+  /* Plan passt evtl. nicht mehr: Plan dieses Jahres/Kantons leeren */
+  for(var x in S.plan)if(S.plan[x].j===S.j&&S.plan[x].k===S.k)delete S.plan[x];render()};
+render();
+</script>
+</body>
+</html>

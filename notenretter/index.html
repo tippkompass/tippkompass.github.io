@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://tippkompass.github.io/notenretter/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Notenretter – Notenschnitt & Promotion berechnen (Schweiz)</title>
+<meta name="description" content="Notenrechner für Schweizer Schulen: Schnitt pro Fach, welche Note du an der nächsten Prüfung brauchst und ob du die Promotion schaffst. Gratis, ohne Anmeldung.">
+<meta name="theme-color" content="#4b2a8a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b2a8a'/%3E%3Cpath d='M32 10l18 7v13c0 12-8 20-18 24-10-4-18-12-18-24V17z' fill='%23fff'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='900' font-size='21' fill='%234b2a8a' text-anchor='middle'%3E6%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f3fa;--ink:#1d1631;--mut:#625c75;--linie:#e6e2f0;--lila:#4b2a8a;--lila2:#6a43c2;--gruen:#17845a;--gruenh:#e2f5ec;--rot:#c43a2b;--roth:#fde8e5;--gelb:#f2b705;--gelbh:#fff6d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+header{background:var(--lila);color:#fff;padding:14px 0 30px}
+.top{max-width:760px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:10px}
+.top svg{width:38px;height:38px}
+.marke{font-weight:800;font-size:21px}
+.hero{max-width:760px;margin:0 auto;padding:16px 16px 0}
+h1{font-size:28px;line-height:1.15;margin:4px 0 8px}
+.lead{opacity:.9;margin:0 0 14px}
+label.l{display:block;font-weight:700;font-size:14px;opacity:.9;margin-bottom:6px}
+select,input{font:inherit}
+select.gross{font-weight:700;font-size:17px;padding:12px 14px;border-radius:14px;border:0;width:100%;max-width:420px;color:var(--ink)}
+.karte{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 1px 2px rgba(29,22,49,.06),0 4px 16px rgba(29,22,49,.05)}
+.status{margin-top:-18px;border:3px solid var(--linie)}
+.status.ok{border-color:var(--gruen);background:linear-gradient(135deg,var(--gruenh),#fff)}
+.status.nein{border-color:var(--rot);background:linear-gradient(135deg,var(--roth),#fff)}
+.status.leer{border-color:var(--linie)}
+.status h2{margin:0 0 4px;font-size:22px}
+.status ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.zahlen div{background:rgba(255,255,255,.8);border-radius:12px;padding:8px 4px;border:1px solid var(--linie)}
+.zahlen b{display:block;font-size:22px}
+.zahlen span{font-size:12px;color:var(--mut)}
+h2.t{font-size:21px;margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 8px;font-size:15px}
+.fach .kopf{display:flex;align-items:center;gap:10px}
+.fach .name{flex:1;font-weight:800;font-size:18px;border:0;padding:4px 0;min-width:0;background:transparent;color:var(--ink)}
+.note{flex:none;min-width:64px;text-align:center;border-radius:12px;padding:6px 8px;font-weight:900;font-size:22px;line-height:1.1}
+.note small{display:block;font-size:11px;font-weight:600;opacity:.8}
+.n-gut{background:var(--gruenh);color:var(--gruen)}
+.n-knapp{background:var(--gelbh);color:#8a6400}
+.n-schlecht{background:var(--roth);color:var(--rot)}
+.n-leer{background:#f0eef6;color:var(--mut)}
+.noten{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pill{display:inline-flex;align-items:center;gap:4px;background:#f3f0fa;border-radius:999px;padding:4px 6px 4px 12px;font-weight:700}
+.pill small{color:var(--mut);font-weight:600}
+.pill button{border:0;background:transparent;color:var(--mut);font-size:18px;line-height:1;cursor:pointer;padding:0 6px}
+.neu{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.neu input{width:84px;padding:9px 10px;border-radius:12px;border:2px solid var(--linie);font-weight:700;font-size:17px;text-align:center}
+.neu select{padding:9px 8px;border-radius:12px;border:2px solid var(--linie);font-size:15px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:10px 14px;cursor:pointer}
+.btn.l{background:var(--lila);color:#fff}
+.btn.h{background:#efeaf9;color:var(--lila)}
+.btn.x{background:transparent;color:var(--mut);font-weight:600;padding:6px 8px}
+.brauch{margin-top:10px;background:#faf8fe;border-radius:12px;padding:10px 12px;font-size:15px}
+.brauch b.z{font-size:20px}
+.brauch select{padding:4px 6px;border-radius:8px;border:1px solid var(--linie);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;border:2px dashed #cfc7e3;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--lila);font-weight:700}
+.regeln{display:grid;gap:10px}
+.regeln label{display:flex;align-items:center;gap:10px;font-size:15px}
+.regeln input[type=number]{width:80px;padding:6px 8px;border-radius:10px;border:2px solid var(--linie);font-weight:700}
+.klein{font-size:13px;color:var(--mut)}
+.faq details{border-bottom:1px solid var(--linie);padding:12px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px 40px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1d1631;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#6a43c2"/><path d="M32 10l18 7v13c0 12-8 20-18 24-10-4-18-12-18-24V17z" fill="#fff"/><text x="32" y="41" font-family="Arial" font-weight="900" font-size="21" fill="#4b2a8a" text-anchor="middle">6</text></svg><span class="marke">Notenretter</span></div>
+  <div class="hero">
+    <h1>Schaffe ich das? Dein Notenschnitt in 1 Minute</h1>
+    <p class="lead">Trag deine Noten ein. Du siehst sofort deinen Schnitt, welche Note du an der nächsten Prüfung brauchst und ob es für die Promotion reicht.</p>
+    <label class="l" for="schule">Deine Schule</label>
+    <select class="gross" id="schule">
+      <option value="gymsg">Gymnasium (Kanton St. Gallen)</option>
+      <option value="wmssg">Wirtschaftsmittelschule (Kanton St. Gallen)</option>
+      <option value="allg">Andere Schule: Schnitt mindestens 4</option>
+      <option value="eigen">Eigene Regeln</option>
+    </select>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="karte status" id="status"></div>
+
+  <h2 class="t">Deine Fächer</h2>
+  <p class="sub">Tippe ein Fach an, um es hinzuzufügen. Bei jedem Fach kannst du Noten eintragen und die Gewichtung wählen (zum Beispiel ½ für einen kleinen Test).</p>
+  <div class="chips" id="vorschlag"></div>
+  <div id="faecher"></div>
+  <div class="karte neu"><input id="neuFach" placeholder="Anderes Fach" style="width:auto;flex:1;text-align:left" maxlength="30"><button class="btn l" id="neuFachBtn">+ Fach</button></div>
+
+  <h2 class="t">Regeln</h2>
+  <div class="karte regeln" id="regeln"></div>
+
+  <section class="faq">
+    <h2 class="t">Häufige Fragen</h2>
+    <details><summary>Wie wird die Zeugnisnote gerundet?</summary><p>An den meisten Schweizer Schulen auf halbe Noten: Ab 4.25 gibt es eine 4.5, ab 4.75 eine 5. Unter «Regeln» kannst du einstellen, wie es an deiner Schule ist.</p></details>
+    <details><summary>Was ist die doppelte Kompensation?</summary><p>Am Gymnasium im Kanton St. Gallen zählt: Die Punkte unter 4 werden doppelt gerechnet und müssen durch Punkte über 4 ausgeglichen werden. Beispiel: Eine 3.5 (0.5 unter 4) braucht 1 Punkt über 4, also zum Beispiel eine 5 in einem anderen Fach.</p></details>
+    <details><summary>Stimmt das Ergebnis sicher?</summary><p>Der Notenretter rechnet nach den Regeln, die du auswählst. Massgebend ist immer das Reglement deiner Schule und der Entscheid der Promotionskonferenz.</p></details>
+    <details><summary>Werden meine Noten gespeichert?</summary><p>Nur auf deinem Gerät. Kein Konto, keine Anmeldung, niemand sonst sieht deine Noten.</p></details>
+  </section>
+  <div style="text-align:center"><button class="btn x" id="reset">Alle Noten löschen (neues Semester)</button></div>
+</main>
+<footer>Notenretter · Angaben ohne Gewähr</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function r1(x){return Math.round(x*100)/100}
+function f(x){var s=(Math.round(x*100)/100).toFixed(2);return s.replace(/0$/,"")}
+var VORLAGEN={
+  gymsg:{name:"Gymnasium SG",rund:0.5,kompDoppelt:true,minSchnitt:0,maxUngen:99,maxPunkte:99,
+    info:"Promoviert, wenn die doppelte Summe der Punkte unter 4 nicht grösser ist als die Summe der Punkte über 4 (Promotionsreglement des Gymnasiums, Art. 2)."},
+  wmssg:{name:"WMS SG",rund:0.5,kompDoppelt:false,minSchnitt:4,maxUngen:3,maxPunkte:2,
+    info:"Promoviert mit Schnitt mindestens 4.0, höchstens drei Noten unter 4 und höchstens zwei Notenpunkten unter 4 (Promotionsreglement der WMS, Art. 4). Den Schnitt im EFZ-Bereich prüft der Rechner nicht."},
+  allg:{name:"Allgemein",rund:0.5,kompDoppelt:false,minSchnitt:4,maxUngen:99,maxPunkte:99,info:"Promoviert mit einem Schnitt von mindestens 4.0."}
+};
+var FAECHER=["Deutsch","Französisch","Englisch","Mathematik","Biologie","Chemie","Physik","Geografie","Geschichte","Wirtschaft und Recht","Rechnungswesen","Informatik","Italienisch","Latein","Bildnerisches Gestalten","Musik","Sport"];
+
+var S={schule:"gymsg",eigen:{rund:0.5,kompDoppelt:false,minSchnitt:4,maxUngen:3,maxPunkte:99},faecher:[]};
+try{var g=JSON.parse(localStorage.getItem("notenretter_v1")||"null");if(g)S=Object.assign(S,g)}catch(e){}
+function sichern(){try{localStorage.setItem("notenretter_v1",JSON.stringify(S))}catch(e){}}
+function regel(){return S.schule==="eigen"?Object.assign({name:"Eigene Regeln",info:"Deine eigenen Regeln."},S.eigen):VORLAGEN[S.schule]}
+
+function schnitt(fa){var s=0,w=0;fa.noten.forEach(function(n){s+=n.n*n.w;w+=n.w});return w?s/w:null}
+function runde(x,r){if(x==null)return null;if(!r)return Math.round(x*100)/100;return Math.round(x/r+1e-9)*r}
+function klasse(n){return n==null?"n-leer":n>=4.5?"n-gut":n>=4?"n-knapp":"n-schlecht"}
+
+/* Welche Note braucht es an der nächsten Prüfung (Gewicht g) für Zeugnisnote z? */
+function brauche(fa,z,g,r){
+  var s=0,w=0;fa.noten.forEach(function(n){s+=n.n*n.w;w+=n.w});
+  var schwelle=r?z-r/2:z; // ab dieser Durchschnittsnote wird auf z gerundet
+  var x=(schwelle*(w+g)-s)/g;
+  return Math.ceil(x*10-1e-9)/10;
+}
+
+function promotion(){
+  var R=regel(),Z=[];
+  S.faecher.forEach(function(fa){if(fa.prom===false)return;var a=schnitt(fa);if(a==null)return;Z.push({name:fa.name,z:runde(a,R.rund),g:fa.gew||1})});
+  if(!Z.length)return null;
+  var plus=0,minus=0,ungen=0,sum=0,gw=0;
+  Z.forEach(function(x){var d=x.z-4;if(d>0)plus+=d*x.g;if(d<0){minus+=-d*x.g;ungen++}sum+=x.z*x.g;gw+=x.g});
+  var avg=sum/gw,gruende=[],ok=true;
+  if(R.kompDoppelt&&2*minus>plus+1e-9){ok=false;gruende.push("Doppelte Kompensation fehlt: "+f(2*minus)+" Minuspunkte (doppelt) gegen "+f(plus)+" Pluspunkte.")}
+  if(R.minSchnitt&&avg<R.minSchnitt-1e-9){ok=false;gruende.push("Schnitt "+f(avg)+" ist unter "+f(R.minSchnitt)+".")}
+  if(ungen>R.maxUngen){ok=false;gruende.push(ungen+" Noten unter 4 (erlaubt: "+R.maxUngen+").")}
+  if(minus>R.maxPunkte+1e-9){ok=false;gruende.push(f(minus)+" Notenpunkte unter 4 (erlaubt: "+f(R.maxPunkte)+").")}
+  return{ok:ok,gruende:gruende,avg:avg,plus:plus,minus:minus,ungen:ungen,n:Z.length,R:R};
+}
+
+function render(){
+  var R=regel();
+  $("schule").value=S.schule;
+  /* Status */
+  var P=promotion(),st=$("status");
+  if(!P){st.className="karte status leer";st.innerHTML='<h2>👋 Los geht\'s</h2><p style="margin:0">Füge unten deine Fächer hinzu und trag deine Noten ein.</p>'}
+  else{
+    st.className="karte status "+(P.ok?"ok":"nein");
+    var puffer="";
+    if(P.ok&&R.kompDoppelt)puffer="Puffer: "+f(P.plus-2*P.minus)+" Punkte.";
+    st.innerHTML='<h2>'+(P.ok?'✅ Stand jetzt: Promotion geschafft':'⚠️ Stand jetzt: Promotion gefährdet')+'</h2><p style="margin:0" class="klein">'+esc(R.info)+'</p>'+
+      (P.gruende.length?'<ul>'+P.gruende.map(function(g){return '<li>'+esc(g)+'</li>'}).join("")+'</ul>':(puffer?'<p style="margin:8px 0 0"><b>'+puffer+'</b></p>':''))+
+      '<div class="zahlen"><div><b>'+f(P.avg)+'</b><span>Schnitt (Zeugnis)</span></div><div><b>'+P.ungen+'</b><span>Noten unter 4</span></div><div><b>'+(R.kompDoppelt?'+'+f(P.plus)+' / −'+f(P.minus):f(P.minus))+'</b><span>'+(R.kompDoppelt?'Plus- / Minuspunkte':'Punkte unter 4')+'</span></div></div>';
+  }
+  /* Vorschläge */
+  var hat={};S.faecher.forEach(function(x){hat[x.name]=1});
+  $("vorschlag").innerHTML=FAECHER.filter(function(n){return !hat[n]}).map(function(n){return '<button class="chip" data-add="'+esc(n)+'">+ '+esc(n)+'</button>'}).join("");
+  /* Fächer */
+  $("faecher").innerHTML=S.faecher.map(function(fa,i){
+    var a=schnitt(fa),z=runde(a,R.rund);
+    var noten=fa.noten.map(function(n,j){return '<span class="pill">'+f(n.n)+(n.w!==1?' <small>×'+(n.w===0.5?'½':n.w)+'</small>':'')+'<button data-del="'+i+'-'+j+'" aria-label="Note löschen">×</button></span>'}).join("");
+    var ziel=fa.ziel||4,gew=fa.ng||1,br=brauche(fa,ziel,gew,R.rund),btxt;
+    if(!fa.noten.length)btxt="Trag zuerst eine Note ein.";
+    else if(br<=1)btxt='Die <b>'+f(ziel)+'</b> ist dir sicher, sogar mit einer 1. 🎉';
+    else if(br>6)btxt='Für eine <b>'+f(ziel)+'</b> reicht eine Prüfung nicht mehr. Schau, ob du eine mündliche Note oder einen Zusatztest bekommst.';
+    else btxt='Du brauchst mindestens eine <b class="z">'+f(br)+'</b>';
+    return '<div class="karte fach"><div class="kopf"><input class="name" value="'+esc(fa.name)+'" data-name="'+i+'" aria-label="Fachname"><div class="note '+klasse(z)+'">'+(z==null?'–':f(z))+'<small>'+(a==null?'keine Note':'Schnitt '+f(r1(a)))+'</small></div></div>'+
+      '<div class="noten">'+(noten||'<span class="klein">Noch keine Noten</span>')+'</div>'+
+      '<div class="neu"><input type="text" inputmode="decimal" autocomplete="off" maxlength="4" placeholder="Note" data-in="'+i+'"><select data-w="'+i+'" aria-label="Gewichtung"><option value="1">zählt einfach</option><option value="0.5">zählt halb</option><option value="2">zählt doppelt</option></select><button class="btn h" data-plus="'+i+'">+ Note</button></div>'+
+      '<div class="brauch">Für eine Zeugnisnote <select data-ziel="'+i+'">'+[3.5,4,4.5,5,5.5,6].map(function(v){return '<option'+(v===ziel?' selected':'')+'>'+v+'</option>'}).join("")+'</select> an der nächsten Prüfung (<select data-ng="'+i+'"><option value="1"'+(gew===1?' selected':'')+'>einfach</option><option value="0.5"'+(gew===0.5?' selected':'')+'>halb</option><option value="2"'+(gew===2?' selected':'')+'>doppelt</option></select>):<br>'+btxt+'</div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><label class="klein"><input type="checkbox" data-prom="'+i+'"'+(fa.prom===false?'':' checked')+'> zählt für die Promotion</label><button class="btn x" data-weg="'+i+'">Fach entfernen</button></div></div>';
+  }).join("");
+  /* Regeln */
+  var e=S.schule==="eigen";
+  $("regeln").innerHTML='<label>Zeugnisnote runden auf <select id="rRund" '+(e?'':'disabled')+'><option value="0.5">halbe Noten</option><option value="0.1">Zehntel</option><option value="0">nicht runden</option></select></label>'+
+    '<label><input type="checkbox" id="rKomp" '+(R.kompDoppelt?'checked':'')+' '+(e?'':'disabled')+'> Doppelte Kompensation (Punkte unter 4 zählen doppelt)</label>'+
+    '<label>Mindest-Schnitt <input type="number" step="0.1" id="rMin" value="'+(R.minSchnitt||'')+'" placeholder="egal" '+(e?'':'disabled')+'></label>'+
+    '<label>Höchstens so viele Noten unter 4 <input type="number" id="rUng" value="'+(R.maxUngen>=99?'':R.maxUngen)+'" placeholder="egal" '+(e?'':'disabled')+'></label>'+
+    '<label>Höchstens so viele Punkte unter 4 <input type="number" step="0.5" id="rPkt" value="'+(R.maxPunkte>=99?'':R.maxPunkte)+'" placeholder="egal" '+(e?'':'disabled')+'></label>'+
+    (e?'':'<p class="klein" style="margin:0">Das sind die Regeln der gewählten Schule. Zum Ändern wähle oben «Eigene Regeln».</p>');
+  $("rRund").value=String(R.rund);
+  sichern();
+}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("on")},2000)}
+function addNote(i){var inp=document.querySelector('[data-in="'+i+'"]');var v=parseFloat(String(inp.value).replace(",","."));
+  if(!(v>=1&&v<=6)){toast("Bitte eine Note zwischen 1 und 6");inp.focus();return}
+  var w=parseFloat(document.querySelector('[data-w="'+i+'"]').value);S.faecher[i].noten.push({n:Math.round(v*100)/100,w:w});render();
+  var n=document.querySelector('[data-in="'+i+'"]');if(n)n.focus()}
+function neuesFach(n){n=String(n).trim().slice(0,30);if(!n)return;S.faecher.push({name:n,noten:[],ziel:4,ng:1});render()}
+
+$("schule").onchange=function(){S.schule=this.value;render()};
+$("vorschlag").onclick=function(e){var b=e.target.closest("[data-add]");if(b)neuesFach(b.dataset.add)};
+$("neuFachBtn").onclick=function(){neuesFach($("neuFach").value);$("neuFach").value=""};
+$("neuFach").onkeydown=function(e){if(e.key==="Enter")$("neuFachBtn").click()};
+$("faecher").onclick=function(e){var t=e.target,b;
+  if(b=t.closest("[data-plus]"))addNote(+b.dataset.plus);
+  else if(b=t.closest("[data-del]")){var p=b.dataset.del.split("-");S.faecher[+p[0]].noten.splice(+p[1],1);render()}
+  else if(b=t.closest("[data-weg]")){var i=+b.dataset.weg;if(!S.faecher[i].noten.length||confirm(S.faecher[i].name+" mit allen Noten entfernen?")){S.faecher.splice(i,1);render()}}};
+$("faecher").onkeydown=function(e){if(e.key==="Enter"&&e.target.dataset.in!=null)addNote(+e.target.dataset.in)};
+$("faecher").onchange=function(e){var t=e.target,d=t.dataset;
+  if(d.ziel!=null){S.faecher[+d.ziel].ziel=parseFloat(t.value);render()}
+  else if(d.ng!=null){S.faecher[+d.ng].ng=parseFloat(t.value);render()}
+  else if(d.prom!=null){S.faecher[+d.prom].prom=t.checked;render()}
+  else if(d.name!=null){S.faecher[+d.name].name=t.value.trim()||"Fach";render()}};
+$("regeln").onchange=function(){if(S.schule!=="eigen")return;
+  S.eigen={rund:parseFloat($("rRund").value),kompDoppelt:$("rKomp").checked,minSchnitt:parseFloat($("rMin").value)||0,
+    maxUngen:$("rUng").value===""?99:parseInt($("rUng").value,10),maxPunkte:$("rPkt").value===""?99:parseFloat($("rPkt").value)};render()};
+$("reset").onclick=function(){if(confirm("Alle Noten löschen? Die Fächer bleiben.")){S.faecher.forEach(function(x){x.noten=[]});render()}};
+render();
+</script>
+</body>
+</html>

@@ -6,4 +6,6 @@
   <url><loc>https://tippkompass.github.io/aboklar/fr/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tippkompass.github.io/aboklar/it/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tippkompass.github.io/aboklar/en/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tippkompass.github.io/brueckentage/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tippkompass.github.io/notenretter/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

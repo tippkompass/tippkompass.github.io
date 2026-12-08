@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-07T18:57:00+01:00",
+ "STAND": "2026-12-08T01:55:00+01:00",
  "SPIELE": [
   {
    "id": "o836ad61878",
@@ -1000,69 +1000,6 @@
   }
  ],
  "RESULTATE": [
-  {
-   "d": "2026-11-07",
-   "h": "Borussia Dortmund",
-   "a": "SV Elversberg",
-   "hs": 2,
-   "as": 1
-  },
-  {
-   "d": "2026-11-07",
-   "h": "RB Leipzig",
-   "a": "FC Augsburg",
-   "hs": 5,
-   "as": 2
-  },
-  {
-   "d": "2026-11-07",
-   "h": "FSV Mainz",
-   "a": "Bayern München",
-   "hs": 1,
-   "as": 2
-  },
-  {
-   "d": "2026-11-07",
-   "h": "SC Paderborn",
-   "a": "Eintracht Frankfurt",
-   "hs": 2,
-   "as": 2
-  },
-  {
-   "d": "2026-11-07",
-   "h": "VfB Stuttgart",
-   "a": "Werder Bremen",
-   "hs": 1,
-   "as": 0
-  },
-  {
-   "d": "2026-11-07",
-   "h": "Leeds United",
-   "a": "Tottenham",
-   "hs": 1,
-   "as": 0
-  },
-  {
-   "d": "2026-11-07",
-   "h": "Arsenal",
-   "a": "Hull City",
-   "hs": 1,
-   "as": 0
-  },
-  {
-   "d": "2026-11-07",
-   "h": "Fulham",
-   "a": "Newcastle",
-   "hs": 1,
-   "as": 1
-  },
-  {
-   "d": "2026-11-07",
-   "h": "Nottingham Forest",
-   "a": "Manchester City",
-   "hs": 3,
-   "as": 1
-  },
   {
    "d": "2026-11-08",
    "h": "1. FC Köln",

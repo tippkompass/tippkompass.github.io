@@ -109,6 +109,17 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Notenretter: Erinnerungen am Vorabend. Die ID ist zufällig und nur dem eigenen Gerät bekannt.
+    // Schreiben und löschen darf, wer die ID kennt. Lesen darf niemand, nur das Versand-Skript (Admin).
+    match /notenabos/{id} {
+      allow read: if false;
+      allow create, update: if id.matches('[A-Za-z0-9_-]{30,40}')
+        && request.resource.data.keys().hasOnly(['sub', 'pruef'])
+        && request.resource.data.sub is string && request.resource.data.sub.size() <= 2000
+        && request.resource.data.pruef is string && request.resource.data.pruef.size() <= 12000;
+      allow delete: if id.matches('[A-Za-z0-9_-]{30,40}');
+    }
+
     // Alles andere ist gesperrt
     match /{document=**} {
       allow read, write: if false;

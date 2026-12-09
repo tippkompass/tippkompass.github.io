@@ -108,17 +108,58 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .pm b{display:block;font:800 21px/1.1 var(--disp);font-variant-numeric:tabular-nums}
 .pm span{font-size:12.5px;color:#c9c6e6}
 .pm .plus{color:#4be3ab}.pm .minus{color:#ff8a8f}
-.eingabe{display:grid;grid-template-columns:1.25fr 1fr auto;gap:8px}
+.semTabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.semTabs button{flex:none;border:0;border-radius:999px;padding:9px 15px;background:#e9e8f1;color:var(--grau);font:700 14px var(--disp);cursor:pointer}
+.semTabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.kKopf{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ordner{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;margin-top:4px}
+.ord{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:4px 16px 16px 16px;padding:14px 14px 12px;min-height:122px;margin-top:12px;background:#f0eff5;color:var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.ord::before{content:"";position:absolute;left:0;top:-11px;width:48%;height:15px;border-radius:10px 12px 0 0;background:inherit}
+.ord:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(20,17,43,.08)}
+.ord.gut{background:var(--guth)}.ord.mittel{background:var(--mittelh)}.ord.schlecht{background:var(--schlechth)}
+.oName{font:700 15px/1.25 var(--disp);overflow-wrap:anywhere;padding-right:24px}
+.oNote{font:800 38px/1.05 var(--disp);letter-spacing:-1px;margin-top:auto}
+.ord.gut .oNote{color:#0d7a53}.ord.mittel .oNote{color:#8a5d00}.ord.schlecht .oNote{color:#b4232a}.ord.leer .oNote{color:#b3b1c4}
+.oInfo{font-size:13px;color:var(--grau)}
+.oZu{position:absolute;right:10px;top:10px;font-size:15px}
+.neuFach{margin-top:18px;padding-top:14px;border-top:1px solid var(--linie)}
+.eingabe2{display:grid;grid-template-columns:1fr auto;gap:8px}
 .feld.fach input{font:600 17px var(--ui)}
 .los{border:0;border-radius:14px;background:var(--lila);color:#fff;font:700 17px var(--disp);padding:0 18px;height:54px;cursor:pointer}
 .los:active{transform:translateY(1px)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 5px 5px 12px;font-size:14px;font-weight:600}
-.chip b{font:800 15px var(--disp)}
-.chip em{font-style:normal;opacity:.8}
-.chip.gut{background:var(--guth);color:#0d7a53}.chip.mittel{background:var(--mittelh);color:#8a5d00}.chip.schlecht{background:var(--schlechth);color:#b4232a}
-.chip button{border:0;background:rgba(0,0,0,.07);border-radius:50%;width:24px;height:24px;cursor:pointer;color:inherit;font-size:15px;line-height:1;padding:0}
-@media (max-width:400px){.eingabe{grid-template-columns:1fr 1fr}.los{grid-column:1/-1}}
+.vorschlaege{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vorschlaege button{border:1.5px dashed #cfcbe6;background:transparent;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;color:var(--lila);cursor:pointer}
+.vorschlaege button:hover{background:var(--lilah)}
+.zurueck{border:0;background:transparent;color:var(--lila);font-weight:700;cursor:pointer;padding:4px 0;margin:0 0 8px}
+.fKopf{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fKopf h2{margin:0;overflow-wrap:anywhere}
+.fStatus{flex:none;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--lilah);color:var(--lila)}
+.fZahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.fZahlen div{background:var(--bg);border-radius:14px;padding:10px 6px;text-align:center}
+.fZahlen b{display:block;font:800 24px/1.1 var(--disp)}
+.fZahlen span{font-size:12.5px;color:var(--grau)}
+.fZahlen .gut{color:#0d7a53}.fZahlen .mittel{color:#8a5d00}.fZahlen .schlecht{color:#b4232a}
+.fWelle{background:var(--ink);border-radius:18px;padding:2px 12px 4px;margin-top:12px}
+.pListe{margin-top:10px}
+.pZeile{display:grid;grid-template-columns:1fr auto auto 36px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--linie)}
+.pDat{color:var(--grau);font-size:15px}
+.pNote{font:800 19px var(--disp);border-radius:10px;padding:2px 10px;min-width:48px;text-align:center}
+.pNote.gut{background:var(--guth);color:#0d7a53}.pNote.mittel{background:var(--mittelh);color:#8a5d00}.pNote.schlecht{background:var(--schlechth);color:#b4232a}
+.pGew{font-size:13px;color:var(--grau)}
+.pZeile .del{width:36px;height:36px}
+.pNeu{display:grid;grid-template-columns:1.35fr 1fr auto auto;gap:8px;margin-top:14px}
+.feld.datum input{font:600 15px var(--ui)}
+.gew{border:0;background:var(--bg);border-radius:14px;height:54px;padding:0 8px;font:700 16px var(--disp);color:var(--ink)}
+.pNeu .los{padding:0 18px;font-size:24px}
+.abschluss{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:16px;border:0;border-radius:14px;padding:12px;background:var(--ink);color:#fff;font:700 16px var(--disp);cursor:pointer}
+.abschluss small{font:400 13px var(--ui);color:#c9c6e6}
+.abschluss.zu{background:var(--lilah);color:var(--lila)}
+.abschluss.zu small{color:var(--grau)}
+.fFuss{display:flex;justify-content:center;gap:20px;margin-top:10px}
+.fFuss button{border:0;background:transparent;color:var(--grau);text-decoration:underline;cursor:pointer;font-size:14px}
+.semZu{display:block;width:100%;margin-top:14px;border:2px solid var(--ink);background:#fff;border-radius:16px;padding:13px;font:700 16px var(--disp);color:var(--ink);cursor:pointer}
+.semZu small{display:block;font:400 13px var(--ui);color:var(--grau);margin-top:2px}
+@media (max-width:400px){.pNeu{grid-template-columns:1fr 1fr}.ordner{grid-template-columns:1fr 1fr}.oNote{font-size:32px}}
 @media (prefers-reduced-motion:reduce){.welle *{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -161,33 +202,34 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
   </div>
 
   <div id="modusKanti" hidden>
+    <div class="semTabs" id="kSem" role="tablist" aria-label="Semester"></div>
     <section class="erg" id="kErg" aria-live="polite"></section>
 
-    <section class="karte">
-      <h2>Noten nacheinander eintragen</h2>
-      <div class="eingabe">
-        <label class="feld fach"><input id="kFach" maxlength="20" autocomplete="off" placeholder="Fach (optional)" aria-label="Fach (optional)"></label>
-        <label class="feld note" id="kNoteFeld"><small>Note</small><input id="kNote" inputmode="decimal" maxlength="4" placeholder="–" aria-label="Note"></label>
-        <button class="los" id="kLos">Eintragen</button>
+    <section class="karte" id="kFaecherKarte">
+      <div class="kKopf"><h2 id="kFaecherTitel">Deine Fächer</h2><span class="klein" id="kFaecherInfo"></span></div>
+      <div class="ordner" id="kOrdner"></div>
+      <div class="neuFach" id="kNeuFach">
+        <div class="eingabe2"><label class="feld fach"><input id="kFachName" maxlength="24" autocomplete="off" placeholder="Neues Fach, z. B. Deutsch" aria-label="Neues Fach"></label><button class="los" id="kFachLos">+ Fach</button></div>
+        <div class="vorschlaege" id="kVorschlaege"></div>
       </div>
-      <div class="warn" id="kFehler" hidden></div>
-      <p class="klein" style="margin:10px 0 0">Nach jeder Note siehst du sofort, wie sich deine Welle verändert. Mit × nimmst du eine Note wieder raus.</p>
-      <div class="chips" id="kChips"></div>
     </section>
+
+    <section class="karte" id="kFachKarte" hidden></section>
 
     <section class="karte einst">
       <span>Minuspunkte doppelt zählen<br><span class="klein">An vielen Kantis zählt jeder Punkt unter 4 doppelt, zum Beispiel im Kanton Zürich.</span></span>
       <label class="schalter"><input type="checkbox" id="kDoppelt" aria-label="Minuspunkte doppelt zählen"><span></span></label>
     </section>
 
-    <button class="leeren" id="kLeeren">Alle Kanti-Noten löschen</button>
+    <button class="semZu" id="kSemZu" hidden></button>
+    <button class="leeren" id="kLeeren">Alle Kanti-Daten löschen</button>
   </div>
 
   <section class="faq">
     <details><summary>Woher weiss ich, wie viel Prozent eine Prüfung zählt?</summary><p>Das steht meistens im Semesterplan oder du fragst deine Lehrperson. Zählen alle Prüfungen gleich, teilst du 100 durch die Anzahl Prüfungen: bei 4 Prüfungen zählt jede 25 %.</p></details>
     <details><summary>Was bedeutet «zählt noch»?</summary><p>Das ist der Teil der Note, der noch offen ist. Der Notenretter rechnet: 100 % minus alles, was du schon eingetragen hast.</p></details>
     <details><summary>Sieht jemand meine Noten?</summary><p>Nein. Alles bleibt nur auf deinem Handy. Kein Konto, keine Anmeldung.</p></details>
-    <details><summary>Wie funktionieren Plus- und Minuspunkte an der Kanti?</summary><p>Jede Note über 4 gibt Pluspunkte, jede Note unter 4 Minuspunkte: Eine 5 gibt +1, eine 3.5 gibt −0.5. An vielen Kantis zählen die Minuspunkte doppelt, die 3.5 kostet dann −1. Bist du insgesamt im Plus, reicht es meistens für die Promotion. Die genauen Regeln stehen im Promotionsreglement deiner Schule.</p></details>
+    <details><summary>Wie funktionieren Plus- und Minuspunkte an der Kanti?</summary><p>Jede Note über 4 gibt Pluspunkte, jede Note unter 4 Minuspunkte: Eine 5 gibt +1, eine 3.5 gibt −0.5. An vielen Kantis zählen die Minuspunkte doppelt, die 3.5 kostet dann −1. Pro Fach zählt dabei die Zeugnisnote, also der Schnitt deiner Prüfungen auf halbe Noten gerundet. Bist du insgesamt im Plus, reicht es meistens für die Promotion. Die genauen Regeln stehen im Promotionsreglement deiner Schule.</p></details>
   </section>
 </div>
 <footer>Notenretter · gratis · ohne Gewähr</footer>
@@ -255,24 +297,66 @@ $("zeilen").onclick=function(e){var b=e.target.closest("[data-del]");if(!b)retur
 $("add").onclick=function(){var letzte=S.n[S.n.length-1];S.n.push({n:null,p:letzte&&letzte.p?letzte.p:null});zeichneZeilen();aktualisiere();document.querySelector('[data-i="'+(S.n.length-1)+'"][data-k="n"]').focus()};
 $("rund").onchange=function(){S.rund=this.checked;aktualisiere()};
 $("leeren").onclick=function(){if(confirm("Alle Noten löschen?")){S.n=[{n:null,p:null},{n:null,p:null}];alles()}};
-/* Kanti Plus/Minus */
-if(!S.kanti||!S.kanti.e)S.kanti={e:[],doppelt:true};
+/* Kanti Plus/Minus mit Fach-Ordnern und Semestern */
+var FAECHER=["Deutsch","Mathematik","Englisch","Französisch","Italienisch","Latein","Spanisch","Biologie","Chemie","Physik","Geschichte","Geografie","Wirtschaft und Recht","Bildnerisches Gestalten","Musik","Informatik","Philosophie","Sport"];
+var kOffen=null,kDatumMerk="";
+function kId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function kLeer(d){return{doppelt:d!==false,akt:0,sem:[{name:"1. Semester",zu:false,f:[]}]}}
+function kInit(){
+  var k=S.kanti;
+  if(!k||!k.sem){
+    var neu=kLeer(k?k.doppelt:true),sem=neu.sem[0];
+    ((k&&k.e)||[]).forEach(function(x){
+      var nm=x.f||"Ohne Fach",fa=null;
+      sem.f.forEach(function(q){if(q.name.toLowerCase()===nm.toLowerCase())fa=q});
+      if(!fa){fa={id:kId(),name:nm,zu:false,n:[]};sem.f.push(fa)}
+      fa.n.push({n:x.n,d:"",g:1});
+    });
+    S.kanti=k=neu;
+  }
+  if(!(k.akt>=0&&k.akt<k.sem.length))k.akt=k.sem.length-1;
+}
 if(S.modus!=="kanti")S.modus="note";
 if(/kanti/i.test(location.hash))S.modus="kanti";
+kInit();
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function vz(x){x=Math.round(x*100)/100;return(x>0?"+":x<0?"−":"±")+f(Math.abs(x))}
-function kBilanz(){
-  var k=S.kanti,fa=k.doppelt?2:1,plus=0,minus=0,sum=0,ung=0,lauf=[0];
-  k.e.forEach(function(x){var d=x.n-4;if(d>=0)plus+=d;else{minus-=d;ung++}sum+=x.n;lauf.push(plus-fa*minus)});
-  return{plus:plus,minus:minus,fa:fa,bil:plus-fa*minus,lauf:lauf,schnitt:k.e.length?sum/k.e.length:null,ung:ung};
+function rund(x){return Math.round(x*2+1e-9)/2}
+function fSchnitt(n){var s=0,g=0;n.forEach(function(p){var w=p.g||1;s+=p.n*w;g+=w});return g?s/g:null}
+function faktor(){return S.kanti.doppelt?2:1}
+function pkt(r){var d=r-4;return d>=0?d:d*faktor()}
+function heute(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function datKurz(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m?(+m[3])+"."+(+m[2])+".":""}
+function datLang(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m?m[3]+"."+m[2]+"."+m[1]:"ohne Datum"}
+function sortiert(n){return n.map(function(p,i){return{p:p,i:i}}).sort(function(a,b){var x=a.p.d||"9999-99-99",y=b.p.d||"9999-99-99";return x<y?-1:x>y?1:a.i-b.i}).map(function(o){return o.p})}
+function semAkt(){return S.kanti.sem[S.kanti.akt]}
+function semOffen(){return S.kanti.akt===S.kanti.sem.length-1&&!semAkt().zu}
+function kFach(){var r=null;semAkt().f.forEach(function(x){if(x.id===kOffen)r=x});return r}
+function bilanzVon(listen){
+  var plus=0,minus=0,sum=0,anz=0,ung=0;
+  listen.forEach(function(n){var s=fSchnitt(n);if(s==null)return;var r=rund(s),d=r-4;anz++;sum+=r;if(d>=0)plus+=d;else{minus-=d;ung++}});
+  return{plus:plus,minus:minus,bil:plus-faktor()*minus,schnitt:anz?sum/anz:null,anz:anz,ung:ung};
 }
-function kWelle(lauf,e,anim){
+function semBilanz(sem){
+  var ev=[];
+  sem.f.forEach(function(fach,fi){fach.n.forEach(function(p,i){ev.push({fi:fi,p:p,k:p.d||"9999-99-99",o:fi*1000+i})})});
+  ev.sort(function(a,b){return a.k<b.k?-1:a.k>b.k?1:a.o-b.o});
+  var bis=sem.f.map(function(){return[]}),lauf=[0],lab=[];
+  ev.forEach(function(e){bis[e.fi].push(e.p);lauf.push(bilanzVon(bis).bil);lab.push(e.p.d?datKurz(e.p.d):f(e.p.n))});
+  var b=bilanzVon(sem.f.map(function(x){return x.n}));b.lauf=lauf;b.lab=lab;b.pruef=ev.length;return b;
+}
+function fachLauf(fach){
+  var bis=[],lauf=[0],lab=[];
+  sortiert(fach.n).forEach(function(p){bis.push(p);lauf.push(pkt(rund(fSchnitt(bis))));lab.push(f(p.n))});
+  return{lauf:lauf,lab:lab};
+}
+function kWelle(lauf,lab,anim){
   var W=320,H=160,L=30,R=16,T=16,n=lauf.length-1,B=n&&n<=16?26:14;
   var m=2;lauf.forEach(function(v){m=Math.max(m,Math.ceil(Math.abs(v)))});
   function X(i){return L+(n?i*(W-L-R)/n:0)}
   function Y(v){return T+(m-v)/(2*m)*(H-T-B)}
   var y0=Y(0),r1=function(x){return x.toFixed(1)};
-  var s='<svg class="welle'+(anim?' neu':'')+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(n?'Verlauf deiner Bilanz: '+lauf.slice(1).map(vz).join(", "):'Noch keine Noten eingetragen')+'">';
+  var s='<svg class="welle'+(anim?' neu':'')+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(n?'Verlauf der Punkte: '+lauf.slice(1).map(vz).join(", "):'Noch keine Noten eingetragen')+'">';
   s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+r1(Y(m))+'" y2="'+r1(Y(m))+'" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 4"/>';
   s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+r1(Y(-m))+'" y2="'+r1(Y(-m))+'" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 4"/>';
   s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+r1(y0)+'" y2="'+r1(y0)+'" stroke="rgba(255,255,255,.4)"/>';
@@ -282,44 +366,88 @@ function kWelle(lauf,e,anim){
   var d="M"+r1(p[0][0])+","+r1(p[0][1]);
   for(var i=0;i<n;i++){var a=p[i-1]||p[i],b=p[i],c=p[i+1],dd=p[i+2]||c;
     d+=" C"+r1(b[0]+(c[0]-a[0])/6)+","+r1(b[1]+(c[1]-a[1])/6)+" "+r1(c[0]-(dd[0]-b[0])/6)+","+r1(c[1]-(dd[1]-b[1])/6)+" "+r1(c[0])+","+r1(c[1])}
-  var fl=d+" L"+r1(p[n][0])+","+r1(y0)+" L"+r1(p[0][0])+","+r1(y0)+" Z";
-  s+='<defs><clipPath id="kOben"><rect x="0" y="-20" width="'+W+'" height="'+r1(y0+20)+'"/></clipPath><clipPath id="kUnten"><rect x="0" y="'+r1(y0)+'" width="'+W+'" height="'+r1(H-y0+20)+'"/></clipPath>'+
-     '<linearGradient id="kGg" gradientUnits="userSpaceOnUse" x1="0" y1="'+T+'" x2="0" y2="'+r1(y0)+'"><stop offset="0" stop-color="#4be3ab" stop-opacity=".6"/><stop offset="1" stop-color="#4be3ab" stop-opacity=".05"/></linearGradient>'+
-     '<linearGradient id="kGr" gradientUnits="userSpaceOnUse" x1="0" y1="'+r1(y0)+'" x2="0" y2="'+(H-B)+'"><stop offset="0" stop-color="#ff8a8f" stop-opacity=".05"/><stop offset="1" stop-color="#ff8a8f" stop-opacity=".6"/></linearGradient></defs>';
-  s+='<path class="wFlaeche" d="'+fl+'" fill="url(#kGg)" clip-path="url(#kOben)"/><path class="wFlaeche" d="'+fl+'" fill="url(#kGr)" clip-path="url(#kUnten)"/>';
-  s+='<path class="wLinie" pathLength="1" d="'+d+'" stroke="#4be3ab" clip-path="url(#kOben)"/><path class="wLinie" pathLength="1" d="'+d+'" stroke="#ff8a8f" clip-path="url(#kUnten)"/>';
+  var fl=d+" L"+r1(p[n][0])+","+r1(y0)+" L"+r1(p[0][0])+","+r1(y0)+" Z",u=Math.random().toString(36).slice(2,7);
+  s+='<defs><clipPath id="kO'+u+'"><rect x="0" y="-20" width="'+W+'" height="'+r1(y0+20)+'"/></clipPath><clipPath id="kU'+u+'"><rect x="0" y="'+r1(y0)+'" width="'+W+'" height="'+r1(H-y0+20)+'"/></clipPath>'+
+     '<linearGradient id="kG'+u+'" gradientUnits="userSpaceOnUse" x1="0" y1="'+T+'" x2="0" y2="'+r1(y0)+'"><stop offset="0" stop-color="#4be3ab" stop-opacity=".6"/><stop offset="1" stop-color="#4be3ab" stop-opacity=".05"/></linearGradient>'+
+     '<linearGradient id="kR'+u+'" gradientUnits="userSpaceOnUse" x1="0" y1="'+r1(y0)+'" x2="0" y2="'+(H-B)+'"><stop offset="0" stop-color="#ff8a8f" stop-opacity=".05"/><stop offset="1" stop-color="#ff8a8f" stop-opacity=".6"/></linearGradient></defs>';
+  s+='<path class="wFlaeche" d="'+fl+'" fill="url(#kG'+u+')" clip-path="url(#kO'+u+')"/><path class="wFlaeche" d="'+fl+'" fill="url(#kR'+u+')" clip-path="url(#kU'+u+')"/>';
+  s+='<path class="wLinie" pathLength="1" d="'+d+'" stroke="#4be3ab" clip-path="url(#kO'+u+')"/><path class="wLinie" pathLength="1" d="'+d+'" stroke="#ff8a8f" clip-path="url(#kU'+u+')"/>';
   for(i=1;i<=n;i++){var gr=lauf[i]>=0?"#4be3ab":"#ff8a8f",letzt=i===n;
     s+='<circle class="wPunkt" cx="'+r1(p[i][0])+'" cy="'+r1(p[i][1])+'" r="'+(letzt?5.5:3.5)+'" fill="'+gr+'"'+(letzt?' stroke="#fff" stroke-width="2"':'')+'/>';
-    if(B>14)s+='<text x="'+r1(p[i][0])+'" y="'+(H-6)+'" text-anchor="middle">'+f(e[i-1].n)+'</text>'}
+    if(B>14)s+='<text x="'+r1(p[i][0])+'" y="'+(H-6)+'" text-anchor="middle">'+esc(lab[i-1])+'</text>'}
   var lx=Math.min(Math.max(p[n][0],L+20),W-R-4),ly=p[n][1]<T+18?p[n][1]+22:p[n][1]-11;
   s+='<text class="wWert" x="'+r1(lx)+'" y="'+r1(ly)+'" text-anchor="'+(n>1?'end':'middle')+'">'+vz(lauf[n])+'</text>';
   return s+'</svg>';
 }
 function zeichneKanti(anim){
-  var k=S.kanti,b=kBilanz(),z=k.e.length,satz,kl="";
-  if(!z)satz='Trag unten deine erste Note ein. Alles über 4 gibt Pluspunkte, alles unter 4 Minuspunkte'+(k.doppelt?', und die zählen doppelt':'')+'.';
-  else if(b.bil>0){kl="gut";satz='Du bist im Plus und hast <b>'+f(b.bil)+' Punkte</b> Polster.'}
-  else if(b.bil===0){kl="mittel";satz='Genau ausgeglichen. Die nächste Note unter 4 bringt dich ins Minus.'}
-  else{kl="schlecht";var fehlt=-b.bil,noetig=Math.ceil((4+fehlt)*2-1e-9)/2;
-    satz='Dir fehlen <b>'+f(fehlt)+' Pluspunkte</b>. '+(noetig<=6?'Eine <b>'+f(noetig)+'</b> als nächste Note würde reichen.':'Dafür brauchst du mehrere gute Noten.')}
-  $("kErg").innerHTML='<p class="frage">'+(z?'Deine Bilanz nach '+z+' Note'+(z>1?'n':''):'Deine Bilanz')+'</p>'+
-    '<div class="zahl '+kl+'">'+(z?vz(b.bil):'0')+'</div><p class="satz">'+satz+'</p>'+kWelle(b.lauf,k.e,anim)+
+  var k=S.kanti,sem=semAkt(),b=semBilanz(sem),offen=semOffen();
+  $("kSem").innerHTML=k.sem.map(function(s,i){return '<button role="tab" aria-selected="'+(i===k.akt)+'" data-sem="'+i+'">'+esc(s.name)+(s.zu?' ✓':'')+'</button>'}).join("");
+  $("kSem").hidden=k.sem.length<2;
+  var satz,kl="";
+  if(!b.anz)satz=offen?(sem.f.length?'Tipp unten auf ein Fach und trag deine erste Prüfung ein. Pro Fach zählt die auf halbe Noten gerundete Zeugnisnote.':'Leg unten für jedes Fach einen Ordner an und trag deine Prüfungen ein. Pro Fach zählt die auf halbe Noten gerundete Zeugnisnote.'):'In diesem Semester sind keine Noten eingetragen.';
+  else if(b.bil>0){kl="gut";satz=offen?'Du bist im Plus und hast <b>'+f(b.bil)+' Punkt'+(b.bil===1?'':'e')+'</b> Polster.':'Semester abgeschlossen mit <b>'+f(b.bil)+(b.bil===1?' Punkt':' Punkten')+'</b> im Plus.'}
+  else if(b.bil===0){kl="mittel";satz=offen?'Genau ausgeglichen. Noch eine Zeugnisnote unter 4 und du bist im Minus.':'Semester genau ausgeglichen abgeschlossen.'}
+  else{kl="schlecht";satz=offen?(b.bil===-1?'Dir fehlt <b>1 Pluspunkt</b>.':'Dir fehlen <b>'+f(-b.bil)+' Pluspunkte</b>.')+(b.ung?' '+b.ung+(b.ung>1?' Fächer stehen':' Fach steht')+' unter 4.':''):'Semester abgeschlossen mit <b>'+f(-b.bil)+(b.bil===-1?' Punkt':' Punkten')+'</b> im Minus.'}
+  $("kErg").innerHTML='<p class="frage">'+esc(sem.name)+(b.pruef?' · '+b.pruef+' Prüfung'+(b.pruef>1?'en':''):'')+'</p>'+
+    '<div class="zahl '+kl+'">'+(b.anz?vz(b.bil):'0')+'</div><p class="satz">'+satz+'</p>'+kWelle(b.lauf,b.lab,anim)+
     '<div class="pm"><div><b class="plus">'+(b.plus?vz(b.plus):'0')+'</b><span>Pluspunkte</span></div>'+
-    '<div><b class="minus">'+(b.minus?'−'+f(b.minus*b.fa):'0')+'</b><span>Minuspunkte'+(k.doppelt?' (×2)':'')+'</span></div>'+
-    '<div><b>'+(b.schnitt==null?'–':b.schnitt.toFixed(2))+'</b><span>Schnitt</span></div></div>';
-  $("kChips").innerHTML=k.e.map(function(x,i){var d=x.n-4,pk=d>=0?d:d*b.fa;
-    return '<span class="chip '+stufe(x.n)+'">'+(x.f?esc(x.f)+' ':'')+'<b>'+f(x.n)+'</b><em>'+vz(pk)+'</em><button data-kdel="'+i+'" aria-label="Note '+f(x.n)+' entfernen">×</button></span>'}).join("");
+    '<div><b class="minus">'+(b.minus?'−'+f(b.minus*faktor()):'0')+'</b><span>Minuspunkte'+(k.doppelt?' (×2)':'')+'</span></div>'+
+    '<div><b>'+(b.schnitt==null?'–':b.schnitt.toFixed(2))+'</b><span>Schnitt Zeugnis</span></div></div>';
+  var fach=kFach();
+  if(!fach)kOffen=null;
+  $("kFaecherKarte").hidden=!!fach;$("kFachKarte").hidden=!fach;
+  if(fach)zeichneFach(fach,offen,anim);
+  else{
+    var zu=sem.f.filter(function(x){return x.zu}).length;
+    $("kFaecherTitel").textContent=offen?"Deine Fächer":"Fächer";
+    $("kFaecherInfo").textContent=sem.f.length?zu+" von "+sem.f.length+" abgeschlossen":"";
+    $("kOrdner").innerHTML=sem.f.map(function(x){var s=fSchnitt(x.n),r=s==null?null:rund(s),c=r==null?"leer":stufe(r);
+      return '<button class="ord '+c+'" data-fach="'+x.id+'" aria-label="'+esc(x.name)+(r!=null?', Zeugnisnote '+f(r):', noch keine Noten')+(x.zu?', abgeschlossen':'')+'"><span class="oName">'+esc(x.name)+'</span>'+(x.zu?'<span class="oZu" aria-hidden="true">🔒</span>':'')+
+        '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(x.n.length?x.n.length+' Note'+(x.n.length>1?'n':'')+' · '+vz(pkt(r)):'noch leer')+'</span></button>'}).join("")||
+      '<p class="klein" style="grid-column:1/-1;margin:6px 0 0">'+(offen?'Noch keine Fächer. Tipp unten auf ein Fach, dann bekommt es einen eigenen Ordner.':'Keine Fächer in diesem Semester.')+'</p>';
+    $("kNeuFach").hidden=!offen;
+    if(offen){var da={};sem.f.forEach(function(x){da[x.name.toLowerCase()]=1});
+      $("kVorschlaege").innerHTML=FAECHER.filter(function(x){return!da[x.toLowerCase()]}).slice(0,9).map(function(x){return '<button data-vor="'+esc(x)+'">+ '+esc(x)+'</button>'}).join("")}
+  }
   $("kDoppelt").checked=k.doppelt;
+  var btn=$("kSemZu"),letzte=k.sem.length-1;
+  if(offen){btn.hidden=!sem.f.length;btn.dataset.a="zu";btn.innerHTML='Semester abschliessen<small>Deine Fächer kommen ins nächste Semester mit, ohne Noten.</small>'}
+  else if(k.akt===letzte-1&&!k.sem[letzte].f.some(function(x){return x.n.length})){btn.hidden=false;btn.dataset.a="auf";btn.innerHTML='Semester wieder öffnen<small>Geht, solange im neuen Semester noch keine Noten sind.</small>'}
+  else btn.hidden=true;
 }
-function kNeu(){
+function zeichneFach(fach,semOff,anim){
+  var offen=semOff&&!fach.zu,s=fSchnitt(fach.n),r=s==null?null:rund(s),fl=fachLauf(fach);
+  var h='<button class="zurueck" data-akt="zurueck">← Alle Fächer</button>'+
+    '<div class="fKopf"><h2>'+esc(fach.name)+'</h2>'+(fach.zu?'<span class="fStatus">🔒 abgeschlossen</span>':'')+'</div>'+
+    '<div class="fZahlen"><div><b class="'+(r==null?'':stufe(r))+'">'+(r==null?'–':f(r))+'</b><span>Zeugnisnote</span></div><div><b>'+(s==null?'–':s.toFixed(2))+'</b><span>Schnitt genau</span></div><div><b>'+(r==null?'–':vz(pkt(r)))+'</b><span>Punkte</span></div></div>';
+  if(fach.n.length)h+='<div class="fWelle">'+kWelle(fl.lauf,fl.lab,anim)+'</div>';
+  h+='<div class="pListe">'+sortiert(fach.n).map(function(p){var i=fach.n.indexOf(p);
+    return '<div class="pZeile"><span class="pDat">'+datLang(p.d)+'</span><span class="pNote '+stufe(p.n)+'">'+f(p.n)+'</span><span class="pGew">'+(p.g&&p.g!==1?'zählt '+(p.g===.5?'½':'×'+f(p.g)):'')+'</span>'+
+      (offen?'<button class="del" data-pdel="'+i+'" aria-label="Note '+f(p.n)+' löschen">×</button>':'<span></span>')+'</div>'}).join("")+'</div>';
+  if(!fach.n.length)h+='<p class="klein" style="margin:4px 0 0">Noch keine Noten in diesem Fach.</p>';
+  if(offen)h+='<div class="pNeu"><label class="feld datum"><input type="date" id="kDatum" value="'+(kDatumMerk||heute())+'" aria-label="Datum der Prüfung"></label>'+
+    '<label class="feld note" id="kNoteFeld"><small>Note</small><input id="kNote" inputmode="decimal" maxlength="4" placeholder="–" aria-label="Note"></label>'+
+    '<select id="kGew" class="gew" aria-label="Wie stark zählt die Prüfung?"><option value="1">×1</option><option value="0.5">×½</option><option value="2">×2</option></select>'+
+    '<button class="los" id="kLos" aria-label="Note eintragen">+</button></div><div class="warn" id="kFehler" hidden></div>'+
+    '<p class="klein" style="margin:8px 0 0">Das Datum kannst du auch leer lassen. ×½ oder ×2 wählst du, wenn eine Prüfung halb oder doppelt zählt.</p>';
+  if(semOff)h+=fach.zu?'<button class="abschluss zu" data-akt="auf">🔒 Fach abgeschlossen<small>Tippen, um wieder Noten einzutragen</small></button>':'<button class="abschluss" data-akt="zu">✓ Fach abschliessen<small>Es kommen keine Noten mehr dazu</small></button>';
+  if(semOff)h+='<div class="fFuss"><button data-akt="umbenennen">Umbenennen</button><button data-akt="loeschen">Fach löschen</button></div>';
+  $("kFachKarte").innerHTML=h;
+}
+function kNeueNote(){
+  var fach=kFach();if(!fach)return;
   var v=zahl($("kNote").value);
   if(v==null||isNaN(v)||v<1||v>6){$("kFehler").textContent="Gib eine Note zwischen 1 und 6 ein.";$("kFehler").hidden=false;$("kNote").focus();return}
-  $("kFehler").hidden=true;
-  var fach=$("kFach").value.replace(/[<>]/g,"").trim().slice(0,20);
-  S.kanti.e.push({n:v,f:fach});
-  $("kNote").value="";$("kFach").value="";$("kNoteFeld").className="feld note";
+  var d=$("kDatum").value||"";kDatumMerk=d;
+  fach.n.push({n:v,d:d,g:+$("kGew").value||1});
   sichern();zeichneKanti(true);
-  (fach?$("kFach"):$("kNote")).focus();
+  if($("kNote"))$("kNote").focus();
+}
+function kFachNeu(name){
+  name=String(name||"").replace(/[<>]/g,"").trim().slice(0,24);if(!name)return;
+  var sem=semAkt(),da=null;sem.f.forEach(function(x){if(x.name.toLowerCase()===name.toLowerCase())da=x});
+  if(da){kOffen=da.id}else sem.f.push({id:kId(),name:name,zu:false,n:[]});
+  sichern();zeichneKanti(false);
 }
 function modus(m){
   S.modus=m;$("modusNote").hidden=m!=="note";$("modusKanti").hidden=m!=="kanti";
@@ -329,13 +457,42 @@ function modus(m){
   sichern();
 }
 $("modi").onclick=function(e){var b=e.target.closest("[data-m]");if(b)modus(b.dataset.m)};
-$("kLos").onclick=kNeu;
-$("kNote").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();kNeu()}});
-$("kFach").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("kNote").focus()}});
-$("kNote").addEventListener("input",function(){var v=zahl(this.value);$("kNoteFeld").className="feld note"+(v!=null&&!isNaN(v)&&v>=1&&v<=6?" "+stufe(v):"");$("kFehler").hidden=true});
-$("kChips").onclick=function(e){var b=e.target.closest("[data-kdel]");if(!b)return;S.kanti.e.splice(+b.dataset.kdel,1);sichern();zeichneKanti(false)};
+$("kSem").onclick=function(e){var b=e.target.closest("[data-sem]");if(!b)return;S.kanti.akt=+b.dataset.sem;kOffen=null;sichern();zeichneKanti(false)};
+$("kOrdner").onclick=function(e){var b=e.target.closest("[data-fach]");if(!b)return;kOffen=b.dataset.fach;kDatumMerk="";zeichneKanti(false);$("kFachKarte").scrollIntoView({behavior:"smooth",block:"start"})};
+$("kFachLos").onclick=function(){kFachNeu($("kFachName").value);$("kFachName").value=""};
+$("kFachName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("kFachLos").click()}});
+$("kVorschlaege").onclick=function(e){var b=e.target.closest("[data-vor]");if(b)kFachNeu(b.dataset.vor)};
+$("kFachKarte").addEventListener("click",function(e){
+  var t=e.target.closest("[data-akt],[data-pdel],#kLos");if(!t)return;
+  var fach=kFach();if(!fach)return;
+  if(t.id==="kLos"){kNeueNote();return}
+  if(t.dataset.pdel!=null){fach.n.splice(+t.dataset.pdel,1);sichern();zeichneKanti(false);return}
+  var a=t.dataset.akt;
+  if(a==="zurueck"){kOffen=null}
+  else if(a==="zu"){fach.zu=true;kOffen=null}
+  else if(a==="auf"){fach.zu=false}
+  else if(a==="umbenennen"){var nn=prompt("Neuer Name für das Fach:",fach.name);if(nn&&nn.trim())fach.name=nn.replace(/[<>]/g,"").trim().slice(0,24)}
+  else if(a==="loeschen"){if(!confirm("Fach «"+fach.name+"» mit allen Noten löschen?"))return;var sem=semAkt();sem.f=sem.f.filter(function(x){return x!==fach});kOffen=null}
+  sichern();zeichneKanti(false);
+  if(!kOffen)$("kFaecherKarte").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("kFachKarte").addEventListener("keydown",function(e){if(e.target.id==="kNote"&&e.key==="Enter"){e.preventDefault();kNeueNote()}});
+$("kFachKarte").addEventListener("input",function(e){
+  if(e.target.id==="kNote"){var v=zahl(e.target.value);$("kNoteFeld").className="feld note"+(v!=null&&!isNaN(v)&&v>=1&&v<=6?" "+stufe(v):"");$("kFehler").hidden=true}
+  else if(e.target.id==="kDatum")kDatumMerk=e.target.value;
+});
 $("kDoppelt").onchange=function(){S.kanti.doppelt=this.checked;sichern();zeichneKanti(false)};
-$("kLeeren").onclick=function(){if(S.kanti.e.length&&confirm("Alle Kanti-Noten löschen?")){S.kanti.e=[];sichern();zeichneKanti(false)}};
+$("kSemZu").onclick=function(){
+  var k=S.kanti,sem=semAkt();
+  if(this.dataset.a==="zu"){
+    if(!confirm(sem.name+" abschliessen? Du kannst es danach weiterhin anschauen."))return;
+    sem.zu=true;
+    k.sem.push({name:(k.sem.length+1)+". Semester",zu:false,f:sem.f.map(function(x){return{id:kId(),name:x.name,zu:false,n:[]}})});
+    k.akt=k.sem.length-1;
+  }else{k.sem.pop();k.akt=k.sem.length-1;semAkt().zu=false}
+  kOffen=null;sichern();zeichneKanti(true);window.scrollTo({top:0,behavior:"smooth"});
+};
+$("kLeeren").onclick=function(){if(confirm("Alle Fächer, Noten und Semester löschen?")){S.kanti=kLeer(S.kanti.doppelt);kOffen=null;sichern();zeichneKanti(false)}};
 alles();modus(S.modus);
 </script>
 </body>

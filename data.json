@@ -1,20 +1,6 @@
 {
- "STAND": "2026-12-09T19:52:00+01:00",
+ "STAND": "2026-12-09T21:07:00+01:00",
  "SPIELE": [
-  {
-   "id": "o836ad61878",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-02T19:30:00Z",
-   "h": "Chelsea",
-   "a": "Crystal Palace",
-   "p": {
-    "h": 59.9,
-    "u": 21.5,
-    "a": 18.6
-   },
-   "res": "h"
-  },
   {
    "id": "o4535d59d66",
    "sport": "fussball",
@@ -58,20 +44,6 @@
    "res": "h"
   },
   {
-   "id": "o4bd9a6fe4a",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-02T19:30:00Z",
-   "h": "Hull City",
-   "a": "Nottingham Forest",
-   "p": {
-    "h": 23.5,
-    "u": 27.3,
-    "a": 49.2
-   },
-   "res": "u"
-  },
-  {
    "id": "ocd71180a37",
    "sport": "fussball",
    "liga": "Bundesliga",
@@ -84,34 +56,6 @@
     "a": 18.1
    },
    "res": "a"
-  },
-  {
-   "id": "o10abd18165",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-02T19:30:00Z",
-   "h": "Manchester City",
-   "a": "Leeds United",
-   "p": {
-    "h": 58.8,
-    "u": 22.6,
-    "a": 18.6
-   },
-   "res": "h"
-  },
-  {
-   "id": "o9629fcc970",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-02T19:30:00Z",
-   "h": "Liverpool",
-   "a": "Sunderland",
-   "p": {
-    "h": 74.2,
-    "u": 16.9,
-    "a": 8.9
-   },
-   "res": "h"
   },
   {
    "id": "o5f5235df01",
@@ -468,7 +412,8 @@
     "h": 36.3,
     "u": 25.5,
     "a": 38.2
-   }
+   },
+   "res": "u"
   },
   {
    "id": "o02ef18ded1",
@@ -481,7 +426,8 @@
     "h": 17.9,
     "u": 23.8,
     "a": 58.3
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o90941f0ac4",
@@ -1132,9 +1078,9 @@
    "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, Werder Bremen nur 1 von 3. Dazu der Heimvorteil."
   },
   {
-   "id": "od4ac366d8f",
+   "id": "of5e520d67f",
    "wahl": "h",
-   "text": "Liverpool hat 2 der letzten 4 Spiele gewonnen. Dazu der Heimvorteil."
+   "text": "Bournemouth hat 2 der letzten 4 Spiele gewonnen, Coventry City nur 2 von 4. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -2061,6 +2007,20 @@
    "a": "Club Brugge",
    "hs": 2,
    "as": 1
+  },
+  {
+   "d": "2026-12-09",
+   "h": "Real Betis",
+   "a": "Como",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "d": "2026-12-09",
+   "h": "ŠK Slovan Bratislava",
+   "a": "Shakhtar Donetsk",
+   "hs": 0,
+   "as": 3
   }
  ],
  "ODDS_AT": "2026-12-09T18:52:43.042Z",
@@ -3509,6 +3469,62 @@
     "h": 39.1,
     "u": 27.6,
     "a": 33.3
+   },
+   "res": "h"
+  },
+  {
+   "id": "o836ad61878",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-02T19:30:00Z",
+   "h": "Chelsea",
+   "a": "Crystal Palace",
+   "p": {
+    "h": 59.9,
+    "u": 21.5,
+    "a": 18.6
+   },
+   "res": "h"
+  },
+  {
+   "id": "o4bd9a6fe4a",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-02T19:30:00Z",
+   "h": "Hull City",
+   "a": "Nottingham Forest",
+   "p": {
+    "h": 23.5,
+    "u": 27.3,
+    "a": 49.2
+   },
+   "res": "u"
+  },
+  {
+   "id": "o10abd18165",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-02T19:30:00Z",
+   "h": "Manchester City",
+   "a": "Leeds United",
+   "p": {
+    "h": 58.8,
+    "u": 22.6,
+    "a": 18.6
+   },
+   "res": "h"
+  },
+  {
+   "id": "o9629fcc970",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-02T19:30:00Z",
+   "h": "Liverpool",
+   "a": "Sunderland",
+   "p": {
+    "h": 74.2,
+    "u": 16.9,
+    "a": 8.9
    },
    "res": "h"
   }

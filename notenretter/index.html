@@ -191,7 +191,37 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .anleitung li{margin:4px 0}
 .teilen{width:15px;height:18px;vertical-align:-3px;color:#007aff}@media (max-width:400px){.prNeu{grid-template-columns:1fr 1fr}.prNeu .los{grid-column:1/-1}.pNeu{grid-template-columns:1fr 1fr}.pNeu .feld.datum{grid-column:1/-1}.pNeu .los{grid-column:1/-1}.ordner{grid-template-columns:1fr 1fr}.oNote{font-size:32px}}
 @media (prefers-reduced-motion:reduce){.welle *{animation:none!important}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.impStart{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;border:1.5px dashed #cfcbe6;background:transparent;border-radius:14px;padding:13px;font:700 15px var(--disp);color:var(--lila);cursor:pointer}
+.impStart:hover{background:var(--lilah)}
+.imp .kKopf{align-items:center}
+.impZu{border:0;background:var(--bg);border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1;cursor:pointer;color:var(--grau)}
+.impLos{width:100%;margin-top:14px}
+.impLos:disabled{opacity:.5;cursor:default}
+.impLaeuft{display:flex;align-items:center;gap:12px;margin:10px 0;font-weight:600}
+.impKreis{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--lilah);border-top-color:var(--lila);animation:drehen .9s linear infinite}
+@keyframes drehen{to{transform:rotate(360deg)}}
+.impListe{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.impZeile{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;border-radius:14px;padding:10px;background:var(--bg)}
+.impZeile.aus{opacity:.55}
+.impZeile.fehlt{outline:2px solid #e5484d}
+.impAn{padding-top:12px}
+.impAn input{width:20px;height:20px;accent-color:var(--lila)}
+.impKopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.impFach{border:2px solid transparent;background:#fff;border-radius:10px;height:40px;padding:0 8px;font:700 15px var(--disp);color:var(--ink);max-width:100%}
+.impTitel{font-size:13px;color:var(--grau);overflow-wrap:anywhere}
+.impWerte{display:grid;grid-template-columns:1.4fr 1fr .9fr;gap:6px;margin-top:6px}
+.impWerte .feld{background:#fff;height:46px}
+.impWerte .feld input{font-size:17px}
+.impWerte .feld.datum input{font-size:14px}
+.feld.uns,.impFach.uns{border-color:#f5b800;background:#fff8dc}
+.impInfo{margin:6px 0 0;font-size:13px;color:var(--grau)}
+.impInfo.warnung{color:#8a5d00}
+.impInfo.fehler{color:#b4232a;font-weight:600}
+.impFuss{display:flex;justify-content:center;gap:20px;margin-top:10px}
+.impFuss button{border:0;background:transparent;color:var(--grau);text-decoration:underline;cursor:pointer;font-size:14px}
+.impRest{text-align:center;margin:6px 0 0}
+@media (max-width:400px){.impWerte{grid-template-columns:1fr 1fr}.impWerte .feld.datum{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.impKreis{animation-duration:3s}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -235,9 +265,13 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
     <div class="semTabs" id="kSem" role="tablist" aria-label="Semester"></div>
     <section class="erg" id="kErg" aria-live="polite"></section>
 
+    <section class="karte imp" id="kImport" hidden aria-live="polite"></section>
+
     <section class="karte" id="kFaecherKarte">
       <div class="kKopf"><h2 id="kFaecherTitel">Deine Fächer</h2><span class="klein" id="kFaecherInfo"></span></div>
       <div class="ordner" id="kOrdner"></div>
+      <button class="impStart" id="kImpStart" hidden>📷 Noten aus NESA-Screenshot holen</button>
+      <input type="file" id="kImpDatei" accept="image/*" multiple hidden>
       <div class="neuFach" id="kNeuFach">
         <div class="eingabe2"><label class="feld fach"><input id="kFachName" maxlength="24" autocomplete="off" placeholder="Neues Fach, z. B. Deutsch" aria-label="Neues Fach"></label><button class="los" id="kFachLos">+ Fach</button></div>
         <div class="vorschlaege" id="kVorschlaege"></div>
@@ -260,7 +294,7 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
   <section class="faq">
     <details><summary>Woher weiss ich, wie viel Prozent eine Prüfung zählt?</summary><p>Das steht meistens im Semesterplan oder du fragst deine Lehrperson. Zählen alle Prüfungen gleich, teilst du 100 durch die Anzahl Prüfungen: bei 4 Prüfungen zählt jede 25 %.</p></details>
     <details><summary>Was bedeutet «zählt noch»?</summary><p>Das ist der Teil der Note, der noch offen ist. Der Notenretter rechnet: 100 % minus alles, was du schon eingetragen hast.</p></details>
-    <details><summary>Sieht jemand meine Noten?</summary><p>Nein. Alles bleibt nur auf deinem Handy, ausser du schaltest im Kanti-Rechner die Erinnerungen ein. Dann werden Fach, Datum und die nötige Note deiner nächsten Prüfungen gespeichert, damit die Nachricht am Vorabend ankommt. Ohne Namen, und beim Ausschalten wird alles gelöscht. Kein Konto, keine Anmeldung.</p></details>
+    <details><summary>Sieht jemand meine Noten?</summary><p>Nein. Alles bleibt nur auf deinem Handy, ausser du schaltest im Kanti-Rechner die Erinnerungen ein. Dann werden Fach, Datum und die nötige Note deiner nächsten Prüfungen gespeichert, damit die Nachricht am Vorabend ankommt. Ohne Namen, und beim Ausschalten wird alles gelöscht. Beim Screenshot-Import geht das Bild zur Auswertung an Anthropic (die KI Claude) und wird vom Notenretter nirgends gespeichert. Kein Konto, keine Anmeldung.</p></details>
     <details><summary>Wie funktionieren Plus- und Minuspunkte an der Kanti?</summary><p>Jede Note über 4 gibt Pluspunkte, jede Note unter 4 Minuspunkte: Eine 5 gibt +1, eine 3.5 gibt −0.5. An vielen Kantis zählen die Minuspunkte doppelt, die 3.5 kostet dann −1. Pro Fach zählt dabei die Zeugnisnote, also der Schnitt deiner Prüfungen auf halbe Noten gerundet. Bist du insgesamt im Plus, reicht es meistens für die Promotion. Die genauen Regeln stehen im Promotionsreglement deiner Schule.</p></details>
   </section>
 </div>
@@ -449,6 +483,7 @@ function zeichneKanti(anim){
   else if(k.akt===letzte-1&&!k.sem[letzte].f.some(function(x){return x.n.length})){btn.hidden=false;btn.dataset.a="auf";btn.innerHTML='Semester wieder öffnen<small>Geht, solange im neuen Semester noch keine Noten sind.</small>'}
   else btn.hidden=true;
   kPushSync();
+  impZeichne();
 }
 /* Welche Note braucht es an der nächsten Prüfung? */
 function kMinNote(n,g,ziel){
@@ -480,7 +515,7 @@ function zeichneFach(fach,semOff,anim){
   }
   if(fach.n.length)h+='<div class="fWelle">'+kWelle(fl.lauf,fl.lab,anim)+'</div>';
   h+='<div class="pListe">'+sortiert(fach.n).map(function(p){var i=fach.n.indexOf(p);
-    return '<div class="pZeile"><span class="pDat">'+datLang(p.d)+'</span><span class="pNote '+stufe(p.n)+'">'+f(p.n)+'</span><span class="pGew">'+(p.g&&p.g!==100?f(p.g)+' %':'')+'</span>'+
+    return '<div class="pZeile"><span class="pDat">'+datLang(p.d)+'</span><span class="pNote '+stufe(p.n)+'">'+f(p.n)+'</span><span class="pGew">'+f(p.g||100)+' %'+'</span>'+
       (offen?'<button class="del" data-pdel="'+i+'" aria-label="Note '+f(p.n)+' löschen">×</button>':'<span></span>')+'</div>'}).join("")+'<div class="pZeile vor" id="kVorZeile" hidden></div></div>';
   if(!fach.n.length)h+='<p class="klein" style="margin:4px 0 0">Noch keine Noten in diesem Fach.</p>';
   if(offen)h+='<div class="vorschau" id="kVorschau" aria-live="polite"></div><div class="pNeu"><label class="feld datum"><input type="date" id="kDatum" value="'+(kDatumMerk||heute())+'" aria-label="Datum der Prüfung"></label>'+
@@ -652,7 +687,219 @@ if("serviceWorker" in navigator){
       var j=JSON.stringify(s);if(j!==S.push.sub){S.push.sub=j;S.push.last="";sichern();kPushSync(true)}
     });
   }).catch(function(){});
-}alles();modus(S.modus);
+}/* Screenshot-Import aus NESA (KI über einen Cloudflare Worker, der API-Schlüssel liegt nur dort) */
+var IMPORT={url:"",lang:1500,minBreite:700,qual:0.82,maxBilder:10};
+try{var impUrlTest=localStorage.getItem("notenretter_import_url");if(impUrlTest&&/^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/.test(impUrlTest))IMPORT.url=impUrlTest}catch(e){}
+var imp=null;
+var KUERZEL={m:"Mathematik",ma:"Mathematik",mat:"Mathematik",math:"Mathematik",d:"Deutsch",de:"Deutsch",deu:"Deutsch",e:"Englisch",en:"Englisch",eng:"Englisch",f:"Französisch",fr:"Französisch",fra:"Französisch",franz:"Französisch",i:"Italienisch",it:"Italienisch",ita:"Italienisch",l:"Latein",la:"Latein",lat:"Latein",sp:"Spanisch",spa:"Spanisch",b:"Biologie",bio:"Biologie",c:"Chemie",ch:"Chemie",che:"Chemie",p:"Physik",ph:"Physik",phy:"Physik",g:"Geschichte",ge:"Geschichte",gs:"Geschichte",gg:"Geografie",geo:"Geografie",wr:"Wirtschaft und Recht",bg:"Bildnerisches Gestalten",mu:"Musik",in:"Informatik",inf:"Informatik",pp:"Philosophie",phil:"Philosophie",spo:"Sport",sport:"Sport"};
+function impGeraet(){if(!S.geraet){S.geraet=zufallsId();sichern()}return S.geraet}
+function impNorm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9äöüéèàç ]+/g," ").replace(/\s+/g," ").trim()}
+function impFachFinden(name,orig){
+  var sem=semAkt(),n=impNorm(name),o=impNorm(orig),treffer=null;
+  if(KUERZEL[o.split(" ")[0]]&&!n)n=impNorm(KUERZEL[o.split(" ")[0]]);
+  sem.f.forEach(function(x){if(!treffer&&impNorm(x.name)===n)treffer=x});
+  if(!treffer&&KUERZEL[o.split(" ")[0]]){var k=impNorm(KUERZEL[o.split(" ")[0]]);sem.f.forEach(function(x){if(!treffer&&impNorm(x.name)===k)treffer=x})}
+  if(!treffer&&n.length>=4)sem.f.forEach(function(x){var y=impNorm(x.name);if(!treffer&&y.length>=4&&(y.indexOf(n)===0||n.indexOf(y)===0))treffer=x});
+  return treffer;
+}
+function impGewicht(n){
+  var w=n.gewichtung;
+  if(n.gewichtung_art==="keine"||w==null)return{g:100,u:false};
+  var g=n.gewichtung_art==="prozent"?w:w*100;g=Math.round(g*100)/100;
+  if(!(g>0&&g<=1000))return{g:100,u:true};
+  return{g:g,u:false};
+}
+/* Bild verkleinern: lange Seite höchstens 1500 px. Sehr lange Screenshots werden in Teile geschnitten, damit die Schrift lesbar bleibt. */
+function impVerkleinern(datei){return new Promise(function(ok,nein){
+  if(datei.type&&!/^image\//.test(datei.type)){nein(impFehler("format","«"+datei.name+"» ist kein Bild."));return}
+  var url=URL.createObjectURL(datei),img=new Image();
+  img.onload=function(){
+    var w=img.naturalWidth,h=img.naturalHeight;URL.revokeObjectURL(url);
+    if(Math.max(w,h)<400){nein(impFehler("zu_klein","Das Bild ist zu klein, um Noten zu lesen. Mach einen grösseren Screenshot."));return}
+    var k=Math.min(1,IMPORT.lang/Math.max(w,h));
+    if(w*k<IMPORT.minBreite)k=Math.min(1,IMPORT.minBreite/w);
+    if(h*k>IMPORT.lang&&h*k<=IMPORT.lang*1.3)k=IMPORT.lang/Math.max(w,h);
+    var bw=Math.round(w*k),bh=Math.round(h*k),teile=[],y=0,abgeschnitten=false;
+    while(true){var hh=Math.min(IMPORT.lang,bh-y),c=document.createElement("canvas");c.width=bw;c.height=hh;
+      var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,bw,hh);g.drawImage(img,0,-y,bw,bh);
+      var d=c.toDataURL("image/jpeg",IMPORT.qual);teile.push(d.slice(d.indexOf(",")+1));
+      if(y+hh>=bh)break;
+      if(teile.length>=4){abgeschnitten=true;break}
+      y+=hh-80}
+    teile.abgeschnitten=abgeschnitten;
+    ok(teile);
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);nein(impFehler("format","«"+datei.name+"» kann ich nicht öffnen. Speichere den Screenshot als PNG oder JPG."))};
+  img.src=url;
+})}
+function impFehler(code,text){var e=new Error(text);e.code=code;return e}
+function impSenden(b64){
+  var ctrl=window.AbortController?new AbortController():null,uhr=setTimeout(function(){if(ctrl)ctrl.abort()},90000);
+  return fetch(IMPORT.url,{method:"POST",headers:{"Content-Type":"text/plain","X-Geraet":impGeraet(),"X-Bildtyp":"image/jpeg"},body:b64,signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){clearTimeout(uhr);return r.json().catch(function(){return{ok:false,fehler:"antwort",meldung:"Der Import-Dienst hat unerwartet geantwortet. Versuch es später nochmals."}}).then(function(j){
+      if(!j||!j.ok)throw impFehler(j&&j.fehler||"antwort",j&&j.meldung||"Der Import hat nicht geklappt. Versuch es nochmals.");return j})},
+    function(e){clearTimeout(uhr);throw impFehler("netz",e&&e.name==="AbortError"?"Die Auswertung dauert zu lange. Versuch es nochmals.":"Der Import-Dienst ist gerade nicht erreichbar. Prüf deine Internetverbindung oder versuch es später nochmals. Du kannst die Noten auch von Hand eintragen.")});
+}
+function impStart(dateien){
+  dateien=[].slice.call(dateien||[]);if(!dateien.length)return;
+  var zuviel=dateien.length>IMPORT.maxBilder;dateien=dateien.slice(0,IMPORT.maxBilder);
+  imp={zeilen:[],meldungen:zuviel?["Es werden höchstens "+IMPORT.maxBilder+" Bilder auf einmal ausgewertet."]:[],laeuft:"Bilder werden vorbereitet …",bilder:dateien.length};
+  impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"});
+  var nr=0,teilNr=0,stopp=false;
+  function naechstes(){
+    if(stopp||nr>=dateien.length){imp.laeuft=false;impFertigLesen();return}
+    var d=dateien[nr++],name=dateien.length>1?"Bild "+nr+": ":"";
+    impVerkleinern(d).then(function(teile){
+      var i=0;
+      if(teile.abgeschnitten)imp.meldungen.push(name+"Der Screenshot ist sehr lang. Ausgewertet wurde nur der obere Teil, mach für den Rest einen weiteren Screenshot.");
+      function teil(){
+        if(i>=teile.length||stopp)return Promise.resolve();
+        imp.laeuft=(dateien.length>1?"Bild "+nr+" von "+dateien.length:"Bild")+(teile.length>1?", Teil "+(i+1)+" von "+teile.length:"")+" wird ausgewertet …";impZeichne();
+        var b=teile[i++];teilNr++;
+        return impSenden(b).then(function(j){impAuswerten(j,name);if(typeof j.rest==="number")imp.rest=j.rest;return teil()});
+      }
+      return teil();
+    }).catch(function(e){
+      imp.meldungen.push(name+e.message);
+      if(e.code==="limit"||e.code==="limit_gesamt"||e.code==="einrichtung"||e.code==="netz")stopp=true;
+    }).then(naechstes);
+  }
+  naechstes();
+}
+function impAuswerten(j,name){
+  if(!j.ist_noten_uebersicht){imp.meldungen.push(name+"Auf diesem Bild habe ich keine NESA-Noten gefunden.");return}
+  if(j.bildqualitaet==="unscharf")imp.meldungen.push(name+"Das Bild ist unscharf. Prüf die gelb markierten Werte besonders genau oder mach einen schärferen Screenshot.");
+  else if(j.bildqualitaet==="teilweise_unleserlich")imp.meldungen.push(name+"Ein Teil des Bildes war schlecht lesbar. Die unsicheren Werte sind gelb markiert.");
+  var anz=0;
+  (j.faecher||[]).forEach(function(fa){
+    var zeilen=[];
+    (fa.noten||[]).forEach(function(n){
+      var gw=impGewicht(n),u={};(n.unsicher||[]).forEach(function(k){u[k]=1});if(gw.u)u.gewichtung=1;
+      var dat=/^\d{4}-\d{2}-\d{2}$/.test(n.datum||"")?n.datum:"";if(!dat)u.datum=1;
+      var note=typeof n.note==="number"?Math.round(n.note*1000)/1000:null;if(note==null||note<1||note>6)u.note=1;
+      if(j.bildqualitaet==="unscharf"){u.note=1;u.datum=1}
+      var ziel=impFachFinden(fa.fach,fa.fach_original),fachName=String(fa.fach||fa.fach_original||"Fach").replace(/[<>]/g,"").trim().slice(0,24)||"Fach";
+      zeilen.push({an:true,fach:ziel?ziel.name:fachName,ziel:ziel?ziel.id:"neu:"+fachName,datum:dat,note:note,g:gw.g,u:u,titel:String(n.titel||"").slice(0,60),hinweis:""});
+    });
+    // Schnitt vom Bild mit den erkannten Noten vergleichen
+    if(typeof fa.schnitt_angezeigt==="number"&&zeilen.length&&zeilen.every(function(z){return z.note!=null})){
+      var s=0,w=0;zeilen.forEach(function(z){s+=z.note*z.g;w+=z.g});
+      var mein=s/w;
+      if(Math.abs(mein-fa.schnitt_angezeigt)>0.02)zeilen.forEach(function(z){z.u.gewichtung=1;z.hinweis="Der Schnitt auf dem Bild ("+f(fa.schnitt_angezeigt)+") passt nicht zu den erkannten Noten ("+mein.toFixed(2)+"). Prüf Noten und Gewichtung, vielleicht fehlt auch eine Note auf dem Screenshot."});
+    }
+    zeilen.forEach(function(z){imp.zeilen.push(z);anz++});
+  });
+  if(!anz)imp.meldungen.push(name+"Auf dem Bild habe ich keine einzelnen Noten gefunden.");
+}
+function impFertigLesen(){
+  imp.zeilen.forEach(impPruefen);
+  impZeichne();
+}
+function impZielFach(z){if(z.ziel.indexOf("neu:")===0)return null;var r=null;semAkt().f.forEach(function(x){if(x.id===z.ziel)r=x});return r}
+function impPruefen(z,i){
+  z.dup="";
+  var fa=impZielFach(z);
+  if(fa&&z.note!=null&&fa.n.some(function(p){return (p.d||"")===(z.datum||"")&&Math.abs(p.n-z.note)<1e-9}))z.dup="Schon im Fach eingetragen";
+  else for(var k=0;k<i;k++){var y=imp.zeilen[k];if(y.ziel===z.ziel&&(y.datum||"")===(z.datum||"")&&y.note===z.note){z.dup="Doppelt im Import";break}}
+  if(z.dup)z.an=false;
+}
+function impZeilenHtml(z,i){
+  var opt=semAkt().f.map(function(x){return '<option value="'+x.id+'"'+(x.id===z.ziel?' selected':'')+'>'+esc(x.name)+'</option>'}).join("");
+  var neu={};imp.zeilen.forEach(function(y){if(y.ziel.indexOf("neu:")===0)neu[y.ziel]=1});if(z.ziel.indexOf("neu:")===0)neu[z.ziel]=1;
+  opt+=Object.keys(neu).map(function(k){return '<option value="'+esc(k)+'"'+(k===z.ziel?' selected':'')+'>Neues Fach: '+esc(k.slice(4))+'</option>'}).join("");
+  var u=function(k){return z.u[k]?' uns':''},st=z.note>=1&&z.note<=6?' '+stufe(z.note):'';
+  return '<div class="impZeile'+(z.an?'':' aus')+(z.dup?' dup':'')+(z.fehler?' fehlt':'')+'" data-i="'+i+'">'+
+    '<label class="impAn"><input type="checkbox" data-f="an"'+(z.an?' checked':'')+' aria-label="Diese Note übernehmen"></label>'+
+    '<div class="impFelder"><div class="impKopf"><select data-f="ziel" class="impFach'+u('fach')+'" aria-label="Fach">'+opt+'</select>'+(z.titel?'<span class="impTitel">'+esc(z.titel)+'</span>':'')+'</div>'+
+    '<div class="impWerte"><label class="feld datum'+u('datum')+'"><input type="date" data-f="datum" value="'+esc(z.datum||'')+'" aria-label="Datum"></label>'+
+    '<label class="feld note'+u('note')+st+'"><small>Note</small><input data-f="note" inputmode="decimal" maxlength="5" value="'+(z.note==null?'':f(z.note))+'" aria-label="Note"></label>'+
+    '<label class="feld proz'+u('gewichtung')+'"><input data-f="g" inputmode="decimal" maxlength="5" value="'+f(z.g)+'" aria-label="Gewichtung in Prozent"><small>%</small></label></div>'+
+    (z.dup?'<p class="impInfo">'+z.dup+', wird nicht nochmals eingetragen.</p>':'')+
+    (Object.keys(z.u).length&&!z.dup?'<p class="impInfo warnung">Gelb = unsicher gelesen, bitte prüfen.</p>':'')+
+    (z.hinweis&&!z.dup?'<p class="impInfo warnung">'+esc(z.hinweis)+'</p>':'')+
+    (z.fehler?'<p class="impInfo fehler">'+z.fehler+'</p>':'')+'</div></div>';
+}
+function impZeichne(){
+  var el=$("kImport"),knopf=$("kImpStart");if(!el)return;
+  if(knopf)knopf.hidden=!(IMPORT.url&&semOffen());
+  if(!imp){el.hidden=true;el.innerHTML="";return}
+  el.hidden=false;var h='<div class="kKopf"><h2>Noten aus NESA holen</h2><button class="impZu" data-imp="abbrechen" aria-label="Import schliessen">×</button></div>';
+  if(imp.hinweis){
+    h+='<p>Dein Screenshot wird zur Auswertung an <b>Anthropic</b> geschickt, die Firma hinter der KI Claude. Der Notenretter speichert das Bild nirgends.</p>'+
+      '<p class="klein">Name und Schule kannst du vorher wegschneiden, für die Auswertung braucht es nur die Noten. Bis zu 20 Screenshots pro Tag. Die KI kann sich verlesen, darum prüfst du danach alles in einer Liste, bevor etwas eingetragen wird.</p>'+
+      '<button class="los impLos" data-imp="waehlen">Verstanden, Screenshot wählen</button>';
+  }else if(imp.laeuft){
+    h+='<div class="impLaeuft"><span class="impKreis" aria-hidden="true"></span><span>'+esc(imp.laeuft)+'</span></div><p class="klein">Das dauert pro Bild etwa 10 bis 30 Sekunden.</p>';
+  }else if(imp.fertig){
+    var x=imp.fertig;
+    h+='<p class="pushOk">✓ '+x.neu+' Note'+(x.neu===1?'':'n')+' übernommen</p>'+
+      (x.dopp?'<p class="klein">'+x.dopp+(x.dopp===1?' war schon eingetragen und wurde':' waren schon eingetragen und wurden')+' übersprungen.</p>':'')+
+      (x.faecher?'<p class="klein">'+x.faecher+' neue'+(x.faecher===1?'s Fach':' Fächer')+' angelegt.</p>':'')+
+      '<button class="los impLos" data-imp="abbrechen">Fertig</button>';
+  }else{
+    var an=imp.zeilen.filter(function(z){return z.an}).length;
+    h+=imp.meldungen.filter(function(m,i,a){return a.indexOf(m)===i}).map(function(m){return '<p class="warn">'+esc(m)+'</p>'}).join("");
+    if(imp.zeilen.length){
+      h+='<p class="klein">Prüf die erkannten Noten. Du kannst alles ändern. Erst mit «Übernehmen» wird etwas eingetragen.</p>'+
+        '<div class="impListe">'+imp.zeilen.map(impZeilenHtml).join("")+'</div>'+
+        (imp.fehlerText?'<p class="warn">'+imp.fehlerText+'</p>':'')+
+        '<button class="los impLos" data-imp="uebernehmen"'+(an?'':' disabled')+'>'+(an?an+' Note'+(an===1?'':'n')+' übernehmen':'Keine Note ausgewählt')+'</button>';
+    }
+    h+='<div class="impFuss"><button data-imp="nochmals">Weitere Screenshots</button><button data-imp="abbrechen">Abbrechen</button></div>'+
+      (typeof imp.rest==="number"?'<p class="klein impRest">Heute noch '+imp.rest+' Screenshot'+(imp.rest===1?'':'s')+' möglich.</p>':'');
+  }
+  el.innerHTML=h;
+}
+function impUebernehmen(){
+  var fehler=0;imp.fehlerText="";
+  imp.zeilen.forEach(function(z){z.fehler="";if(!z.an)return;
+    if(!(z.note>=1&&z.note<=6)){z.fehler="Gib eine Note zwischen 1 und 6 ein.";fehler++}
+    else if(!(z.g>0&&z.g<=1000)){z.fehler="Gib bei % eine Zahl über 0 ein.";fehler++}});
+  if(fehler){imp.fehlerText=fehler+" Note"+(fehler===1?" ist":"n sind")+" noch nicht vollständig. Korrigiere sie oder nimm das Häkchen weg.";impZeichne();return}
+  var sem=semAkt(),neu=0,dopp=0,neueFaecher=0,angelegt={};
+  imp.zeilen.forEach(function(z){if(!z.an)return;
+    var fa=impZielFach(z);
+    if(!fa){var nm=z.ziel.slice(4);fa=angelegt[z.ziel];
+      if(!fa)sem.f.forEach(function(x){if(!fa&&impNorm(x.name)===impNorm(nm))fa=x});
+      if(!fa){fa={id:kId(),name:nm,zu:false,n:[]};sem.f.push(fa);neueFaecher++}
+      angelegt[z.ziel]=fa}
+    if(fa.n.some(function(p){return (p.d||"")===(z.datum||"")&&Math.abs(p.n-z.note)<1e-9})){dopp++;return}
+    fa.n.push({n:z.note,d:z.datum||"",g:z.g});neu++;
+    if(fa.pr&&fa.pr.d===z.datum)delete fa.pr;
+  });
+  dopp+=imp.zeilen.filter(function(z){return z.dup&&!z.an}).length;
+  sichern();imp={fertig:{neu:neu,dopp:dopp,faecher:neueFaecher}};zeichneKanti(true);
+}
+function impWaehlen(){var i=$("kImpDatei");i.value="";i.click()}
+$("kImpStart").onclick=function(){if(S.importOk){impWaehlen();return}imp={hinweis:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
+$("kImpDatei").onchange=function(){if(this.files&&this.files.length)impStart(this.files)};
+$("kImport").addEventListener("click",function(e){
+  var b=e.target.closest("[data-imp]");if(!b)return;var a=b.dataset.imp;
+  if(a==="waehlen"){S.importOk=true;sichern();imp=null;impZeichne();impWaehlen()}
+  else if(a==="abbrechen"){imp=null;impZeichne()}
+  else if(a==="nochmals"){impWaehlen()}
+  else if(a==="uebernehmen")impUebernehmen();
+});
+$("kImport").addEventListener("change",function(e){
+  var t=e.target,zeile=t.closest(".impZeile");if(!zeile||!imp||!imp.zeilen)return;
+  var z=imp.zeilen[+zeile.dataset.i],k=t.dataset.f;
+  if(k==="an")z.an=t.checked;
+  else if(k==="ziel"){z.ziel=t.value;z.fach=t.options[t.selectedIndex].text;delete z.u.fach}
+  else return;
+  if(k==="ziel"){imp.zeilen.forEach(impPruefen);if(z.dup&&k==="ziel")z.an=false}
+  impZeichne();
+});
+$("kImport").addEventListener("input",function(e){
+  var t=e.target,zeile=t.closest(".impZeile");if(!zeile||!imp||!imp.zeilen)return;
+  var z=imp.zeilen[+zeile.dataset.i],k=t.dataset.f,feld=t.closest(".feld");
+  if(k==="datum")z.datum=t.value;
+  else if(k==="note"){var v=zahl(t.value);z.note=v==null||isNaN(v)?null:v;feld.className="feld note"+(z.note>=1&&z.note<=6?" "+stufe(z.note):"")}
+  else if(k==="g"){var g=zahl(t.value);z.g=g==null||isNaN(g)?NaN:g}
+  else return;
+  if(k==="note")delete z.u.note;else if(k==="datum")delete z.u.datum;else delete z.u.gewichtung;
+  if(feld)feld.classList.remove("uns");
+});
+alles();modus(S.modus);
 </script>
 </body>
 </html>

@@ -7,6 +7,11 @@
 <title>Notenretter – Welche Note brauche ich noch? Notenrechner & Plus-/Minuspunkte</title>
 <meta name="description" content="Gib deine Noten ein, wie viel Prozent sie zählen und deine Zielnote. Der Notenretter zeigt dir sofort, welche Note du noch brauchst, und rechnet für die Kanti deine Plus- und Minuspunkte aus. Gratis, ohne Anmeldung.">
 <meta name="theme-color" content="#14112b">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Notenretter">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta property="og:title" content="Notenretter – welche Note brauchst du noch?">
@@ -165,7 +170,26 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .fFuss button{border:0;background:transparent;color:var(--grau);text-decoration:underline;cursor:pointer;font-size:14px}
 .semZu{display:block;width:100%;margin-top:14px;border:2px solid var(--ink);background:#fff;border-radius:16px;padding:13px;font:700 16px var(--disp);color:var(--ink);cursor:pointer}
 .semZu small{display:block;font:400 13px var(--ui);color:var(--grau);margin-top:2px}
-@media (max-width:400px){.pNeu{grid-template-columns:1fr 1fr}.pNeu .feld.datum{grid-column:1/-1}.pNeu .los{grid-column:1/-1}.ordner{grid-template-columns:1fr 1fr}.oNote{font-size:32px}}
+.oInfo b{color:var(--ink)}
+.oZiel{font-size:12.5px;line-height:1.3;font-weight:600;color:var(--ink);margin-top:4px;padding-top:6px;border-top:1px solid rgba(20,17,43,.1)}
+.naechste{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;border-radius:14px;padding:10px 12px;background:var(--lilah)}
+.naechste>div{display:flex;flex-direction:column;gap:2px}
+.naechste b{font:700 15px var(--disp)}
+.naechste span{font-size:14px;color:var(--ink)}
+.naechste.leer{display:block;background:var(--bg)}
+.naechste.leer b{display:block;margin-bottom:4px}
+.naechste.leer span{color:var(--grau)}
+.prNeu{display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;margin-top:8px}
+.prNeu .feld{background:#fff}
+.prNeu .los{font-size:15px;padding:0 14px}
+.push h2{margin-bottom:6px}
+.pushOk{font:700 16px var(--disp);color:#0d7a53;margin:0 0 4px}
+.pushKnopf{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:14px;background:var(--lila);color:#fff;font:700 16px var(--disp);cursor:pointer}
+.pushKnopf.aus{background:var(--bg);color:var(--grau);font-weight:600}
+.pushKnopf:disabled{opacity:.6}
+.anleitung{margin:8px 0;padding-left:22px;font-size:15px;line-height:1.5}
+.anleitung li{margin:4px 0}
+.teilen{width:15px;height:18px;vertical-align:-3px;color:#007aff}@media (max-width:400px){.prNeu{grid-template-columns:1fr 1fr}.prNeu .los{grid-column:1/-1}.pNeu{grid-template-columns:1fr 1fr}.pNeu .feld.datum{grid-column:1/-1}.pNeu .los{grid-column:1/-1}.ordner{grid-template-columns:1fr 1fr}.oNote{font-size:32px}}
 @media (prefers-reduced-motion:reduce){.welle *{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -227,6 +251,8 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
       <label class="schalter"><input type="checkbox" id="kDoppelt" aria-label="Minuspunkte doppelt zählen"><span></span></label>
     </section>
 
+    <section class="karte push" id="kPush"></section>
+
     <button class="semZu" id="kSemZu" hidden></button>
     <button class="leeren" id="kLeeren">Alle Kanti-Daten löschen</button>
   </div>
@@ -234,7 +260,7 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
   <section class="faq">
     <details><summary>Woher weiss ich, wie viel Prozent eine Prüfung zählt?</summary><p>Das steht meistens im Semesterplan oder du fragst deine Lehrperson. Zählen alle Prüfungen gleich, teilst du 100 durch die Anzahl Prüfungen: bei 4 Prüfungen zählt jede 25 %.</p></details>
     <details><summary>Was bedeutet «zählt noch»?</summary><p>Das ist der Teil der Note, der noch offen ist. Der Notenretter rechnet: 100 % minus alles, was du schon eingetragen hast.</p></details>
-    <details><summary>Sieht jemand meine Noten?</summary><p>Nein. Alles bleibt nur auf deinem Handy. Kein Konto, keine Anmeldung.</p></details>
+    <details><summary>Sieht jemand meine Noten?</summary><p>Nein. Alles bleibt nur auf deinem Handy, ausser du schaltest im Kanti-Rechner die Erinnerungen ein. Dann werden Fach, Datum und die nötige Note deiner nächsten Prüfungen gespeichert, damit die Nachricht am Vorabend ankommt. Ohne Namen, und beim Ausschalten wird alles gelöscht. Kein Konto, keine Anmeldung.</p></details>
     <details><summary>Wie funktionieren Plus- und Minuspunkte an der Kanti?</summary><p>Jede Note über 4 gibt Pluspunkte, jede Note unter 4 Minuspunkte: Eine 5 gibt +1, eine 3.5 gibt −0.5. An vielen Kantis zählen die Minuspunkte doppelt, die 3.5 kostet dann −1. Pro Fach zählt dabei die Zeugnisnote, also der Schnitt deiner Prüfungen auf halbe Noten gerundet. Bist du insgesamt im Plus, reicht es meistens für die Promotion. Die genauen Regeln stehen im Promotionsreglement deiner Schule.</p></details>
   </section>
 </div>
@@ -408,9 +434,10 @@ function zeichneKanti(anim){
     var zu=sem.f.filter(function(x){return x.zu}).length;
     $("kFaecherTitel").textContent=offen?"Deine Fächer":"Fächer";
     $("kFaecherInfo").textContent=sem.f.length?zu+" von "+sem.f.length+" abgeschlossen":"";
-    $("kOrdner").innerHTML=sem.f.map(function(x){var s=fSchnitt(x.n),r=s==null?null:rund(s),c=r==null?"leer":stufe(r);
-      return '<button class="ord '+c+'" data-fach="'+x.id+'" aria-label="'+esc(x.name)+(r!=null?', Zeugnisnote '+f(r):', noch keine Noten')+(x.zu?', abgeschlossen':'')+'"><span class="oName">'+esc(x.name)+'</span>'+(x.zu?'<span class="oZu" aria-hidden="true">🔒</span>':'')+
-        '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(x.n.length?x.n.length+' Note'+(x.n.length>1?'n':'')+' · '+vz(pkt(r)):'noch leer')+'</span></button>'}).join("")||
+    $("kOrdner").innerHTML=sem.f.map(function(x){var s=fSchnitt(x.n),r=s==null?null:rund(s),c=r==null?"leer":stufe(r),pr=offen&&!x.zu?kPrAktiv(x):null,zt=offen&&!x.zu?kZielText(x):"";
+      return '<button class="ord '+c+'" data-fach="'+x.id+'" aria-label="'+esc(x.name)+(r!=null?', Zeugnisnote '+f(r)+', Schnitt '+s.toFixed(2)+', '+x.n.length+' Note'+(x.n.length>1?'n':''):', noch keine Noten')+(x.zu?', abgeschlossen':'')+(zt?', '+esc(zt):'')+'"><span class="oName">'+esc(x.name)+'</span>'+(x.zu?'<span class="oZu" aria-hidden="true">🔒</span>':'')+
+        '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(x.n.length?'Schnitt <b>'+s.toFixed(2)+'</b> · '+vz(pkt(r)):'noch leer')+'</span>'+
+        (pr||zt?'<span class="oZiel">'+(pr?'📅 '+datTag(pr.d)+(zt?' · ':''):'')+esc(zt)+'</span>':'')+'</button>'}).join("")||
       '<p class="klein" style="grid-column:1/-1;margin:6px 0 0">'+(offen?'Noch keine Fächer. Tipp unten auf ein Fach, dann bekommt es einen eigenen Ordner.':'Keine Fächer in diesem Semester.')+'</p>';
     $("kNeuFach").hidden=!offen;
     if(offen){var da={};sem.f.forEach(function(x){da[x.name.toLowerCase()]=1});
@@ -421,12 +448,36 @@ function zeichneKanti(anim){
   if(offen){btn.hidden=!sem.f.length;btn.dataset.a="zu";btn.innerHTML='Semester abschliessen<small>Deine Fächer kommen ins nächste Semester mit, ohne Noten.</small>'}
   else if(k.akt===letzte-1&&!k.sem[letzte].f.some(function(x){return x.n.length})){btn.hidden=false;btn.dataset.a="auf";btn.innerHTML='Semester wieder öffnen<small>Geht, solange im neuen Semester noch keine Noten sind.</small>'}
   else btn.hidden=true;
+  kPushSync();
 }
+/* Welche Note braucht es an der nächsten Prüfung? */
+function kMinNote(n,g,ziel){
+  var s=0,w=0;n.forEach(function(p){var q=p.g||100;s+=p.n*q;w+=q});
+  var x=Math.ceil(((ziel-0.25)*(w+g)-s)/g*10-1e-9)/10;
+  if(x<1)x=1;
+  while(x<=6&&rund(fSchnitt(n.concat([{n:x,g:g}])))<ziel)x=Math.round(x*10+1)/10;
+  return x;
+}
+function kPrAktiv(fach){return fach.pr&&fach.pr.d&&fach.pr.d>=heute()?fach.pr:null}
+function kZielText(fach){
+  if(!fach.n.length)return "";
+  var pr=kPrAktiv(fach),g=pr&&pr.g>0?pr.g:100,r=rund(fSchnitt(fach.n));
+  if(r<6){var x=kMinNote(fach.n,g,r+0.5);if(x<=6)return "Mit einer "+f(x)+" wird's eine "+f(r+0.5)+"."}
+  var y=kMinNote(fach.n,g,r);
+  if(y<=1)return "Deine "+f(r)+" ist sicher.";
+  return "Mit einer "+f(y)+" bleibt's eine "+f(r)+".";
+}
+function datTag(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");if(!m)return "";var t=new Date(+m[1],+m[2]-1,+m[3]);return ["So","Mo","Di","Mi","Do","Fr","Sa"][t.getDay()]+" "+(+m[3])+"."+(+m[2])+"."}
 function zeichneFach(fach,semOff,anim){
   var offen=semOff&&!fach.zu,s=fSchnitt(fach.n),r=s==null?null:rund(s),fl=fachLauf(fach);
   var h='<button class="zurueck" data-akt="zurueck">← Alle Fächer</button>'+
     '<div class="fKopf"><h2>'+esc(fach.name)+'</h2>'+(fach.zu?'<span class="fStatus">🔒 abgeschlossen</span>':'')+'</div>'+
     '<div class="fZahlen"><div><b class="'+(r==null?'':stufe(r))+'">'+(r==null?'–':f(r))+'</b><span>Zeugnisnote</span></div><div><b>'+(s==null?'–':s.toFixed(2))+'</b><span>Schnitt genau</span></div><div><b>'+(r==null?'–':vz(pkt(r)))+'</b><span>Punkte</span></div></div>';
+  if(offen){var pr=kPrAktiv(fach),zt=kZielText(fach);
+    if(pr)h+='<div class="naechste"><div><b>📅 Nächste Prüfung: '+datTag(pr.d)+(pr.g&&pr.g!==100?' · '+f(pr.g)+' %':'')+'</b><span>'+esc(zt||'Erste Prüfung in diesem Fach. Viel Erfolg!')+'</span></div><button class="del" data-akt="prweg" aria-label="Nächste Prüfung entfernen">×</button></div>';
+    else h+='<div class="naechste leer">'+(zt?'<b>'+esc(zt)+'</b>':'')+'<span>Nächste Prüfung eintragen, dann rechne ich mit ihrer Gewichtung'+(S.push&&S.push.an?' und erinnere dich am Vorabend':'')+':</span>'+
+      '<div class="prNeu"><label class="feld datum"><input type="date" id="kPrDatum" min="'+heute()+'" aria-label="Datum der nächsten Prüfung"></label><label class="feld proz"><input id="kPrProz" inputmode="decimal" maxlength="5" placeholder="100" aria-label="Wie viel Prozent zählt die nächste Prüfung?"><small>%</small></label><button class="los" data-akt="prsetzen">Merken</button></div><div class="warn" id="kPrFehler" hidden></div></div>';
+  }
   if(fach.n.length)h+='<div class="fWelle">'+kWelle(fl.lauf,fl.lab,anim)+'</div>';
   h+='<div class="pListe">'+sortiert(fach.n).map(function(p){var i=fach.n.indexOf(p);
     return '<div class="pZeile"><span class="pDat">'+datLang(p.d)+'</span><span class="pNote '+stufe(p.n)+'">'+f(p.n)+'</span><span class="pGew">'+(p.g&&p.g!==100?f(p.g)+' %':'')+'</span>'+
@@ -450,6 +501,7 @@ function kNeueNote(){
   if($("kProz").value.trim()&&(pz==null||isNaN(pz)||pz<=0||pz>1000)){$("kFehler").textContent="Gib bei % eine Zahl über 0 ein, zum Beispiel 25.";$("kFehler").hidden=false;$("kProz").focus();return}
   kProzMerk=$("kProz").value.trim();
   fach.n.push({n:v,d:d,g:pz>0?pz:100});
+  if(fach.pr&&(fach.pr.d===d||fach.pr.d<heute()))delete fach.pr;
   sichern();zeichneKanti(true);
   if($("kNote"))$("kNote").focus();
 }
@@ -491,6 +543,11 @@ $("kFachKarte").addEventListener("click",function(e){
   if(a==="zurueck"){kOffen=null}
   else if(a==="zu"){fach.zu=true;kOffen=null}
   else if(a==="auf"){fach.zu=false}
+  else if(a==="prsetzen"){var dd=$("kPrDatum").value,pp=zahl($("kPrProz").value);
+    if(!dd||dd<heute()){$("kPrFehler").textContent="Wähl ein Datum ab heute.";$("kPrFehler").hidden=false;return}
+    if($("kPrProz").value.trim()&&(pp==null||isNaN(pp)||pp<=0||pp>1000)){$("kPrFehler").textContent="Gib bei % eine Zahl über 0 ein, zum Beispiel 25.";$("kPrFehler").hidden=false;return}
+    fach.pr={d:dd,g:pp>0?pp:100}}
+  else if(a==="prweg"){delete fach.pr}
   else if(a==="umbenennen"){var nn=prompt("Neuer Name für das Fach:",fach.name);if(nn&&nn.trim())fach.name=nn.replace(/[<>]/g,"").trim().slice(0,24)}
   else if(a==="loeschen"){if(!confirm("Fach «"+fach.name+"» mit allen Noten löschen?"))return;var sem=semAkt();sem.f=sem.f.filter(function(x){return x!==fach});kOffen=null}
   sichern();zeichneKanti(false);
@@ -514,7 +571,88 @@ $("kSemZu").onclick=function(){
   kOffen=null;sichern();zeichneKanti(true);window.scrollTo({top:0,behavior:"smooth"});
 };
 $("kLeeren").onclick=function(){if(confirm("Alle Fächer, Noten und Semester löschen?")){S.kanti=kLeer(S.kanti.doppelt);kOffen=null;sichern();zeichneKanti(false)}};
-alles();modus(S.modus);
+/* Erinnerungen am Vorabend (Web-Push, Versand über GitHub Actions) */
+var PUSH={key:"BG_Dczw-UWGLEpkABQ5fliA7DDVEoMXqSN308C-K-bWAEngGt6sw5bOMArK9qpaIYhtrazhypqXV3er4YAIQhb0",projekt:"tipkompass",api:"AIzaSyB1s_gUsDwx5kgW8cxbJEX-ReOm6tec5kk",tm:null};
+if(!S.push||typeof S.push!=="object")S.push={};
+function pushUrl(id){return "https://firestore.googleapis.com/v1/projects/"+PUSH.projekt+"/databases/(default)/documents/notenabos/"+id+"?key="+PUSH.api}
+function istIOS(){return /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function istApp(){return navigator.standalone===true||!!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
+function pushGeht(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window}
+function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function zufallsId(){var a=new Uint8Array(24);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function pushListe(){
+  var k=S.kanti,sem=k.sem[k.sem.length-1],out=[];
+  if(!sem||sem.zu)return out;
+  sem.f.forEach(function(x){var pr=x.zu?null:kPrAktiv(x);if(pr)out.push({d:pr.d,f:x.name,t:kZielText(x)||"Erste Prüfung in diesem Fach. Viel Erfolg!"})});
+  return out.slice(0,40);
+}
+function kPushSync(sofort){
+  zeichnePush();
+  if(!S.push.an||!S.push.sub||!S.push.id)return;
+  clearTimeout(PUSH.tm);
+  PUSH.tm=setTimeout(function(){
+    var pr=JSON.stringify(pushListe());
+    if(!sofort&&pr===S.push.last&&!S.push.fehler)return;
+    fetch(pushUrl(S.push.id),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{sub:{stringValue:S.push.sub},pruef:{stringValue:pr}}})})
+      .then(function(r){if(!r.ok)throw new Error(r.status);S.push.last=pr;S.push.fehler=false;sichern();zeichnePush()})
+      .catch(function(){S.push.fehler=true;sichern();zeichnePush()});
+  },sofort?0:800);
+}
+function kPushAn(){
+  if(!pushGeht())return;
+  var knopf=document.querySelector("[data-push=an]");if(knopf){knopf.disabled=true;knopf.textContent="Einen Moment …"}
+  Promise.resolve(Notification.requestPermission()).then(function(p){
+    if(p!=="granted"){zeichnePush();return}
+    return navigator.serviceWorker.register("sw.js").then(function(){return navigator.serviceWorker.ready}).then(function(reg){
+      return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(PUSH.key)})}).then(function(sub){
+        if(!S.push.id)S.push.id=zufallsId();
+        S.push.sub=JSON.stringify(sub);S.push.an=true;S.push.last="";sichern();kPushSync(true);
+        reg.showNotification("Erinnerungen sind an",{body:"Am Vorabend einer Prüfung bekommst du hier eine Nachricht.",icon:"icon-192.png",tag:"notenretter-start"});
+      });
+    });
+  }).catch(function(){S.push.problem=true;zeichnePush();S.push.problem=false});
+}
+function kPushAus(){
+  var id=S.push.id;
+  if(id)fetch(pushUrl(id),{method:"DELETE"}).catch(function(){});
+  if("serviceWorker" in navigator)navigator.serviceWorker.getRegistration().then(function(r){return r&&r.pushManager.getSubscription()}).then(function(s){if(s)s.unsubscribe()}).catch(function(){});
+  S.push={};sichern();zeichneKanti(false);
+}
+function zeichnePush(){
+  var el=$("kPush");if(!el)return;var h,n=pushListe().length;
+  if(S.push.an){
+    h='<p class="pushOk">✓ Erinnerungen sind an</p><p class="klein">Am Vorabend jeder eingetragenen Prüfung kommt gegen 18 Uhr eine Nachricht mit der Note, die du brauchst. '+
+      (n?'Geplant: <b>'+n+' Prüfung'+(n>1?'en':'')+'</b>.':'Trag in einem Fach-Ordner die nächste Prüfung ein.')+'</p>'+
+      (S.push.fehler?'<p class="warn">Gerade keine Verbindung. Ich speichere es beim nächsten Mal.</p>':'')+
+      '<button class="pushKnopf aus" data-push="aus">Erinnerungen ausschalten</button>';
+  }else if(istIOS()&&!istApp()){
+    h='<p class="klein">Auf dem iPhone kommen Erinnerungen nur an, wenn der Notenretter auf deinem Home-Bildschirm ist:</p><ol class="anleitung">'+
+      '<li>Öffne diese Seite in <b>Safari</b>.</li>'+
+      '<li>Tippe unten auf <b>Teilen</b> <svg class="teilen" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 15V2M6 6l4-4 4 4M5 10H3v12h14V10h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>.</li>'+
+      '<li>Wähle <b>Zum Home-Bildschirm</b> und tippe auf <b>Hinzufügen</b>.</li>'+
+      '<li>Öffne den Notenretter vom Home-Bildschirm und schalte hier die Erinnerungen ein.</li></ol>'+
+      '<p class="klein">Die App auf dem Home-Bildschirm hat einen eigenen Speicher. Trag deine Noten darum am besten dort ein.</p>';
+  }else if(!pushGeht()){
+    h='<p class="klein">'+(istIOS()?'Dafür brauchst du iOS 16.4 oder neuer.':'Dieser Browser kann keine Erinnerungen schicken. Probier es mit Chrome, Edge, Firefox oder Safari.')+'</p>';
+  }else if(Notification.permission==="denied"){
+    h='<p class="klein">Mitteilungen sind für den Notenretter blockiert. Erlaube sie in den Einstellungen '+(istIOS()?'deines iPhones (Einstellungen › Mitteilungen › Notenretter)':'deines Browsers')+' und lade die Seite neu.</p>';
+  }else{
+    h='<p class="klein">Bekomm am Vorabend einer Prüfung eine Nachricht mit der Note, die du brauchst. Sie kommt auch, wenn die App geschlossen ist.</p>'+
+      (S.push.problem?'<p class="warn">Das hat nicht geklappt. Versuch es nochmals.</p>':'')+
+      '<button class="pushKnopf" data-push="an">🔔 Erinnerungen einschalten</button>';
+  }
+  el.innerHTML='<h2>Erinnerung am Vorabend</h2>'+h;
+}
+$("kPush").onclick=function(e){var b=e.target.closest("[data-push]");if(!b)return;if(b.dataset.push==="an")kPushAn();else if(confirm("Erinnerungen ausschalten?"))kPushAus()};
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(function(reg){
+    if(!S.push.an||!reg.pushManager)return;
+    return reg.pushManager.getSubscription().then(function(s){
+      if(!s){S.push.an=false;sichern();zeichnePush();return}
+      var j=JSON.stringify(s);if(j!==S.push.sub){S.push.sub=j;S.push.last="";sichern();kPushSync(true)}
+    });
+  }).catch(function(){});
+}alles();modus(S.modus);
 </script>
 </body>
 </html>

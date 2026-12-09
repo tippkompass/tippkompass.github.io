@@ -1,0 +1,46 @@
+name: Notenretter-Erinnerungen
+
+# Schickt am Vorabend einer Prüfung die Push-Nachricht (gratis über GitHub Actions).
+# Läuft abends mehrmals, gesendet wird zwischen 17 und 21 Uhr Schweizer Zeit, jede Erinnerung nur einmal.
+on:
+  schedule:
+    - cron: "20 15,16,17,18 * * *"
+  workflow_dispatch:
+    inputs:
+      sofort:
+        description: "Jetzt senden, auch vor 17 Uhr (für Prüfungen von morgen)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notenretter-push
+  cancel-in-progress: false
+
+env:
+  FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+  VAPID_PRIVATE_KEY: ${{ secrets.NOTENRETTER_VAPID_PRIVATE }}
+
+jobs:
+  senden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Secrets prüfen
+        if: ${{ env.FIREBASE_SA == '' || env.VAPID_PRIVATE_KEY == '' }}
+        run: echo "::warning::Das Secret NOTENRETTER_VAPID_PRIVATE (oder FIREBASE_SA) fehlt noch. Es werden keine Erinnerungen gesendet."
+      - uses: actions/checkout@v4
+        if: ${{ env.FIREBASE_SA != '' && env.VAPID_PRIVATE_KEY != '' }}
+      - uses: actions/setup-node@v4
+        if: ${{ env.FIREBASE_SA != '' && env.VAPID_PRIVATE_KEY != '' }}
+        with:
+          node-version: 20
+      - name: Erinnerungen senden
+        if: ${{ env.FIREBASE_SA != '' && env.VAPID_PRIVATE_KEY != '' }}
+        env:
+          SOFORT: ${{ github.event_name == 'workflow_dispatch' && inputs.sofort }}
+        run: |
+          npm install --no-save --no-audit --no-fund firebase-admin@12 web-push@3.6.7 >/dev/null
+          node scripts/notenpush.mjs

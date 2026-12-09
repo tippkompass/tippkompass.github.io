@@ -147,9 +147,14 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .pNote.gut{background:var(--guth);color:#0d7a53}.pNote.mittel{background:var(--mittelh);color:#8a5d00}.pNote.schlecht{background:var(--schlechth);color:#b4232a}
 .pGew{font-size:13px;color:var(--grau)}
 .pZeile .del{width:36px;height:36px}
-.pNeu{display:grid;grid-template-columns:1.35fr 1fr auto auto;gap:8px;margin-top:14px}
+.pNeu{display:grid;grid-template-columns:1.3fr 1fr .9fr auto;gap:8px;margin-top:14px}
 .feld.datum input{font:600 15px var(--ui)}
-.gew{border:0;background:var(--bg);border-radius:14px;height:54px;padding:0 8px;font:700 16px var(--disp);color:var(--ink)}
+.feld.proz input{text-align:right}
+.vorschau{margin-top:10px;border-radius:14px;padding:0 14px;font-size:15px;line-height:1.45}
+.vorschau:not(:empty){padding:10px 14px;background:var(--bg)}
+.vorschau b{font:800 18px var(--disp)}
+.vorschau span{color:var(--grau);font-size:13px}
+.vorschau.gut{background:var(--guth)}.vorschau.mittel{background:var(--mittelh)}.vorschau.schlecht{background:var(--schlechth)}
 .pNeu .los{padding:0 18px;font-size:24px}
 .abschluss{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:16px;border:0;border-radius:14px;padding:12px;background:var(--ink);color:#fff;font:700 16px var(--disp);cursor:pointer}
 .abschluss small{font:400 13px var(--ui);color:#c9c6e6}
@@ -159,7 +164,7 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .fFuss button{border:0;background:transparent;color:var(--grau);text-decoration:underline;cursor:pointer;font-size:14px}
 .semZu{display:block;width:100%;margin-top:14px;border:2px solid var(--ink);background:#fff;border-radius:16px;padding:13px;font:700 16px var(--disp);color:var(--ink);cursor:pointer}
 .semZu small{display:block;font:400 13px var(--ui);color:var(--grau);margin-top:2px}
-@media (max-width:400px){.pNeu{grid-template-columns:1fr 1fr}.ordner{grid-template-columns:1fr 1fr}.oNote{font-size:32px}}
+@media (max-width:400px){.pNeu{grid-template-columns:1fr 1fr}.pNeu .feld.datum{grid-column:1/-1}.pNeu .los{grid-column:1/-1}.ordner{grid-template-columns:1fr 1fr}.oNote{font-size:32px}}
 @media (prefers-reduced-motion:reduce){.welle *{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -299,9 +304,9 @@ $("rund").onchange=function(){S.rund=this.checked;aktualisiere()};
 $("leeren").onclick=function(){if(confirm("Alle Noten löschen?")){S.n=[{n:null,p:null},{n:null,p:null}];alles()}};
 /* Kanti Plus/Minus mit Fach-Ordnern und Semestern */
 var FAECHER=["Deutsch","Mathematik","Englisch","Französisch","Italienisch","Latein","Spanisch","Biologie","Chemie","Physik","Geschichte","Geografie","Wirtschaft und Recht","Bildnerisches Gestalten","Musik","Informatik","Philosophie","Sport"];
-var kOffen=null,kDatumMerk="";
+var kOffen=null,kDatumMerk="",kProzMerk="";
 function kId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function kLeer(d){return{doppelt:d!==false,akt:0,sem:[{name:"1. Semester",zu:false,f:[]}]}}
+function kLeer(d){return{v:2,doppelt:d!==false,akt:0,sem:[{name:"1. Semester",zu:false,f:[]}]}}
 function kInit(){
   var k=S.kanti;
   if(!k||!k.sem){
@@ -314,6 +319,7 @@ function kInit(){
     });
     S.kanti=k=neu;
   }
+  if(k.v!==2){k.sem.forEach(function(s){s.f.forEach(function(x){x.n.forEach(function(p){p.g=Math.round((p.g||1)*100)})})});k.v=2}
   if(!(k.akt>=0&&k.akt<k.sem.length))k.akt=k.sem.length-1;
 }
 if(S.modus!=="kanti")S.modus="note";
@@ -322,7 +328,7 @@ kInit();
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function vz(x){x=Math.round(x*100)/100;return(x>0?"+":x<0?"−":"±")+f(Math.abs(x))}
 function rund(x){return Math.round(x*2+1e-9)/2}
-function fSchnitt(n){var s=0,g=0;n.forEach(function(p){var w=p.g||1;s+=p.n*w;g+=w});return g?s/g:null}
+function fSchnitt(n){var s=0,g=0;n.forEach(function(p){var w=p.g||100;s+=p.n*w;g+=w});return g?s/g:null}
 function faktor(){return S.kanti.doppelt?2:1}
 function pkt(r){var d=r-4;return d>=0?d:d*faktor()}
 function heute(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -422,14 +428,14 @@ function zeichneFach(fach,semOff,anim){
     '<div class="fZahlen"><div><b class="'+(r==null?'':stufe(r))+'">'+(r==null?'–':f(r))+'</b><span>Zeugnisnote</span></div><div><b>'+(s==null?'–':s.toFixed(2))+'</b><span>Schnitt genau</span></div><div><b>'+(r==null?'–':vz(pkt(r)))+'</b><span>Punkte</span></div></div>';
   if(fach.n.length)h+='<div class="fWelle">'+kWelle(fl.lauf,fl.lab,anim)+'</div>';
   h+='<div class="pListe">'+sortiert(fach.n).map(function(p){var i=fach.n.indexOf(p);
-    return '<div class="pZeile"><span class="pDat">'+datLang(p.d)+'</span><span class="pNote '+stufe(p.n)+'">'+f(p.n)+'</span><span class="pGew">'+(p.g&&p.g!==1?'zählt '+(p.g===.5?'½':'×'+f(p.g)):'')+'</span>'+
+    return '<div class="pZeile"><span class="pDat">'+datLang(p.d)+'</span><span class="pNote '+stufe(p.n)+'">'+f(p.n)+'</span><span class="pGew">'+(p.g&&p.g!==100?f(p.g)+' %':'')+'</span>'+
       (offen?'<button class="del" data-pdel="'+i+'" aria-label="Note '+f(p.n)+' löschen">×</button>':'<span></span>')+'</div>'}).join("")+'</div>';
   if(!fach.n.length)h+='<p class="klein" style="margin:4px 0 0">Noch keine Noten in diesem Fach.</p>';
   if(offen)h+='<div class="pNeu"><label class="feld datum"><input type="date" id="kDatum" value="'+(kDatumMerk||heute())+'" aria-label="Datum der Prüfung"></label>'+
     '<label class="feld note" id="kNoteFeld"><small>Note</small><input id="kNote" inputmode="decimal" maxlength="4" placeholder="–" aria-label="Note"></label>'+
-    '<select id="kGew" class="gew" aria-label="Wie stark zählt die Prüfung?"><option value="1">×1</option><option value="0.5">×½</option><option value="2">×2</option></select>'+
-    '<button class="los" id="kLos" aria-label="Note eintragen">+</button></div><div class="warn" id="kFehler" hidden></div>'+
-    '<p class="klein" style="margin:8px 0 0">Das Datum kannst du auch leer lassen. ×½ oder ×2 wählst du, wenn eine Prüfung halb oder doppelt zählt.</p>';
+    '<label class="feld proz"><input id="kProz" inputmode="decimal" maxlength="5" placeholder="100" value="'+esc(kProzMerk)+'" aria-label="Wie viel Prozent zählt die Prüfung?"><small>%</small></label>'+
+    '<button class="los" id="kLos" aria-label="Note eintragen">+</button></div><div class="vorschau" id="kVorschau" aria-live="polite"></div><div class="warn" id="kFehler" hidden></div>'+
+    '<p class="klein" style="margin:8px 0 0">Bei % trägst du ein, wie stark die Prüfung zählt, zum Beispiel 25 oder 50. Leer heisst normal (100 %). Das Datum kannst du auch leer lassen.</p>';
   if(semOff)h+=fach.zu?'<button class="abschluss zu" data-akt="auf">🔒 Fach abgeschlossen<small>Tippen, um wieder Noten einzutragen</small></button>':'<button class="abschluss" data-akt="zu">✓ Fach abschliessen<small>Es kommen keine Noten mehr dazu</small></button>';
   if(semOff)h+='<div class="fFuss"><button data-akt="umbenennen">Umbenennen</button><button data-akt="loeschen">Fach löschen</button></div>';
   $("kFachKarte").innerHTML=h;
@@ -439,9 +445,20 @@ function kNeueNote(){
   var v=zahl($("kNote").value);
   if(v==null||isNaN(v)||v<1||v>6){$("kFehler").textContent="Gib eine Note zwischen 1 und 6 ein.";$("kFehler").hidden=false;$("kNote").focus();return}
   var d=$("kDatum").value||"";kDatumMerk=d;
-  fach.n.push({n:v,d:d,g:+$("kGew").value||1});
+  var pz=zahl($("kProz").value);
+  if($("kProz").value.trim()&&(pz==null||isNaN(pz)||pz<=0||pz>1000)){$("kFehler").textContent="Gib bei % eine Zahl über 0 ein, zum Beispiel 25.";$("kFehler").hidden=false;$("kProz").focus();return}
+  kProzMerk=$("kProz").value.trim();
+  fach.n.push({n:v,d:d,g:pz>0?pz:100});
   sichern();zeichneKanti(true);
   if($("kNote"))$("kNote").focus();
+}
+function kVorschau(){
+  var el=$("kVorschau"),fach=kFach();if(!el||!fach)return;
+  var v=zahl($("kNote").value),pz=zahl($("kProz").value);
+  if(v==null||isNaN(v)||v<1||v>6){el.innerHTML="";el.className="vorschau";return}
+  var g=pz>0?pz:100,s0=fSchnitt(fach.n),r0=s0==null?null:rund(s0),s1=fSchnitt(fach.n.concat([{n:v,g:g}])),r1=rund(s1),p1=pkt(r1);
+  el.className="vorschau "+stufe(r1);
+  el.innerHTML='Deine Note: <b>'+f(v)+'</b>'+(g!==100?' ('+f(g)+' %)':'')+' · Zeugnisnote '+(r0==null?'':f(r0)+' → ')+'<b>'+f(r1)+'</b> · '+vz(p1)+' Punkt'+(Math.abs(p1)===1?'':'e')+' <span>(Schnitt '+s1.toFixed(2)+')</span>';
 }
 function kFachNeu(name){
   name=String(name||"").replace(/[<>]/g,"").trim().slice(0,24);if(!name)return;
@@ -458,7 +475,7 @@ function modus(m){
 }
 $("modi").onclick=function(e){var b=e.target.closest("[data-m]");if(b)modus(b.dataset.m)};
 $("kSem").onclick=function(e){var b=e.target.closest("[data-sem]");if(!b)return;S.kanti.akt=+b.dataset.sem;kOffen=null;sichern();zeichneKanti(false)};
-$("kOrdner").onclick=function(e){var b=e.target.closest("[data-fach]");if(!b)return;kOffen=b.dataset.fach;kDatumMerk="";zeichneKanti(false);$("kFachKarte").scrollIntoView({behavior:"smooth",block:"start"})};
+$("kOrdner").onclick=function(e){var b=e.target.closest("[data-fach]");if(!b)return;kOffen=b.dataset.fach;kDatumMerk="";kProzMerk="";zeichneKanti(false);$("kFachKarte").scrollIntoView({behavior:"smooth",block:"start"})};
 $("kFachLos").onclick=function(){kFachNeu($("kFachName").value);$("kFachName").value=""};
 $("kFachName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("kFachLos").click()}});
 $("kVorschlaege").onclick=function(e){var b=e.target.closest("[data-vor]");if(b)kFachNeu(b.dataset.vor)};
@@ -476,9 +493,10 @@ $("kFachKarte").addEventListener("click",function(e){
   sichern();zeichneKanti(false);
   if(!kOffen)$("kFaecherKarte").scrollIntoView({behavior:"smooth",block:"start"});
 });
-$("kFachKarte").addEventListener("keydown",function(e){if(e.target.id==="kNote"&&e.key==="Enter"){e.preventDefault();kNeueNote()}});
+$("kFachKarte").addEventListener("keydown",function(e){if((e.target.id==="kNote"||e.target.id==="kProz")&&e.key==="Enter"){e.preventDefault();kNeueNote()}});
 $("kFachKarte").addEventListener("input",function(e){
-  if(e.target.id==="kNote"){var v=zahl(e.target.value);$("kNoteFeld").className="feld note"+(v!=null&&!isNaN(v)&&v>=1&&v<=6?" "+stufe(v):"");$("kFehler").hidden=true}
+  if(e.target.id==="kNote"){var v=zahl(e.target.value);$("kNoteFeld").className="feld note"+(v!=null&&!isNaN(v)&&v>=1&&v<=6?" "+stufe(v):"");$("kFehler").hidden=true;kVorschau()}
+  else if(e.target.id==="kProz"){kProzMerk=e.target.value.trim();$("kFehler").hidden=true;kVorschau()}
   else if(e.target.id==="kDatum")kDatumMerk=e.target.value;
 });
 $("kDoppelt").onchange=function(){S.kanti.doppelt=this.checked;sichern();zeichneKanti(false)};

@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-08T23:50:00+01:00",
+ "STAND": "2026-12-09T02:02:00+01:00",
  "SPIELE": [
   {
    "id": "o836ad61878",
@@ -1086,76 +1086,6 @@
   }
  ],
  "RESULTATE": [
-  {
-   "d": "2026-11-08",
-   "h": "1. FC Köln",
-   "a": "Bayer Leverkusen",
-   "hs": 1,
-   "as": 2
-  },
-  {
-   "d": "2026-11-08",
-   "h": "SC Freiburg",
-   "a": "Union Berlin",
-   "hs": 2,
-   "as": 0
-  },
-  {
-   "d": "2026-11-08",
-   "h": "TSG Hoffenheim",
-   "a": "Schalke 04",
-   "hs": 2,
-   "as": 1
-  },
-  {
-   "d": "2026-11-08",
-   "h": "Brighton",
-   "a": "Brentford",
-   "hs": 2,
-   "as": 0
-  },
-  {
-   "d": "2026-11-08",
-   "h": "Crystal Palace",
-   "a": "Liverpool",
-   "hs": 1,
-   "as": 3
-  },
-  {
-   "d": "2026-11-08",
-   "h": "Ipswich Town",
-   "a": "Bournemouth",
-   "hs": 1,
-   "as": 2
-  },
-  {
-   "d": "2026-11-08",
-   "h": "Sunderland",
-   "a": "Chelsea",
-   "hs": 1,
-   "as": 0
-  },
-  {
-   "d": "2026-11-08",
-   "h": "Manchester United",
-   "a": "Aston Villa",
-   "hs": 4,
-   "as": 4
-  },
-  {
-   "d": "2026-11-08",
-   "h": "Winnipeg Jets",
-   "a": "Tampa Bay Lightning",
-   "hs": 4,
-   "as": 3
-  },
-  {
-   "d": "2026-11-08",
-   "h": "Toronto Maple Leafs",
-   "a": "New Jersey Devils",
-   "hs": 0,
-   "as": 4
-  },
   {
    "d": "2026-11-09",
    "h": "Calgary Flames",

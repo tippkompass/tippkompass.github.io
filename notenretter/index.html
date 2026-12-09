@@ -33,6 +33,9 @@ h1{font:800 clamp(30px,8vw,40px)/1.05 var(--disp);letter-spacing:-1px;margin:18p
 .erg .zahl.gut{color:#4be3ab}.erg .zahl.mittel{color:#ffd166}.erg .zahl.schlecht{color:#ff8a8f}
 .erg .satz{position:relative;margin:0;font-size:16px;color:#e7e5f7}
 .erg .satz b{color:#fff}
+.erg .schnitt{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08)}
+.erg .schnitt span{color:#c9c6e6;font-size:14px}
+.erg .schnitt b{font:800 26px/1 var(--disp);letter-spacing:-.5px;color:#fff;font-variant-numeric:tabular-nums}
 .ring{position:relative;display:flex;gap:6px;margin-top:16px}
 .ring i{height:8px;border-radius:4px;background:#3b3760;display:block}
 .ring i.g{background:#7c6cff}
@@ -149,12 +152,13 @@ function endnote(b){if(!b.p)return null;var x=b.sum/b.p;return S.rund?Math.round
 
 function zeichneErgebnis(){
   var b=basis(),e=$("erg"),z=f(S.ziel),x=brauche(b,S.ziel);
-  var balken='<div class="ring" aria-hidden="true"><i class="g" style="flex:'+Math.min(b.p,100)+'"></i><i style="flex:'+b.rest+'"></i></div>';
+  var schnitt=b.p?'<div class="schnitt"><span>'+(b.rest<=0?'Genauer Schnitt':'Dein Schnitt bisher (genau)')+'</span><b>'+(b.sum/b.p).toFixed(2)+'</b></div>':'';
+  var balken=schnitt+'<div class="ring" aria-hidden="true"><i class="g" style="flex:'+Math.min(b.p,100)+'"></i><i style="flex:'+b.rest+'"></i></div>';
   if(!b.p){e.innerHTML='<p class="frage">Für eine '+z+'</p><div class="zahl">?</div><p class="satz">Trag unten deine erste Note ein und wie viel Prozent sie zählt.</p>'+balken;return}
   if(b.rest<=0){var en=endnote(b);e.innerHTML='<p class="frage">Alle Prüfungen geschrieben. Deine Note</p><div class="zahl '+stufe(en)+'">'+f(en)+'</div><p class="satz">'+(en>=S.ziel?'Ziel '+z+' erreicht. Stark!':'Für eine '+z+' hat es nicht ganz gereicht.')+'</p>'+balken;return}
   if(x<=1){e.innerHTML='<p class="frage">Für eine '+z+' brauchst du</p><div class="zahl gut">✓</div><p class="satz">Die <b>'+z+'</b> ist sicher, sogar mit einer 1 an den restlichen <b>'+f(b.rest)+' %</b>.</p>'+balken;return}
   if(x>6){var best=(b.sum+6*b.rest)/100,bz=S.rund?Math.floor(best*2+.5)/2:best;e.innerHTML='<p class="frage">Für eine '+z+' brauchst du</p><div class="zahl schlecht">✗</div><p class="satz">Das geht leider nicht mehr. Mit lauter 6ern kommst du höchstens auf eine <b>'+f(bz)+'</b>.</p>'+balken;return}
-  e.innerHTML='<p class="frage">Für eine '+z+' brauchst du im Schnitt</p><div class="zahl '+(x>=5.5?"schlecht":x>=4.8?"mittel":"gut")+'">'+f1(x)+'</div><p class="satz">an den restlichen <b>'+f(b.rest)+' %</b>. Bisher hast du einen Schnitt von <b>'+f(Math.round(b.sum/b.p*100)/100)+'</b>.</p>'+balken;
+  e.innerHTML='<p class="frage">Für eine '+z+' brauchst du im Schnitt</p><div class="zahl '+(x>=5.5?"schlecht":x>=4.8?"mittel":"gut")+'">'+f1(x)+'</div><p class="satz">an den restlichen <b>'+f(b.rest)+' %</b>.</p>'+balken;
 }
 function zeichneTabelle(){
   var b=basis();

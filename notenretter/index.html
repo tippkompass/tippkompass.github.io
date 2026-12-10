@@ -135,6 +135,8 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .ord.gut .oNote{color:#0d7a53}.ord.mittel .oNote{color:#8a5d00}.ord.schlecht .oNote{color:#b4232a}.ord.leer .oNote{color:#b3b1c4}
 .oInfo{font-size:13px;color:var(--grau)}
 .oZu{position:absolute;right:10px;top:10px;font-size:15px}
+.fachPlus{width:100%;padding:14px;border:2px dashed #cfc8ef;border-radius:16px;background:#f7f5ff;color:var(--lila);font:700 16px var(--disp);cursor:pointer}.fachPlus:hover{background:#efebff;border-color:var(--lila)}
+.fachFertig{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:14px;background:#1f1d2e;color:#fff;font:700 15px var(--disp);cursor:pointer}
 .neuFach{margin-top:18px;padding-top:14px;border-top:1px solid var(--linie)}
 .eingabe2{display:grid;grid-template-columns:1fr auto;gap:8px}
 .feld.fach input{font:600 17px var(--ui)}
@@ -316,8 +318,12 @@ body.mitLeiste{padding-bottom:96px}
       <button class="impStart" id="kNesaKnopf" hidden>💻 Am Laptop: alle Noten direkt aus NESA holen</button>
       <input type="file" id="kImpDatei" accept="image/*" multiple hidden>
       <div class="neuFach" id="kNeuFach">
+        <button class="fachPlus" id="kFachPlus" aria-expanded="false">＋ Fach hinzufügen</button>
+        <div class="fachPanel" id="kFachPanel" hidden>
         <div class="eingabe2"><label class="feld fach"><input id="kFachName" maxlength="24" autocomplete="off" placeholder="Neues Fach, z. B. Deutsch" aria-label="Neues Fach"></label><button class="los" id="kFachLos">+ Fach</button></div>
         <div class="vorschlaege" id="kVorschlaege"></div>
+        <button class="fachFertig" id="kFachFertig">✓ Fertig</button>
+        </div>
       </div>
     </section>
 
@@ -599,6 +605,7 @@ function zeichneKanti(anim){
     }).join("")||
       '<p class="klein" style="grid-column:1/-1;margin:6px 0 0">'+(offen?'Noch keine Fächer. Tipp unten auf ein Fach, dann bekommt es einen eigenen Ordner.':'Keine Fächer in diesem Semester.')+'</p>';
     $("kNeuFach").hidden=!offen;
+    var leer=!sem.f.length,auf=fachPanelAuf||leer;$("kFachPanel").hidden=!auf;$("kFachPlus").hidden=auf;$("kFachFertig").hidden=leer;$("kFachPlus").setAttribute("aria-expanded",String(auf));
     if(offen){var da={};sem.f.forEach(function(x){da[x.name.toLowerCase()]=1});
       $("kVorschlaege").innerHTML=FAECHER.filter(function(x){return!da[x.toLowerCase()]&&!istOhne(x)}).slice(0,9).map(function(x){return '<button data-vor="'+esc(x)+'">+ '+esc(x)+'</button>'}).join("")}
   }
@@ -684,7 +691,7 @@ function kVorschau(){
 function kFachNeu(name){
   name=String(name||"").replace(/[<>]/g,"").trim().slice(0,24);if(!name)return;
   var sem=semAkt(),da=null;sem.f.forEach(function(x){if(x.name.toLowerCase()===name.toLowerCase())da=x});
-  if(da){kOffen=da.id}else sem.f.push({id:kId(),name:name,zu:false,n:[]});
+  if(da){kOffen=da.id}else{sem.f.push({id:kId(),name:name,zu:false,n:[]});fachPanelAuf=true}
   sichern();zeichneKanti(false);
 }
 function modus(m){
@@ -698,6 +705,9 @@ function modus(m){
 $("modi").onclick=function(e){var b=e.target.closest("[data-m]");if(b)modus(b.dataset.m)};
 $("kSem").onclick=function(e){var b=e.target.closest("[data-sem]");if(!b)return;S.kanti.akt=+b.dataset.sem;kOffen=null;sichern();zeichneKanti(false)};
 $("kOrdner").onclick=function(e){var gb=e.target.closest("[data-gruppe]");if(gb){kOffen="g:"+gb.dataset.gruppe;kDatumMerk="";kProzMerk="";zeichneKanti(false);$("kFachKarte").scrollIntoView({behavior:"smooth",block:"start"});return}var b=e.target.closest("[data-fach]");if(!b)return;kOffen=b.dataset.fach;kDatumMerk="";kProzMerk="";zeichneKanti(false);$("kFachKarte").scrollIntoView({behavior:"smooth",block:"start"})};
+var fachPanelAuf=false;
+$("kFachPlus").onclick=function(){fachPanelAuf=true;zeichneKanti(false);$("kFachName").focus()};
+$("kFachFertig").onclick=function(){fachPanelAuf=false;$("kFachName").value="";zeichneKanti(false)};
 $("kFachLos").onclick=function(){kFachNeu($("kFachName").value);$("kFachName").value=""};
 $("kFachName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("kFachLos").click()}});
 $("kVorschlaege").onclick=function(e){var b=e.target.closest("[data-vor]");if(b)kFachNeu(b.dataset.vor)};

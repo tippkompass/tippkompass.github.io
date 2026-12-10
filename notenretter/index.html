@@ -193,6 +193,10 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 @media (prefers-reduced-motion:reduce){.welle *{animation:none!important}}
 .impStart{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;border:1.5px dashed #cfcbe6;background:transparent;border-radius:14px;padding:13px;font:700 15px var(--disp);color:var(--lila);cursor:pointer}
 .impStart:hover{background:var(--lilah)}
+#kNesaKnopf{margin-top:8px}
+.nesaBm{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 6px;max-width:320px;padding:14px 18px;border-radius:14px;background:var(--lila);color:#fff;font:800 16px var(--disp);text-decoration:none;cursor:grab;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.nesaSchritte{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+.nesaSchritte li{line-height:1.45}
 .imp .kKopf{align-items:center}
 .impZu{border:0;background:var(--bg);border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1;cursor:pointer;color:var(--grau)}
 .impLos{width:100%;margin-top:14px}
@@ -271,6 +275,7 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
       <div class="kKopf"><h2 id="kFaecherTitel">Deine Fächer</h2><span class="klein" id="kFaecherInfo"></span></div>
       <div class="ordner" id="kOrdner"></div>
       <button class="impStart" id="kImpStart" hidden>📷 Noten aus NESA-Screenshot holen</button>
+      <button class="impStart" id="kNesaKnopf" hidden>💻 Am Laptop: alle Noten direkt aus NESA holen</button>
       <input type="file" id="kImpDatei" accept="image/*" multiple hidden>
       <div class="neuFach" id="kNeuFach">
         <div class="eingabe2"><label class="feld fach"><input id="kFachName" maxlength="24" autocomplete="off" placeholder="Neues Fach, z. B. Deutsch" aria-label="Neues Fach"></label><button class="los" id="kFachLos">+ Fach</button></div>
@@ -831,10 +836,16 @@ function impZeilenHtml(z,i){
 }
 function impZeichne(){
   var el=$("kImport"),knopf=$("kImpStart");if(!el)return;
-  if(knopf)knopf.hidden=!semOffen();
+  if(knopf)knopf.hidden=!semOffen();if($("kNesaKnopf"))$("kNesaKnopf").hidden=!semOffen()||istTouchGeraet;
   if(!imp){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;var h='<div class="kKopf"><h2>Noten aus NESA holen</h2><button class="impZu" data-imp="abbrechen" aria-label="Import schliessen">×</button></div>';
-  if(imp.hinweis){
+  if(imp.nesaHilfe){
+    h+='<p>Am Laptop holst du alle Noten mit Datum und Gewichtung auf einmal aus NESA, ganz genau und ohne Screenshot. Dein Passwort gibst du nur bei NESA ein, der Notenretter sieht es nie.</p>'+
+      '<ol class="nesaSchritte"><li><b>Einmalig:</b> Zieh den lila Knopf mit der Maus in deine Lesezeichenleiste. Siehst du keine Leiste, drück <b>Ctrl+Shift+B</b> (Mac: Cmd+Shift+B).</li><li>Melde dich bei NESA an und öffne den Menüpunkt <b>Noten</b>.</li><li>Klick in der Lesezeichenleiste auf <b>Noten → Notenretter</b>. Der Notenretter öffnet sich mit allen Noten zum Prüfen.</li></ol>'+
+      '<a class="nesaBm" id="nesaBm" href="#" draggable="true">⭐ Noten → Notenretter</a>'+
+      '<p class="klein" style="text-align:center">Auf dem Handy geht das nicht, dort nimmst du den Screenshot.</p>'+
+      '<div class="impFuss"><button data-imp="abbrechen">Schliessen</button></div>';
+  }else if(imp.hinweis){
     if(!IMPORT.url)h+='<p>Die Texterkennung läuft direkt auf deinem Gerät. <b>Dein Screenshot verlässt dein Handy nicht.</b></p>'+
       '<p class="klein">Beim ersten Mal lädt der Notenretter einmalig die Texterkennung (ein paar MB). Am besten klappt es mit einem scharfen Screenshot, auf dem nur die Notenliste zu sehen ist. Die Erkennung kann sich verlesen, darum prüfst du danach alles in einer Liste, bevor etwas eingetragen wird.</p>'+
       '<button class="los impLos" data-imp="waehlen">Verstanden, Screenshot wählen</button>';
@@ -862,6 +873,7 @@ function impZeichne(){
       (typeof imp.rest==="number"?'<p class="klein impRest">Heute noch '+imp.rest+' Screenshot'+(imp.rest===1?'':'s')+' möglich.</p>':'');
   }
   el.innerHTML=h;
+  var bm=$("nesaBm");if(bm){bm.setAttribute("href",NESA_BM);bm.onclick=function(e){e.preventDefault();alert("Zieh diesen Knopf mit der Maus in deine Lesezeichenleiste. Danach klickst du ihn auf der NESA-Notenseite an.")}}
 }
 function impUebernehmen(){
   var fehler=0;imp.fehlerText="";
@@ -1023,6 +1035,24 @@ function impNesaLesen(data){
   var mittel=konf.length?konf.reduce(function(a,b){return a+b},0)/konf.length:0;
   return{ist_noten_uebersicht:anz>0,bildqualitaet:!anz?"gut":mittel<55?"unscharf":mittel<75?"teilweise_unleserlich":"gut",hinweis:"",faecher:faecher};
 }alles();modus(S.modus);
+
+/* Direkt aus NESA (Lesezeichen am Laptop): Die Noten kommen im #-Teil der Adresse, der nie an einen Server geht */
+var NESA_BM="javascript:(function(){if(!/nesa/i.test(location.host)){alert(\"Öffne zuerst in NESA den Menüpunkt «Noten» und klick dann nochmals auf dieses Lesezeichen.\");return}var T=document.querySelectorAll(\"table.mdl-table--listtable\"),F=[];for(var i=0;i<T.length;i++){var R=T[i].rows;for(var j=0;j<R.length;j++){var r=R[j],c=r.cells;if(!c[0]||!c[1])continue;var b=c[0].querySelector(\":scope > b\");if(!b)continue;var name=(c[0].lastChild&&c[0].lastChild.textContent||\"\").trim()||b.textContent.trim(),s=parseFloat(c[1].textContent.replace(\",\",\".\")),N=[],d=r.nextElementSibling;while(d&&!d.querySelector(\":scope > td > b\")){d.querySelectorAll(\"tr\").forEach(function(x){var z=x.querySelectorAll(\":scope > td.td_einzelpruefungen\");if(z.length>=4){var n=parseFloat(z[2].textContent.replace(\",\",\".\")),g=parseFloat(z[3].textContent.replace(\",\",\".\"));if(n>=1&&n<=6)N.push([z[0].textContent.trim(),z[1].textContent.trim().slice(0,60),n,isNaN(g)?1:g])}});d=d.nextElementSibling}F.push({k:b.textContent.trim(),f:name,s:isNaN(s)?null:s,n:N})}}F=F.filter(function(f){return f.n.length});if(!F.length){alert(\"Hier habe ich keine Noten gefunden. Öffne in NESA den Menüpunkt «Noten» und klick dann nochmals.\");return}var b=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,f:F})))).replace(/\\+/g,\"-\").replace(/\\//g,\"_\").replace(/=+$/,\"\"),u=\"https://tippkompass.github.io/notenretter/#nesa=\"+b,w=window.open(u,\"_blank\");if(!w)location.href=u})()",istTouchGeraet=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
+$("kNesaKnopf").onclick=function(){imp={nesaHilfe:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
+function nesaEmpfang(){
+  var m=/[#&]nesa=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;
+  try{history.replaceState(null,"",location.pathname+location.search+"#kanti")}catch(e){}
+  var d;try{var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";d=JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){d=null}
+  if(!d||!Array.isArray(d.f)){modus("kanti");imp={zeilen:[],meldungen:["Die Noten aus NESA konnten nicht gelesen werden. Versuch es nochmals über das Lesezeichen."]};impZeichne();return}
+  var dat=function(t){var x=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(t||"").trim());return x?x[3]+"-"+x[2].padStart(2,"0")+"-"+x[1].padStart(2,"0"):""};
+  var j={ist_noten_uebersicht:true,bildqualitaet:"gut",faecher:d.f.slice(0,40).map(function(f){return{fach:String(f.f||f.k||"Fach").replace(/[<>]/g,"").slice(0,40),fach_original:String((f.k||"")+" "+(f.f||"")).replace(/[<>]/g,"").slice(0,60),schnitt_angezeigt:typeof f.s==="number"?f.s:null,
+    noten:(Array.isArray(f.n)?f.n:[]).slice(0,80).map(function(x){return{datum:dat(x[0]),titel:String(x[1]||"").replace(/[<>]/g,"").slice(0,60),note:Number(x[2]),gewichtung:Number(x[3]),gewichtung_art:"faktor",unsicher:[]}})}})};
+  modus("kanti");imp={zeilen:[],meldungen:[]};impAuswerten(j,"");impFertigLesen();
+  var anz=imp.zeilen.length,fa=j.faecher.filter(function(f){return f.noten.length}).length;
+  if(anz)imp.meldungen.unshift("Aus NESA geholt: "+anz+" Note"+(anz===1?"":"n")+" in "+fa+" Fäch"+(fa===1?"":"ern")+". Prüf kurz und tipp dann auf «Übernehmen».");
+  impZeichne();setTimeout(function(){$("kImport").scrollIntoView({behavior:"smooth",block:"start"})},150);
+}
+nesaEmpfang();addEventListener("hashchange",nesaEmpfang);
 </script>
 </body>
 </html>

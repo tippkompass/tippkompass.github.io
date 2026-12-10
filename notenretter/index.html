@@ -263,12 +263,12 @@ body.mitLeiste{padding-bottom:96px}
     <label class="rundZeile"><input type="checkbox" id="rund"><span>Auf halbe Noten runden <span class="klein">(ab 4.25 gibt es eine 4.5)</span></span></label>
   </section>
 
-  <details class="karte mehr">
+  <details class="karte mehr" hidden>
     <summary>Für jede Zielnote anzeigen</summary>
     <div class="tab" id="tab"></div>
   </details>
 
-  <button class="leeren" id="leeren">Alles löschen und neu anfangen</button>
+  <button class="leeren" id="leeren" hidden>Alles löschen und neu anfangen</button>
 
   </div>
 
@@ -319,14 +319,8 @@ body.mitLeiste{padding-bottom:96px}
     <button class="leeren" id="kLeeren">Alle Kanti-Daten löschen</button>
   </div>
 
-  <section class="faq">
-    <details><summary>Woher weiss ich, wie viel Prozent eine Prüfung zählt?</summary><p>Das steht meistens im Semesterplan oder du fragst deine Lehrperson. Zählen alle Prüfungen gleich, teilst du 100 durch die Anzahl Prüfungen: bei 4 Prüfungen zählt jede 25 %.</p></details>
-    <details><summary>Was bedeutet «zählt noch»?</summary><p>Das ist der Teil der Note, der noch offen ist. Der Notenretter rechnet: 100 % minus alles, was du schon eingetragen hast.</p></details>
-    <details><summary>Sieht jemand meine Noten?</summary><p>Nein. Alles bleibt nur auf deinem Handy, ausser du schaltest im Kanti-Rechner die Erinnerungen ein. Dann werden Fach, Datum und die nötige Note deiner nächsten Prüfungen gespeichert, damit die Nachricht am Vorabend ankommt. Ohne Namen, und beim Ausschalten wird alles gelöscht. Beim Screenshot-Import liest die Texterkennung das Bild direkt auf deinem Gerät, es wird nirgends hochgeladen. Kein Konto, keine Anmeldung.</p></details>
-    <details><summary>Wie funktionieren Plus- und Minuspunkte an der Kanti?</summary><p>Jede Note über 4 gibt Pluspunkte, jede Note unter 4 Minuspunkte: Eine 5 gibt +1, eine 3.5 gibt −0.5. An vielen Kantis zählen die Minuspunkte doppelt, die 3.5 kostet dann −1. Pro Fach zählt dabei die Zeugnisnote, also der Schnitt deiner Prüfungen auf halbe Noten gerundet. Bist du insgesamt im Plus, reicht es meistens für die Promotion. Die genauen Regeln stehen im Promotionsreglement deiner Schule.</p></details>
-  </section>
 </div>
-<footer>Notenretter · gratis · ohne Gewähr</footer>
+<footer id="fuss" hidden>Notenretter · gratis · ohne Gewähr</footer>
 
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -625,7 +619,7 @@ function kFachNeu(name){
 }
 function modus(m){
   S.modus=m;$("modusNote").hidden=m!=="note";$("modusKanti").hidden=m!=="kanti";
-  document.querySelector(".faq").hidden=m==="note";zeichneLeiste();
+  zeichneLeiste();
   $("titel").textContent=m==="kanti"?"Bist du im Plus?":"Welche Note brauchst du noch?";
   [].forEach.call($("modi").children,function(x){x.setAttribute("aria-pressed",String(x.dataset.m===m))});
   if(m==="kanti")zeichneKanti(false);

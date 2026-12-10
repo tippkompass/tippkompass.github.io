@@ -853,7 +853,29 @@ function impAuswerten(j,name){
 }
 function impFertigLesen(){
   imp.zeilen.forEach(impPruefen);
-  impZeichne();
+  impDirekt(false);
+}
+/* Noten direkt eintragen, ohne Vorschau. Bei Screenshots kommen nur unsicher gelesene Noten noch zum Prüfen. */
+function impDirekt(alleSicher,pruefungen){
+  var undo=JSON.stringify(semAkt().f),meld=imp.meldungen||[];
+  var sicher=imp.zeilen.filter(function(z){return z.an&&!z.dup&&z.note>=1&&z.note<=6&&z.g>0&&(alleSicher||!Object.keys(z.u).length)});
+  var rest=imp.zeilen.filter(function(z){return z.an&&sicher.indexOf(z)<0});
+  var dopp=imp.zeilen.filter(function(z){return z.dup}).length;
+  var neu=0,faecher=0;
+  if(sicher.length){imp.zeilen.forEach(function(z){z.an=sicher.indexOf(z)>=0});impUebernehmen();neu=imp.fertig.neu;faecher=imp.fertig.faecher;dopp=imp.fertig.dopp}
+  var pr=pruefungen?nesaPruefungen(pruefungen):0;
+  if(rest.length){rest.forEach(function(z){z.an=true});imp={zeilen:rest,meldungen:(neu?[neu+" Note"+(neu===1?"":"n")+" sind schon eingetragen. Diese "+rest.length+" konnte ich nicht sicher lesen, prüf sie kurz:"]:meld),undo:neu?undo:null}}
+  else if(neu||pr||dopp||!imp.zeilen.length&&!meld.length)imp={fertig:{neu:neu,dopp:dopp,faecher:faecher,pr:pr,undo:neu||pr?undo:null}};
+  else imp={zeilen:[],meldungen:meld};
+  sichern();zeichneKanti(true);impZeichne();
+}
+/* Angekündigte Prüfungen aus dem NESA-Prüfungsplan: pro Fach die nächste */
+function nesaPruefungen(liste){
+  var h=heute(),naechste={},anz=0;
+  (liste||[]).forEach(function(x){var d=String(x[0]||"").slice(0,10),code=String(x[1]||""),g=Number(x[3]);if(!/^\d{4}-\d\d-\d\d$/.test(d)||d<h||!code)return;
+    var fa=impFachFinden("",code);if(!fa)return;if(!naechste[fa.id]||d<naechste[fa.id].d)naechste[fa.id]={fa:fa,d:d,g:g>0?Math.round(g*10000)/100:100,t:String(x[2]||"").replace(/[<>]/g,"").slice(0,60)}});
+  Object.keys(naechste).forEach(function(k){var x=naechste[k],fa=x.fa;if(!fa.pr||fa.pr.d<h||fa.pr.nesa||x.d<fa.pr.d){fa.pr={d:x.d,g:x.g,t:x.t,nesa:1};anz++}});
+  return anz;
 }
 function impZielFach(z){if(z.ziel.indexOf("neu:")===0)return null;var r=null;semAkt().f.forEach(function(x){if(x.id===z.ziel)r=x});return r}
 function impPruefen(z,i){
@@ -907,7 +929,9 @@ function impZeichne(){
     h+='<p class="pushOk">✓ '+x.neu+' Note'+(x.neu===1?'':'n')+' übernommen</p>'+
       (x.dopp?'<p class="klein">'+x.dopp+(x.dopp===1?' war schon eingetragen und wurde':' waren schon eingetragen und wurden')+' übersprungen.</p>':'')+
       (x.faecher?'<p class="klein">'+x.faecher+' neue'+(x.faecher===1?'s Fach':' Fächer')+' angelegt.</p>':'')+
-      '<button class="los impLos" data-imp="abbrechen">Fertig</button>';
+      (x.pr?'<p class="pushOk">📅 '+x.pr+' nächste Prüfung'+(x.pr===1?'':'en')+' aus dem NESA-Prüfungsplan eingetragen</p>':'')+
+      '<button class="los impLos" data-imp="abbrechen">Fertig</button>'+
+      (x.undo?'<div class="impFuss"><button data-imp="rueckgaengig">Rückgängig machen</button></div>':'');
   }else{
     var an=imp.zeilen.filter(function(z){return z.an}).length;
     h+=imp.meldungen.filter(function(m,i,a){return a.indexOf(m)===i}).map(function(m){return '<p class="warn">'+esc(m)+'</p>'}).join("");
@@ -954,7 +978,8 @@ $("kImport").addEventListener("click",function(e){
   if(a==="waehlen"){S.importOk=IMPORT.url?"ki":"lokal";sichern();imp=null;impZeichne();impWaehlen()}
   else if(a==="abbrechen"){imp=null;impZeichne()}
   else if(a==="nochmals"){impWaehlen()}
-  else if(a==="uebernehmen")impUebernehmen();
+  else if(a==="uebernehmen"){var u=imp.undo;impUebernehmen();if(u&&imp.fertig)imp.fertig.undo=u;impZeichne()}
+  else if(a==="rueckgaengig"){var alt=(imp.fertig&&imp.fertig.undo)||imp.undo;if(alt){semAkt().f=JSON.parse(alt);sichern();imp={zeilen:[],meldungen:["Rückgängig gemacht. Es wurde nichts eingetragen."]};zeichneKanti(false);impZeichne()}}
 });
 $("kImport").addEventListener("change",function(e){
   var t=e.target,zeile=t.closest(".impZeile");if(!zeile||!imp||!imp.zeilen)return;
@@ -1043,7 +1068,7 @@ function impUebersicht(zeilen){
     if(!name)return;
     name=name.replace(/\s+/g," ").slice(0,24);var k=name.toLowerCase();if(gesehen[k])return;gesehen[k]=1;
     var heute=new Date(),d=heute.getFullYear()+"-"+String(heute.getMonth()+1).padStart(2,"0")+"-"+String(heute.getDate()).padStart(2,"0");
-    f.push({fach:name,fach_original:orig.slice(0,40),schnitt_angezeigt:null,noten:[{datum:d,titel:"Schnitt aus der NESA-Übersicht",note:wert,gewichtung:null,gewichtung_art:"keine",unsicher:z.c<75?["note"]:[],hinweis:"Das ist dein bisheriger Schnitt. Trag bei % ein, wie viel die bisherigen Prüfungen zusammen zählen (z. B. 60 %), damit die nötige Note stimmt."}]});
+    f.push({fach:name,fach_original:orig.slice(0,40),schnitt_angezeigt:null,noten:[{datum:d,titel:"Schnitt aus der NESA-Übersicht",note:wert,gewichtung:null,gewichtung_art:"keine",unsicher:z.c<75?["note","gewichtung"]:["gewichtung"],hinweis:"Das ist dein bisheriger Schnitt. Trag bei % ein, wie viel die bisherigen Prüfungen zusammen zählen (z. B. 60 %), damit die nötige Note stimmt."}]});
     c.push(z.c);
   });
   return{f:f,c:c};
@@ -1088,7 +1113,7 @@ function impNesaLesen(data){
 }alles();modus(S.modus);
 
 /* Direkt aus NESA (Lesezeichen am Laptop): Die Noten kommen im #-Teil der Adresse, der nie an einen Server geht */
-var NESA_BM="javascript:(function(){if(!/nesa/i.test(location.host)){alert(\"Öffne zuerst in NESA den Menüpunkt «Noten» und klick dann nochmals auf dieses Lesezeichen.\");return}var T=document.querySelectorAll(\"table.mdl-table--listtable\"),F=[];for(var i=0;i<T.length;i++){var R=T[i].rows;for(var j=0;j<R.length;j++){var r=R[j],c=r.cells;if(!c[0]||!c[1])continue;var b=c[0].querySelector(\":scope > b\");if(!b)continue;var name=(c[0].lastChild&&c[0].lastChild.textContent||\"\").trim()||b.textContent.trim(),s=parseFloat(c[1].textContent.replace(\",\",\".\")),N=[],d=r.nextElementSibling;while(d&&!d.querySelector(\":scope > td > b\")){d.querySelectorAll(\"tr\").forEach(function(x){var z=x.querySelectorAll(\":scope > td.td_einzelpruefungen\");if(z.length>=4){var n=parseFloat(z[2].textContent.replace(\",\",\".\")),g=parseFloat(z[3].textContent.replace(\",\",\".\"));if(n>=1&&n<=6)N.push([z[0].textContent.trim(),z[1].textContent.trim().slice(0,60),n,isNaN(g)?1:g])}});d=d.nextElementSibling}F.push({k:b.textContent.trim(),f:name,s:isNaN(s)?null:s,n:N})}}F=F.filter(function(f){return f.n.length});if(!F.length){alert(\"Hier habe ich keine Noten gefunden. Öffne in NESA den Menüpunkt «Noten» und klick dann nochmals.\");return}var b=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,f:F})))).replace(/\\+/g,\"-\").replace(/\\//g,\"_\").replace(/=+$/,\"\"),u=\"https://tippkompass.github.io/notenretter/#nesa=\"+b,w=window.open(u,\"_blank\");if(!w)location.href=u})()",istTouchGeraet=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
+var NESA_BM="javascript:(function(){var ZIEL = \"https://tippkompass.github.io/notenretter/#nesa=\"; function zahl(t) { return parseFloat(String(t || \"\").replace(\",\", \".\")); } function noten() { var faecher = []; document.querySelectorAll(\"table.mdl-table--listtable\").forEach(function (tab) { var zeilen = tab.rows; for (var j = 0; j < zeilen.length; j++) { var r = zeilen[j], c = r.cells; if (!c[0] || !c[1]) continue; var b = c[0].querySelector(\":scope > b\"); if (!b) continue; var name = (c[0].lastChild && c[0].lastChild.textContent || \"\").trim() || b.textContent.trim(); var schnitt = zahl(c[1].textContent), liste = [], d = r.nextElementSibling; while (d && !d.querySelector(\":scope > td > b\")) { d.querySelectorAll(\"tr\").forEach(function (x) { var z = x.querySelectorAll(\":scope > td.td_einzelpruefungen\"); if (z.length < 4) return; var n = zahl(z[2].textContent), g = zahl(z[3].textContent); if (n >= 1 && n <= 6) liste.push([z[0].textContent.trim(), z[1].textContent.trim().slice(0, 60), n, isNaN(g) ? 1 : g]); }); d = d.nextElementSibling; } if (liste.length) faecher.push({ k: b.textContent.trim(), f: name, s: isNaN(schnitt) ? null : schnitt, n: liste }); } }); return faecher; } function pruefungen() { var id = new URLSearchParams(location.search).get(\"id\"); if (!id) return Promise.resolve([]); var iso = function (d) { return d.toISOString().slice(0, 10); }, von = new Date(), bis = new Date(Date.now() + 120 * 864e5); var url = \"scheduler_processor.php?view=week&curr_date=\" + iso(von) + \"&min_date=\" + iso(von) + \"&max_date=\" + iso(bis) + \"&ansicht=klassenuebersicht&showOnlyThisClass=-1&id=\" + encodeURIComponent(id) + \"&transid=&pageid=21312&timeshift=-60\"; return fetch(url, { credentials: \"include\" }).then(function (r) { return r.text(); }).then(function (t) { var x = new DOMParser().parseFromString(t, \"text/xml\"), out = []; x.querySelectorAll(\"event\").forEach(function (e) { var v = function (k) { var el = e.querySelector(k); return el ? el.textContent.trim() : \"\"; }; if (!/pru/.test(v(\"event_type\"))) return; var text = v(\"text\"), sp = text.indexOf(\" \"); out.push([v(\"start_date\").slice(0, 10), sp > 0 ? text.slice(0, sp) : text, sp > 0 ? text.slice(sp + 1).slice(0, 60) : \"\", zahl(v(\"pruefung_gewicht\")) || 1]); }); return out.slice(0, 80); }).catch(function () { return []; }); } function senden(k) { var f = noten(); if (!f.length) { alert(\"Hier habe ich keine Noten gefunden. Öffne in NESA den Menüpunkt «Noten».\"); return; } var fenster = window.open(\"about:blank\", \"_blank\"); k.textContent = \"⏳ Prüfungsplan wird geholt …\"; pruefungen().then(function (p) { var b = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, f: f, p: p })))).replace(/\\+/g, \"-\").replace(/\\//g, \"_\").replace(/=+$/, \"\"); if (fenster) { fenster.opener = null; fenster.location.href = ZIEL + b; } else location.href = ZIEL + b; k.textContent = \"✓ Im Notenretter geöffnet\"; }); }if(!/nesa/i.test(location.host)){alert(\"Öffne zuerst in NESA den Menüpunkt «Noten» und klick dann nochmals.\");return}senden({set textContent(v){}});})()",istTouchGeraet=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
 $("kNesaKnopf").onclick=function(){zuerstFragen(function(){imp={nesaHilfe:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})})};
 function kNesaAlt(){imp={nesaHilfe:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
 function nesaEmpfang(){
@@ -1099,10 +1124,8 @@ function nesaEmpfang(){
   var dat=function(t){var x=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(t||"").trim());return x?x[3]+"-"+x[2].padStart(2,"0")+"-"+x[1].padStart(2,"0"):""};
   var j={ist_noten_uebersicht:true,bildqualitaet:"gut",faecher:d.f.slice(0,40).map(function(f){return{fach:String(f.f||f.k||"Fach").replace(/[<>]/g,"").slice(0,40),fach_original:String((f.k||"")+" "+(f.f||"")).replace(/[<>]/g,"").slice(0,60),schnitt_angezeigt:typeof f.s==="number"?f.s:null,
     noten:(Array.isArray(f.n)?f.n:[]).slice(0,80).map(function(x){return{datum:dat(x[0]),titel:String(x[1]||"").replace(/[<>]/g,"").slice(0,60),note:Number(x[2]),gewichtung:Number(x[3]),gewichtung_art:"faktor",unsicher:[]}})}})};
-  modus("kanti");imp={zeilen:[],meldungen:[]};impAuswerten(j,"");impFertigLesen();
-  var anz=imp.zeilen.length,fa=j.faecher.filter(function(f){return f.noten.length}).length;
-  if(anz)imp.meldungen.unshift("Aus NESA geholt: "+anz+" Note"+(anz===1?"":"n")+" in "+fa+" Fäch"+(fa===1?"":"ern")+". Prüf kurz und tipp dann auf «Übernehmen».");
-  impZeichne();setTimeout(function(){$("kImport").scrollIntoView({behavior:"smooth",block:"start"})},150);
+  modus("kanti");imp={zeilen:[],meldungen:[]};impAuswerten(j,"");imp.zeilen.forEach(impPruefen);impDirekt(true,Array.isArray(d.p)?d.p:null);
+  setTimeout(function(){$("kImport").scrollIntoView({behavior:"smooth",block:"start"})},150);
 }
 nesaEmpfang();addEventListener("hashchange",nesaEmpfang);
 </script>

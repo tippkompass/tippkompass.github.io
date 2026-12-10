@@ -109,6 +109,9 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .welle text{font:600 10px var(--ui);fill:rgba(255,255,255,.55)}
 .welle .wNote{font:800 12px var(--disp);fill:#fff}
 .welle .wWert{font:800 13px var(--disp);fill:#fff}
+.welle .wHit{cursor:pointer}
+.welle .wTip rect{fill:#fff;rx:8}.welle .wTip text{font:800 12px var(--disp);fill:#14112b}.welle .wTip text.klein2{font:600 10.5px var(--ui);fill:#6b6a80}
+.welle .wTip{pointer-events:none}
 .welle .wHinweis{font:600 12px var(--ui);fill:rgba(255,255,255,.6)}
 .pm{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .pm div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 6px;text-align:center}
@@ -521,11 +524,30 @@ function kWelle(lauf,lab,anim){
   s+='<path class="wLinie" pathLength="1" d="'+d+'" stroke="#4be3ab" clip-path="url(#kO'+u+')"/><path class="wLinie" pathLength="1" d="'+d+'" stroke="#ff8a8f" clip-path="url(#kU'+u+')"/>';
   for(i=1;i<=n;i++){var gr=lauf[i]>=0?"#4be3ab":"#ff8a8f",letzt=i===n;
     s+='<circle class="wPunkt" cx="'+r1(p[i][0])+'" cy="'+r1(p[i][1])+'" r="'+(letzt?5.5:3.5)+'" fill="'+gr+'"'+(letzt?' stroke="#fff" stroke-width="2"':'')+'/>';
+    s+='<circle class="wHit" cx="'+r1(p[i][0])+'" cy="'+r1(p[i][1])+'" r="13" fill="transparent" data-w="'+lauf[i]+'" data-n="'+esc(lab[i-1][0])+'" data-d="'+esc(lab[i-1][1]||"")+'"/>';
     if(B>14)s+='<text class="wNote" x="'+r1(p[i][0])+'" y="'+(H-(zw?20:6))+'" text-anchor="middle">'+esc(lab[i-1][0])+'</text>'+(lab[i-1][1]?'<text x="'+r1(p[i][0])+'" y="'+(H-5)+'" text-anchor="middle">'+esc(lab[i-1][1])+'</text>':'')}
   var lx=Math.min(Math.max(p[n][0],L+20),W-R-4),ly=p[n][1]<T+18?p[n][1]+22:p[n][1]-11;
   s+='<text class="wWert" x="'+r1(lx)+'" y="'+r1(ly)+'" text-anchor="'+(n>1?'end':'middle')+'">'+vz(lauf[n])+'</text>';
   return s+'</svg>';
 }
+function wTipZeigen(hit){
+  var svg=hit.ownerSVGElement;wTipWeg(svg);
+  var w=+hit.dataset.w,x=+hit.getAttribute("cx"),y=+hit.getAttribute("cy"),ns="http://www.w3.org/2000/svg";
+  var t1=w>0?vz(w)+" Punkte · im Plus":w<0?vz(w)+" Punkte · im Minus":"±0 · genau ausgeglichen";
+  var t2="nach der "+hit.dataset.n+(hit.dataset.d?" vom "+hit.dataset.d:"");
+  var g=document.createElementNS(ns,"g");g.setAttribute("class","wTip");
+  var r=document.createElementNS(ns,"rect"),a=document.createElementNS(ns,"text"),b=document.createElementNS(ns,"text");
+  a.textContent=t1;b.textContent=t2;b.setAttribute("class","klein2");g.appendChild(r);g.appendChild(a);g.appendChild(b);svg.appendChild(g);
+  var bw=Math.max(a.getComputedTextLength(),b.getComputedTextLength())+18,bh=36,vb=svg.viewBox.baseVal;
+  var bx=Math.min(Math.max(x-bw/2,2),vb.width-bw-2),by=y-bh-12<2?y+12:y-bh-12;
+  r.setAttribute("x",bx);r.setAttribute("y",by);r.setAttribute("width",bw);r.setAttribute("height",bh);r.setAttribute("rx",8);
+  a.setAttribute("x",bx+9);a.setAttribute("y",by+15);b.setAttribute("x",bx+9);b.setAttribute("y",by+29);
+  var pk=hit.previousElementSibling;if(pk&&pk.classList.contains("wPunkt")){pk.dataset.r=pk.getAttribute("r");pk.setAttribute("r",6.5);svg._pk=pk}
+}
+function wTipWeg(svg){if(!svg)return;var g=svg.querySelector(".wTip");if(g)g.remove();if(svg._pk){svg._pk.setAttribute("r",svg._pk.dataset.r);svg._pk=null}}
+document.addEventListener("mouseover",function(e){var h=e.target.closest&&e.target.closest(".wHit");if(h)wTipZeigen(h)});
+document.addEventListener("mouseout",function(e){var h=e.target.closest&&e.target.closest(".wHit");if(h)wTipWeg(h.ownerSVGElement)});
+document.addEventListener("click",function(e){var h=e.target.closest&&e.target.closest(".wHit");if(h){wTipZeigen(h);e.stopPropagation()}else document.querySelectorAll(".welle").forEach(wTipWeg)});
 function zeichneKanti(anim){
   var k=S.kanti,sem=semAkt(),b=semBilanz(sem),offen=semOffen();
   $("kSem").innerHTML=k.sem.map(function(s,i){return '<button role="tab" aria-selected="'+(i===k.akt)+'" data-sem="'+i+'">'+esc(s.name)+(s.zu?' ✓':'')+'</button>'}).join("");

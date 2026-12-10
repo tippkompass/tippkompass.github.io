@@ -322,11 +322,11 @@ body.mitLeiste{padding-bottom:96px}
       <label class="schalter"><input type="checkbox" id="kDoppelt" aria-label="Minuspunkte doppelt zählen"><span></span></label>
     </section>
     <section class="karte einst">
-      <span>BG und Musik zählen zusammen als ein Fach<br><span class="klein">Der Schnitt der beiden Zeugnisnoten gilt als eine Promotionsnote.</span></span>
+      <span>BG und Musik zählen zusammen als ein Fach<br><span class="klein">Alle Prüfungen der beiden Fächer zählen zusammen, jede mit ihrer Gewichtung.</span></span>
       <label class="schalter"><input type="checkbox" id="kKunst" aria-label="BG und Musik als ein Fach zählen"><span></span></label>
     </section>
     <section class="karte einst">
-      <span>BWL und Finanzbuchhaltung zählen zusammen als ein Fach<br><span class="klein">Der Schnitt der Zeugnisnoten gilt als eine Promotionsnote für Wirtschaft.</span></span>
+      <span>BWL und Finanzbuchhaltung zählen zusammen als ein Fach<br><span class="klein">Alle Prüfungen der beiden Fächer zählen zusammen, jede mit ihrer Gewichtung.</span></span>
       <label class="schalter"><input type="checkbox" id="kWirtschaft" aria-label="BWL und Finanzbuchhaltung als ein Fach zählen"><span></span></label>
     </section>
     <section class="karte einst">
@@ -476,8 +476,8 @@ function istKunst(name){return /bildnerisch|^\s*bg\b|musik/i.test(name||"")}
 function promListen(fs,listen){
   var R=regeln(),out=[],kunst=[],wirt=[];
   fs.forEach(function(fach,i){var n=listen[i];if(istOhne(fach.name))return;if(R.kunst&&istKunst(fach.name)){kunst.push(n);return}if(R.wirtschaft!==false&&istWirtschaft(fach.name)){wirt.push(n);return}out.push(n)});
-  [kunst,wirt].forEach(function(gr){var w=gr.map(fSchnitt).filter(function(x){return x!=null}).map(rund);
-    if(w.length)out.push([{n:w.reduce(function(a,b){return a+b},0)/w.length,g:100}])});
+  /* zusammengelegte Fächer: alle Prüfungen in einen Topf, jede mit ihrer eigenen Gewichtung */
+  [kunst,wirt].forEach(function(gr){var alle=[].concat.apply([],gr);if(alle.length)out.push(alle)});
   return out;
 }
 function regelnHtml(knopf){
@@ -587,11 +587,11 @@ function zeichneKanti(anim){
       if(!key){liste.push({f:x});return}if(!(key in gIdx)){gIdx[key]=gruppen.length;gruppen.push({key:key,f:[]});liste.push({g:gruppen[gIdx[key]]})}gruppen[gIdx[key]].f.push(x)});
     $("kOrdner").innerHTML=liste.map(function(e){
       if(e.f)return ordHtml(e.f);
-      var g=e.g,offenG=kGruppe===g.key,w=[],teile=[];
-      g.f.forEach(function(x){var sc=fSchnitt(x.n);if(sc!=null){w.push(rund(sc));teile.push(kurzName(x.name)+' '+f(rund(sc)))}});
-      var r=w.length?rund(w.reduce(function(a,b){return a+b},0)/w.length):null,c=r==null?"leer":stufe(r),name=g.key==="kunst"?"BG & Musik":"Wirtschaft";
+      var g=e.g,offenG=kGruppe===g.key,alle=[],teile=[];
+      g.f.forEach(function(x){var sc=fSchnitt(x.n);alle=alle.concat(x.n);if(sc!=null)teile.push(kurzName(x.name)+' '+sc.toFixed(2))});
+      var gs=fSchnitt(alle),r=gs==null?null:rund(gs),c=r==null?"leer":stufe(r),name=g.key==="kunst"?"BG & Musik":"Wirtschaft";
       var karte='<button class="ord gruppe '+c+'" data-gruppe="'+g.key+'" aria-expanded="'+offenG+'" aria-label="'+name+(r!=null?', Zeugnisnote '+f(r):', noch keine Noten')+'"><span class="oName">'+name+' <span class="gPfeil">'+(offenG?'▴':'▾')+'</span></span>'+
-        '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(teile.length?esc(teile.join(' · '))+(r!=null?' · '+vz(pkt(r)):''):'noch leer')+'<span class="oTag">'+(offenG?'Tipp zum Zuklappen':'Tipp für '+g.f.map(function(x){return kurzName(x.name)}).join(' und '))+'</span></span></button>';
+        '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(gs!=null?'Schnitt <b>'+gs.toFixed(2)+'</b> · '+vz(pkt(r))+'<span class="oTag">'+esc(teile.join(' · '))+' · '+alle.length+' Prüfung'+(alle.length===1?'':'en')+'</span>':'noch leer')+'<span class="oTag">'+(offenG?'Tipp zum Zuklappen':'Tipp für '+g.f.map(function(x){return kurzName(x.name)}).join(' und '))+'</span></span></button>';
       return karte+(offenG?g.f.map(function(x){return ordHtml(x,true)}).join(""):"");
     }).join("")||
       '<p class="klein" style="grid-column:1/-1;margin:6px 0 0">'+(offen?'Noch keine Fächer. Tipp unten auf ein Fach, dann bekommt es einen eigenen Ordner.':'Keine Fächer in diesem Semester.')+'</p>';

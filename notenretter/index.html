@@ -184,6 +184,7 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .naechste.leer{display:block;background:var(--bg)}
 .naechste.leer b{display:block;margin-bottom:4px}
 .naechste.leer span{color:var(--grau)}
+.fachOffen .einst,.fachOffen #kPush,.fachOffen #kSemZu,.fachOffen #kLeeren,.fachOffen #kRegeln{display:none!important}
 .prNeu{display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;margin-top:8px}
 .prNeu .feld{background:#fff}
 .prNeu .los{font-size:15px;padding:0 14px}
@@ -330,11 +331,11 @@ body.mitLeiste{padding-bottom:96px}
       <label class="schalter"><input type="checkbox" id="kWirtschaft" aria-label="BWL und Finanzbuchhaltung als ein Fach zählen"><span></span></label>
     </section>
     <section class="karte einst">
-      <span>Sport zählt nicht für die Promotion<br><span class="klein">Das Fach bleibt sichtbar, fliesst aber nicht in Plus- und Minuspunkte ein.</span></span>
+      <span>Sport zählt nicht für die Promotion<br><span class="klein">Das Fach wird ganz ausgeblendet und zählt nirgends mit.</span></span>
       <label class="schalter"><input type="checkbox" id="kOhneSport" aria-label="Sport nicht zählen"><span></span></label>
     </section>
     <section class="karte einst">
-      <span>ICT zählt nicht für die Promotion<br><span class="klein">Das Fach bleibt sichtbar, fliesst aber nicht in Plus- und Minuspunkte ein.</span></span>
+      <span>ICT zählt nicht für die Promotion<br><span class="klein">Das Fach wird ganz ausgeblendet und zählt nirgends mit.</span></span>
       <label class="schalter"><input type="checkbox" id="kOhneIct" aria-label="ICT nicht zählen"><span></span></label>
     </section>
 
@@ -572,6 +573,7 @@ function zeichneKanti(anim){
     '<div><b>'+(b.schnitt==null?'–':b.schnitt.toFixed(2))+'</b><span>Schnitt Zeugnis</span></div></div>';
   var fach=kFach();
   if(!fach)kOffen=null;
+  $("modusKanti").classList.toggle("fachOffen",!!fach);
   $("kFaecherKarte").hidden=!!fach;$("kFachKarte").hidden=!fach;
   if(fach)zeichneFach(fach,offen,anim);
   else{
@@ -636,8 +638,7 @@ function zeichneFach(fach,semOff,anim){
     '<div class="fZahlen"><div><b class="'+(r==null?'':stufe(r))+'">'+(r==null?'–':f(r))+'</b><span>Zeugnisnote</span></div><div><b>'+(s==null?'–':s.toFixed(2))+'</b><span>Schnitt genau</span></div><div><b>'+(r==null?'–':vz(pkt(r)))+'</b><span>Punkte</span></div></div>';
   if(offen){var pr=kPrAktiv(fach),zt=kZielText(fach);
     if(pr)h+='<div class="naechste"><div><b>📅 Nächste Prüfung: '+datTag(pr.d)+(pr.g&&pr.g!==100?' · '+f(pr.g)+' %':'')+'</b><span>'+esc(zt||'Erste Prüfung in diesem Fach. Viel Erfolg!')+'</span></div><button class="del" data-akt="prweg" aria-label="Nächste Prüfung entfernen">×</button></div>';
-    else h+='<div class="naechste leer">'+(zt?'<b>'+esc(zt)+'</b>':'')+'<span>Nächste Prüfung eintragen, dann rechne ich mit ihrer Gewichtung'+(S.push&&S.push.an?' und erinnere dich am Vorabend':'')+':</span>'+
-      '<div class="prNeu"><label class="feld datum"><input type="date" id="kPrDatum" min="'+heute()+'" aria-label="Datum der nächsten Prüfung"></label><label class="feld proz"><input id="kPrProz" inputmode="decimal" maxlength="5" placeholder="100" aria-label="Wie viel Prozent zählt die nächste Prüfung?"><small>%</small></label><button class="los" data-akt="prsetzen">Merken</button></div><div class="warn" id="kPrFehler" hidden></div></div>';
+    else if(zt)h+='<div class="naechste leer"><b>'+esc(zt)+'</b></div>';
   }
   if(fach.n.length)h+='<div class="fWelle">'+kWelle(fl.lauf,fl.lab,anim)+'</div>';
   h+='<div class="pListe">'+sortiert(fach.n).map(function(p){var i=fach.n.indexOf(p);

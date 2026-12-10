@@ -749,7 +749,7 @@ function impStart(dateien){
   function naechstes(){
     if(stopp||nr>=dateien.length){imp.laeuft=false;impFertigLesen();return}
     var d=dateien[nr++],name=dateien.length>1?"Bild "+nr+": ":"";
-    if(!IMPORT.url){
+    if(!IMPORT.url||imp.nurLokal){
       imp.laeuft=(dateien.length>1?"Bild "+nr+" von "+dateien.length+" wird gelesen":"Bild wird gelesen");imp.fortschritt=0;impZeichne();
       impOcr(d).then(function(j){impAuswerten(j,name)}).catch(function(e){imp.meldungen.push(name+e.message);if(e.code==="netz")stopp=true}).then(naechstes);
       return;
@@ -765,8 +765,12 @@ function impStart(dateien){
       }
       return teil();
     }).catch(function(e){
+      if(["limit","limit_gesamt","einrichtung","netz","ki_ueberlastet","ki_nicht_erreichbar"].indexOf(e.code)>=0){
+        imp.meldungen.push(e.message+" Ich lese die Screenshots darum mit der Gratis-Erkennung auf deinem Gerät.");imp.nurLokal=true;
+        imp.laeuft=(dateien.length>1?"Bild "+nr+" von "+dateien.length+" wird gelesen":"Bild wird gelesen");imp.fortschritt=0;impZeichne();
+        return impOcr(d).then(function(j){impAuswerten(j,name)}).catch(function(e2){imp.meldungen.push(name+e2.message)});
+      }
       imp.meldungen.push(name+e.message);
-      if(e.code==="limit"||e.code==="limit_gesamt"||e.code==="einrichtung"||e.code==="netz")stopp=true;
     }).then(naechstes);
   }
   naechstes();
@@ -790,7 +794,7 @@ function impAuswerten(j,name){
     if(typeof fa.schnitt_angezeigt==="number"&&zeilen.length&&zeilen.every(function(z){return z.note!=null})){
       var s=0,w=0;zeilen.forEach(function(z){s+=z.note*z.g;w+=z.g});
       var mein=s/w;
-      if(Math.abs(mein-fa.schnitt_angezeigt)>0.02)zeilen.forEach(function(z){z.u.gewichtung=1;z.hinweis="Der Schnitt auf dem Bild ("+f(fa.schnitt_angezeigt)+") passt nicht zu den erkannten Noten ("+mein.toFixed(2)+"). Prüf Noten und Gewichtung, vielleicht fehlt auch eine Note auf dem Screenshot."});
+      if(Math.abs(mein-fa.schnitt_angezeigt)>0.006)zeilen.forEach(function(z){z.u.gewichtung=1;z.hinweis="Der Schnitt auf dem Bild ("+f(fa.schnitt_angezeigt)+") passt nicht zu den erkannten Noten ("+mein.toFixed(2)+"). Prüf Noten und Gewichtung, vielleicht fehlt auch eine Note auf dem Screenshot."});
     }
     zeilen.forEach(function(z){imp.zeilen.push(z);anz++});
   });
@@ -837,7 +841,7 @@ function impZeichne(){
       '<p class="klein">Name und Schule kannst du vorher wegschneiden, für die Auswertung braucht es nur die Noten. Bis zu 20 Screenshots pro Tag. Die KI kann sich verlesen, darum prüfst du danach alles in einer Liste, bevor etwas eingetragen wird.</p>'+
       '<button class="los impLos" data-imp="waehlen">Verstanden, Screenshot wählen</button>';
   }else if(imp.laeuft){
-    h+='<div class="impLaeuft"><span class="impKreis" aria-hidden="true"></span><span id="kImpStatus">'+esc(imp.laeuft)+(IMPORT.url?' …':' … '+(imp.fortschritt||0)+' %')+'</span></div><p class="klein">'+(IMPORT.url?'Das dauert pro Bild etwa 10 bis 30 Sekunden.':'Das dauert pro Bild etwa 5 bis 20 Sekunden, beim ersten Mal etwas länger.')+'</p>';
+    h+='<div class="impLaeuft"><span class="impKreis" aria-hidden="true"></span><span id="kImpStatus">'+esc(imp.laeuft)+(IMPORT.url&&!imp.nurLokal?' …':' … '+(imp.fortschritt||0)+' %')+'</span></div><p class="klein">'+(IMPORT.url?'Das dauert pro Bild etwa 10 bis 30 Sekunden.':'Das dauert pro Bild etwa 5 bis 20 Sekunden, beim ersten Mal etwas länger.')+'</p>';
   }else if(imp.fertig){
     var x=imp.fertig;
     h+='<p class="pushOk">✓ '+x.neu+' Note'+(x.neu===1?'':'n')+' übernommen</p>'+
@@ -879,7 +883,7 @@ function impUebernehmen(){
   sichern();imp={fertig:{neu:neu,dopp:dopp,faecher:neueFaecher}};zeichneKanti(true);
 }
 function impWaehlen(){var i=$("kImpDatei");i.value="";i.click()}
-$("kImpStart").onclick=function(){if(S.importOk===(IMPORT.url?"ki":"lokal")){impWaehlen();return}imp={hinweis:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
+$("kImpStart").onclick=function(){if(!IMPORT.url)impLadeOcr().catch(function(){});if(S.importOk===(IMPORT.url?"ki":"lokal")){impWaehlen();return}imp={hinweis:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
 $("kImpDatei").onchange=function(){if(this.files&&this.files.length)impStart(this.files)};
 $("kImport").addEventListener("click",function(e){
   var b=e.target.closest("[data-imp]");if(!b)return;var a=b.dataset.imp;
@@ -927,7 +931,10 @@ function impOcrBild(datei){return new Promise(function(ok,nein){
     if(Math.max(w,h)<400){nein(impFehler("zu_klein","Das Bild ist zu klein, um Noten zu lesen. Mach einen grösseren Screenshot."));return}
     var k=Math.min(2,Math.max(1,1600/w));if(h*k>9000)k=9000/h;
     var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
-    var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.filter="grayscale(1) contrast(1.15)";g.drawImage(img,0,0,c.width,c.height);
+    var g=c.getContext("2d");
+    var p=document.createElement("canvas");p.width=64;p.height=64;var pg=p.getContext("2d");pg.drawImage(img,0,0,64,64);
+    var px=pg.getImageData(0,0,64,64).data,hell=0;for(var i=0;i<px.length;i+=4)hell+=px[i]*0.299+px[i+1]*0.587+px[i+2]*0.114;hell/=4096;
+    g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.filter="grayscale(1)"+(hell<110?" invert(1)":"")+" contrast(1.25)";g.drawImage(img,0,0,c.width,c.height);
     ok(c);
   };
   img.onerror=function(){URL.revokeObjectURL(url);nein(impFehler("format","«"+datei.name+"» kann ich nicht öffnen. Speichere den Screenshot als PNG oder JPG."))};
@@ -947,18 +954,28 @@ function impFachAusText(t){
   if(m&&KUERZEL[m[1].toLowerCase()])return KUERZEL[m[1].toLowerCase()];
   return null;
 }
-function impNesaLesen(data){
-  var zeilen=(data.lines&&data.lines.length?data.lines.map(function(l){return{t:String(l.text||"").trim(),c:l.confidence}}):String(data.text||"").split(/\n/).map(function(t){return{t:t.trim(),c:data.confidence}})).filter(function(z){return z.t});
+/* Tabellen-Zeilen aus den Wort-Positionen bauen: Wörter auf gleicher Höhe gehören in eine Zeile */
+function impZeilenAusWorten(data){
+  var w=(data.words||[]).filter(function(x){return x&&x.bbox&&String(x.text||"").trim()});
+  if(w.length<3)return [];
+  var hoehen=w.map(function(x){return x.bbox.y1-x.bbox.y0}).sort(function(a,b){return a-b}),mh=hoehen[Math.floor(hoehen.length/2)]||10;
+  w=w.map(function(x){return{t:String(x.text).trim(),c:x.confidence,x:x.bbox.x0,y:(x.bbox.y0+x.bbox.y1)/2}}).sort(function(a,b){return a.y-b.y});
+  var zeilen=[];
+  w.forEach(function(x){var z=zeilen[zeilen.length-1];if(z&&Math.abs(x.y-z.y)<mh*0.6){z.w.push(x);z.y=(z.y*(z.w.length-1)+x.y)/z.w.length}else zeilen.push({y:x.y,w:[x]})});
+  return zeilen.map(function(z){z.w.sort(function(a,b){return a.x-b.x});var c=z.w.reduce(function(s,x){return s+x.c},0)/z.w.length;return{t:z.w.map(function(x){return x.t}).join(" "),c:c}});
+}function impNesaLesen(data){
+  var zeilen=impZeilenAusWorten(data);
+  if(!zeilen.length)zeilen=(data.lines&&data.lines.length?data.lines.map(function(l){return{t:String(l.text||"").trim(),c:l.confidence}}):String(data.text||"").split(/\n/).map(function(t){return{t:t.trim(),c:data.confidence}})).filter(function(z){return z.t});
   var faecher=[],akt=null,konf=[],anz=0;
   zeilen.forEach(function(z){
-    var t=z.t.replace(/[|]/g," ").replace(/\s+/g," "),dm=/(\d{1,2})\s?[.,]\s?(\d{1,2})\s?[.,]\s?(\d{4}|\d{2})(?!\d)/.exec(t);
+    var t=z.t.replace(/[|]/g," ").replace(/\s+/g," "),dm=/(?<![\d.,])(\d{1,2})\s?[.,]\s?(\d{1,2})\s?[.,]\s?(\d{4}|\d{2})(?![\d.,])/.exec(t)||/(?<![\d.,])(\d{1,2})\.(\d{1,2})\.()(?![\d.,])/.exec(t);
     if(!dm){
       var fa=impFachAusText(t);
       if(fa){var sm=t.match(/\b[1-6][.,]\d{1,3}\b/g);akt={fach:fa,fach_original:t.slice(0,40),schnitt_angezeigt:sm?Number(sm[sm.length-1].replace(",",".")):null,noten:[]};faecher.push(akt)}
       return;
     }
     if(/durchschnitt|schnitt|zeugnis|total/i.test(t))return;
-    var tag=+dm[1],mon=+dm[2],jahr=+dm[3];if(jahr<100)jahr+=2000;
+    var tag=+dm[1],mon=+dm[2],jahr=dm[3]?+dm[3]:0,ohneJahr=!jahr;if(ohneJahr){var heu=new Date();jahr=heu.getFullYear();if(mon>heu.getMonth()+1+1)jahr--}else if(jahr<100)jahr+=2000;
     var datum=(tag>=1&&tag<=31&&mon>=1&&mon<=12&&jahr>=2000&&jahr<=2100)?jahr+"-"+String(mon).padStart(2,"0")+"-"+String(tag).padStart(2,"0"):"";
     var tok=t.slice(dm.index+dm[0].length).trim().split(" ").filter(Boolean),zahlen=[];
     while(tok.length&&zahlen.length<3){var n=impZahl(tok[tok.length-1]);if(!n||tok[tok.length-1].replace(/[0-9.,%]/g,"").length>1)break;zahlen.unshift(n);tok.pop()}
@@ -969,7 +986,7 @@ function impNesaLesen(data){
     if(note){nv=note.v;if(nv>6&&/^\d{2,3}$/.test(note.roh)){nv=Number(note.roh[0]+"."+note.roh.slice(1));u.push("note")}if(!(nv>=1&&nv<=6))nv=null}
     if(nv==null)u.push("note");
     var gv=null;if(gw){gv=gw.v;art=gw.pro||gw.v>10?"prozent":"faktor"}
-    if(!datum)u.push("datum");
+    if(!datum||ohneJahr)u.push("datum");
     if(z.c<75){u.push("note");u.push("datum")}
     if(!akt){akt={fach:"Unbekanntes Fach",fach_original:"",schnitt_angezeigt:null,noten:[]};faecher.push(akt)}
     if(akt.fach==="Unbekanntes Fach")u.push("fach");
@@ -977,6 +994,9 @@ function impNesaLesen(data){
     konf.push(z.c);anz++;
   });
   faecher=faecher.filter(function(f){return f.noten.length});
+  var jahre={};faecher.forEach(function(f){f.noten.forEach(function(n){if(n.datum){var y=n.datum.slice(0,4);jahre[y]=(jahre[y]||0)+1}})});
+  var oft=Object.keys(jahre).sort(function(a,b){return jahre[b]-jahre[a]})[0];
+  if(oft&&Object.keys(jahre).length>1)faecher.forEach(function(f){f.noten.forEach(function(n){if(n.datum&&n.datum.slice(0,4)!==oft&&n.unsicher.indexOf("datum")<0)n.unsicher.push("datum")})});
   var mittel=konf.length?konf.reduce(function(a,b){return a+b},0)/konf.length:0;
   return{ist_noten_uebersicht:anz>0,bildqualitaet:!anz?"gut":mittel<55?"unscharf":mittel<75?"teilweise_unleserlich":"gut",hinweis:"",faecher:faecher};
 }alles();modus(S.modus);

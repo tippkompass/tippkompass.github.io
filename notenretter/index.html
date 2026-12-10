@@ -145,13 +145,14 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .pWas b{display:block;font:700 15px var(--disp)}.pWas span{display:block;font-size:13px;color:var(--grau);margin-top:1px}
 .pBr{text-align:right;font-size:12.5px;color:var(--grau);line-height:1.25}.pBr b{display:block;font:800 17px var(--disp);color:#4a3db8}
 .pStand{margin:14px 0 0;font-size:12.5px;color:var(--grau);text-align:center}
-.syncZeile{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.syncZeile .handy{margin:0;padding:14px 8px;font-size:15px}.handy.hell{background:#fff;color:var(--lila);border:2px solid #d9d3f7}
+.syncZeile{margin-top:14px;text-align:center}.syncZeile .handy{margin:0}.syncNeben{margin-top:8px;border:0;background:none;color:var(--grau);font:600 13.5px var(--disp);text-decoration:underline;cursor:pointer}
+.holen{display:grid;gap:4px;margin-bottom:14px;background:#efebff;border:2px solid #d9d3f7}.holen b{font:800 18px var(--disp)}.holen span{color:#4a3db8;font-size:14px}.holen .handy{margin-top:10px}.handy.hell{background:#fff;color:var(--lila);border:2px solid #d9d3f7}
 .scanVid{display:block;width:100%;max-width:420px;margin:12px auto;border-radius:14px;background:#14112b;aspect-ratio:1;object-fit:cover}.scanEin{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.scanEin input{min-width:0;padding:12px;border-radius:12px;border:2px solid #d9d3f7;font:15px var(--body,inherit)}.scanEin button{padding:0 16px;border:0;border-radius:12px;background:var(--lila);color:#fff;font:700 15px var(--disp)}
 .handy{display:block;width:100%;margin:14px 0 0;padding:14px;border:0;border-radius:16px;background:#1f1d2e;color:#fff;font:700 16px var(--disp);cursor:pointer}
 .sync{text-align:center}.sync h2{margin:0 0 4px}.qrBox{margin:14px auto 10px;max-width:min(560px,100%);background:#fff;padding:10px;border-radius:14px;border:1px solid var(--linie)}.qrBox svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}
 .syncKn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.syncKn button{padding:12px;border-radius:14px;border:2px solid #d9d3f7;background:#fff;color:var(--lila);font:700 15px var(--disp);cursor:pointer}.syncKn button.voll{background:var(--lila);border-color:var(--lila);color:#fff}
 .syncInfo{margin:10px 0 0;font-size:12.5px;color:var(--grau);text-align:center}
-.fachOffen .syncZeile,.fachOffen #kSync,.fachOffen #kSyncInfo{display:none!important}
+.fachOffen #kHolen,.fachOffen .syncZeile,.fachOffen #kSync,.fachOffen #kSyncInfo{display:none!important}
 .neuFach{margin-top:18px;padding-top:14px;border-top:1px solid var(--linie)}
 .eingabe2{display:grid;grid-template-columns:1fr auto;gap:8px}
 .feld.fach input{font:600 17px var(--ui)}
@@ -323,6 +324,7 @@ body.mitLeiste{padding-bottom:96px}
   </div>
 
   <div id="modusKanti" hidden>
+    <section class="karte holen" id="kHolen" hidden><b>Noten schon am Laptop?</b><span>Hol sie in einem Schritt aufs Handy.</span><button class="handy" data-holen="1">📷 Vom Laptop holen</button></section>
     <div class="semTabs" id="kSem" role="tablist" aria-label="Semester"></div>
     <section class="erg" id="kErg" aria-live="polite"></section>
 
@@ -360,7 +362,7 @@ body.mitLeiste{padding-bottom:96px}
     <section class="karte push" id="kPush"></section>
 
     <button class="semZu" id="kSemZu" hidden></button>
-    <div class="syncZeile"><button class="handy" id="kHandy">📱 QR-Code zeigen</button><button class="handy hell" id="kScan">📷 QR-Code scannen</button></div>
+    <div class="syncZeile"><button class="handy" id="kSyncHaupt"></button><button class="syncNeben" id="kSyncNeben"></button></div>
     <p class="syncInfo" id="kSyncInfo" hidden></p>
     <section class="karte sync" id="kSync" hidden></section>
     <button class="leeren" id="kLeeren">Alle Kanti-Daten löschen</button>
@@ -593,7 +595,7 @@ document.addEventListener("mouseover",function(e){var h=e.target.closest&&e.targ
 document.addEventListener("mouseout",function(e){var h=e.target.closest&&e.target.closest(".wHit");if(h)wTipWeg(h.ownerSVGElement)});
 document.addEventListener("click",function(e){var h=e.target.closest&&e.target.closest(".wHit");if(h){wTipZeigen(h);e.stopPropagation()}else document.querySelectorAll(".welle").forEach(wTipWeg)});
 function zeichneKanti(anim){
-  if(window.syncInfoZeigen&&$("kSyncInfo"))try{syncInfoZeigen()}catch(e){}
+  if(window.syncInfoZeigen&&$("kSyncInfo"))try{syncInfoZeigen();syncKnoepfe()}catch(e){}
   var k=S.kanti,sem=semAkt(),b=semBilanz(sem),offen=semOffen();
   $("kSem").innerHTML=k.sem.map(function(s,i){return '<button role="tab" aria-selected="'+(i===k.akt)+'" data-sem="'+i+'">'+esc(s.name)+(s.zu?' ✓':'')+'</button>'}).join("");
   $("kSem").hidden=k.sem.length<2;
@@ -1351,14 +1353,14 @@ function syncZeigen(){
   syncPacken().then(function(code){
     var link=SYNC_ZIEL+"#sync="+code,qr=null;
     if(link.length<=2800){try{qr=qrcode(0,"L");qr.addData(link,"Byte");qr.make()}catch(e){qr=null}}
-    el.innerHTML='<h2>📱 Aufs Handy</h2><p class="klein" style="margin:0">'+(qr?'Öffne am Handy die Kamera und halte sie auf den Code.':'Deine Daten sind zu viele für einen QR-Code. Schick dir den Link per WhatsApp oder Mail und öffne ihn am Handy.')+'</p>'+
+    el.innerHTML='<h2>'+(istHandy()?'📱 QR-Code':'📱 Aufs Handy')+'</h2><p class="klein" style="margin:0">'+(qr?(istHandy()?'Öffne den Notenretter auf dem anderen Gerät, tipp dort auf <b>Code scannen</b> und halte die Kamera auf diesen Code.':'Öffne den Notenretter auf dem Handy und tipp auf <b>📷 Vom Laptop holen</b>. Dann halte das Handy auf diesen Code.'):'Deine Daten sind zu viele für einen QR-Code. Schick dir den Link per WhatsApp oder Mail und öffne ihn am Handy.')+'</p>'+
       (qr?'<div class="qrBox">'+qr.createSvgTag({cellSize:4,margin:2,scalable:true})+'</div>':'')+
       '<div class="syncKn"><button data-sync="kopieren" class="voll">🔗 Link kopieren</button><button data-sync="zu">Schliessen</button></div>'+
       '<p class="syncInfo">Überträgt alle Fächer, Noten, Semester, Einstellungen und Prüfungen. Auf dem Handy werden die Daten <b>ersetzt</b>.<br>Die Daten stecken nur im Code, nichts geht über einen Server.</p>';
     el.dataset.link=link;el.scrollIntoView({behavior:"smooth",block:"center"});
   }).catch(function(){el.innerHTML='<p class="warn">Das hat nicht geklappt. Versuch es in einem anderen Browser (z. B. Edge oder Chrome).</p><div class="syncKn"><button data-sync="zu">Schliessen</button></div>'});
 }
-$("kHandy").onclick=function(){scanStopp();syncZeigen()};
+
 $("kSync").onclick=function(e){var b=e.target.closest("[data-sync]");if(!b)return;var el=$("kSync");
   if(b.dataset.sync==="zu"){scanStopp();el.hidden=true;el.innerHTML="";return}
   if(b.dataset.sync==="link"){var c=scanCode($("scanLink").value);if(!c){alert("Das ist kein Notenretter-Link. Kopier am anderen Gerät mit «Link kopieren» den ganzen Link.");return}scanTreffer(c);return}
@@ -1366,7 +1368,7 @@ $("kSync").onclick=function(e){var b=e.target.closest("[data-sync]");if(!b)retur
   var ok=function(){b.textContent="✓ Kopiert";setTimeout(function(){b.textContent="🔗 Link kopieren"},2000)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(ok,function(){prompt("Kopier diesen Link:",link)});else prompt("Kopier diesen Link:",link)};
 function istWebApp(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
-function syncInfoZeigen(){var el=$("kSyncInfo"),d=new Date(S.syncVon||0);if(!S.syncVon||isNaN(d)){var leer=!S.kanti.sem.some(function(x){return x.f.length});el.hidden=!(istWebApp()&&leer);el.innerHTML="Deine Noten fehlen hier? Die Web-App hat einen eigenen Speicher. Tipp auf <b>📷 QR-Code scannen</b> und scan den Code am Laptop.";return}el.hidden=false;el.textContent="Vom anderen Gerät übernommen am "+d.getDate()+"."+(d.getMonth()+1)+". um "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function syncInfoZeigen(){var el=$("kSyncInfo"),d=new Date(S.syncVon||0);if(!S.syncVon||isNaN(d)){el.hidden=true;return}el.hidden=false;el.textContent="Vom anderen Gerät übernommen am "+d.getDate()+"."+(d.getMonth()+1)+". um "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
 function syncUebernehmen(code){
   return syncAuspacken(code).then(function(d){
     if(!d||!d.k||!Array.isArray(d.k.sem))throw 0;
@@ -1374,7 +1376,7 @@ function syncUebernehmen(code){
     if(!confirm("Daten vom anderen Gerät übernehmen?\n\n"+anzF+" Fächer, "+anzN+" Noten"+(d.p&&d.p.length?", "+d.p.length+" Prüfungen":"")+"\n\nDeine Kanti-Daten auf diesem Gerät werden ersetzt.")){modus("kanti");return false}
     S.kanti=d.k;S.pruef=Array.isArray(d.p)?d.p:[];if(d.ps)S.pruefStand=d.ps;else delete S.pruefStand;S.syncVon=new Date().toISOString();
     kInit();kOffen=null;sichern();modus("kanti");syncInfoZeigen();
-    alert("✓ Übernommen: "+anzF+" Fächer und "+anzN+" Noten.");return true;
+    alert("✓ Übernommen: "+anzF+" Fächer und "+anzN+" Noten."+(istIos()&&!istWebApp()&&!syncInApp?"\n\nNutzt du den Notenretter als App auf dem Home-Bildschirm? Dann tipp dort auf «📷 Vom Laptop holen» und scan den Code nochmals. Die App hat einen eigenen Speicher.":""));syncInApp=false;return true;
   }).catch(function(){modus("kanti");alert("Der Code ist kaputt oder unvollständig. Mach am anderen Gerät einen neuen QR-Code.");return false});
 }
 function syncEmpfang(){
@@ -1386,11 +1388,12 @@ function syncEmpfang(){
 var scanStrom=null,scanLauf=0;
 function scanStopp(){scanLauf++;if(scanStrom){scanStrom.getTracks().forEach(function(t){t.stop()});scanStrom=null}}
 function scanCode(text){var m=/[#&]sync=([uz][A-Za-z0-9_-]+)/.exec(String(text||""));return m?m[1]:null}
-function scanTreffer(code){scanStopp();$("kSync").hidden=true;$("kSync").innerHTML="";syncUebernehmen(code)}
+var syncInApp=false;
+function scanTreffer(code){syncInApp=true;scanStopp();$("kSync").hidden=true;$("kSync").innerHTML="";syncUebernehmen(code)}
 function jsqrLaden(){return window.jsQR?Promise.resolve():new Promise(function(ok,nein){var sc=document.createElement("script");sc.src="jsqr.js";sc.onload=ok;sc.onerror=nein;document.head.appendChild(sc)})}
 function scanZeigen(){
   var el=$("kSync");scanStopp();el.hidden=false;
-  el.innerHTML='<h2>📷 QR-Code scannen</h2><p class="klein" style="margin:0">Zeig am anderen Gerät den QR-Code (📱 QR-Code zeigen) und halte die Kamera drauf.</p>'+
+  el.innerHTML='<h2>📷 Vom Laptop holen</h2><p class="klein" style="margin:0">Tipp am Laptop auf <b>📱 Aufs Handy</b> und halte die Kamera auf den Code.</p>'+
     '<video class="scanVid" id="scanVid" playsinline muted></video><p class="klein" id="scanStatus" style="margin:0">Kamera wird gestartet …</p>'+
     '<p class="klein" style="margin:16px 0 0;font-weight:700">Oder Link einfügen</p><div class="scanEin"><input id="scanLink" placeholder="Link vom anderen Gerät" autocomplete="off" aria-label="Link vom anderen Gerät"><button data-sync="link">Übernehmen</button></div>'+
     '<div class="syncKn" style="grid-template-columns:1fr"><button data-sync="zu">Schliessen</button></div>';
@@ -1416,7 +1419,16 @@ function scanZeigen(){
     schritt();
   },function(){st.textContent="Kein Zugriff auf die Kamera. Erlaub ihn in den Einstellungen oder füg den Link unten ein."});
 }
-$("kScan").onclick=scanZeigen;
+function istHandy(){return /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))}
+function istIos(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent))}
+function syncKnoepfe(){var h=istHandy();
+  $("kSyncHaupt").textContent=h?"📷 Vom Laptop holen":"📱 Aufs Handy";
+  $("kSyncNeben").textContent=h?"oder von hier auf ein anderes Gerät (QR-Code zeigen)":"oder Code von einem anderen Gerät scannen";
+  var leer=!S.kanti.sem.some(function(x){return x.f.length});$("kHolen").hidden=!(h&&leer&&!S.syncVon);}
+$("kSyncHaupt").onclick=function(){if(istHandy())scanZeigen();else{scanStopp();syncZeigen()}};
+$("kSyncNeben").onclick=function(){if(istHandy()){scanStopp();syncZeigen()}else scanZeigen()};
+$("kHolen").onclick=function(e){if(e.target.closest("[data-holen]"))scanZeigen()};
+syncKnoepfe();
 syncInfoZeigen();syncEmpfang();addEventListener("hashchange",syncEmpfang);
 </script>
 </body>

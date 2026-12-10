@@ -257,7 +257,7 @@ body.mitLeiste{padding-bottom:96px}
     <div class="warn" id="warn" hidden></div>
   </section>
 
-  <section class="karte">
+  <section class="karte" id="zielKarte" hidden>
     <h2>Deine Zielnote</h2>
     <div class="ziele" id="ziele" role="group" aria-label="Zielnote"></div>
     <label class="rundZeile"><input type="checkbox" id="rund"><span>Auf halbe Noten runden <span class="klein">(ab 4.25 gibt es eine 4.5)</span></span></label>
@@ -377,7 +377,10 @@ function zeichneZeilen(){
 }
 function zeichneRest(){var b=basis();$("rest").textContent=f(b.rest)+" %";$("warn").hidden=!b.zuviel;$("warn").textContent=b.zuviel?"Zusammen sind es "+f(b.p)+" %. Prüf die Prozent, insgesamt sind es 100 %.":""}
 function alles(){$("ziele").innerHTML=ZIELE.map(function(z){return '<button aria-pressed="'+(z===S.ziel)+'" data-z="'+z+'">'+f(z)+'</button>'}).join("");$("rund").checked=S.rund;zeichneZeilen();aktualisiere()}
-function aktualisiere(){zeichneErgebnis();zeichneTabelle();zeichneRest();zeichneLeiste();sichern()}
+/* Zielnote automatisch: die nächste halbe Note über dem aktuellen Stand (sonst den Stand halten) */
+function autoZiel(){var b=basis();if(!b.p){S.ziel=4.5;return}var r=Math.min(6,Math.max(1,Math.round(b.sum/b.p*2)/2));
+  if(r<6){var n=brauche(b,r+.5);if(b.rest>0&&n!=null&&n<=6){S.ziel=r+.5;return}}S.ziel=Math.max(4,r)}
+function aktualisiere(){S.rund=true;autoZiel();zeichneErgebnis();zeichneTabelle();zeichneRest();zeichneLeiste();sichern()}
 /* Leiste unten: der genaue Schnitt ist beim Eintippen immer sichtbar */
 function zeichneLeiste(){
   var el=$("leiste"),b=basis(),an=S.modus!=="kanti"&&b.p>0;el.hidden=!an;document.body.classList.toggle("mitLeiste",an);if(!an)return;

@@ -97,8 +97,8 @@ h1{font:800 clamp(30px,8vw,40px)/1.05 var(--disp);letter-spacing:-1px;margin:18p
 .faq p{margin:8px 0 0;color:#38364e}
 footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 /* Kanti Plus/Minus */
-.modi{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e9e8f1;border-radius:16px;padding:5px;margin:14px 0 0}
-.modi button{border:0;background:transparent;border-radius:12px;min-height:44px;font:700 16px var(--disp);color:var(--grau);cursor:pointer}
+.modi{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;background:#e9e8f1;border-radius:16px;padding:5px;margin:14px 0 0}
+.modi button{border:0;background:transparent;border-radius:12px;min-height:44px;padding:4px 6px;line-height:1.15;font:700 15px var(--disp);color:var(--grau);cursor:pointer}
 .modi button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(20,17,43,.12)}
 .welle{display:block;position:relative;width:100%;height:auto;margin-top:14px;overflow:visible}
 .welle .wLinie{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -137,6 +137,14 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .oZu{position:absolute;right:10px;top:10px;font-size:15px}
 .fachPlus{width:100%;padding:14px;border:2px dashed #cfc8ef;border-radius:16px;background:#f7f5ff;color:var(--lila);font:700 16px var(--disp);cursor:pointer}.fachPlus:hover{background:#efebff;border-color:var(--lila)}
 .fachFertig{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:14px;background:#1f1d2e;color:#fff;font:700 15px var(--disp);cursor:pointer}
+.mZahl{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;padding:0 5px;border-radius:10px;background:#ff7a45;color:#fff;font:800 12px var(--disp);vertical-align:1px}
+.pWoche{margin:18px 0 6px;font:700 13px var(--disp);color:var(--grau)}.pWoche:first-child{margin-top:0}
+.pPr{display:grid;grid-template-columns:74px 1fr auto;gap:10px;align-items:center;width:100%;padding:11px 4px;border:0;border-top:1px solid var(--linie);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:0}
+.pPr:hover{background:#f7f5ff}.pWoche+.pPr{border-top:0}
+.pTag{display:block;text-align:center;padding:6px 2px;border-radius:10px;background:#efebff;color:#4a3db8;font:700 13px var(--disp)}.pTag.bald{background:#ffe7dc;color:#b4441a}
+.pWas b{display:block;font:700 15px var(--disp)}.pWas span{display:block;font-size:13px;color:var(--grau);margin-top:1px}
+.pBr{text-align:right;font-size:12.5px;color:var(--grau);line-height:1.25}.pBr b{display:block;font:800 17px var(--disp);color:#4a3db8}
+.pStand{margin:14px 0 0;font-size:12.5px;color:var(--grau);text-align:center}
 .neuFach{margin-top:18px;padding-top:14px;border-top:1px solid var(--linie)}
 .eingabe2{display:grid;grid-template-columns:1fr auto;gap:8px}
 .feld.fach input{font:600 17px var(--ui)}
@@ -270,7 +278,7 @@ body.mitLeiste{padding-bottom:96px}
 <body>
 <div class="wrap">
   <div class="top"><img src="data:image/png;base64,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" width="32" height="32" alt="" style="border-radius:9px">Notenretter</div>
-  <div class="modi" id="modi" role="group" aria-label="Rechner wählen"><button data-m="note" aria-pressed="true">Note retten</button><button data-m="kanti" aria-pressed="false">Kanti Plus/Minus</button></div>
+  <div class="modi" id="modi" role="group" aria-label="Rechner wählen"><button data-m="note" aria-pressed="true">Note retten</button><button data-m="kanti" aria-pressed="false">Kanti Plus/Minus</button><button data-m="pruef" aria-pressed="false">Prüfungen<span class="mZahl" id="pZahl" hidden></span></button></div>
   <h1 id="titel">Welche Note brauchst du noch?</h1>
 
   <div id="modusNote">
@@ -302,6 +310,10 @@ body.mitLeiste{padding-bottom:96px}
   </div>
 
   <div class="leiste" id="leiste" hidden aria-live="polite"></div>
+
+  <div id="modusPruef" hidden>
+    <section class="karte"><div id="pListe"></div></section>
+  </div>
 
   <div id="modusKanti" hidden>
     <div class="semTabs" id="kSem" role="tablist" aria-label="Semester"></div>
@@ -405,7 +417,7 @@ function autoZiel(){var b=basis();if(!b.p){S.ziel=4.5;return}var r=Math.min(6,Ma
 function aktualisiere(){S.rund=true;autoZiel();zeichneErgebnis();zeichneTabelle();zeichneRest();zeichneLeiste();sichern()}
 /* Leiste unten: der genaue Schnitt ist beim Eintippen immer sichtbar */
 function zeichneLeiste(){
-  var el=$("leiste"),b=basis(),an=S.modus!=="kanti";el.hidden=!an;document.body.classList.toggle("mitLeiste",an);if(!an)return;
+  var el=$("leiste"),b=basis(),an=S.modus==="note";el.hidden=!an;document.body.classList.toggle("mitLeiste",an);if(!an)return;
   if(!b.p){el.innerHTML='<div class="lText">Trag deine Noten ein und wie viel Prozent sie zählen. Hier siehst du dann deinen <b>Schnitt</b> und welche Note du noch brauchst.</div>';return}
   var x=b.sum/b.p,r=Math.round(x*2)/2,c=r>=4.5?"":r>=4?"mittel":"schlecht",n=brauche(b,S.ziel),t;
   if(b.rest<=0)t='Zeugnis: <b>'+(S.rund?f(r):x.toFixed(2))+'</b> · alle Prüfungen eingetragen';
@@ -449,8 +461,9 @@ function kInit(){
   if(k.v!==2){k.sem.forEach(function(s){s.f.forEach(function(x){x.n.forEach(function(p){p.g=Math.round((p.g||1)*100)})})});k.v=2}
   if(!(k.akt>=0&&k.akt<k.sem.length))k.akt=k.sem.length-1;
 }
-if(S.modus!=="kanti")S.modus="note";
+if(S.modus!=="kanti"&&S.modus!=="pruef")S.modus="note";
 if(/kanti/i.test(location.hash))S.modus="kanti";
+if(/pruef/i.test(location.hash))S.modus="pruef";
 kInit();
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function vz(x){x=Math.round(x*100)/100;return(x>0?"+":x<0?"−":"±")+f(Math.abs(x))}
@@ -695,11 +708,13 @@ function kFachNeu(name){
   sichern();zeichneKanti(false);
 }
 function modus(m){
-  S.modus=m;$("modusNote").hidden=m!=="note";$("modusKanti").hidden=m!=="kanti";
+  S.modus=m;$("modusNote").hidden=m!=="note";$("modusKanti").hidden=m!=="kanti";$("modusPruef").hidden=m!=="pruef";
   zeichneLeiste();
-  $("titel").textContent=m==="kanti"?"Bist du im Plus?":"Welche Note brauchst du noch?";
+  $("titel").textContent=m==="kanti"?"Bist du im Plus?":m==="pruef"?"Was kommt als Nächstes?":"Welche Note brauchst du noch?";
   [].forEach.call($("modi").children,function(x){x.setAttribute("aria-pressed",String(x.dataset.m===m))});
   if(m==="kanti")zeichneKanti(false);
+  if(m==="pruef")zeichnePruef();
+  pZahl();
   sichern();
 }
 $("modi").onclick=function(e){var b=e.target.closest("[data-m]");if(b)modus(b.dataset.m)};
@@ -968,16 +983,46 @@ function impDirekt(alleSicher,pruefungen){
   if(rest.length){rest.forEach(function(z){z.an=true});imp={zeilen:rest,meldungen:(neu?[neu+" Note"+(neu===1?"":"n")+" sind schon eingetragen. Diese "+rest.length+" konnte ich nicht sicher lesen, prüf sie kurz:"]:meld),undo:neu?undo:null}}
   else if(neu||pr||dopp||!imp.zeilen.length&&!meld.length)imp={fertig:{neu:neu,dopp:dopp,faecher:faecher,pr:pr,undo:neu||pr?undo:null}};
   else imp={zeilen:[],meldungen:meld};
-  sichern();zeichneKanti(true);impZeichne();
+  sichern();zeichneKanti(true);impZeichne();pZahl();
 }
 /* Angekündigte Prüfungen aus dem NESA-Prüfungsplan: pro Fach die nächste */
+function pruefEcht(t,g){return !(g>0&&g<0.1)&&!/keine pr[üu]fung|m[üu]ndliche note/i.test(t||"")}
 function nesaPruefungen(liste){
   var h=heute(),naechste={},anz=0;
-  (liste||[]).forEach(function(x){var d=String(x[0]||"").slice(0,10),code=String(x[1]||""),g=Number(x[3]);if(!/^\d{4}-\d\d-\d\d$/.test(d)||d<h||!code)return;
+  if(Array.isArray(liste)){S.pruef=liste.map(function(x){return{d:String(x[0]||"").slice(0,10),c:String(x[1]||"").replace(/[<>]/g,"").slice(0,30),t:String(x[2]||"").replace(/[<>]/g,"").slice(0,60),g:Number(x[3])>0?Number(x[3]):1}}).filter(function(x){return/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.d>=h&&x.c&&pruefEcht(x.t,x.g)}).slice(0,80);S.pruefStand=new Date().toISOString()}
+  (liste||[]).forEach(function(x){var d=String(x[0]||"").slice(0,10),code=String(x[1]||""),g=Number(x[3]);if(!/^\d{4}-\d\d-\d\d$/.test(d)||d<h||!code||!pruefEcht(x[2],g))return;
     var fa=impFachFinden("",code);if(!fa)return;if(!naechste[fa.id]||d<naechste[fa.id].d)naechste[fa.id]={fa:fa,d:d,g:g>0?Math.round(g*10000)/100:100,t:String(x[2]||"").replace(/[<>]/g,"").slice(0,60)}});
   Object.keys(naechste).forEach(function(k){var x=naechste[k],fa=x.fa;if(!fa.pr||fa.pr.d<h||fa.pr.nesa||x.d<fa.pr.d){fa.pr={d:x.d,g:x.g,t:x.t,nesa:1};anz++}});
   return anz;
 }
+/* ===== Reiter «Prüfungen»: angekündigte Prüfungen aus dem NESA-Prüfungsplan ===== */
+function dPlus(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function pruefKommend(){var h=heute();return (S.pruef||[]).filter(function(x){return x.d>=h&&pruefEcht(x.t,x.g)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0})}
+function pruefOrdner(x){var fa=impFachFinden("",x.c);if(!fa||istOhne(fa.name))return{fa:fa,ord:fa&&!istOhne(fa.name)?fa:null};var g=gruppeVon(fa.name);return{fa:fa,ord:g?kGruppeFach(g):fa}}
+function pZahl(){var el=$("pZahl");if(!el)return;var w=dPlus(6),n=pruefKommend().filter(function(x){return x.d<=w}).length;el.hidden=!n;el.textContent=n}
+function zeichnePruef(){
+  var liste=pruefKommend(),h=heute(),mo=dPlus(1),el=$("pListe");
+  if(!liste.length){el.innerHTML='<p style="margin:0 0 12px;font:700 17px var(--disp)">Noch keine Prüfungen</p><p class="klein" style="margin:0 0 14px">Hol deine Prüfungen am Laptop mit der NESA-Erweiterung. Sie bringt deine Noten und die Termine aus dem Prüfungsplan gleich mit.</p><button class="impStart" data-akt="nesaHilfe">💻 So holst du sie aus NESA</button>'+(S.pruefStand?'<p class="pStand">Zuletzt aus NESA geholt: '+pStandText()+'</p>':'');return}
+  var wd=new Date().getDay(),bisSo=dPlus(wd===0?0:7-wd),bisSoN=dPlus((wd===0?0:7-wd)+7);
+  var MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],grp="",out="";
+  liste.forEach(function(x){
+    var g=x.d<=bisSo?"Diese Woche":x.d<=bisSoN?"Nächste Woche":MON[+x.d.slice(5,7)-1]+(x.d.slice(0,4)!==h.slice(0,4)?" "+x.d.slice(0,4):"");
+    if(g!==grp){out+='<div class="pWoche">'+g+'</div>';grp=g}
+    var o=pruefOrdner(x),fa=o.ord,name=fa?fa.name:(KUERZEL[impNorm(x.c).split(" ")[0]]||x.c.split("-")[0]);
+    var gew=x.g!==1?(x.g===0.5?"zählt ½":"zählt "+f(x.g)+"×"):"";
+    var br="";if(fa&&fa.n&&fa.n.length){var r=rund(fSchnitt(fa.n)),gp=Math.round(x.g*100);
+      if(r<6){var z=kMinNote(fa.n,gp,r+0.5);if(z<=6)br='für '+f(r+0.5)+'<b>'+f(z)+'</b>';}
+      if(!br){var y=kMinNote(fa.n,gp,r);br=y<=1?'deine '+f(r)+'<b>sicher</b>':'für '+f(r)+'<b>'+f(y)+'</b>'}}
+    var tag=x.d===h?"heute":x.d===mo?"morgen":datTag(x.d);
+    out+='<button class="pPr" '+(fa?'data-pord="'+esc(fa.id)+'"':'disabled')+'><span class="pTag'+(x.d<=mo?' bald':'')+'">'+tag+'</span><span class="pWas"><b>'+esc(name)+'</b><span>'+esc(x.t||"Prüfung")+(gew?' · '+gew:'')+'</span></span><span class="pBr">'+br+'</span></button>';
+  });
+  el.innerHTML=out+'<p class="pStand">Aus dem NESA-Prüfungsplan · geholt '+pStandText()+'<br>Neue Termine? Einfach nochmals aus NESA holen.</p>';
+}
+function pStandText(){var d=new Date(S.pruefStand||0);if(!S.pruefStand||isNaN(d))return "–";return "am "+d.getDate()+"."+(d.getMonth()+1)+". um "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+$("pListe").onclick=function(e){
+  if(e.target.closest('[data-akt="nesaHilfe"]')){modus("kanti");$("kNesaKnopf").click();return}
+  var b=e.target.closest("[data-pord]");if(!b)return;kOffen=b.dataset.pord;kDatumMerk="";kProzMerk="";modus("kanti");
+  setTimeout(function(){$("kFachKarte").scrollIntoView({behavior:"smooth",block:"start"})},60)};
 function impZielFach(z){if(z.ziel.indexOf("neu:")===0)return null;var r=null;semAkt().f.forEach(function(x){if(x.id===z.ziel)r=x});return r}
 function impPruefen(z,i){
   z.dup="";
@@ -1219,7 +1264,7 @@ function impNesaLesen(data){
 }alles();modus(S.modus);
 
 /* Direkt aus NESA (Lesezeichen am Laptop): Die Noten kommen im #-Teil der Adresse, der nie an einen Server geht */
-var NESA_BM="javascript:(function(){var ZIEL = \"https://tippkompass.github.io/notenretter/#nesa=\"; function zahl(t) { return parseFloat(String(t || \"\").replace(\",\", \".\")); } function noten() { var faecher = []; document.querySelectorAll(\"table.mdl-table--listtable\").forEach(function (tab) { var zeilen = tab.rows; for (var j = 0; j < zeilen.length; j++) { var r = zeilen[j], c = r.cells; if (!c[0] || !c[1]) continue; var b = c[0].querySelector(\":scope > b\"); if (!b) continue; var name = (c[0].lastChild && c[0].lastChild.textContent || \"\").trim() || b.textContent.trim(); var schnitt = zahl(c[1].textContent), liste = [], d = r.nextElementSibling; while (d && !d.querySelector(\":scope > td > b\")) { d.querySelectorAll(\"tr\").forEach(function (x) { var z = x.querySelectorAll(\":scope > td.td_einzelpruefungen\"); if (z.length < 4) return; var n = zahl(z[2].textContent), g = zahl(z[3].textContent); if (n >= 1 && n <= 6) liste.push([z[0].textContent.trim(), z[1].textContent.trim().slice(0, 60), n, isNaN(g) ? 1 : g]); }); d = d.nextElementSibling; } if (liste.length) faecher.push({ k: b.textContent.trim(), f: name, s: isNaN(schnitt) ? null : schnitt, n: liste }); } }); return faecher; } function pruefungen() { var id = new URLSearchParams(location.search).get(\"id\"); if (!id) return Promise.resolve([]); var iso = function (d) { return d.toISOString().slice(0, 10); }, von = new Date(), bis = new Date(Date.now() + 120 * 864e5); var url = \"scheduler_processor.php?view=week&curr_date=\" + iso(von) + \"&min_date=\" + iso(von) + \"&max_date=\" + iso(bis) + \"&ansicht=klassenuebersicht&showOnlyThisClass=-1&id=\" + encodeURIComponent(id) + \"&transid=&pageid=21312&timeshift=-60\"; return fetch(url, { credentials: \"include\" }).then(function (r) { return r.text(); }).then(function (t) { var x = new DOMParser().parseFromString(t, \"text/xml\"), out = []; x.querySelectorAll(\"event\").forEach(function (e) { var v = function (k) { var el = e.querySelector(k); return el ? el.textContent.trim() : \"\"; }; if (!/pru/.test(v(\"event_type\"))) return; var text = v(\"text\"), sp = text.indexOf(\" \"); out.push([v(\"start_date\").slice(0, 10), sp > 0 ? text.slice(0, sp) : text, sp > 0 ? text.slice(sp + 1).slice(0, 60) : \"\", zahl(v(\"pruefung_gewicht\")) || 1]); }); return out.slice(0, 80); }).catch(function () { return []; }); } function senden(k) { var f = noten(); if (!f.length) { alert(\"Hier habe ich keine Noten gefunden. Öffne in NESA den Menüpunkt «Noten».\"); return; } var fenster = window.open(\"about:blank\", \"_blank\"); k.textContent = \"⏳ Prüfungsplan wird geholt …\"; pruefungen().then(function (p) { var b = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, f: f, p: p })))).replace(/\\+/g, \"-\").replace(/\\//g, \"_\").replace(/=+$/, \"\"); if (fenster) { fenster.opener = null; fenster.location.href = ZIEL + b; } else location.href = ZIEL + b; k.textContent = \"✓ Im Notenretter geöffnet\"; }); }if(!/nesa/i.test(location.host)){alert(\"Öffne zuerst in NESA den Menüpunkt «Noten» und klick dann nochmals.\");return}senden({set textContent(v){}});})()",istTouchGeraet=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
+var NESA_BM="javascript:(function(){var ZIEL = \"https://tippkompass.github.io/notenretter/#nesa=\"; function zahl(t) { return parseFloat(String(t || \"\").replace(\",\", \".\")); } function noten() { var faecher = []; document.querySelectorAll(\"table.mdl-table--listtable\").forEach(function (tab) { var zeilen = tab.rows; for (var j = 0; j < zeilen.length; j++) { var r = zeilen[j], c = r.cells; if (!c[0] || !c[1]) continue; var b = c[0].querySelector(\":scope > b\"); if (!b) continue; var name = (c[0].lastChild && c[0].lastChild.textContent || \"\").trim() || b.textContent.trim(); var schnitt = zahl(c[1].textContent), liste = [], d = r.nextElementSibling; while (d && !d.querySelector(\":scope > td > b\")) { d.querySelectorAll(\"tr\").forEach(function (x) { var z = x.querySelectorAll(\":scope > td.td_einzelpruefungen\"); if (z.length < 4) return; var n = zahl(z[2].textContent), g = zahl(z[3].textContent); if (n >= 1 && n <= 6) liste.push([z[0].textContent.trim(), z[1].textContent.trim().slice(0, 60), n, isNaN(g) ? 1 : g]); }); d = d.nextElementSibling; } if (liste.length) faecher.push({ k: b.textContent.trim(), f: name, s: isNaN(schnitt) ? null : schnitt, n: liste }); } }); return faecher; } function pruefungen() { var id = new URLSearchParams(location.search).get(\"id\"); if (!id) return Promise.resolve([]); var iso = function (d) { return d.toISOString().slice(0, 10); }, von = new Date(), bis = new Date(Date.now() + 120 * 864e5); var url = \"scheduler_processor.php?view=week&curr_date=\" + iso(von) + \"&min_date=\" + iso(von) + \"&max_date=\" + iso(bis) + \"&ansicht=klassenuebersicht&showOnlyThisClass=-1&id=\" + encodeURIComponent(id) + \"&transid=&pageid=21312&timeshift=-60\"; var holen = function () { return fetch(url, { credentials: \"include\" }).then(function (r) { return r.text(); }); }; var planSeite = function () { var a = document.querySelector('a[href*=\"transid=\"]'), m = a && a.getAttribute(\"href\").match(/transid=([^&]+)/); return fetch(\"index.php?pageid=21312&id=\" + encodeURIComponent(id) + \"&transid=\" + (m ? m[1] : \"\"), { credentials: \"include\" }); }; return holen().then(function (t) { return t.indexOf(\"<data\") >= 0 ? t : planSeite().then(holen); }).then(function (t) { var x = new DOMParser().parseFromString(t, \"text/xml\"), out = []; x.querySelectorAll(\"event\").forEach(function (e) { var v = function (k) { var el = e.querySelector(k); return el ? el.textContent.trim() : \"\"; }; if (!/pru/.test(v(\"event_type\"))) return; var text = v(\"text\"), sp = text.indexOf(\" \"); out.push([v(\"start_date\").slice(0, 10), sp > 0 ? text.slice(0, sp) : text, sp > 0 ? text.slice(sp + 1).slice(0, 60) : \"\", zahl(v(\"pruefung_gewicht\")) || 1]); }); return out.slice(0, 80); }).catch(function () { return []; }); } function senden(k) { var f = noten(); if (!f.length) { alert(\"Hier habe ich keine Noten gefunden. Öffne in NESA den Menüpunkt «Noten».\"); return; } var fenster = window.open(\"about:blank\", \"_blank\"); k.textContent = \"⏳ Prüfungsplan wird geholt …\"; pruefungen().then(function (p) { var b = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, f: f, p: p })))).replace(/\\+/g, \"-\").replace(/\\//g, \"_\").replace(/=+$/, \"\"); if (fenster) { fenster.opener = null; fenster.location.href = ZIEL + b; } else location.href = ZIEL + b; k.textContent = \"✓ Im Notenretter geöffnet\"; }); }if(!/nesa/i.test(location.host)){alert(\"Öffne zuerst in NESA den Menüpunkt «Noten» und klick dann nochmals.\");return}senden({set textContent(v){}});})()",istTouchGeraet=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
 $("kNesaKnopf").onclick=function(){zuerstFragen(function(){imp={nesaHilfe:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})})};
 function kNesaAlt(){imp={nesaHilfe:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
 /* ===== Notenretter Pro: NESA-Import für 4.90 Fr. einmalig =====

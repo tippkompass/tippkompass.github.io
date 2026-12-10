@@ -246,7 +246,7 @@ body.mitLeiste{padding-bottom:96px}
 
   <div id="modusNote">
 
-  <section class="erg" id="erg" aria-live="polite"></section>
+  <section class="erg" id="erg" aria-live="polite" hidden></section>
 
 
   <section class="karte">
@@ -377,7 +377,8 @@ function autoZiel(){var b=basis();if(!b.p){S.ziel=4.5;return}var r=Math.min(6,Ma
 function aktualisiere(){S.rund=true;autoZiel();zeichneErgebnis();zeichneTabelle();zeichneRest();zeichneLeiste();sichern()}
 /* Leiste unten: der genaue Schnitt ist beim Eintippen immer sichtbar */
 function zeichneLeiste(){
-  var el=$("leiste"),b=basis(),an=S.modus!=="kanti"&&b.p>0;el.hidden=!an;document.body.classList.toggle("mitLeiste",an);if(!an)return;
+  var el=$("leiste"),b=basis(),an=S.modus!=="kanti";el.hidden=!an;document.body.classList.toggle("mitLeiste",an);if(!an)return;
+  if(!b.p){el.innerHTML='<div class="lText">Trag deine Noten ein und wie viel Prozent sie zählen. Hier siehst du dann deinen <b>Schnitt</b> und welche Note du noch brauchst.</div>';return}
   var x=b.sum/b.p,r=Math.round(x*2)/2,c=r>=4.5?"":r>=4?"mittel":"schlecht",n=brauche(b,S.ziel),t;
   if(b.rest<=0)t='Zeugnis: <b>'+(S.rund?f(r):x.toFixed(2))+'</b> · alle Prüfungen eingetragen';
   else if(n==null||n>6)t='Zeugnis jetzt: <b>'+f(r)+'</b><br>Eine '+f(S.ziel)+' ist nicht mehr erreichbar';

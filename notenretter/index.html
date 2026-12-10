@@ -186,7 +186,20 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .push h2{margin-bottom:6px}
 .rundZeile{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14.5px;cursor:pointer}.rundZeile input{width:20px;height:20px;accent-color:var(--lila);margin:0}
 .mehr summary{cursor:pointer;font:700 15px var(--disp);list-style:none;display:flex;justify-content:space-between}.mehr summary::after{content:"▾";color:#6b6a80}.mehr[open] summary::after{content:"▴"}.mehr summary::-webkit-details-marker{display:none}.mehr[open] .tab{margin-top:10px}
-.leiste{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));z-index:20;background:#14112b;color:#fff;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(20,17,43,.35)}
+.karte.dunkel{background:var(--ink);color:#fff;position:relative;overflow:hidden;border-radius:28px}
+.karte.dunkel::before{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(124,108,255,.55),transparent 70%);pointer-events:none}
+.karte.dunkel>*{position:relative}
+.karte.dunkel h2{color:#fff}
+.karte.dunkel .feld{background:rgba(255,255,255,.08)}
+.karte.dunkel .feld:focus-within{background:rgba(255,255,255,.14);border-color:#9d8fff}
+.karte.dunkel .feld input{color:#fff}.karte.dunkel .feld input::placeholder{color:#7d79a8}
+.karte.dunkel .feld small{color:#a9a5d1}
+.karte.dunkel .feld.note.gut{background:rgba(75,227,171,.18)}.karte.dunkel .feld.note.mittel{background:rgba(255,201,77,.18)}.karte.dunkel .feld.note.schlecht{background:rgba(255,138,143,.2)}
+.karte.dunkel .del{color:#a9a5d1}
+.karte.dunkel .add{border-color:rgba(157,143,255,.5);color:#c4baff}
+.karte.dunkel .rest{border-top-color:rgba(255,255,255,.12);color:#a9a5d1}.karte.dunkel .rest b{color:#fff}
+.karte.dunkel .warn{color:#ffb3b8}
+.leiste{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));z-index:20;background:linear-gradient(135deg,#2a2163,#14112b 70%);border:1px solid rgba(157,143,255,.35);color:#fff;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(20,17,43,.35)}
 .leiste .lZahl{font:800 30px/1 var(--disp);letter-spacing:-1px;color:#4be3ab;font-variant-numeric:tabular-nums}.leiste .lZahl.mittel{color:#ffc94d}.leiste .lZahl.schlecht{color:#ff8a8f}
 .leiste .lText{font-size:13.5px;line-height:1.35;color:#c9c6e6}.leiste .lText b{color:#fff}
 body.mitLeiste{padding-bottom:96px}
@@ -249,7 +262,7 @@ body.mitLeiste{padding-bottom:96px}
   <section class="erg" id="erg" aria-live="polite" hidden></section>
 
 
-  <section class="karte">
+  <section class="karte dunkel">
     <h2>Deine Noten</h2>
     <div class="zeilen" id="zeilen"></div>
     <button class="add" id="add">+ Note hinzufügen</button>

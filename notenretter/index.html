@@ -122,6 +122,8 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .semTabs button{flex:none;border:0;border-radius:999px;padding:9px 15px;background:#e9e8f1;color:var(--grau);font:700 14px var(--disp);cursor:pointer}
 .semTabs button[aria-selected=true]{background:var(--ink);color:#fff}
 .kKopf{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pFach{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#ece9ff;color:#4b3fd1;font:700 11.5px var(--disp);vertical-align:1px}
+.teilWahl{display:flex;gap:6px;margin:14px 0 2px}.teilWahl::before{content:"Neue Note für:";font-size:14px;color:#6b6a80;align-self:center;margin-right:4px}.teilWahl button{border:1.5px solid #d6d4e3;background:#fff;border-radius:10px;padding:6px 12px;font:700 14px var(--disp);cursor:pointer}.teilWahl button[aria-pressed=true]{background:var(--lila);border-color:var(--lila);color:#fff}
 .ord.gruppe{outline:2px solid rgba(124,108,255,.35);outline-offset:-2px}.ord .gPfeil{font-size:12px;color:#6b6a80}
 .ordner{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;margin-top:4px}
 .ord{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:4px 16px 16px 16px;padding:14px 14px 12px;min-height:122px;margin-top:12px;background:#f0eff5;color:var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
@@ -432,7 +434,7 @@ $("neuAnfangen").onclick=function(){var hat=S.n.some(function(r){return r.n!=nul
 $("leeren").onclick=function(){if(confirm("Alle Noten löschen?")){S.n=[{n:null,p:null},{n:null,p:null}];alles()}};
 /* Kanti Plus/Minus mit Fach-Ordnern und Semestern */
 var FAECHER=["Deutsch","Mathematik","Englisch","Französisch","Italienisch","Latein","Spanisch","Biologie","Chemie","Physik","Geschichte","Geografie","Wirtschaft und Recht","Bildnerisches Gestalten","Musik","Informatik","Philosophie","Sport"];
-var kGruppe=null,kOffen=null,kDatumMerk="",kProzMerk="";
+var kGruppe=null,kTeilWahl=null,kOffen=null,kDatumMerk="",kProzMerk="";
 function kId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function kLeer(d){return{v:2,doppelt:d!==false,akt:0,sem:[{name:"1. Semester",zu:false,f:[]}]}}
 function kInit(){
@@ -465,7 +467,15 @@ function datLang(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m?m[3]+".
 function sortiert(n){return n.map(function(p,i){return{p:p,i:i}}).sort(function(a,b){var x=a.p.d||"9999-99-99",y=b.p.d||"9999-99-99";return x<y?-1:x>y?1:a.i-b.i}).map(function(o){return o.p})}
 function semAkt(){return S.kanti.sem[S.kanti.akt]}
 function semOffen(){return S.kanti.akt===S.kanti.sem.length-1&&!semAkt().zu}
-function kFach(){var r=null;semAkt().f.forEach(function(x){if(x.id===kOffen)r=x});return r}
+function gruppeVon(name){var R=regeln();return R.kunst&&istKunst(name)?"kunst":R.wirtschaft!==false&&istWirtschaft(name)?"wirt":null}
+function gruppeName(k){return k==="kunst"?"BG & Musik":"Wirtschaft"}
+/* Zusammengelegte Fächer erscheinen als EIN Ordner mit allen Noten; jede Note bleibt im echten Fach gespeichert */
+function kGruppeFach(key){var teile=semAkt().f.filter(function(x){return!istOhne(x.name)&&gruppeVon(x.name)===key});if(!teile.length)return null;
+  var n=[];teile.forEach(function(t){n=n.concat(t.n)});
+  var pr=null;teile.forEach(function(t){var p=kPrAktiv(t);if(p&&(!pr||p.d<pr.d))pr=p});
+  return{id:"g:"+key,name:gruppeName(key),gruppe:key,teile:teile,n:n,pr:pr,zu:teile.every(function(t){return t.zu})&&false}}
+function teilVon(g,p){for(var i=0;i<g.teile.length;i++)if(g.teile[i].n.indexOf(p)>=0)return g.teile[i];return null}
+function kFach(){if(kOffen&&String(kOffen).indexOf("g:")===0)return kGruppeFach(kOffen.slice(2));var r=null;semAkt().f.forEach(function(x){if(x.id===kOffen)r=x});return r}
 /* Promotionsregeln: BG+Musik als ein Fach, Sport/ICT zählen nicht */
 function regeln(){var R=S.kanti.regeln||(S.kanti.regeln={kunst:true,ohneSport:true,ohneIct:true,gefragt:false});if(R.ohneSport===undefined){R.ohneSport=R.ohne!==false;R.ohneIct=R.ohne!==false;delete R.ohne}if(R.wirtschaft===undefined){R.wirtschaft=true;R.gefragt=false}return R}
 function istSport(name){return /^\s*sport/i.test(name||"")}
@@ -592,9 +602,9 @@ function zeichneKanti(anim){
       var g=e.g,offenG=kGruppe===g.key,alle=[],teile=[];
       g.f.forEach(function(x){var sc=fSchnitt(x.n);alle=alle.concat(x.n);if(sc!=null)teile.push(kurzName(x.name)+' '+sc.toFixed(2))});
       var gs=fSchnitt(alle),r=gs==null?null:rund(gs),c=r==null?"leer":stufe(r),name=g.key==="kunst"?"BG & Musik":"Wirtschaft";
-      var karte='<button class="ord gruppe '+c+'" data-gruppe="'+g.key+'" aria-expanded="'+offenG+'" aria-label="'+name+(r!=null?', Zeugnisnote '+f(r):', noch keine Noten')+'"><span class="oName">'+name+' <span class="gPfeil">'+(offenG?'▴':'▾')+'</span></span>'+
-        '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(gs!=null?'Schnitt <b>'+gs.toFixed(2)+'</b> · '+vz(pkt(r))+'<span class="oTag">'+esc(teile.join(' · '))+' · '+alle.length+' Prüfung'+(alle.length===1?'':'en')+'</span>':'noch leer')+'<span class="oTag">'+(offenG?'Tipp zum Zuklappen':'Tipp für '+g.f.map(function(x){return kurzName(x.name)}).join(' und '))+'</span></span></button>';
-      return karte+(offenG?g.f.map(function(x){return ordHtml(x,true)}).join(""):"");
+      var karte='<button class="ord gruppe '+c+'" data-gruppe="'+g.key+'" aria-expanded="'+offenG+'" aria-label="'+name+(r!=null?', Zeugnisnote '+f(r):', noch keine Noten')+'"><span class="oName">'+name+'</span>'+
+        '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(gs!=null?'Schnitt <b>'+gs.toFixed(2)+'</b> · '+vz(pkt(r))+'<span class="oTag">'+esc(teile.join(' · '))+' · '+alle.length+' Prüfung'+(alle.length===1?'':'en')+'</span>':'noch leer')+'</span></button>';
+      return karte;
     }).join("")||
       '<p class="klein" style="grid-column:1/-1;margin:6px 0 0">'+(offen?'Noch keine Fächer. Tipp unten auf ein Fach, dann bekommt es einen eigenen Ordner.':'Keine Fächer in diesem Semester.')+'</p>';
     $("kNeuFach").hidden=!offen;
@@ -642,16 +652,18 @@ function zeichneFach(fach,semOff,anim){
   }
   if(fach.n.length)h+='<div class="fWelle">'+kWelle(fl.lauf,fl.lab,anim)+'</div>';
   h+='<div class="pListe">'+sortiert(fach.n).map(function(p){var i=fach.n.indexOf(p);
-    return '<div class="pZeile"><span class="pDat">'+datLang(p.d)+'</span><span class="pNote '+stufe(p.n)+'">'+f(p.n)+'</span><span class="pGew">'+f(p.g||100)+' %'+'</span>'+
+    var tl=fach.gruppe?teilVon(fach,p):null;
+    return '<div class="pZeile"><span class="pDat">'+datLang(p.d)+(tl?'<span class="pFach">'+esc(kurzName(tl.name))+'</span>':'')+'</span><span class="pNote '+stufe(p.n)+'">'+f(p.n)+'</span><span class="pGew">'+f(p.g||100)+' %'+'</span>'+
       (offen?'<button class="del" data-pdel="'+i+'" aria-label="Note '+f(p.n)+' löschen">×</button>':'<span></span>')+'</div>'}).join("")+'<div class="pZeile vor" id="kVorZeile" hidden></div></div>';
   if(!fach.n.length)h+='<p class="klein" style="margin:4px 0 0">Noch keine Noten in diesem Fach.</p>';
+  if(offen&&fach.gruppe)h+='<div class="teilWahl" role="group" aria-label="Fach der neuen Note">'+fach.teile.map(function(t,i){return '<button data-teil="'+t.id+'" aria-pressed="'+((kTeilWahl?kTeilWahl===t.id:i===0))+'">'+esc(kurzName(t.name))+'</button>'}).join("")+'</div>';
   if(offen)h+='<div class="vorschau" id="kVorschau" aria-live="polite"></div><div class="pNeu"><label class="feld datum"><input type="date" id="kDatum" value="'+(kDatumMerk||heute())+'" aria-label="Datum der Prüfung"></label>'+
     '<label class="feld note" id="kNoteFeld"><small>Note</small><input id="kNote" inputmode="decimal" maxlength="4" placeholder="–" aria-label="Note"></label>'+
     '<label class="feld proz"><input id="kProz" inputmode="decimal" maxlength="5" placeholder="100" value="'+esc(kProzMerk)+'" aria-label="Wie viel Prozent zählt die Prüfung?"><small>%</small></label>'+
     '<button class="los" id="kLos" aria-label="Note eintragen">+</button></div><div class="warn" id="kFehler" hidden></div>'+
     '<p class="klein" style="margin:8px 0 0">Bei % trägst du ein, wie stark die Prüfung zählt, zum Beispiel 25 oder 50. Leer heisst normal (100 %). Das Datum kannst du auch leer lassen.</p>';
-  if(semOff)h+=fach.zu?'<button class="abschluss zu" data-akt="auf">🔒 Fach abgeschlossen<small>Tippen, um wieder Noten einzutragen</small></button>':'<button class="abschluss" data-akt="zu">✓ Fach abschliessen<small>Es kommen keine Noten mehr dazu</small></button>';
-  if(semOff)h+='<div class="fFuss"><button data-akt="umbenennen">Umbenennen</button><button data-akt="loeschen">Fach löschen</button></div>';
+  if(semOff&&!fach.gruppe)h+=fach.zu?'<button class="abschluss zu" data-akt="auf">🔒 Fach abgeschlossen<small>Tippen, um wieder Noten einzutragen</small></button>':'<button class="abschluss" data-akt="zu">✓ Fach abschliessen<small>Es kommen keine Noten mehr dazu</small></button>';
+  if(semOff&&!fach.gruppe)h+='<div class="fFuss"><button data-akt="umbenennen">Umbenennen</button><button data-akt="loeschen">Fach löschen</button></div>';
   $("kFachKarte").innerHTML=h;
 }
 function kNeueNote(){
@@ -662,8 +674,9 @@ function kNeueNote(){
   var pz=zahl($("kProz").value);
   if($("kProz").value.trim()&&(pz==null||isNaN(pz)||pz<=0||pz>1000)){$("kFehler").textContent="Gib bei % eine Zahl über 0 ein, zum Beispiel 25.";$("kFehler").hidden=false;$("kProz").focus();return}
   kProzMerk=$("kProz").value.trim();
-  fach.n.push({n:v,d:d,g:pz>0?pz:100});
-  if(fach.pr&&(fach.pr.d===d||fach.pr.d<heute()))delete fach.pr;
+  var ziel=fach;if(fach.gruppe){ziel=null;fach.teile.forEach(function(t){if(t.id===kTeilWahl)ziel=t});ziel=ziel||fach.teile[0]}
+  ziel.n.push({n:v,d:d,g:pz>0?pz:100});
+  if(ziel.pr&&(ziel.pr.d===d||ziel.pr.d<heute()))delete ziel.pr;
   sichern();zeichneKanti(true);
   if($("kNote"))$("kNote").focus();
 }
@@ -693,13 +706,17 @@ function modus(m){
 }
 $("modi").onclick=function(e){var b=e.target.closest("[data-m]");if(b)modus(b.dataset.m)};
 $("kSem").onclick=function(e){var b=e.target.closest("[data-sem]");if(!b)return;S.kanti.akt=+b.dataset.sem;kOffen=null;sichern();zeichneKanti(false)};
-$("kOrdner").onclick=function(e){var gb=e.target.closest("[data-gruppe]");if(gb){kGruppe=kGruppe===gb.dataset.gruppe?null:gb.dataset.gruppe;zeichneKanti(false);return}var b=e.target.closest("[data-fach]");if(!b)return;kOffen=b.dataset.fach;kDatumMerk="";kProzMerk="";zeichneKanti(false);$("kFachKarte").scrollIntoView({behavior:"smooth",block:"start"})};
+$("kOrdner").onclick=function(e){var gb=e.target.closest("[data-gruppe]");if(gb){kOffen="g:"+gb.dataset.gruppe;kDatumMerk="";kProzMerk="";zeichneKanti(false);$("kFachKarte").scrollIntoView({behavior:"smooth",block:"start"});return}var b=e.target.closest("[data-fach]");if(!b)return;kOffen=b.dataset.fach;kDatumMerk="";kProzMerk="";zeichneKanti(false);$("kFachKarte").scrollIntoView({behavior:"smooth",block:"start"})};
 $("kFachLos").onclick=function(){kFachNeu($("kFachName").value);$("kFachName").value=""};
 $("kFachName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("kFachLos").click()}});
 $("kVorschlaege").onclick=function(e){var b=e.target.closest("[data-vor]");if(b)kFachNeu(b.dataset.vor)};
 $("kFachKarte").addEventListener("click",function(e){
-  var t=e.target.closest("[data-akt],[data-pdel],#kLos");if(!t)return;
+  var t=e.target.closest("[data-akt],[data-pdel],[data-teil],#kLos");if(!t)return;
   var fach=kFach();if(!fach)return;
+  if(t.dataset.teil){kTeilWahl=t.dataset.teil;[].forEach.call(document.querySelectorAll("[data-teil]"),function(x){x.setAttribute("aria-pressed",String(x.dataset.teil===kTeilWahl))});return}
+  if(fach.gruppe&&t.dataset.pdel!=null){var pg=fach.n[+t.dataset.pdel],tl=teilVon(fach,pg);if(tl)tl.n.splice(tl.n.indexOf(pg),1);sichern();zeichneKanti(false);return}
+  if(fach.gruppe&&t.dataset.akt==="prweg"){fach.teile.forEach(function(x){delete x.pr});sichern();zeichneKanti(false);return}
+  if(fach.gruppe&&t.id!=="kLos"&&t.dataset.akt!=="zurueck")return;
   if(t.id==="kLos"){kNeueNote();return}
   if(t.dataset.pdel!=null){fach.n.splice(+t.dataset.pdel,1);sichern();zeichneKanti(false);return}
   var a=t.dataset.akt;

@@ -187,6 +187,9 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .naechste.leer b{display:block;margin-bottom:4px}
 .naechste.leer span{color:var(--grau)}
 .fachOffen .einst,.fachOffen #kPush,.fachOffen #kSemZu,.fachOffen #kLeeren,.fachOffen #kRegeln{display:none!important}
+.einstKompakt{display:block}.einstKompakt summary{cursor:pointer;font:700 15px var(--disp);list-style:none;display:flex;justify-content:space-between;align-items:center}.einstKompakt summary::-webkit-details-marker{display:none}.einstKompakt summary::after{content:"▾";color:#6b6a80}.einstKompakt[open] summary::after{content:"▴"}
+.eZeile{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #eceaf5;font-size:14.5px;cursor:pointer}.einstKompakt[open] summary{margin-bottom:6px}.eZeile small{color:#8a88a0;font-size:12.5px}
+.schalter.klein2{width:42px;height:26px;flex:none}.schalter.klein2 span::after{width:20px;height:20px;top:3px;left:3px}.schalter.klein2 input:checked+span::after{transform:translateX(16px)}
 .prNeu{display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;margin-top:8px}
 .prNeu .feld{background:#fff}
 .prNeu .los{font-size:15px;padding:0 14px}
@@ -320,26 +323,14 @@ body.mitLeiste{padding-bottom:96px}
 
     <section class="karte" id="kFachKarte" hidden></section>
 
-    <section class="karte einst">
-      <span>Minuspunkte doppelt zählen<br><span class="klein">An vielen Kantis zählt jeder Punkt unter 4 doppelt, zum Beispiel im Kanton Zürich.</span></span>
-      <label class="schalter"><input type="checkbox" id="kDoppelt" aria-label="Minuspunkte doppelt zählen"><span></span></label>
-    </section>
-    <section class="karte einst">
-      <span>BG und Musik zählen zusammen als ein Fach<br><span class="klein">Alle Prüfungen der beiden Fächer zählen zusammen, jede mit ihrer Gewichtung.</span></span>
-      <label class="schalter"><input type="checkbox" id="kKunst" aria-label="BG und Musik als ein Fach zählen"><span></span></label>
-    </section>
-    <section class="karte einst">
-      <span>BWL und Finanzbuchhaltung zählen zusammen als ein Fach<br><span class="klein">Alle Prüfungen der beiden Fächer zählen zusammen, jede mit ihrer Gewichtung.</span></span>
-      <label class="schalter"><input type="checkbox" id="kWirtschaft" aria-label="BWL und Finanzbuchhaltung als ein Fach zählen"><span></span></label>
-    </section>
-    <section class="karte einst">
-      <span>Sport zählt nicht für die Promotion<br><span class="klein">Das Fach wird ganz ausgeblendet und zählt nirgends mit.</span></span>
-      <label class="schalter"><input type="checkbox" id="kOhneSport" aria-label="Sport nicht zählen"><span></span></label>
-    </section>
-    <section class="karte einst">
-      <span>ICT zählt nicht für die Promotion<br><span class="klein">Das Fach wird ganz ausgeblendet und zählt nirgends mit.</span></span>
-      <label class="schalter"><input type="checkbox" id="kOhneIct" aria-label="ICT nicht zählen"><span></span></label>
-    </section>
+    <details class="karte einst einstKompakt">
+      <summary>⚙️ Einstellungen</summary>
+      <label class="eZeile"><span>Minuspunkte doppelt zählen</span><span class="schalter klein2"><input type="checkbox" id="kDoppelt" aria-label="Minuspunkte doppelt zählen"><span></span></span></label>
+      <label class="eZeile"><span>BG + Musik als ein Fach</span><span class="schalter klein2"><input type="checkbox" id="kKunst" aria-label="BG und Musik als ein Fach zählen"><span></span></span></label>
+      <label class="eZeile"><span>BWL + FiBu als ein Fach</span><span class="schalter klein2"><input type="checkbox" id="kWirtschaft" aria-label="BWL und Finanzbuchhaltung als ein Fach zählen"><span></span></span></label>
+      <label class="eZeile"><span>Sport ausblenden <small>(zählt nicht)</small></span><span class="schalter klein2"><input type="checkbox" id="kOhneSport" aria-label="Sport nicht zählen"><span></span></span></label>
+      <label class="eZeile"><span>ICT ausblenden <small>(zählt nicht)</small></span><span class="schalter klein2"><input type="checkbox" id="kOhneIct" aria-label="ICT nicht zählen"><span></span></span></label>
+    </details>
 
     <section class="karte push" id="kPush"></section>
 

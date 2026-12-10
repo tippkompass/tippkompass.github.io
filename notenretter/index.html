@@ -185,6 +185,9 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .prNeu .los{font-size:15px;padding:0 14px}
 .push h2{margin-bottom:6px}
 .pushOk{font:700 16px var(--disp);color:#0d7a53;margin:0 0 4px}
+.pro h2{display:flex;align-items:center;gap:8px}.pro .proPreis{font:800 34px/1 var(--disp);margin:12px 0 2px;letter-spacing:-1px}.pro .proPreis small{font:600 14px var(--disp);color:#6b6a80;letter-spacing:0}
+.pro ul{margin:10px 0 14px;padding-left:20px;display:grid;gap:5px}.pro .gefunden{background:#efeaff;border-radius:12px;padding:10px 12px;font-weight:700;margin:8px 0 4px}
+.pro .los{width:100%}.pro .wieder{display:flex;gap:8px;margin-top:8px}.pro .wieder input{flex:1;min-width:0;border:1.5px solid #d6d4e3;border-radius:12px;padding:0 12px;height:46px;font:600 15px var(--disp)}.pro .wieder button{border:0;border-radius:12px;background:#14112b;color:#fff;font:700 14px var(--disp);padding:0 14px}
 .pushKnopf{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:14px;background:var(--lila);color:#fff;font:700 16px var(--disp);cursor:pointer}
 .pushKnopf.aus{background:var(--bg);color:var(--grau);font-weight:600}
 .pushKnopf:disabled{opacity:.6}
@@ -906,6 +909,7 @@ function impZeichne(){
   if(knopf)knopf.hidden=!semOffen();if($("kNesaKnopf"))$("kNesaKnopf").hidden=!semOffen()||istTouchGeraet;
   if(!imp){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;var h='<div class="kKopf"><h2>Noten aus NESA holen</h2><button class="impZu" data-imp="abbrechen" aria-label="Import schliessen">×</button></div>';
+  if(imp.paywall){el.innerHTML=proHtml();return}
   if(imp.regelFrage){
     el.innerHTML='<div class="kKopf"><h2>Noten aus NESA holen</h2><button class="impZu" data-imp="abbrechen" aria-label="Import schliessen">×</button></div><div class="regeln">'+regelnHtml("Weiter")+'</div>';return;
   }
@@ -929,6 +933,7 @@ function impZeichne(){
     h+='<p class="pushOk">✓ '+x.neu+' Note'+(x.neu===1?'':'n')+' übernommen</p>'+
       (x.dopp?'<p class="klein">'+x.dopp+(x.dopp===1?' war schon eingetragen und wurde':' waren schon eingetragen und wurden')+' übersprungen.</p>':'')+
       (x.faecher?'<p class="klein">'+x.faecher+' neue'+(x.faecher===1?'s Fach':' Fächer')+' angelegt.</p>':'')+
+      (x.pro?'<p class="pushOk">⭐ Pro ist freigeschaltet. Danke!</p><p class="klein">Jetzt kannst du deine Noten aus NESA holen.</p>':'')+
       (x.pr?'<p class="pushOk">📅 '+x.pr+' nächste Prüfung'+(x.pr===1?'':'en')+' aus dem NESA-Prüfungsplan eingetragen</p>':'')+
       '<button class="los impLos" data-imp="abbrechen">Fertig</button>'+
       (x.undo?'<div class="impFuss"><button data-imp="rueckgaengig">Rückgängig machen</button></div>':'');
@@ -969,7 +974,7 @@ function impUebernehmen(){
 }
 function impWaehlen(){var i=$("kImpDatei");i.value="";i.click()}
 function zuerstFragen(weiter){if(regeln().gefragt){weiter();return}imp={regelFrage:true,weiter:weiter};$("kRegeln").hidden=true;impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})}
-$("kImpStart").onclick=function(){zuerstFragen(kImpLos)};
+$("kImpStart").onclick=function(){proOderBezahlen(function(){zuerstFragen(kImpLos)})};
 function kImpLos(){if(!IMPORT.url)impLadeOcr().catch(function(){});if(S.importOk===(IMPORT.url?"ki":"lokal")){impWaehlen();return}imp={hinweis:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
 $("kImpDatei").onchange=function(){if(this.files&&this.files.length)impStart(this.files)};
 $("kImport").addEventListener("click",function(e){
@@ -979,6 +984,9 @@ $("kImport").addEventListener("click",function(e){
   else if(a==="abbrechen"){imp=null;impZeichne()}
   else if(a==="nochmals"){impWaehlen()}
   else if(a==="uebernehmen"){var u=imp.undo;impUebernehmen();if(u&&imp.fertig)imp.fertig.undo=u;impZeichne()}
+  else if(a==="kaufen"){location.href=PRO.link}
+  else if(a==="wiederherstellen"){var m=($("proMail").value||"").trim(),fe=$("proFehler");if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){fe.textContent="Gib die E-Mail-Adresse ein, mit der du bezahlt hast.";fe.hidden=false;return}
+    b.disabled=true;fetch(PRO.api+"/wiederherstellen?email="+encodeURIComponent(m)).then(function(r){return r.json()}).then(function(d){if(d&&d.ok)proFreischalten(d);else{fe.textContent="Zu dieser E-Mail habe ich keine Zahlung gefunden.";fe.hidden=false;b.disabled=false}}).catch(function(){fe.textContent="Keine Verbindung. Versuch es nochmals.";fe.hidden=false;b.disabled=false})}
   else if(a==="rueckgaengig"){var alt=(imp.fertig&&imp.fertig.undo)||imp.undo;if(alt){semAkt().f=JSON.parse(alt);sichern();imp={zeilen:[],meldungen:["Rückgängig gemacht. Es wurde nichts eingetragen."]};zeichneKanti(false);impZeichne()}}
 });
 $("kImport").addEventListener("change",function(e){
@@ -1116,6 +1124,32 @@ function impNesaLesen(data){
 var NESA_BM="javascript:(function(){var ZIEL = \"https://tippkompass.github.io/notenretter/#nesa=\"; function zahl(t) { return parseFloat(String(t || \"\").replace(\",\", \".\")); } function noten() { var faecher = []; document.querySelectorAll(\"table.mdl-table--listtable\").forEach(function (tab) { var zeilen = tab.rows; for (var j = 0; j < zeilen.length; j++) { var r = zeilen[j], c = r.cells; if (!c[0] || !c[1]) continue; var b = c[0].querySelector(\":scope > b\"); if (!b) continue; var name = (c[0].lastChild && c[0].lastChild.textContent || \"\").trim() || b.textContent.trim(); var schnitt = zahl(c[1].textContent), liste = [], d = r.nextElementSibling; while (d && !d.querySelector(\":scope > td > b\")) { d.querySelectorAll(\"tr\").forEach(function (x) { var z = x.querySelectorAll(\":scope > td.td_einzelpruefungen\"); if (z.length < 4) return; var n = zahl(z[2].textContent), g = zahl(z[3].textContent); if (n >= 1 && n <= 6) liste.push([z[0].textContent.trim(), z[1].textContent.trim().slice(0, 60), n, isNaN(g) ? 1 : g]); }); d = d.nextElementSibling; } if (liste.length) faecher.push({ k: b.textContent.trim(), f: name, s: isNaN(schnitt) ? null : schnitt, n: liste }); } }); return faecher; } function pruefungen() { var id = new URLSearchParams(location.search).get(\"id\"); if (!id) return Promise.resolve([]); var iso = function (d) { return d.toISOString().slice(0, 10); }, von = new Date(), bis = new Date(Date.now() + 120 * 864e5); var url = \"scheduler_processor.php?view=week&curr_date=\" + iso(von) + \"&min_date=\" + iso(von) + \"&max_date=\" + iso(bis) + \"&ansicht=klassenuebersicht&showOnlyThisClass=-1&id=\" + encodeURIComponent(id) + \"&transid=&pageid=21312&timeshift=-60\"; return fetch(url, { credentials: \"include\" }).then(function (r) { return r.text(); }).then(function (t) { var x = new DOMParser().parseFromString(t, \"text/xml\"), out = []; x.querySelectorAll(\"event\").forEach(function (e) { var v = function (k) { var el = e.querySelector(k); return el ? el.textContent.trim() : \"\"; }; if (!/pru/.test(v(\"event_type\"))) return; var text = v(\"text\"), sp = text.indexOf(\" \"); out.push([v(\"start_date\").slice(0, 10), sp > 0 ? text.slice(0, sp) : text, sp > 0 ? text.slice(sp + 1).slice(0, 60) : \"\", zahl(v(\"pruefung_gewicht\")) || 1]); }); return out.slice(0, 80); }).catch(function () { return []; }); } function senden(k) { var f = noten(); if (!f.length) { alert(\"Hier habe ich keine Noten gefunden. Öffne in NESA den Menüpunkt «Noten».\"); return; } var fenster = window.open(\"about:blank\", \"_blank\"); k.textContent = \"⏳ Prüfungsplan wird geholt …\"; pruefungen().then(function (p) { var b = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, f: f, p: p })))).replace(/\\+/g, \"-\").replace(/\\//g, \"_\").replace(/=+$/, \"\"); if (fenster) { fenster.opener = null; fenster.location.href = ZIEL + b; } else location.href = ZIEL + b; k.textContent = \"✓ Im Notenretter geöffnet\"; }); }if(!/nesa/i.test(location.host)){alert(\"Öffne zuerst in NESA den Menüpunkt «Noten» und klick dann nochmals.\");return}senden({set textContent(v){}});})()",istTouchGeraet=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
 $("kNesaKnopf").onclick=function(){zuerstFragen(function(){imp={nesaHilfe:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})})};
 function kNesaAlt(){imp={nesaHilfe:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
+/* ===== Notenretter Pro: NESA-Import für 4.90 Fr. einmalig =====
+   Solange PRO.link leer ist, ist alles gratis. Zum Einschalten: Stripe-Zahlungslink und Worker-Adresse eintragen. */
+var PRO={link:"",api:"",preis:"4.90"};
+function istPro(){return !PRO.link||!!(S.pro&&S.pro.code)}
+function proOderBezahlen(weiter,grund){if(istPro()){weiter();return}modus("kanti");imp={paywall:true,grund:grund||""};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})}
+function proHtml(){
+  return '<div class="kKopf"><h2>⭐ Notenretter Pro</h2><button class="impZu" data-imp="abbrechen" aria-label="Schliessen">×</button></div><div class="pro">'+
+    (imp.grund?'<p class="gefunden">'+esc(imp.grund)+'</p>':'')+
+    '<p>Mit Pro holst du deine Noten automatisch aus NESA, statt alles abzutippen:</p>'+
+    '<ul><li>Alle Noten mit Datum und Gewichtung mit einem Klick</li><li>Die nächsten Prüfungen aus dem NESA-Prüfungsplan</li><li>Noten aus Screenshots erkennen</li></ul>'+
+    '<div class="proPreis">'+PRO.preis+' Fr. <small>einmalig, kein Abo</small></div>'+
+    '<button class="los" data-imp="kaufen" style="margin-top:12px">Mit TWINT oder Karte bezahlen</button>'+
+    '<p class="klein" style="margin:12px 0 4px">Schon gekauft? Gib die E-Mail-Adresse von der Zahlung ein:</p>'+
+    '<div class="wieder"><input id="proMail" type="email" autocomplete="email" placeholder="du@beispiel.ch" aria-label="E-Mail von der Zahlung"><button data-imp="wiederherstellen">Freischalten</button></div>'+
+    '<p class="klein" id="proFehler" style="color:#c2263b" hidden></p></div>';
+}
+function proFreischalten(daten){S.pro={code:String(daten.code||"").slice(0,128),seit:heute()};sichern();
+  var w=null;try{w=localStorage.getItem("notenretter_nesa_wartet");localStorage.removeItem("notenretter_nesa_wartet")}catch(e){}
+  if(w){location.hash="nesa="+w;return}
+  modus("kanti");imp={fertig:{neu:0,dopp:0,faecher:0,pr:0,pro:true}};impZeichne()}
+function proRueckkehr(){
+  var q=new URLSearchParams(location.search),sid=q.get("pro_session");if(!sid||!PRO.api)return;
+  try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
+  fetch(PRO.api+"/pruefen?session_id="+encodeURIComponent(sid)).then(function(r){return r.json()}).then(function(d){if(d&&d.ok)proFreischalten(d);else{modus("kanti");imp={zeilen:[],meldungen:["Die Zahlung ist noch nicht bestätigt. Lad die Seite in einer Minute neu."]};impZeichne()}})
+  .catch(function(){modus("kanti");imp={zeilen:[],meldungen:["Keine Verbindung zum Freischalten. Prüf dein Internet und lad die Seite neu."]};impZeichne()});
+}
 function nesaEmpfang(){
   var m=/[#&]nesa=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;
   try{history.replaceState(null,"",location.pathname+location.search+"#kanti")}catch(e){}
@@ -1124,10 +1158,13 @@ function nesaEmpfang(){
   var dat=function(t){var x=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(t||"").trim());return x?x[3]+"-"+x[2].padStart(2,"0")+"-"+x[1].padStart(2,"0"):""};
   var j={ist_noten_uebersicht:true,bildqualitaet:"gut",faecher:d.f.slice(0,40).map(function(f){return{fach:String(f.f||f.k||"Fach").replace(/[<>]/g,"").slice(0,40),fach_original:String((f.k||"")+" "+(f.f||"")).replace(/[<>]/g,"").slice(0,60),schnitt_angezeigt:typeof f.s==="number"?f.s:null,
     noten:(Array.isArray(f.n)?f.n:[]).slice(0,80).map(function(x){return{datum:dat(x[0]),titel:String(x[1]||"").replace(/[<>]/g,"").slice(0,60),note:Number(x[2]),gewichtung:Number(x[3]),gewichtung_art:"faktor",unsicher:[]}})}})};
+  if(!istPro()){try{localStorage.setItem("notenretter_nesa_wartet",m[1])}catch(e){}
+    var an=j.faecher.reduce(function(s,x){return s+x.noten.length},0),pa=Array.isArray(d.p)?d.p.length:0;
+    proOderBezahlen(function(){},an+(an===1?" Note":" Noten")+(pa?" und "+pa+(pa===1?" Prüfung":" Prüfungen"):"")+" aus NESA gefunden. Mit Pro sind sie sofort eingetragen.");return}
   modus("kanti");imp={zeilen:[],meldungen:[]};impAuswerten(j,"");imp.zeilen.forEach(impPruefen);impDirekt(true,Array.isArray(d.p)?d.p:null);
   setTimeout(function(){$("kImport").scrollIntoView({behavior:"smooth",block:"start"})},150);
 }
-nesaEmpfang();addEventListener("hashchange",nesaEmpfang);
+nesaEmpfang();proRueckkehr();addEventListener("hashchange",nesaEmpfang);
 </script>
 </body>
 </html>

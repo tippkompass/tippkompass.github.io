@@ -297,8 +297,12 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
       <label class="schalter"><input type="checkbox" id="kKunst" aria-label="BG und Musik als ein Fach zählen"><span></span></label>
     </section>
     <section class="karte einst">
-      <span>Sport und ICT zählen nicht für die Promotion<br><span class="klein">Die Fächer bleiben sichtbar, fliessen aber nicht in Plus- und Minuspunkte ein.</span></span>
-      <label class="schalter"><input type="checkbox" id="kOhne" aria-label="Sport und ICT nicht zählen"><span></span></label>
+      <span>Sport zählt nicht für die Promotion<br><span class="klein">Das Fach bleibt sichtbar, fliesst aber nicht in Plus- und Minuspunkte ein.</span></span>
+      <label class="schalter"><input type="checkbox" id="kOhneSport" aria-label="Sport nicht zählen"><span></span></label>
+    </section>
+    <section class="karte einst">
+      <span>ICT zählt nicht für die Promotion<br><span class="klein">Das Fach bleibt sichtbar, fliesst aber nicht in Plus- und Minuspunkte ein.</span></span>
+      <label class="schalter"><input type="checkbox" id="kOhneIct" aria-label="ICT nicht zählen"><span></span></label>
     </section>
 
     <section class="karte push" id="kPush"></section>
@@ -416,17 +420,27 @@ function semAkt(){return S.kanti.sem[S.kanti.akt]}
 function semOffen(){return S.kanti.akt===S.kanti.sem.length-1&&!semAkt().zu}
 function kFach(){var r=null;semAkt().f.forEach(function(x){if(x.id===kOffen)r=x});return r}
 /* Promotionsregeln: BG+Musik als ein Fach, Sport/ICT zählen nicht */
-function regeln(){return S.kanti.regeln||(S.kanti.regeln={kunst:true,ohne:true,gefragt:false})}
-function istOhne(name){return /^\s*(sport|ict)/i.test(name||"")}
+function regeln(){var R=S.kanti.regeln||(S.kanti.regeln={kunst:true,ohneSport:true,ohneIct:true,gefragt:false});if(R.ohneSport===undefined){R.ohneSport=R.ohne!==false;R.ohneIct=R.ohne!==false;delete R.ohne}return R}
+function istSport(name){return /^\s*sport/i.test(name||"")}
+function istIct(name){return /^\s*ict/i.test(name||"")}
+function istOhne(name){var R=regeln();return (R.ohneSport&&istSport(name))||(R.ohneIct&&istIct(name))}
 function istKunst(name){return /bildnerisch|^\s*bg\b|musik/i.test(name||"")}
 function promListen(fs,listen){
   var R=regeln(),out=[],kunst=[];
-  fs.forEach(function(fach,i){var n=listen[i];if(R.ohne&&istOhne(fach.name))return;if(R.kunst&&istKunst(fach.name)){kunst.push(n);return}out.push(n)});
+  fs.forEach(function(fach,i){var n=listen[i];if(istOhne(fach.name))return;if(R.kunst&&istKunst(fach.name)){kunst.push(n);return}out.push(n)});
   var w=kunst.map(fSchnitt).filter(function(x){return x!=null}).map(rund);
   if(w.length)out.push([{n:w.reduce(function(a,b){return a+b},0)/w.length,g:100}]);
   return out;
 }
-function fachRegel(name){var R=regeln();return R.ohne&&istOhne(name)?"zählt nicht für die Promotion":R.kunst&&istKunst(name)?"zählt zusammen mit "+(/musik/i.test(name)?"BG":"Musik"):""}
+function regelnHtml(knopf){
+  var R=regeln(),fr=function(key,frage,ja,nein,wertJa){return '<div class="rFrage"><span>'+frage+'</span><span class="rKn"><button data-r="'+key+'" data-v="1" aria-pressed="'+(R[key]===wertJa)+'">'+ja+'</button><button data-r="'+key+'" data-v="0" aria-pressed="'+(R[key]!==wertJa)+'">'+nein+'</button></span></div>'};
+  return '<h2>Kurz zu deiner Schule</h2><p class="klein">Damit deine Plus- und Minuspunkte stimmen. Bei den meisten Kantis ist es so wie vorausgewählt.</p>'+
+    '<div class="rFrage"><span>Zählen <b>BG und Musik</b> zusammen als ein Fach?</span><span class="rKn"><button data-r="kunst" data-v="1" aria-pressed="'+R.kunst+'">Ja</button><button data-r="kunst" data-v="0" aria-pressed="'+!R.kunst+'">Nein</button></span></div>'+
+    '<div class="rFrage"><span>Zählt <b>ICT</b> für die Promotion?</span><span class="rKn"><button data-r="ohneIct" data-v="0" aria-pressed="'+!R.ohneIct+'">Ja</button><button data-r="ohneIct" data-v="1" aria-pressed="'+R.ohneIct+'">Nein</button></span></div>'+
+    '<div class="rFrage"><span>Zählt <b>Sport</b> für die Promotion?</span><span class="rKn"><button data-r="ohneSport" data-v="0" aria-pressed="'+!R.ohneSport+'">Ja</button><button data-r="ohneSport" data-v="1" aria-pressed="'+R.ohneSport+'">Nein</button></span></div>'+
+    '<button class="los" data-r="ok" style="width:100%;margin-top:10px">'+knopf+'</button><p class="klein" style="margin:8px 0 0">Du kannst das später unten in den Einstellungen ändern.</p>';
+}
+function fachRegel(name){var R=regeln();return istOhne(name)?"zählt nicht für die Promotion":R.kunst&&istKunst(name)?"zählt zusammen mit "+(/musik/i.test(name)?"BG":"Musik"):""}
 function bilanzVon(listen){
   var plus=0,minus=0,sum=0,anz=0,ung=0;
   listen.forEach(function(n){var s=fSchnitt(n);if(s==null)return;var r=rund(s),d=r-4;anz++;sum+=r;if(d>=0)plus+=d;else{minus-=d;ung++}});
@@ -506,15 +520,10 @@ function zeichneKanti(anim){
       $("kVorschlaege").innerHTML=FAECHER.filter(function(x){return!da[x.toLowerCase()]}).slice(0,9).map(function(x){return '<button data-vor="'+esc(x)+'">+ '+esc(x)+'</button>'}).join("")}
   }
   $("kDoppelt").checked=k.doppelt;
-  var R=regeln();$("kKunst").checked=R.kunst;$("kOhne").checked=R.ohne;
-  var hatKunst=sem.f.some(function(x){return istKunst(x.name)}),hatOhne=sem.f.some(function(x){return istOhne(x.name)});
-  if(!R.gefragt&&(hatKunst||hatOhne)){
-    $("kRegeln").hidden=false;
-    $("kRegeln").innerHTML='<h2>Kurze Frage zu deiner Schule</h2><p class="klein">Damit deine Plus- und Minuspunkte stimmen. Bei den meisten Kantis ist es so wie vorausgewählt.</p>'+
-      (hatKunst?'<div class="rFrage"><span>Zählen <b>BG und Musik</b> zusammen als <b>ein</b> Fach?</span><span class="rKn"><button data-r="kunst" data-v="1" aria-pressed="'+R.kunst+'">Ja</button><button data-r="kunst" data-v="0" aria-pressed="'+!R.kunst+'">Nein</button></span></div>':'')+
-      (hatOhne?'<div class="rFrage"><span>Zählen <b>Sport und ICT</b> für die Promotion <b>nicht</b>?</span><span class="rKn"><button data-r="ohne" data-v="1" aria-pressed="'+R.ohne+'">Stimmt</button><button data-r="ohne" data-v="0" aria-pressed="'+!R.ohne+'">Doch, zählen</button></span></div>':'')+
-      '<button class="los" data-r="ok" style="width:100%;margin-top:10px">Passt so</button><p class="klein" style="margin:8px 0 0">Du kannst das später unten in den Einstellungen ändern.</p>';
-  }else{$("kRegeln").hidden=true;$("kRegeln").innerHTML=""}
+  var R=regeln();$("kKunst").checked=R.kunst;$("kOhneSport").checked=R.ohneSport;$("kOhneIct").checked=R.ohneIct;
+  var hatRegelFach=sem.f.some(function(x){return istKunst(x.name)||istSport(x.name)||istIct(x.name)});
+  if(!R.gefragt&&hatRegelFach&&!imp){$("kRegeln").hidden=false;$("kRegeln").innerHTML=regelnHtml("Passt so")}
+  else{$("kRegeln").hidden=true;$("kRegeln").innerHTML=""}
   var btn=$("kSemZu"),letzte=k.sem.length-1;
   if(offen){btn.hidden=!sem.f.length;btn.dataset.a="zu";btn.innerHTML='Semester abschliessen<small>Deine Fächer kommen ins nächste Semester mit, ohne Noten.</small>'}
   else if(k.akt===letzte-1&&!k.sem[letzte].f.some(function(x){return x.n.length})){btn.hidden=false;btn.dataset.a="auf";btn.innerHTML='Semester wieder öffnen<small>Geht, solange im neuen Semester noch keine Noten sind.</small>'}
@@ -633,7 +642,8 @@ $("kFachKarte").addEventListener("input",function(e){
 });
 $("kDoppelt").onchange=function(){S.kanti.doppelt=this.checked;sichern();zeichneKanti(false)};
 $("kKunst").onchange=function(){regeln().kunst=this.checked;regeln().gefragt=true;sichern();zeichneKanti(false)};
-$("kOhne").onchange=function(){regeln().ohne=this.checked;regeln().gefragt=true;sichern();zeichneKanti(false)};
+$("kOhneSport").onchange=function(){regeln().ohneSport=this.checked;regeln().gefragt=true;sichern();zeichneKanti(false)};
+$("kOhneIct").onchange=function(){regeln().ohneIct=this.checked;regeln().gefragt=true;sichern();zeichneKanti(false)};
 $("kRegeln").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;var R=regeln();if(b.dataset.r==="ok")R.gefragt=true;else R[b.dataset.r]=b.dataset.v==="1";sichern();zeichneKanti(false)};
 $("kSemZu").onclick=function(){
   var k=S.kanti,sem=semAkt();
@@ -874,6 +884,9 @@ function impZeichne(){
   if(knopf)knopf.hidden=!semOffen();if($("kNesaKnopf"))$("kNesaKnopf").hidden=!semOffen()||istTouchGeraet;
   if(!imp){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;var h='<div class="kKopf"><h2>Noten aus NESA holen</h2><button class="impZu" data-imp="abbrechen" aria-label="Import schliessen">×</button></div>';
+  if(imp.regelFrage){
+    el.innerHTML='<div class="kKopf"><h2>Noten aus NESA holen</h2><button class="impZu" data-imp="abbrechen" aria-label="Import schliessen">×</button></div><div class="regeln">'+regelnHtml("Weiter")+'</div>';return;
+  }
   if(imp.nesaHilfe){
     h+='<p>Am Laptop holst du alle Noten mit Datum und Gewichtung auf einmal aus NESA, ganz genau und ohne Screenshot. Dein Passwort gibst du nur bei NESA ein, der Notenretter sieht es nie.</p>'+
       '<ol class="nesaSchritte"><li><b>Einmalig:</b> Zieh den lila Knopf mit der Maus in deine Lesezeichenleiste. Siehst du keine Leiste, drück <b>Ctrl+Shift+B</b> (Mac: Cmd+Shift+B).</li><li>Melde dich bei NESA an und öffne den Menüpunkt <b>Noten</b>.</li><li>Klick in der Lesezeichenleiste auf <b>Noten → Notenretter</b>. Der Notenretter öffnet sich mit allen Noten zum Prüfen.</li></ol>'+
@@ -931,9 +944,12 @@ function impUebernehmen(){
   sichern();imp={fertig:{neu:neu,dopp:dopp,faecher:neueFaecher}};zeichneKanti(true);
 }
 function impWaehlen(){var i=$("kImpDatei");i.value="";i.click()}
-$("kImpStart").onclick=function(){if(!IMPORT.url)impLadeOcr().catch(function(){});if(S.importOk===(IMPORT.url?"ki":"lokal")){impWaehlen();return}imp={hinweis:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
+function zuerstFragen(weiter){if(regeln().gefragt){weiter();return}imp={regelFrage:true,weiter:weiter};$("kRegeln").hidden=true;impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})}
+$("kImpStart").onclick=function(){zuerstFragen(kImpLos)};
+function kImpLos(){if(!IMPORT.url)impLadeOcr().catch(function(){});if(S.importOk===(IMPORT.url?"ki":"lokal")){impWaehlen();return}imp={hinweis:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
 $("kImpDatei").onchange=function(){if(this.files&&this.files.length)impStart(this.files)};
 $("kImport").addEventListener("click",function(e){
+  var rb=e.target.closest("[data-r]");if(rb&&imp&&imp.regelFrage){var R=regeln();if(rb.dataset.r==="ok"){R.gefragt=true;sichern();var w=imp.weiter;imp=null;zeichneKanti(false);w();return}R[rb.dataset.r]=rb.dataset.v==="1";sichern();impZeichne();return}
   var b=e.target.closest("[data-imp]");if(!b)return;var a=b.dataset.imp;
   if(a==="waehlen"){S.importOk=IMPORT.url?"ki":"lokal";sichern();imp=null;impZeichne();impWaehlen()}
   else if(a==="abbrechen"){imp=null;impZeichne()}
@@ -1073,7 +1089,8 @@ function impNesaLesen(data){
 
 /* Direkt aus NESA (Lesezeichen am Laptop): Die Noten kommen im #-Teil der Adresse, der nie an einen Server geht */
 var NESA_BM="javascript:(function(){if(!/nesa/i.test(location.host)){alert(\"Öffne zuerst in NESA den Menüpunkt «Noten» und klick dann nochmals auf dieses Lesezeichen.\");return}var T=document.querySelectorAll(\"table.mdl-table--listtable\"),F=[];for(var i=0;i<T.length;i++){var R=T[i].rows;for(var j=0;j<R.length;j++){var r=R[j],c=r.cells;if(!c[0]||!c[1])continue;var b=c[0].querySelector(\":scope > b\");if(!b)continue;var name=(c[0].lastChild&&c[0].lastChild.textContent||\"\").trim()||b.textContent.trim(),s=parseFloat(c[1].textContent.replace(\",\",\".\")),N=[],d=r.nextElementSibling;while(d&&!d.querySelector(\":scope > td > b\")){d.querySelectorAll(\"tr\").forEach(function(x){var z=x.querySelectorAll(\":scope > td.td_einzelpruefungen\");if(z.length>=4){var n=parseFloat(z[2].textContent.replace(\",\",\".\")),g=parseFloat(z[3].textContent.replace(\",\",\".\"));if(n>=1&&n<=6)N.push([z[0].textContent.trim(),z[1].textContent.trim().slice(0,60),n,isNaN(g)?1:g])}});d=d.nextElementSibling}F.push({k:b.textContent.trim(),f:name,s:isNaN(s)?null:s,n:N})}}F=F.filter(function(f){return f.n.length});if(!F.length){alert(\"Hier habe ich keine Noten gefunden. Öffne in NESA den Menüpunkt «Noten» und klick dann nochmals.\");return}var b=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,f:F})))).replace(/\\+/g,\"-\").replace(/\\//g,\"_\").replace(/=+$/,\"\"),u=\"https://tippkompass.github.io/notenretter/#nesa=\"+b,w=window.open(u,\"_blank\");if(!w)location.href=u})()",istTouchGeraet=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
-$("kNesaKnopf").onclick=function(){imp={nesaHilfe:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
+$("kNesaKnopf").onclick=function(){zuerstFragen(function(){imp={nesaHilfe:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})})};
+function kNesaAlt(){imp={nesaHilfe:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
 function nesaEmpfang(){
   var m=/[#&]nesa=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;
   try{history.replaceState(null,"",location.pathname+location.search+"#kanti")}catch(e){}

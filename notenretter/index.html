@@ -489,7 +489,7 @@ function bilanzVon(listen){
 }
 function semBilanz(sem){
   var ev=[];
-  sem.f.forEach(function(fach,fi){fach.n.forEach(function(p,i){ev.push({fi:fi,p:p,k:p.d||"9999-99-99",o:fi*1000+i})})});
+  sem.f.forEach(function(fach,fi){if(istOhne(fach.name))return;fach.n.forEach(function(p,i){ev.push({fi:fi,p:p,k:p.d||"9999-99-99",o:fi*1000+i})})});
   ev.sort(function(a,b){return a.k<b.k?-1:a.k>b.k?1:a.o-b.o});
   var bis=sem.f.map(function(){return[]}),lauf=[0],lab=[];
   ev.forEach(function(e){bis[e.fi].push(e.p);lauf.push(bilanzVon(promListen(sem.f,bis)).bil);lab.push([f(e.p.n),datKurz(e.p.d)])});
@@ -567,17 +567,17 @@ function zeichneKanti(anim){
   $("kFaecherKarte").hidden=!!fach;$("kFachKarte").hidden=!fach;
   if(fach)zeichneFach(fach,offen,anim);
   else{
-    var zu=sem.f.filter(function(x){return x.zu}).length;
+    var sicht=sem.f.filter(function(x){return!istOhne(x.name)}),zu=sicht.filter(function(x){return x.zu}).length;
     $("kFaecherTitel").textContent=offen?"Deine Fächer":"Fächer";
-    $("kFaecherInfo").textContent=sem.f.length?zu+" von "+sem.f.length+" abgeschlossen":"";
-    $("kOrdner").innerHTML=sem.f.map(function(x){var s=fSchnitt(x.n),r=s==null?null:rund(s),c=r==null?"leer":stufe(r),pr=offen&&!x.zu?kPrAktiv(x):null,zt=offen&&!x.zu?kZielText(x):"";
+    $("kFaecherInfo").textContent=sicht.length?zu+" von "+sicht.length+" abgeschlossen":"";
+    $("kOrdner").innerHTML=sicht.map(function(x){var s=fSchnitt(x.n),r=s==null?null:rund(s),c=r==null?"leer":stufe(r),pr=offen&&!x.zu?kPrAktiv(x):null,zt=offen&&!x.zu?kZielText(x):"";
       return '<button class="ord '+c+'" data-fach="'+x.id+'" aria-label="'+esc(x.name)+(r!=null?', Zeugnisnote '+f(r)+', Schnitt '+s.toFixed(2)+', '+x.n.length+' Note'+(x.n.length>1?'n':''):', noch keine Noten')+(x.zu?', abgeschlossen':'')+(zt?', '+esc(zt):'')+'"><span class="oName">'+esc(x.name)+'</span>'+(x.zu?'<span class="oZu" aria-hidden="true">🔒</span>':'')+
         '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(x.n.length?'Schnitt <b>'+s.toFixed(2)+'</b>'+(fachRegel(x.name)?'':' · '+vz(pkt(r))):'noch leer')+(fachRegel(x.name)?'<span class="oTag">'+fachRegel(x.name)+'</span>':'')+'</span>'+
         (pr||zt?'<span class="oZiel">'+(pr?'📅 '+datTag(pr.d)+(zt?' · ':''):'')+esc(zt)+'</span>':'')+'</button>'}).join("")||
       '<p class="klein" style="grid-column:1/-1;margin:6px 0 0">'+(offen?'Noch keine Fächer. Tipp unten auf ein Fach, dann bekommt es einen eigenen Ordner.':'Keine Fächer in diesem Semester.')+'</p>';
     $("kNeuFach").hidden=!offen;
     if(offen){var da={};sem.f.forEach(function(x){da[x.name.toLowerCase()]=1});
-      $("kVorschlaege").innerHTML=FAECHER.filter(function(x){return!da[x.toLowerCase()]}).slice(0,9).map(function(x){return '<button data-vor="'+esc(x)+'">+ '+esc(x)+'</button>'}).join("")}
+      $("kVorschlaege").innerHTML=FAECHER.filter(function(x){return!da[x.toLowerCase()]&&!istOhne(x)}).slice(0,9).map(function(x){return '<button data-vor="'+esc(x)+'">+ '+esc(x)+'</button>'}).join("")}
   }
   $("kDoppelt").checked=k.doppelt;
   var R=regeln();$("kKunst").checked=R.kunst;$("kOhneSport").checked=R.ohneSport;$("kOhneIct").checked=R.ohneIct;

@@ -184,6 +184,12 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .prNeu .feld{background:#fff}
 .prNeu .los{font-size:15px;padding:0 14px}
 .push h2{margin-bottom:6px}
+.rundZeile{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14.5px;cursor:pointer}.rundZeile input{width:20px;height:20px;accent-color:var(--lila);margin:0}
+.mehr summary{cursor:pointer;font:700 15px var(--disp);list-style:none;display:flex;justify-content:space-between}.mehr summary::after{content:"▾";color:#6b6a80}.mehr[open] summary::after{content:"▴"}.mehr summary::-webkit-details-marker{display:none}.mehr[open] .tab{margin-top:10px}
+.leiste{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));z-index:20;background:#14112b;color:#fff;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(20,17,43,.35)}
+.leiste .lZahl{font:800 30px/1 var(--disp);letter-spacing:-1px;color:#4be3ab;font-variant-numeric:tabular-nums}.leiste .lZahl.mittel{color:#ffc94d}.leiste .lZahl.schlecht{color:#ff8a8f}
+.leiste .lText{font-size:13.5px;line-height:1.35;color:#c9c6e6}.leiste .lText b{color:#fff}
+body.mitLeiste{padding-bottom:96px}
 .pushOk{font:700 16px var(--disp);color:#0d7a53;margin:0 0 4px}
 .pro h2{display:flex;align-items:center;gap:8px}.pro .proPreis{font:800 34px/1 var(--disp);margin:12px 0 2px;letter-spacing:-1px}.pro .proPreis small{font:600 14px var(--disp);color:#6b6a80;letter-spacing:0}
 .pro ul{margin:10px 0 14px;padding-left:20px;display:grid;gap:5px}.pro .gefunden{background:#efeaff;border-radius:12px;padding:10px 12px;font-weight:700;margin:8px 0 4px}
@@ -242,10 +248,6 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 
   <section class="erg" id="erg" aria-live="polite"></section>
 
-  <section class="karte">
-    <h2>Deine Zielnote</h2>
-    <div class="ziele" id="ziele" role="group" aria-label="Zielnote"></div>
-  </section>
 
   <section class="karte">
     <h2>Deine Noten</h2>
@@ -256,18 +258,21 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
   </section>
 
   <section class="karte">
-    <h2>Für jede Zielnote</h2>
-    <div class="tab" id="tab"></div>
+    <h2>Deine Zielnote</h2>
+    <div class="ziele" id="ziele" role="group" aria-label="Zielnote"></div>
+    <label class="rundZeile"><input type="checkbox" id="rund"><span>Auf halbe Noten runden <span class="klein">(ab 4.25 gibt es eine 4.5)</span></span></label>
   </section>
 
-  <section class="karte einst">
-    <span>Zeugnisnote auf halbe Noten runden<br><span class="klein">Ab 4.25 gibt es eine 4.5. So ist es an den meisten Schulen.</span></span>
-    <label class="schalter"><input type="checkbox" id="rund" aria-label="Auf halbe Noten runden"><span></span></label>
-  </section>
+  <details class="karte mehr">
+    <summary>Für jede Zielnote anzeigen</summary>
+    <div class="tab" id="tab"></div>
+  </details>
 
   <button class="leeren" id="leeren">Alles löschen und neu anfangen</button>
 
   </div>
+
+  <div class="leiste" id="leiste" hidden aria-live="polite"></div>
 
   <div id="modusKanti" hidden>
     <div class="semTabs" id="kSem" role="tablist" aria-label="Semester"></div>
@@ -372,7 +377,17 @@ function zeichneZeilen(){
 }
 function zeichneRest(){var b=basis();$("rest").textContent=f(b.rest)+" %";$("warn").hidden=!b.zuviel;$("warn").textContent=b.zuviel?"Zusammen sind es "+f(b.p)+" %. Prüf die Prozent, insgesamt sind es 100 %.":""}
 function alles(){$("ziele").innerHTML=ZIELE.map(function(z){return '<button aria-pressed="'+(z===S.ziel)+'" data-z="'+z+'">'+f(z)+'</button>'}).join("");$("rund").checked=S.rund;zeichneZeilen();aktualisiere()}
-function aktualisiere(){zeichneErgebnis();zeichneTabelle();zeichneRest();sichern()}
+function aktualisiere(){zeichneErgebnis();zeichneTabelle();zeichneRest();zeichneLeiste();sichern()}
+/* Leiste unten: der genaue Schnitt ist beim Eintippen immer sichtbar */
+function zeichneLeiste(){
+  var el=$("leiste"),b=basis(),an=S.modus!=="kanti"&&b.p>0;el.hidden=!an;document.body.classList.toggle("mitLeiste",an);if(!an)return;
+  var x=b.sum/b.p,r=Math.round(x*2)/2,c=r>=4.5?"":r>=4?"mittel":"schlecht",n=brauche(b,S.ziel),t;
+  if(b.rest<=0)t='Zeugnis: <b>'+(S.rund?f(r):x.toFixed(2))+'</b> · alle Prüfungen eingetragen';
+  else if(n==null||n>6)t='Zeugnis jetzt: <b>'+f(r)+'</b><br>Eine '+f(S.ziel)+' ist nicht mehr erreichbar';
+  else if(n<=1)t='Zeugnis jetzt: <b>'+f(r)+'</b><br>Die '+f(S.ziel)+' ist dir sicher';
+  else t='Zeugnis jetzt: <b>'+f(r)+'</b><br>Für eine '+f(S.ziel)+' brauchst du noch eine <b>'+f(n)+'</b>';
+  el.innerHTML='<div><div class="lZahl '+c+'">'+x.toFixed(2)+'</div><div class="klein" style="color:#9d99c4;margin-top:2px">Schnitt</div></div><div class="lText">'+t+'</div>';
+}
 
 $("ziele").onclick=function(e){var b=e.target.closest("[data-z]");if(!b)return;S.ziel=+b.dataset.z;[].forEach.call($("ziele").children,function(x){x.setAttribute("aria-pressed",String(+x.dataset.z===S.ziel))});aktualisiere()};
 $("zeilen").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i,k=t.dataset.k;if(isNaN(i))return;var v=zahl(t.value);
@@ -607,6 +622,7 @@ function kFachNeu(name){
 }
 function modus(m){
   S.modus=m;$("modusNote").hidden=m!=="note";$("modusKanti").hidden=m!=="kanti";
+  document.querySelector(".faq").hidden=m==="note";zeichneLeiste();
   $("titel").textContent=m==="kanti"?"Bist du im Plus?":"Welche Note brauchst du noch?";
   [].forEach.call($("modi").children,function(x){x.setAttribute("aria-pressed",String(x.dataset.m===m))});
   if(m==="kanti")zeichneKanti(false);

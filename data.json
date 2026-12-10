@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-10T00:00:00+01:00",
+ "STAND": "2026-12-10T01:33:00+01:00",
  "SPIELE": [
   {
    "id": "o4535d59d66",
@@ -1035,20 +1035,6 @@
   }
  ],
  "RESULTATE": [
-  {
-   "d": "2026-11-09",
-   "h": "Calgary Flames",
-   "a": "Philadelphia Flyers",
-   "hs": 4,
-   "as": 3
-  },
-  {
-   "d": "2026-11-09",
-   "h": "Edmonton Oilers",
-   "a": "New York Rangers",
-   "hs": 3,
-   "as": 1
-  },
   {
    "d": "2026-11-10",
    "h": "San Jose Sharks",

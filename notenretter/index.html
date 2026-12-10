@@ -325,6 +325,10 @@ body.mitLeiste{padding-bottom:96px}
       <label class="schalter"><input type="checkbox" id="kKunst" aria-label="BG und Musik als ein Fach zählen"><span></span></label>
     </section>
     <section class="karte einst">
+      <span>BWL und Finanzbuchhaltung zählen zusammen als ein Fach<br><span class="klein">Der Schnitt der Zeugnisnoten gilt als eine Promotionsnote für Wirtschaft.</span></span>
+      <label class="schalter"><input type="checkbox" id="kWirtschaft" aria-label="BWL und Finanzbuchhaltung als ein Fach zählen"><span></span></label>
+    </section>
+    <section class="karte einst">
       <span>Sport zählt nicht für die Promotion<br><span class="klein">Das Fach bleibt sichtbar, fliesst aber nicht in Plus- und Minuspunkte ein.</span></span>
       <label class="schalter"><input type="checkbox" id="kOhneSport" aria-label="Sport nicht zählen"><span></span></label>
     </section>
@@ -461,27 +465,29 @@ function semAkt(){return S.kanti.sem[S.kanti.akt]}
 function semOffen(){return S.kanti.akt===S.kanti.sem.length-1&&!semAkt().zu}
 function kFach(){var r=null;semAkt().f.forEach(function(x){if(x.id===kOffen)r=x});return r}
 /* Promotionsregeln: BG+Musik als ein Fach, Sport/ICT zählen nicht */
-function regeln(){var R=S.kanti.regeln||(S.kanti.regeln={kunst:true,ohneSport:true,ohneIct:true,gefragt:false});if(R.ohneSport===undefined){R.ohneSport=R.ohne!==false;R.ohneIct=R.ohne!==false;delete R.ohne}return R}
+function regeln(){var R=S.kanti.regeln||(S.kanti.regeln={kunst:true,ohneSport:true,ohneIct:true,gefragt:false});if(R.ohneSport===undefined){R.ohneSport=R.ohne!==false;R.ohneIct=R.ohne!==false;delete R.ohne}if(R.wirtschaft===undefined){R.wirtschaft=true;R.gefragt=false}return R}
 function istSport(name){return /^\s*sport/i.test(name||"")}
 function istIct(name){return /^\s*ict/i.test(name||"")}
 function istOhne(name){var R=regeln();return (R.ohneSport&&istSport(name))||(R.ohneIct&&istIct(name))}
+function istWirtschaft(name){return /betriebswirtschaft|^\s*bwl\b|finanzbuchhaltung|^\s*fibu\b|rechnungswesen|volkswirtschaft|^\s*vwl\b/i.test(name||"")}
 function istKunst(name){return /bildnerisch|^\s*bg\b|musik/i.test(name||"")}
 function promListen(fs,listen){
-  var R=regeln(),out=[],kunst=[];
-  fs.forEach(function(fach,i){var n=listen[i];if(istOhne(fach.name))return;if(R.kunst&&istKunst(fach.name)){kunst.push(n);return}out.push(n)});
-  var w=kunst.map(fSchnitt).filter(function(x){return x!=null}).map(rund);
-  if(w.length)out.push([{n:w.reduce(function(a,b){return a+b},0)/w.length,g:100}]);
+  var R=regeln(),out=[],kunst=[],wirt=[];
+  fs.forEach(function(fach,i){var n=listen[i];if(istOhne(fach.name))return;if(R.kunst&&istKunst(fach.name)){kunst.push(n);return}if(R.wirtschaft!==false&&istWirtschaft(fach.name)){wirt.push(n);return}out.push(n)});
+  [kunst,wirt].forEach(function(gr){var w=gr.map(fSchnitt).filter(function(x){return x!=null}).map(rund);
+    if(w.length)out.push([{n:w.reduce(function(a,b){return a+b},0)/w.length,g:100}])});
   return out;
 }
 function regelnHtml(knopf){
   var R=regeln(),fr=function(key,frage,ja,nein,wertJa){return '<div class="rFrage"><span>'+frage+'</span><span class="rKn"><button data-r="'+key+'" data-v="1" aria-pressed="'+(R[key]===wertJa)+'">'+ja+'</button><button data-r="'+key+'" data-v="0" aria-pressed="'+(R[key]!==wertJa)+'">'+nein+'</button></span></div>'};
   return '<h2>Kurz zu deiner Schule</h2><p class="klein">Damit deine Plus- und Minuspunkte stimmen. Bei den meisten Kantis ist es so wie vorausgewählt.</p>'+
     '<div class="rFrage"><span>Zählen <b>BG und Musik</b> zusammen als ein Fach?</span><span class="rKn"><button data-r="kunst" data-v="1" aria-pressed="'+R.kunst+'">Ja</button><button data-r="kunst" data-v="0" aria-pressed="'+!R.kunst+'">Nein</button></span></div>'+
+    '<div class="rFrage"><span>Zählen <b>BWL und Finanzbuchhaltung</b> zusammen als ein Fach (Wirtschaft)?</span><span class="rKn"><button data-r="wirtschaft" data-v="1" aria-pressed="'+(R.wirtschaft!==false)+'">Ja</button><button data-r="wirtschaft" data-v="0" aria-pressed="'+(R.wirtschaft===false)+'">Nein</button></span></div>'+
     '<div class="rFrage"><span>Zählt <b>ICT</b> für die Promotion?</span><span class="rKn"><button data-r="ohneIct" data-v="0" aria-pressed="'+!R.ohneIct+'">Ja</button><button data-r="ohneIct" data-v="1" aria-pressed="'+R.ohneIct+'">Nein</button></span></div>'+
     '<div class="rFrage"><span>Zählt <b>Sport</b> für die Promotion?</span><span class="rKn"><button data-r="ohneSport" data-v="0" aria-pressed="'+!R.ohneSport+'">Ja</button><button data-r="ohneSport" data-v="1" aria-pressed="'+R.ohneSport+'">Nein</button></span></div>'+
     '<button class="los" data-r="ok" style="width:100%;margin-top:10px">'+knopf+'</button><p class="klein" style="margin:8px 0 0">Du kannst das später unten in den Einstellungen ändern.</p>';
 }
-function fachRegel(name){var R=regeln();return istOhne(name)?"zählt nicht für die Promotion":R.kunst&&istKunst(name)?"zählt zusammen mit "+(/musik/i.test(name)?"BG":"Musik"):""}
+function fachRegel(name){var R=regeln();return istOhne(name)?"zählt nicht für die Promotion":R.wirtschaft!==false&&istWirtschaft(name)?"zählt zusammen als ein Wirtschaftsfach":R.kunst&&istKunst(name)?"zählt zusammen mit "+(/musik/i.test(name)?"BG":"Musik"):""}
 function bilanzVon(listen){
   var plus=0,minus=0,sum=0,anz=0,ung=0;
   listen.forEach(function(n){var s=fSchnitt(n);if(s==null)return;var r=rund(s),d=r-4;anz++;sum+=r;if(d>=0)plus+=d;else{minus-=d;ung++}});
@@ -580,8 +586,8 @@ function zeichneKanti(anim){
       $("kVorschlaege").innerHTML=FAECHER.filter(function(x){return!da[x.toLowerCase()]&&!istOhne(x)}).slice(0,9).map(function(x){return '<button data-vor="'+esc(x)+'">+ '+esc(x)+'</button>'}).join("")}
   }
   $("kDoppelt").checked=k.doppelt;
-  var R=regeln();$("kKunst").checked=R.kunst;$("kOhneSport").checked=R.ohneSport;$("kOhneIct").checked=R.ohneIct;
-  var hatRegelFach=sem.f.some(function(x){return istKunst(x.name)||istSport(x.name)||istIct(x.name)});
+  var R=regeln();$("kKunst").checked=R.kunst;$("kWirtschaft").checked=R.wirtschaft!==false;$("kOhneSport").checked=R.ohneSport;$("kOhneIct").checked=R.ohneIct;
+  var hatRegelFach=sem.f.some(function(x){return istKunst(x.name)||istWirtschaft(x.name)||istSport(x.name)||istIct(x.name)});
   if(!R.gefragt&&hatRegelFach&&!imp){$("kRegeln").hidden=false;$("kRegeln").innerHTML=regelnHtml("Passt so")}
   else{$("kRegeln").hidden=true;$("kRegeln").innerHTML=""}
   var btn=$("kSemZu"),letzte=k.sem.length-1;
@@ -703,6 +709,7 @@ $("kFachKarte").addEventListener("input",function(e){
 });
 $("kDoppelt").onchange=function(){S.kanti.doppelt=this.checked;sichern();zeichneKanti(false)};
 $("kKunst").onchange=function(){regeln().kunst=this.checked;regeln().gefragt=true;sichern();zeichneKanti(false)};
+$("kWirtschaft").onchange=function(){regeln().wirtschaft=this.checked;regeln().gefragt=true;sichern();zeichneKanti(false)};
 $("kOhneSport").onchange=function(){regeln().ohneSport=this.checked;regeln().gefragt=true;sichern();zeichneKanti(false)};
 $("kOhneIct").onchange=function(){regeln().ohneIct=this.checked;regeln().gefragt=true;sichern();zeichneKanti(false)};
 $("kRegeln").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;var R=regeln();if(b.dataset.r==="ok")R.gefragt=true;else R[b.dataset.r]=b.dataset.v==="1";sichern();zeichneKanti(false)};

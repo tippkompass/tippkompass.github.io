@@ -80,6 +80,7 @@ h1{font:800 clamp(30px,8vw,40px)/1.05 var(--disp);letter-spacing:-1px;margin:18p
 .tab .z{font:700 18px var(--disp)}
 .tab .w{font-size:15px;font-weight:600;border-radius:999px;padding:4px 12px}
 .w.gut{background:var(--guth);color:#0d7a53}.w.mittel{background:var(--mittelh);color:#8a5d00}.w.schlecht{background:var(--schlechth);color:#b4232a}.w.sicher{background:var(--guth);color:#0d7a53}.w.weg{background:#f0eff5;color:var(--grau)}
+.regeln h2{margin:0 0 6px;font-size:18px}.regeln .rFrage{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #eceaf5}.regeln .rFrage:first-of-type{border-top:0}.regeln .rKn{display:flex;gap:6px;flex:none}.regeln .rKn button{border:1.5px solid #d6d4e3;background:#fff;border-radius:10px;padding:8px 12px;font:700 14px var(--disp);cursor:pointer}.regeln .rKn button[aria-pressed=true]{background:var(--lila);border-color:var(--lila);color:#fff}.oTag{display:block;font-size:12px;opacity:.75;margin-top:2px}
 .einst{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
 .schalter{position:relative;width:52px;height:32px;flex:none}
 .schalter input{opacity:0;width:100%;height:100%;margin:0;cursor:pointer;position:absolute;z-index:1}
@@ -271,6 +272,8 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 
     <section class="karte imp" id="kImport" hidden aria-live="polite"></section>
 
+    <section class="karte regeln" id="kRegeln" hidden></section>
+
     <section class="karte" id="kFaecherKarte">
       <div class="kKopf"><h2 id="kFaecherTitel">Deine Fächer</h2><span class="klein" id="kFaecherInfo"></span></div>
       <div class="ordner" id="kOrdner"></div>
@@ -288,6 +291,14 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
     <section class="karte einst">
       <span>Minuspunkte doppelt zählen<br><span class="klein">An vielen Kantis zählt jeder Punkt unter 4 doppelt, zum Beispiel im Kanton Zürich.</span></span>
       <label class="schalter"><input type="checkbox" id="kDoppelt" aria-label="Minuspunkte doppelt zählen"><span></span></label>
+    </section>
+    <section class="karte einst">
+      <span>BG und Musik zählen zusammen als ein Fach<br><span class="klein">Der Schnitt der beiden Zeugnisnoten gilt als eine Promotionsnote.</span></span>
+      <label class="schalter"><input type="checkbox" id="kKunst" aria-label="BG und Musik als ein Fach zählen"><span></span></label>
+    </section>
+    <section class="karte einst">
+      <span>Sport und ICT zählen nicht für die Promotion<br><span class="klein">Die Fächer bleiben sichtbar, fliessen aber nicht in Plus- und Minuspunkte ein.</span></span>
+      <label class="schalter"><input type="checkbox" id="kOhne" aria-label="Sport und ICT nicht zählen"><span></span></label>
     </section>
 
     <section class="karte push" id="kPush"></section>
@@ -404,6 +415,18 @@ function sortiert(n){return n.map(function(p,i){return{p:p,i:i}}).sort(function(
 function semAkt(){return S.kanti.sem[S.kanti.akt]}
 function semOffen(){return S.kanti.akt===S.kanti.sem.length-1&&!semAkt().zu}
 function kFach(){var r=null;semAkt().f.forEach(function(x){if(x.id===kOffen)r=x});return r}
+/* Promotionsregeln: BG+Musik als ein Fach, Sport/ICT zählen nicht */
+function regeln(){return S.kanti.regeln||(S.kanti.regeln={kunst:true,ohne:true,gefragt:false})}
+function istOhne(name){return /^\s*(sport|ict)/i.test(name||"")}
+function istKunst(name){return /bildnerisch|^\s*bg\b|musik/i.test(name||"")}
+function promListen(fs,listen){
+  var R=regeln(),out=[],kunst=[];
+  fs.forEach(function(fach,i){var n=listen[i];if(R.ohne&&istOhne(fach.name))return;if(R.kunst&&istKunst(fach.name)){kunst.push(n);return}out.push(n)});
+  var w=kunst.map(fSchnitt).filter(function(x){return x!=null}).map(rund);
+  if(w.length)out.push([{n:w.reduce(function(a,b){return a+b},0)/w.length,g:100}]);
+  return out;
+}
+function fachRegel(name){var R=regeln();return R.ohne&&istOhne(name)?"zählt nicht für die Promotion":R.kunst&&istKunst(name)?"zählt zusammen mit "+(/musik/i.test(name)?"BG":"Musik"):""}
 function bilanzVon(listen){
   var plus=0,minus=0,sum=0,anz=0,ung=0;
   listen.forEach(function(n){var s=fSchnitt(n);if(s==null)return;var r=rund(s),d=r-4;anz++;sum+=r;if(d>=0)plus+=d;else{minus-=d;ung++}});
@@ -414,8 +437,8 @@ function semBilanz(sem){
   sem.f.forEach(function(fach,fi){fach.n.forEach(function(p,i){ev.push({fi:fi,p:p,k:p.d||"9999-99-99",o:fi*1000+i})})});
   ev.sort(function(a,b){return a.k<b.k?-1:a.k>b.k?1:a.o-b.o});
   var bis=sem.f.map(function(){return[]}),lauf=[0],lab=[];
-  ev.forEach(function(e){bis[e.fi].push(e.p);lauf.push(bilanzVon(bis).bil);lab.push([f(e.p.n),datKurz(e.p.d)])});
-  var b=bilanzVon(sem.f.map(function(x){return x.n}));b.lauf=lauf;b.lab=lab;b.pruef=ev.length;return b;
+  ev.forEach(function(e){bis[e.fi].push(e.p);lauf.push(bilanzVon(promListen(sem.f,bis)).bil);lab.push([f(e.p.n),datKurz(e.p.d)])});
+  var b=bilanzVon(promListen(sem.f,sem.f.map(function(x){return x.n})));b.lauf=lauf;b.lab=lab;b.pruef=ev.length;return b;
 }
 function fachLauf(fach){
   var bis=[],lauf=[0],lab=[];
@@ -475,7 +498,7 @@ function zeichneKanti(anim){
     $("kFaecherInfo").textContent=sem.f.length?zu+" von "+sem.f.length+" abgeschlossen":"";
     $("kOrdner").innerHTML=sem.f.map(function(x){var s=fSchnitt(x.n),r=s==null?null:rund(s),c=r==null?"leer":stufe(r),pr=offen&&!x.zu?kPrAktiv(x):null,zt=offen&&!x.zu?kZielText(x):"";
       return '<button class="ord '+c+'" data-fach="'+x.id+'" aria-label="'+esc(x.name)+(r!=null?', Zeugnisnote '+f(r)+', Schnitt '+s.toFixed(2)+', '+x.n.length+' Note'+(x.n.length>1?'n':''):', noch keine Noten')+(x.zu?', abgeschlossen':'')+(zt?', '+esc(zt):'')+'"><span class="oName">'+esc(x.name)+'</span>'+(x.zu?'<span class="oZu" aria-hidden="true">🔒</span>':'')+
-        '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(x.n.length?'Schnitt <b>'+s.toFixed(2)+'</b> · '+vz(pkt(r)):'noch leer')+'</span>'+
+        '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(x.n.length?'Schnitt <b>'+s.toFixed(2)+'</b>'+(fachRegel(x.name)?'':' · '+vz(pkt(r))):'noch leer')+(fachRegel(x.name)?'<span class="oTag">'+fachRegel(x.name)+'</span>':'')+'</span>'+
         (pr||zt?'<span class="oZiel">'+(pr?'📅 '+datTag(pr.d)+(zt?' · ':''):'')+esc(zt)+'</span>':'')+'</button>'}).join("")||
       '<p class="klein" style="grid-column:1/-1;margin:6px 0 0">'+(offen?'Noch keine Fächer. Tipp unten auf ein Fach, dann bekommt es einen eigenen Ordner.':'Keine Fächer in diesem Semester.')+'</p>';
     $("kNeuFach").hidden=!offen;
@@ -483,6 +506,15 @@ function zeichneKanti(anim){
       $("kVorschlaege").innerHTML=FAECHER.filter(function(x){return!da[x.toLowerCase()]}).slice(0,9).map(function(x){return '<button data-vor="'+esc(x)+'">+ '+esc(x)+'</button>'}).join("")}
   }
   $("kDoppelt").checked=k.doppelt;
+  var R=regeln();$("kKunst").checked=R.kunst;$("kOhne").checked=R.ohne;
+  var hatKunst=sem.f.some(function(x){return istKunst(x.name)}),hatOhne=sem.f.some(function(x){return istOhne(x.name)});
+  if(!R.gefragt&&(hatKunst||hatOhne)){
+    $("kRegeln").hidden=false;
+    $("kRegeln").innerHTML='<h2>Kurze Frage zu deiner Schule</h2><p class="klein">Damit deine Plus- und Minuspunkte stimmen. Bei den meisten Kantis ist es so wie vorausgewählt.</p>'+
+      (hatKunst?'<div class="rFrage"><span>Zählen <b>BG und Musik</b> zusammen als <b>ein</b> Fach?</span><span class="rKn"><button data-r="kunst" data-v="1" aria-pressed="'+R.kunst+'">Ja</button><button data-r="kunst" data-v="0" aria-pressed="'+!R.kunst+'">Nein</button></span></div>':'')+
+      (hatOhne?'<div class="rFrage"><span>Zählen <b>Sport und ICT</b> für die Promotion <b>nicht</b>?</span><span class="rKn"><button data-r="ohne" data-v="1" aria-pressed="'+R.ohne+'">Stimmt</button><button data-r="ohne" data-v="0" aria-pressed="'+!R.ohne+'">Doch, zählen</button></span></div>':'')+
+      '<button class="los" data-r="ok" style="width:100%;margin-top:10px">Passt so</button><p class="klein" style="margin:8px 0 0">Du kannst das später unten in den Einstellungen ändern.</p>';
+  }else{$("kRegeln").hidden=true;$("kRegeln").innerHTML=""}
   var btn=$("kSemZu"),letzte=k.sem.length-1;
   if(offen){btn.hidden=!sem.f.length;btn.dataset.a="zu";btn.innerHTML='Semester abschliessen<small>Deine Fächer kommen ins nächste Semester mit, ohne Noten.</small>'}
   else if(k.akt===letzte-1&&!k.sem[letzte].f.some(function(x){return x.n.length})){btn.hidden=false;btn.dataset.a="auf";btn.innerHTML='Semester wieder öffnen<small>Geht, solange im neuen Semester noch keine Noten sind.</small>'}
@@ -600,6 +632,9 @@ $("kFachKarte").addEventListener("input",function(e){
   else if(e.target.id==="kDatum"){kDatumMerk=e.target.value;kVorschau()}
 });
 $("kDoppelt").onchange=function(){S.kanti.doppelt=this.checked;sichern();zeichneKanti(false)};
+$("kKunst").onchange=function(){regeln().kunst=this.checked;regeln().gefragt=true;sichern();zeichneKanti(false)};
+$("kOhne").onchange=function(){regeln().ohne=this.checked;regeln().gefragt=true;sichern();zeichneKanti(false)};
+$("kRegeln").onclick=function(e){var b=e.target.closest("[data-r]");if(!b)return;var R=regeln();if(b.dataset.r==="ok")R.gefragt=true;else R[b.dataset.r]=b.dataset.v==="1";sichern();zeichneKanti(false)};
 $("kSemZu").onclick=function(){
   var k=S.kanti,sem=semAkt();
   if(this.dataset.a==="zu"){

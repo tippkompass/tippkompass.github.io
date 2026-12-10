@@ -771,7 +771,7 @@ $("kSemZu").onclick=function(){
   }else{k.sem.pop();k.akt=k.sem.length-1;semAkt().zu=false}
   kOffen=null;sichern();zeichneKanti(true);window.scrollTo({top:0,behavior:"smooth"});
 };
-$("kLeeren").onclick=function(){if(confirm("Alle Fächer, Noten und Semester löschen?")){S.kanti=kLeer(S.kanti.doppelt);kOffen=null;sichern();zeichneKanti(false)}};
+$("kLeeren").onclick=function(){if(confirm("Alle Fächer, Noten, Semester und Prüfungstermine löschen?")){S.kanti=kLeer(S.kanti.doppelt);S.pruef=[];delete S.pruefStand;kOffen=null;sichern();zeichneKanti(false);pZahl()}};
 /* Erinnerungen am Vorabend (Web-Push, Versand über GitHub Actions) */
 var PUSH={key:"BG_Dczw-UWGLEpkABQ5fliA7DDVEoMXqSN308C-K-bWAEngGt6sw5bOMArK9qpaIYhtrazhypqXV3er4YAIQhb0",projekt:"tipkompass",api:"AIzaSyB1s_gUsDwx5kgW8cxbJEX-ReOm6tec5kk",tm:null};
 if(!S.push||typeof S.push!=="object")S.push={};

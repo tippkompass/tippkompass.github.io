@@ -294,7 +294,7 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
   <section class="faq">
     <details><summary>Woher weiss ich, wie viel Prozent eine Prüfung zählt?</summary><p>Das steht meistens im Semesterplan oder du fragst deine Lehrperson. Zählen alle Prüfungen gleich, teilst du 100 durch die Anzahl Prüfungen: bei 4 Prüfungen zählt jede 25 %.</p></details>
     <details><summary>Was bedeutet «zählt noch»?</summary><p>Das ist der Teil der Note, der noch offen ist. Der Notenretter rechnet: 100 % minus alles, was du schon eingetragen hast.</p></details>
-    <details><summary>Sieht jemand meine Noten?</summary><p>Nein. Alles bleibt nur auf deinem Handy, ausser du schaltest im Kanti-Rechner die Erinnerungen ein. Dann werden Fach, Datum und die nötige Note deiner nächsten Prüfungen gespeichert, damit die Nachricht am Vorabend ankommt. Ohne Namen, und beim Ausschalten wird alles gelöscht. Beim Screenshot-Import geht das Bild zur Auswertung an Anthropic (die KI Claude) und wird vom Notenretter nirgends gespeichert. Kein Konto, keine Anmeldung.</p></details>
+    <details><summary>Sieht jemand meine Noten?</summary><p>Nein. Alles bleibt nur auf deinem Handy, ausser du schaltest im Kanti-Rechner die Erinnerungen ein. Dann werden Fach, Datum und die nötige Note deiner nächsten Prüfungen gespeichert, damit die Nachricht am Vorabend ankommt. Ohne Namen, und beim Ausschalten wird alles gelöscht. Beim Screenshot-Import liest die Texterkennung das Bild direkt auf deinem Gerät, es wird nirgends hochgeladen. Kein Konto, keine Anmeldung.</p></details>
     <details><summary>Wie funktionieren Plus- und Minuspunkte an der Kanti?</summary><p>Jede Note über 4 gibt Pluspunkte, jede Note unter 4 Minuspunkte: Eine 5 gibt +1, eine 3.5 gibt −0.5. An vielen Kantis zählen die Minuspunkte doppelt, die 3.5 kostet dann −1. Pro Fach zählt dabei die Zeugnisnote, also der Schnitt deiner Prüfungen auf halbe Noten gerundet. Bist du insgesamt im Plus, reicht es meistens für die Promotion. Die genauen Regeln stehen im Promotionsreglement deiner Schule.</p></details>
   </section>
 </div>
@@ -749,6 +749,11 @@ function impStart(dateien){
   function naechstes(){
     if(stopp||nr>=dateien.length){imp.laeuft=false;impFertigLesen();return}
     var d=dateien[nr++],name=dateien.length>1?"Bild "+nr+": ":"";
+    if(!IMPORT.url){
+      imp.laeuft=(dateien.length>1?"Bild "+nr+" von "+dateien.length+" wird gelesen":"Bild wird gelesen");imp.fortschritt=0;impZeichne();
+      impOcr(d).then(function(j){impAuswerten(j,name)}).catch(function(e){imp.meldungen.push(name+e.message);if(e.code==="netz")stopp=true}).then(naechstes);
+      return;
+    }
     impVerkleinern(d).then(function(teile){
       var i=0;
       if(teile.abgeschnitten)imp.meldungen.push(name+"Der Screenshot ist sehr lang. Ausgewertet wurde nur der obere Teil, mach für den Rest einen weiteren Screenshot.");
@@ -821,15 +826,18 @@ function impZeilenHtml(z,i){
 }
 function impZeichne(){
   var el=$("kImport"),knopf=$("kImpStart");if(!el)return;
-  if(knopf)knopf.hidden=!(IMPORT.url&&semOffen());
+  if(knopf)knopf.hidden=!semOffen();
   if(!imp){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;var h='<div class="kKopf"><h2>Noten aus NESA holen</h2><button class="impZu" data-imp="abbrechen" aria-label="Import schliessen">×</button></div>';
   if(imp.hinweis){
-    h+='<p>Dein Screenshot wird zur Auswertung an <b>Anthropic</b> geschickt, die Firma hinter der KI Claude. Der Notenretter speichert das Bild nirgends.</p>'+
+    if(!IMPORT.url)h+='<p>Die Texterkennung läuft direkt auf deinem Gerät. <b>Dein Screenshot verlässt dein Handy nicht.</b></p>'+
+      '<p class="klein">Beim ersten Mal lädt der Notenretter einmalig die Texterkennung (ein paar MB). Am besten klappt es mit einem scharfen Screenshot, auf dem nur die Notenliste zu sehen ist. Die Erkennung kann sich verlesen, darum prüfst du danach alles in einer Liste, bevor etwas eingetragen wird.</p>'+
+      '<button class="los impLos" data-imp="waehlen">Verstanden, Screenshot wählen</button>';
+    else h+='<p>Dein Screenshot wird zur Auswertung an <b>Anthropic</b> geschickt, die Firma hinter der KI Claude. Der Notenretter speichert das Bild nirgends.</p>'+
       '<p class="klein">Name und Schule kannst du vorher wegschneiden, für die Auswertung braucht es nur die Noten. Bis zu 20 Screenshots pro Tag. Die KI kann sich verlesen, darum prüfst du danach alles in einer Liste, bevor etwas eingetragen wird.</p>'+
       '<button class="los impLos" data-imp="waehlen">Verstanden, Screenshot wählen</button>';
   }else if(imp.laeuft){
-    h+='<div class="impLaeuft"><span class="impKreis" aria-hidden="true"></span><span>'+esc(imp.laeuft)+'</span></div><p class="klein">Das dauert pro Bild etwa 10 bis 30 Sekunden.</p>';
+    h+='<div class="impLaeuft"><span class="impKreis" aria-hidden="true"></span><span id="kImpStatus">'+esc(imp.laeuft)+(IMPORT.url?' …':' … '+(imp.fortschritt||0)+' %')+'</span></div><p class="klein">'+(IMPORT.url?'Das dauert pro Bild etwa 10 bis 30 Sekunden.':'Das dauert pro Bild etwa 5 bis 20 Sekunden, beim ersten Mal etwas länger.')+'</p>';
   }else if(imp.fertig){
     var x=imp.fertig;
     h+='<p class="pushOk">✓ '+x.neu+' Note'+(x.neu===1?'':'n')+' übernommen</p>'+
@@ -871,11 +879,11 @@ function impUebernehmen(){
   sichern();imp={fertig:{neu:neu,dopp:dopp,faecher:neueFaecher}};zeichneKanti(true);
 }
 function impWaehlen(){var i=$("kImpDatei");i.value="";i.click()}
-$("kImpStart").onclick=function(){if(S.importOk){impWaehlen();return}imp={hinweis:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
+$("kImpStart").onclick=function(){if(S.importOk===(IMPORT.url?"ki":"lokal")){impWaehlen();return}imp={hinweis:true};impZeichne();$("kImport").scrollIntoView({behavior:"smooth",block:"start"})};
 $("kImpDatei").onchange=function(){if(this.files&&this.files.length)impStart(this.files)};
 $("kImport").addEventListener("click",function(e){
   var b=e.target.closest("[data-imp]");if(!b)return;var a=b.dataset.imp;
-  if(a==="waehlen"){S.importOk=true;sichern();imp=null;impZeichne();impWaehlen()}
+  if(a==="waehlen"){S.importOk=IMPORT.url?"ki":"lokal";sichern();imp=null;impZeichne();impWaehlen()}
   else if(a==="abbrechen"){imp=null;impZeichne()}
   else if(a==="nochmals"){impWaehlen()}
   else if(a==="uebernehmen")impUebernehmen();
@@ -899,7 +907,79 @@ $("kImport").addEventListener("input",function(e){
   if(k==="note")delete z.u.note;else if(k==="datum")delete z.u.datum;else delete z.u.gewichtung;
   if(feld)feld.classList.remove("uns");
 });
-alles();modus(S.modus);
+/* Gratis-Texterkennung im Browser (Tesseract.js): das Bild bleibt auf dem Gerät */
+var IMP_OCR={lib:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",worker:null};
+var IMP_FAECHER=FAECHER.concat(["Geographie","Wirtschaft","Recht","Religion","Ethik","Psychologie","Pädagogik","Russisch","Griechisch","Chinesisch","Romanisch","Theater","Werken","Naturwissenschaften"]).sort(function(a,b){return b.length-a.length});
+function impLadeOcr(){
+  if(IMP_OCR.worker)return IMP_OCR.worker;
+  IMP_OCR.worker=new Promise(function(ok,nein){
+    if(window.Tesseract){ok();return}
+    var s=document.createElement("script");s.src=IMP_OCR.lib;s.async=true;s.onload=function(){ok()};s.onerror=function(){nein(new Error("laden"))};document.head.appendChild(s);
+  }).then(function(){return Tesseract.createWorker("deu",1,{logger:function(m){if(imp&&imp.laeuft&&m.status==="recognizing text"){imp.fortschritt=Math.round(m.progress*100);var el=$("kImpStatus");if(el)el.textContent=imp.laeuft+" … "+imp.fortschritt+" %"}}})})
+  .catch(function(){IMP_OCR.worker=null;throw impFehler("netz","Die Texterkennung konnte nicht geladen werden. Prüf deine Internetverbindung und versuch es nochmals.")});
+  return IMP_OCR.worker;
+}
+function impOcrBild(datei){return new Promise(function(ok,nein){
+  if(datei.type&&!/^image\//.test(datei.type)){nein(impFehler("format","«"+datei.name+"» ist kein Bild."));return}
+  var url=URL.createObjectURL(datei),img=new Image();
+  img.onload=function(){
+    var w=img.naturalWidth,h=img.naturalHeight;URL.revokeObjectURL(url);
+    if(Math.max(w,h)<400){nein(impFehler("zu_klein","Das Bild ist zu klein, um Noten zu lesen. Mach einen grösseren Screenshot."));return}
+    var k=Math.min(2,Math.max(1,1600/w));if(h*k>9000)k=9000/h;
+    var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+    var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.filter="grayscale(1) contrast(1.15)";g.drawImage(img,0,0,c.width,c.height);
+    ok(c);
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);nein(impFehler("format","«"+datei.name+"» kann ich nicht öffnen. Speichere den Screenshot als PNG oder JPG."))};
+  img.src=url;
+})}
+function impOcr(datei){
+  return impOcrBild(datei).then(function(c){return impLadeOcr().then(function(w){return w.recognize(c)})}).then(function(r){return impNesaLesen(r.data)});
+}
+function impZahl(t){
+  var roh=String(t).replace(/[^0-9.,%]/g,""),pro=/%$/.test(roh);roh=roh.replace(/%/g,"").replace(",",".");
+  if(!/^\d+(\.\d+)?$/.test(roh))return null;return{v:Number(roh),pro:pro,roh:roh};
+}
+function impFachAusText(t){
+  var l=t.toLowerCase();
+  for(var i=0;i<IMP_FAECHER.length;i++)if(l.indexOf(IMP_FAECHER[i].toLowerCase())>=0)return IMP_FAECHER[i]==="Geographie"?"Geografie":IMP_FAECHER[i];
+  var m=/^([A-Za-zÄÖÜäöü]{1,5})[-_ ]?\d/.exec(t.trim());
+  if(m&&KUERZEL[m[1].toLowerCase()])return KUERZEL[m[1].toLowerCase()];
+  return null;
+}
+function impNesaLesen(data){
+  var zeilen=(data.lines&&data.lines.length?data.lines.map(function(l){return{t:String(l.text||"").trim(),c:l.confidence}}):String(data.text||"").split(/\n/).map(function(t){return{t:t.trim(),c:data.confidence}})).filter(function(z){return z.t});
+  var faecher=[],akt=null,konf=[],anz=0;
+  zeilen.forEach(function(z){
+    var t=z.t.replace(/[|]/g," ").replace(/\s+/g," "),dm=/(\d{1,2})\s?[.,]\s?(\d{1,2})\s?[.,]\s?(\d{4}|\d{2})(?!\d)/.exec(t);
+    if(!dm){
+      var fa=impFachAusText(t);
+      if(fa){var sm=t.match(/\b[1-6][.,]\d{1,3}\b/g);akt={fach:fa,fach_original:t.slice(0,40),schnitt_angezeigt:sm?Number(sm[sm.length-1].replace(",",".")):null,noten:[]};faecher.push(akt)}
+      return;
+    }
+    if(/durchschnitt|schnitt|zeugnis|total/i.test(t))return;
+    var tag=+dm[1],mon=+dm[2],jahr=+dm[3];if(jahr<100)jahr+=2000;
+    var datum=(tag>=1&&tag<=31&&mon>=1&&mon<=12&&jahr>=2000&&jahr<=2100)?jahr+"-"+String(mon).padStart(2,"0")+"-"+String(tag).padStart(2,"0"):"";
+    var tok=t.slice(dm.index+dm[0].length).trim().split(" ").filter(Boolean),zahlen=[];
+    while(tok.length&&zahlen.length<3){var n=impZahl(tok[tok.length-1]);if(!n||tok[tok.length-1].replace(/[0-9.,%]/g,"").length>1)break;zahlen.unshift(n);tok.pop()}
+    var u=[],note=null,gw=null,art="keine";
+    if(zahlen.length>=2){note=zahlen[zahlen.length-2];gw=zahlen[zahlen.length-1];if(zahlen.length>2)u.push("note")}
+    else if(zahlen.length===1){note=zahlen[0];u.push("gewichtung")}
+    var nv=null;
+    if(note){nv=note.v;if(nv>6&&/^\d{2,3}$/.test(note.roh)){nv=Number(note.roh[0]+"."+note.roh.slice(1));u.push("note")}if(!(nv>=1&&nv<=6))nv=null}
+    if(nv==null)u.push("note");
+    var gv=null;if(gw){gv=gw.v;art=gw.pro||gw.v>10?"prozent":"faktor"}
+    if(!datum)u.push("datum");
+    if(z.c<75){u.push("note");u.push("datum")}
+    if(!akt){akt={fach:"Unbekanntes Fach",fach_original:"",schnitt_angezeigt:null,noten:[]};faecher.push(akt)}
+    if(akt.fach==="Unbekanntes Fach")u.push("fach");
+    akt.noten.push({datum:datum,titel:tok.join(" ").slice(0,60),note:nv,gewichtung:gv,gewichtung_art:art,unsicher:u.filter(function(x,i,a){return a.indexOf(x)===i})});
+    konf.push(z.c);anz++;
+  });
+  faecher=faecher.filter(function(f){return f.noten.length});
+  var mittel=konf.length?konf.reduce(function(a,b){return a+b},0)/konf.length:0;
+  return{ist_noten_uebersicht:anz>0,bildqualitaet:!anz?"gut":mittel<55?"unscharf":mittel<75?"teilweise_unleserlich":"gut",hinweis:"",faecher:faecher};
+}alles();modus(S.modus);
 </script>
 </body>
 </html>

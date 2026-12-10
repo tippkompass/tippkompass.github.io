@@ -186,6 +186,10 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .push h2{margin-bottom:6px}
 .rundZeile{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14.5px;cursor:pointer}.rundZeile input{width:20px;height:20px;accent-color:var(--lila);margin:0}
 .mehr summary{cursor:pointer;font:700 15px var(--disp);list-style:none;display:flex;justify-content:space-between}.mehr summary::after{content:"▾";color:#6b6a80}.mehr[open] summary::after{content:"▴"}.mehr summary::-webkit-details-marker{display:none}.mehr[open] .tab{margin-top:10px}
+.kKopfN{display:flex;align-items:center;justify-content:space-between;gap:10px}.kKopfN h2{margin:0}
+.neuKnopf{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#d9d5ff;border-radius:999px;padding:6px 12px;font:700 13px var(--disp);cursor:pointer}.neuKnopf:hover{background:rgba(255,255,255,.15)}
+.karte.dunkel .zeilen{margin-top:12px}
+.neuZeile{animation:zeileRein .25s ease-out}@keyframes zeileRein{from{opacity:0;transform:translateY(-6px)}}
 .karte.dunkel{background:var(--ink);color:#fff;position:relative;overflow:hidden;border-radius:28px}
 .karte.dunkel::before{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(124,108,255,.55),transparent 70%);pointer-events:none}
 .karte.dunkel>*{position:relative}
@@ -263,7 +267,7 @@ body.mitLeiste{padding-bottom:96px}
 
 
   <section class="karte dunkel">
-    <h2>Deine Noten</h2>
+    <div class="kKopfN"><h2>Deine Noten</h2><button class="neuKnopf" id="neuAnfangen" aria-label="Alle Noten löschen und neu anfangen">↺ Neu</button></div>
     <div class="zeilen" id="zeilen"></div>
     <button class="add" id="add">+ Note hinzufügen</button>
     <div class="rest"><span>Zählt noch (offene Prüfungen)</span><b id="rest"></b></div>
@@ -376,12 +380,15 @@ function zeichneTabelle(){
     else{t="mindestens "+f1(x);c=x>=5.5?"schlecht":x>=4.8?"mittel":"gut"}
     return '<div><span class="z">'+f(z)+'</span><span class="w '+c+'">'+t+'</span></div>'}).join("");
 }
-function zeichneZeilen(){
-  $("zeilen").innerHTML=S.n.map(function(r,i){
-    return '<div class="zeile"><label class="feld note'+(r.n>=1&&r.n<=6?' '+stufe(r.n):'')+'"><small>Note</small><input inputmode="decimal" maxlength="4" placeholder="–" value="'+(r.n==null?'':r.n)+'" data-i="'+i+'" data-k="n" aria-label="Note '+(i+1)+'"></label>'+
-      '<label class="feld"><input inputmode="decimal" maxlength="5" placeholder="–" value="'+(r.p==null?'':r.p)+'" data-i="'+i+'" data-k="p" aria-label="Prozent Note '+(i+1)+'"><small>%</small></label>'+
-      '<button class="del" data-del="'+i+'" aria-label="Note '+(i+1)+' entfernen">×</button></div>'}).join("");
-}
+function zeileHtml(r,i){
+    return '<div class="zeile"><label class="feld note'+(r.n>=1&&r.n<=6?' '+stufe(r.n):'')+'"><small>Note</small><input inputmode="decimal" enterkeyhint="next" maxlength="4" placeholder="–" value="'+(r.n==null?'':r.n)+'" data-i="'+i+'" data-k="n" aria-label="Note '+(i+1)+'"></label>'+
+      '<label class="feld"><input inputmode="decimal" enterkeyhint="next" maxlength="5" placeholder="–" value="'+(r.p==null?'':r.p)+'" data-i="'+i+'" data-k="p" aria-label="Prozent Note '+(i+1)+'"><small>%</small></label>'+
+      '<button class="del" data-del="'+i+'" aria-label="Note '+(i+1)+' entfernen">×</button></div>'}
+function zeichneZeilen(){$("zeilen").innerHTML=S.n.map(zeileHtml).join("")}
+/* Ist die letzte Zeile ausgefüllt, kommt automatisch eine neue leere Zeile dazu (ohne die Eingabe zu stören) */
+function autoZeile(){var l=S.n[S.n.length-1];if(!l||l.n==null||l.p==null||S.n.length>=30)return;
+  S.n.push({n:null,p:null});$("zeilen").insertAdjacentHTML("beforeend",zeileHtml(S.n[S.n.length-1],S.n.length-1));
+  var neu=$("zeilen").lastElementChild;neu.classList.add("neuZeile")}
 function zeichneRest(){var b=basis();$("rest").textContent=f(b.rest)+" %";$("warn").hidden=!b.zuviel;$("warn").textContent=b.zuviel?"Zusammen sind es "+f(b.p)+" %. Prüf die Prozent, insgesamt sind es 100 %.":""}
 function alles(){$("ziele").innerHTML=ZIELE.map(function(z){return '<button aria-pressed="'+(z===S.ziel)+'" data-z="'+z+'">'+f(z)+'</button>'}).join("");$("rund").checked=S.rund;zeichneZeilen();aktualisiere()}
 /* Zielnote automatisch: die nächste halbe Note über dem aktuellen Stand (sonst den Stand halten) */
@@ -402,15 +409,17 @@ function zeichneLeiste(){
 
 $("ziele").onclick=function(e){var b=e.target.closest("[data-z]");if(!b)return;S.ziel=+b.dataset.z;[].forEach.call($("ziele").children,function(x){x.setAttribute("aria-pressed",String(+x.dataset.z===S.ziel))});aktualisiere()};
 $("zeilen").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i,k=t.dataset.k;if(isNaN(i))return;var v=zahl(t.value);
-  if(k==="n"){S.n[i].n=(v!=null&&!isNaN(v)&&v>=1&&v<=6)?v:null;var lab=t.parentNode;lab.className="feld note"+(S.n[i].n!=null?" "+stufe(S.n[i].n):"")}
+  if(k==="n"){S.n[i].n=(v!=null&&!isNaN(v)&&v>=1&&v<=6)?v:null;var lab=t.parentNode;lab.className="feld note"+(S.n[i].n!=null?" "+stufe(S.n[i].n):"");
+    if(S.n[i].n!=null&&S.n[i].p==null&&i>0&&S.n[i-1].p!=null){S.n[i].p=S.n[i-1].p;var pf=document.querySelector('[data-i="'+i+'"][data-k="p"]');if(pf)pf.value=S.n[i].p}}
   else S.n[i].p=(v!=null&&!isNaN(v)&&v>0&&v<=100)?v:null;
-  aktualisiere()});
+  autoZeile();aktualisiere()});
 $("zeilen").addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();var t=e.target,i=+t.dataset.i;
   if(t.dataset.k==="n"){var p=document.querySelector('[data-i="'+i+'"][data-k="p"]');p.focus();p.select()}
-  else if(i===S.n.length-1)$("add").click();else document.querySelector('[data-i="'+(i+1)+'"][data-k="n"]').focus()});
+  else if(i===S.n.length-1)$("add").click();else{var nx=document.querySelector('[data-i="'+(i+1)+'"][data-k="n"]');nx.focus();nx.select()}});
 $("zeilen").onclick=function(e){var b=e.target.closest("[data-del]");if(!b)return;S.n.splice(+b.dataset.del,1);if(!S.n.length)S.n.push({n:null,p:null});zeichneZeilen();aktualisiere()};
 $("add").onclick=function(){var letzte=S.n[S.n.length-1];S.n.push({n:null,p:letzte&&letzte.p?letzte.p:null});zeichneZeilen();aktualisiere();document.querySelector('[data-i="'+(S.n.length-1)+'"][data-k="n"]').focus()};
 $("rund").onchange=function(){S.rund=this.checked;aktualisiere()};
+$("neuAnfangen").onclick=function(){var hat=S.n.some(function(r){return r.n!=null||r.p!=null});if(hat&&!confirm("Alle Noten löschen und neu anfangen?"))return;S.n=[{n:null,p:null},{n:null,p:null}];alles();var e=document.querySelector('[data-i="0"][data-k="n"]');if(e)e.focus()};
 $("leeren").onclick=function(){if(confirm("Alle Noten löschen?")){S.n=[{n:null,p:null},{n:null,p:null}];alles()}};
 /* Kanti Plus/Minus mit Fach-Ordnern und Semestern */
 var FAECHER=["Deutsch","Mathematik","Englisch","Französisch","Italienisch","Latein","Spanisch","Biologie","Chemie","Physik","Geschichte","Geografie","Wirtschaft und Recht","Bildnerisches Gestalten","Musik","Informatik","Philosophie","Sport"];

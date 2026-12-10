@@ -777,6 +777,7 @@ function impStart(dateien){
 }
 function impAuswerten(j,name){
   if(!j.ist_noten_uebersicht){imp.meldungen.push(name+"Auf diesem Bild habe ich keine NESA-Noten gefunden.");return}
+  if(j.uebersicht)imp.meldungen.push(name+"Das ist die Fächer-Übersicht: Ich habe den Schnitt pro Fach erkannt. Für einzelne Noten mit Datum mach einen Screenshot der Noten in einem Fach.");
   if(j.bildqualitaet==="unscharf")imp.meldungen.push(name+"Das Bild ist unscharf. Prüf die gelb markierten Werte besonders genau oder mach einen schärferen Screenshot.");
   else if(j.bildqualitaet==="teilweise_unleserlich")imp.meldungen.push(name+"Ein Teil des Bildes war schlecht lesbar. Die unsicheren Werte sind gelb markiert.");
   var anz=0;
@@ -788,7 +789,7 @@ function impAuswerten(j,name){
       var note=typeof n.note==="number"?Math.round(n.note*1000)/1000:null;if(note==null||note<1||note>6)u.note=1;
       if(j.bildqualitaet==="unscharf"){u.note=1;u.datum=1}
       var ziel=impFachFinden(fa.fach,fa.fach_original),fachName=String(fa.fach||fa.fach_original||"Fach").replace(/[<>]/g,"").trim().slice(0,24)||"Fach";
-      zeilen.push({an:true,fach:ziel?ziel.name:fachName,ziel:ziel?ziel.id:"neu:"+fachName,datum:dat,note:note,g:gw.g,u:u,titel:String(n.titel||"").slice(0,60),hinweis:""});
+      zeilen.push({an:true,fach:ziel?ziel.name:fachName,ziel:ziel?ziel.id:"neu:"+fachName,datum:dat,note:note,g:gw.g,u:u,titel:String(n.titel||"").slice(0,60),hinweis:String(n.hinweis||"").slice(0,200)});
     });
     // Schnitt vom Bild mit den erkannten Noten vergleichen
     if(typeof fa.schnitt_angezeigt==="number"&&zeilen.length&&zeilen.every(function(z){return z.note!=null})){
@@ -963,7 +964,28 @@ function impZeilenAusWorten(data){
   var zeilen=[];
   w.forEach(function(x){var z=zeilen[zeilen.length-1];if(z&&Math.abs(x.y-z.y)<mh*0.6){z.w.push(x);z.y=(z.y*(z.w.length-1)+x.y)/z.w.length}else zeilen.push({y:x.y,w:[x]})});
   return zeilen.map(function(z){z.w.sort(function(a,b){return a.x-b.x});var c=z.w.reduce(function(s,x){return s+x.c},0)/z.w.length;return{t:z.w.map(function(x){return x.t}).join(" "),c:c}});
-}function impNesaLesen(data){
+}
+/* NESA-Fächerübersicht: pro Fach nur der Schnitt (z. B. «B-1Wa-ZI Biologie 3.450»), ohne Datum */
+function impUebersicht(zeilen){
+  var re=/(?<![\d.,])([1-6])\s?[.,]\s?(\d{1,3})(?![\d.,])/,nurName=/^[A-Za-zÄÖÜäöüéè][A-Za-zÄÖÜäöüéè .\-]{2,40}$/,f=[],c=[],gesehen={};
+  var t=zeilen.map(function(z){return{t:z.t.replace(/[|]/g," ").replace(/\s+/g," ").trim(),c:z.c}});
+  t.forEach(function(z,i){
+    var m=re.exec(z.t);if(!m)return;
+    var wert=Number(m[1]+"."+m[2]);if(!(wert>=1&&wert<=6))return;
+    var rest=(z.t.slice(0,m.index)+" "+z.t.slice(m.index+m[0].length)).trim(),name=null,orig=rest;
+    var nach=t[i+1],vor=t[i-1];
+    if(nach&&!re.test(nach.t)&&nurName.test(nach.t)){name=impFachAusText(nach.t)||nach.t;orig=nach.t}
+    if(!name&&rest){var r=impFachAusText(rest);if(r)name=r;else if(nurName.test(rest.replace(/\S*\d\S*/g,"").trim())&&rest.replace(/\S*\d\S*/g,"").trim().length>=3)name=rest.replace(/\S*\d\S*/g,"").trim()}
+    if(!name&&vor&&!re.test(vor.t)&&nurName.test(vor.t)){name=impFachAusText(vor.t)||vor.t;orig=vor.t}
+    if(!name)return;
+    name=name.replace(/\s+/g," ").slice(0,24);var k=name.toLowerCase();if(gesehen[k])return;gesehen[k]=1;
+    var heute=new Date(),d=heute.getFullYear()+"-"+String(heute.getMonth()+1).padStart(2,"0")+"-"+String(heute.getDate()).padStart(2,"0");
+    f.push({fach:name,fach_original:orig.slice(0,40),schnitt_angezeigt:null,noten:[{datum:d,titel:"Schnitt aus der NESA-Übersicht",note:wert,gewichtung:null,gewichtung_art:"keine",unsicher:z.c<75?["note"]:[],hinweis:"Das ist dein bisheriger Schnitt. Trag bei % ein, wie viel die bisherigen Prüfungen zusammen zählen (z. B. 60 %), damit die nötige Note stimmt."}]});
+    c.push(z.c);
+  });
+  return{f:f,c:c};
+}
+function impNesaLesen(data){
   var zeilen=impZeilenAusWorten(data);
   if(!zeilen.length)zeilen=(data.lines&&data.lines.length?data.lines.map(function(l){return{t:String(l.text||"").trim(),c:l.confidence}}):String(data.text||"").split(/\n/).map(function(t){return{t:t.trim(),c:data.confidence}})).filter(function(z){return z.t});
   var faecher=[],akt=null,konf=[],anz=0;
@@ -997,6 +1019,7 @@ function impZeilenAusWorten(data){
   var jahre={};faecher.forEach(function(f){f.noten.forEach(function(n){if(n.datum){var y=n.datum.slice(0,4);jahre[y]=(jahre[y]||0)+1}})});
   var oft=Object.keys(jahre).sort(function(a,b){return jahre[b]-jahre[a]})[0];
   if(oft&&Object.keys(jahre).length>1)faecher.forEach(function(f){f.noten.forEach(function(n){if(n.datum&&n.datum.slice(0,4)!==oft&&n.unsicher.indexOf("datum")<0)n.unsicher.push("datum")})});
+  if(!anz){var ue=impUebersicht(zeilen);if(ue.f.length){var um=ue.c.reduce(function(a,b){return a+b},0)/ue.c.length;return{ist_noten_uebersicht:true,uebersicht:true,bildqualitaet:um<55?"unscharf":um<75?"teilweise_unleserlich":"gut",hinweis:"",faecher:ue.f}}}
   var mittel=konf.length?konf.reduce(function(a,b){return a+b},0)/konf.length:0;
   return{ist_noten_uebersicht:anz>0,bildqualitaet:!anz?"gut":mittel<55?"unscharf":mittel<75?"teilweise_unleserlich":"gut",hinweis:"",faecher:faecher};
 }alles();modus(S.modus);

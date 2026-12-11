@@ -154,6 +154,11 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .syncInfo{margin:10px 0 0;font-size:12.5px;color:var(--grau);text-align:center}
 .fachOffen #kFreunde,.fachOffen #kHolen,.fachOffen .syncZeile,.fachOffen #kSync,.fachOffen #kSyncInfo{display:none!important}
 .gRech{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#f3f0ff;font-size:13.5px;color:#4a3db8}.gRech i{font-style:normal;color:#8a80d6;font-weight:700}.gRech b{font-weight:800}
+.frKopf{display:flex;align-items:center;gap:8px;margin-bottom:6px}.frKopf h2{margin:0}.frKopf span{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#efebff;color:#4a3db8;font:800 13px var(--disp)}
+.frHaupt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.frHaupt button{padding:13px 8px;border-radius:14px;border:2px solid #d9d3f7;background:#fff;color:var(--lila);font:700 14.5px var(--disp);cursor:pointer;line-height:1.2}.frHaupt button:first-child{background:var(--lila);border-color:var(--lila);color:#fff}.frHaupt small{display:block;font:800 13px var(--disp);letter-spacing:.05em;opacity:.85;margin-top:2px}
+.frPanel{margin-top:8px;padding:14px;border-radius:16px;background:#f3f0ff;text-align:center}.frPanel>small{display:block;font-size:13px;color:#5b50a8;margin-bottom:8px}.frGrossCode{display:block;font:800 30px var(--disp);letter-spacing:.08em;color:#3c2fb0;margin:2px 0 6px}
+.frPKn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.frPKn button{padding:12px;border-radius:12px;border:2px solid #d9d3f7;background:#fff;color:var(--lila);font:700 14.5px var(--disp);cursor:pointer}.frPKn button.voll{background:var(--lila);border-color:var(--lila);color:#fff}
+.frPanel .frEin input{text-align:left}.frB.grau{font-size:13px;color:var(--grau);font-weight:600}
 .freunde h2{margin:0 0 4px}.frInfo{margin:0 0 12px;font-size:14px;color:var(--grau)}
 .frEin{display:grid;grid-template-columns:1fr auto;gap:8px}.frEin input{min-width:0;padding:12px;border-radius:12px;border:2px solid #d9d3f7;font:16px inherit;background:#fff}.frEin button{padding:0 16px;border:0;border-radius:12px;background:var(--lila);color:#fff;font:700 15px var(--disp);cursor:pointer}
 .frCode{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:#f3f0ff;margin-bottom:12px}.frCode b{font:800 22px var(--disp);letter-spacing:.06em;color:#3c2fb0}.frCode small{display:block;font-size:12.5px;color:var(--grau)}
@@ -947,41 +952,49 @@ function frSpark(l){var W=92,H=30,m=1;l.forEach(function(v){m=Math.max(m,Math.ab
   return '<svg class="frSp" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><line x1="0" x2="'+W+'" y1="'+H/2+'" y2="'+H/2+'" stroke="#ddd8f3"/><polyline points="'+pts+'" fill="none" stroke="'+(l[l.length-1]>=0?'#16a34a':'#dc4a2f')+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>'}
 function frWann(t){if(!t)return "";var m=Math.round((Date.now()-t)/60000);return m<2?"gerade eben":m<60?"vor "+m+" Min.":m<1440?"vor "+Math.round(m/60)+" Std.":"vor "+Math.round(m/1440)+" Tagen"}
 function zeichneFreunde(){
-  var el=$("kFreunde");if(!el)return;var T=S.teilen,h='<h2>👥 Freunde</h2>';
-  if(T.an){h+='<div class="frCode"><div><small>Dein Code für Freunde</small><b>'+frCodeZeigen(T.code)+'</b><small>als «'+esc(T.name)+'»'+(T.fehler?' · gerade keine Verbindung':'')+'</small></div><div class="frKn"><button data-fr="kopieren">Kopieren</button></div></div>';}
-  else h+='<p class="frInfo">Teil deine Plus/Minus-Kurve mit Freunden und sieh ihre. Freunde sehen nur deine Bilanz und den Verlauf, <b>keine einzelnen Noten</b>.</p>'+
-    '<div class="frEin"><input id="frName" maxlength="20" placeholder="Dein Spitzname" aria-label="Dein Spitzname" autocomplete="off"><button data-fr="an">Teilen</button></div>';
-  if(FR.fehler)h+='<p class="warn">'+esc(FR.fehler)+'</p>';
+  var el=$("kFreunde");if(!el)return;var T=S.teilen,P=FR.panel,h='<div class="frKopf"><h2>👥 Freunde</h2>'+(S.freunde.length?'<span>'+S.freunde.length+'</span>':'')+'</div>';
+  if(!S.freunde.length&&!P)h+='<p class="frInfo">Sieh die Plus/Minus-Kurven deiner Freunde. Sie sehen von dir nur die Bilanz, <b>keine Noten</b>.</p>';
   if(S.freunde.length){h+='<div class="frListe">';S.freunde.forEach(function(x,i){var d=FR.daten[x.c];
     var name=x.name||(d&&!d.aus&&d.n)||x.n||frCodeZeigen(x.c),zeile;
-    if(!d)zeile='<span class="frB">…</span>';
-    else if(d.weg||d.aus)zeile='<span class="frB" style="font-size:13px;color:var(--grau)">teilt nicht mehr</span>';
-    else if(d.fehler)zeile='<span class="frB" style="font-size:13px;color:var(--grau)">offline</span>';
+    if(!d)zeile='<span></span><span class="frB">…</span>';
+    else if(d.weg||d.aus)zeile='<span></span><span class="frB grau">teilt nicht mehr</span>';
+    else if(d.fehler)zeile='<span></span><span class="frB grau">offline</span>';
     else zeile=frSpark(d.l)+'<span class="frB '+(d.b>=0?'plus':'minus')+'">'+vz(d.b)+'</span>';
-    h+='<div class="frZ"><button class="frName" data-frauf="'+i+'">'+esc(name)+(d&&d.t&&!d.aus?'<small>'+frWann(d.t)+'</small>':'')+'</button>'+(d&&!d.weg&&!d.aus&&!d.fehler?zeile:'<span></span>'+zeile)+'<button class="del" data-frweg="'+i+'" aria-label="'+esc(name)+' entfernen">×</button>'+
+    h+='<div class="frZ"><button class="frName" data-frauf="'+i+'">'+esc(name)+(d&&d.t&&!d.aus?'<small>'+frWann(d.t)+'</small>':'')+'</button>'+zeile+'<button class="del" data-frweg="'+i+'" aria-label="'+esc(name)+' entfernen">×</button>'+
       (FR.offen===x.c&&d&&d.l&&!d.aus?'<div class="frGross fWelle">'+kWelle(d.l,d.l.slice(1).map(function(){return["",""]}),false)+'</div>':'')+'</div>'});h+='</div>'}
-  h+='<div class="frEin" style="margin-top:'+(S.freunde.length?'0':'12px')+'"><input id="frCode" maxlength="12" placeholder="Code eines Freundes" aria-label="Code eines Freundes" autocomplete="off" autocapitalize="characters"><button data-fr="dazu">Hinzufügen</button></div>';
-  if(T.an)h+='<button class="frAus" data-fr="aus">Teilen beenden</button>';
+  if(FR.fehler)h+='<p class="warn">'+esc(FR.fehler)+'</p>';
+  if(P==="code"){
+    if(T.an)h+='<div class="frPanel"><small>Dein Code für Freunde</small><b class="frGrossCode">'+frCodeZeigen(T.code)+'</b><small>Freunde sehen dich als «'+esc(T.name)+'»'+(T.fehler?' · gerade keine Verbindung':'')+'</small>'+
+      '<div class="frPKn"><button class="voll" data-fr="kopieren">Code kopieren</button><button data-fr="zu">Fertig</button></div><button class="frAus" data-fr="aus">Teilen beenden</button></div>';
+    else h+='<div class="frPanel"><small>Wie sollen dich deine Freunde sehen?</small><div class="frEin"><input id="frName" maxlength="20" placeholder="Dein Spitzname" aria-label="Dein Spitzname" autocomplete="off"><button data-fr="an">Code erstellen</button></div><button class="frAus" data-fr="zu">Abbrechen</button></div>';
+  }else if(P==="dazu"){
+    h+='<div class="frPanel"><small>Code von deinem Freund</small><div class="frEin"><input id="frCode" maxlength="12" placeholder="z. B. K7QM-2XRP" aria-label="Code eines Freundes" autocomplete="off" autocapitalize="characters"><button data-fr="dazu">Hinzufügen</button></div><button class="frAus" data-fr="zu">Abbrechen</button></div>';
+  }else{
+    h+='<div class="frHaupt"><button data-fr="code">'+(T.an?'📤 Mein Code<small>'+frCodeZeigen(T.code)+'</small>':'📤 Meinen Code holen')+'</button><button data-fr="neu">＋ Freund hinzufügen</button></div>';
+  }
   el.innerHTML=h;
+  var f=el.querySelector("#frName,#frCode");if(f&&FR.fokus){f.focus();FR.fokus=false}
 }
 $("kFreunde").onclick=function(e){
   var b=e.target.closest("[data-fr],[data-frauf],[data-frweg]");if(!b)return;FR.fehler="";
   if(b.dataset.frauf!=null){var c=S.freunde[+b.dataset.frauf].c;FR.offen=FR.offen===c?null:c;zeichneFreunde();return}
   if(b.dataset.frweg!=null){var x=S.freunde[+b.dataset.frweg];if(confirm((x.name||frCodeZeigen(x.c))+" aus deiner Liste entfernen?")){S.freunde.splice(+b.dataset.frweg,1);sichern();zeichneFreunde()}return}
   var a=b.dataset.fr;
+  if(a==="code"||a==="neu"){FR.panel=a==="code"?"code":"dazu";FR.fokus=true;zeichneFreunde();return}
+  if(a==="zu"){FR.panel=null;zeichneFreunde();return}
   if(a==="an"){var n=String($("frName").value||"").replace(/[<>]/g,"").trim().slice(0,20);if(!n){FR.fehler="Gib zuerst einen Spitznamen ein.";zeichneFreunde();return}
-    b.disabled=true;b.textContent="…";frErstellen(n).then(zeichneFreunde).catch(function(){S.teilen={};FR.fehler="Das hat nicht geklappt. Versuch es später nochmals.";zeichneFreunde()})}
+    b.disabled=true;b.textContent="…";frErstellen(n).then(function(){FR.panel="code";zeichneFreunde()}).catch(function(){S.teilen={};FR.fehler="Das hat nicht geklappt. Versuch es später nochmals.";zeichneFreunde()})}
   else if(a==="kopieren"){var t="Mein Notenretter-Code: "+frCodeZeigen(S.teilen.code)+"\nhttps://tippkompass.github.io/notenretter/#kanti";
     var ok=function(){b.textContent="✓ Kopiert";setTimeout(function(){b.textContent="Kopieren"},2000)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt("Kopier deinen Code:",frCodeZeigen(S.teilen.code))});else prompt("Kopier deinen Code:",frCodeZeigen(S.teilen.code))}
-  else if(a==="aus"){if(confirm("Teilen beenden? Deine Freunde sehen deine Kurve dann nicht mehr. Wenn du später wieder teilst, bekommst du einen neuen Code."))frStopp()}
+  else if(a==="aus"){if(confirm("Teilen beenden? Deine Freunde sehen deine Kurve dann nicht mehr. Wenn du später wieder teilst, bekommst du einen neuen Code.")){FR.panel=null;frStopp()}}
   else if(a==="dazu"){var c=frCodeNorm($("frCode").value);
     if(!/^[A-Z2-9]{8}$/.test(c)){FR.fehler="Ein Code hat 8 Zeichen, zum Beispiel K7QM-2XRP.";zeichneFreunde();return}
     if(S.teilen.an&&c===S.teilen.code){FR.fehler="Das ist dein eigener Code.";zeichneFreunde();return}
     if(S.freunde.some(function(x){return x.c===c})){FR.fehler="Diesen Freund hast du schon.";zeichneFreunde();return}
     b.disabled=true;b.textContent="…";
     frLesen(c).then(function(d){if(!d||d.aus){FR.fehler="Zu diesem Code gibt es nichts. Prüf, ob du ihn richtig abgeschrieben hast.";zeichneFreunde();return}
-      FR.daten[c]=d;S.freunde.push({c:c,n:d.n});sichern();zeichneFreunde()}).catch(function(){FR.fehler="Gerade keine Verbindung. Versuch es nochmals.";zeichneFreunde()})}
+      FR.daten[c]=d;S.freunde.push({c:c,n:d.n});FR.panel=null;sichern();zeichneFreunde()}).catch(function(){FR.fehler="Gerade keine Verbindung. Versuch es nochmals.";zeichneFreunde()})}
 };
 zeichneFreunde();
 $("kPush").onclick=function(e){var b=e.target.closest("[data-push]");if(!b)return;if(b.dataset.push==="an")kPushAn();else if(confirm("Erinnerungen ausschalten?"))kPushAus()};

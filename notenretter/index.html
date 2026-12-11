@@ -486,6 +486,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function vz(x){x=Math.round(x*100)/100;return(x>0?"+":x<0?"−":"±")+f(Math.abs(x))}
 function rund(x){return Math.round(x*2+1e-9)/2}
 function fSchnitt(n){var s=0,g=0;n.forEach(function(p){var w=p.g||100;s+=p.n*w;g+=w});return g?s/g:null}
+/* Zusammengelegte Fächer (BG+Musik, Wirtschaft): zuerst der Schnitt jedes Fachs, dann der Schnitt dieser Schnitte */
+function gMittel(listen){var s=0,a=0;listen.forEach(function(n){var x=fSchnitt(n);if(x!=null){s+=x;a++}});return a?s/a:null}
+function schnittF(fach){return fach.teile?gMittel(fach.teile.map(function(t){return t.n})):fSchnitt(fach.n)}
+function schnittMit(fach,x,g,teil){var neu={n:x,g:g};if(!fach.teile)return fSchnitt(fach.n.concat([neu]));
+  return gMittel(fach.teile.map(function(t){return t===teil?t.n.concat([neu]):t.n}))}
+function kTeilAkt(fach){var r=null;if(fach.teile)fach.teile.forEach(function(t){if(t.id===kTeilWahl)r=t});return r||(fach.teile?fach.teile[0]:null)}
 function faktor(){return S.kanti.doppelt?2:1}
 function pkt(r){var d=r-4;return d>=0?d:d*faktor()}
 function heute(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -499,8 +505,8 @@ function gruppeName(k){return k==="kunst"?"BG & Musik":"Wirtschaft"}
 /* Zusammengelegte Fächer erscheinen als EIN Ordner mit allen Noten; jede Note bleibt im echten Fach gespeichert */
 function kGruppeFach(key){var teile=semAkt().f.filter(function(x){return!istOhne(x.name)&&gruppeVon(x.name)===key});if(!teile.length)return null;
   var n=[];teile.forEach(function(t){n=n.concat(t.n)});
-  var pr=null;teile.forEach(function(t){var p=kPrAktiv(t);if(p&&(!pr||p.d<pr.d))pr=p});
-  return{id:"g:"+key,name:gruppeName(key),gruppe:key,teile:teile,n:n,pr:pr,zu:teile.every(function(t){return t.zu})&&false}}
+  var pr=null,prTeil=null;teile.forEach(function(t){var p=kPrAktiv(t);if(p&&(!pr||p.d<pr.d)){pr=p;prTeil=t}});
+  return{id:"g:"+key,name:gruppeName(key),gruppe:key,teile:teile,n:n,pr:pr,prTeil:prTeil,zu:teile.every(function(t){return t.zu})&&false}}
 function teilVon(g,p){for(var i=0;i<g.teile.length;i++)if(g.teile[i].n.indexOf(p)>=0)return g.teile[i];return null}
 function kFach(){if(kOffen&&String(kOffen).indexOf("g:")===0)return kGruppeFach(kOffen.slice(2));var r=null;semAkt().f.forEach(function(x){if(x.id===kOffen)r=x});return r}
 /* Promotionsregeln: BG+Musik als ein Fach, Sport/ICT zählen nicht */
@@ -514,8 +520,8 @@ function istKunst(name){return /bildnerisch|^\s*bg\b|musik/i.test(name||"")}
 function promListen(fs,listen){
   var R=regeln(),out=[],kunst=[],wirt=[];
   fs.forEach(function(fach,i){var n=listen[i];if(istOhne(fach.name))return;if(R.kunst&&istKunst(fach.name)){kunst.push(n);return}if(R.wirtschaft!==false&&istWirtschaft(fach.name)){wirt.push(n);return}out.push(n)});
-  /* zusammengelegte Fächer: alle Prüfungen in einen Topf, jede mit ihrer eigenen Gewichtung */
-  [kunst,wirt].forEach(function(gr){var alle=[].concat.apply([],gr);if(alle.length)out.push(alle)});
+  /* zusammengelegte Fächer: Schnitt pro Fach, dann der Schnitt dieser Schnitte (jedes Fach zählt gleich) */
+  [kunst,wirt].forEach(function(gr){var t=gr.filter(function(n){return n.length}).map(function(n){return{n:fSchnitt(n),g:100}});if(t.length)out.push(t)});
   return out;
 }
 function regelnHtml(knopf){
@@ -543,7 +549,10 @@ function semBilanz(sem){
 }
 function fachLauf(fach){
   var bis=[],lauf=[0],lab=[];
-  sortiert(fach.n).forEach(function(p){bis.push(p);lauf.push(pkt(rund(fSchnitt(bis))));lab.push([f(p.n),datKurz(p.d)])});
+  var proT=fach.teile?fach.teile.map(function(){return[]}):null;
+  sortiert(fach.n).forEach(function(p){var s;
+    if(proT){fach.teile.forEach(function(t,i){if(t.n.indexOf(p)>=0)proT[i].push(p)});s=gMittel(proT)}else{bis.push(p);s=fSchnitt(bis)}
+    lauf.push(pkt(rund(s)));lab.push([f(p.n),datKurz(p.d)])});
   return{lauf:lauf,lab:lab};
 }
 function kWelle(lauf,lab,anim){
@@ -629,7 +638,7 @@ function zeichneKanti(anim){
       if(e.f)return ordHtml(e.f);
       var g=e.g,offenG=kGruppe===g.key,alle=[],teile=[];
       g.f.forEach(function(x){var sc=fSchnitt(x.n);alle=alle.concat(x.n);if(sc!=null)teile.push(kurzName(x.name)+' '+sc.toFixed(2))});
-      var gs=fSchnitt(alle),r=gs==null?null:rund(gs),c=r==null?"leer":stufe(r),name=g.key==="kunst"?"BG & Musik":"Wirtschaft";
+      var gs=gMittel(g.f.map(function(x){return x.n})),r=gs==null?null:rund(gs),c=r==null?"leer":stufe(r),name=g.key==="kunst"?"BG & Musik":"Wirtschaft";
       var karte='<button class="ord gruppe '+c+'" data-gruppe="'+g.key+'" aria-expanded="'+offenG+'" aria-label="'+name+(r!=null?', Zeugnisnote '+f(r):', noch keine Noten')+'"><span class="oName">'+name+'</span>'+
         '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(gs!=null?'Schnitt <b>'+gs.toFixed(2)+'</b> · '+vz(pkt(r))+'<span class="oTag">'+esc(teile.join(' · '))+' · '+alle.length+' Prüfung'+(alle.length===1?'':'en')+'</span>':'noch leer')+'</span></button>';
       return karte;
@@ -653,6 +662,7 @@ function zeichneKanti(anim){
   impZeichne();
 }
 /* Welche Note braucht es an der nächsten Prüfung? */
+function kMinNoteF(fn,ziel){for(var i=10;i<=60;i++){var x=i/10;if(rund(fn(x))>=ziel)return x}return 6.1}
 function kMinNote(n,g,ziel){
   var s=0,w=0;n.forEach(function(p){var q=p.g||100;s+=p.n*q;w+=q});
   var x=Math.ceil(((ziel-0.25)*(w+g)-s)/g*10-1e-9)/10;
@@ -663,15 +673,17 @@ function kMinNote(n,g,ziel){
 function kPrAktiv(fach){return fach.pr&&fach.pr.d&&fach.pr.d>=heute()?fach.pr:null}
 function kZielText(fach){
   if(!fach.n.length)return "";
-  var pr=kPrAktiv(fach),g=pr&&pr.g>0?pr.g:100,r=rund(fSchnitt(fach.n));
-  if(r<6){var x=kMinNote(fach.n,g,r+0.5);if(x<=6)return "Mit einer "+f(x)+" wird's eine "+f(r+0.5)+"."}
-  var y=kMinNote(fach.n,g,r);
+  var pr=kPrAktiv(fach),g=pr&&pr.g>0?pr.g:100,r=rund(schnittF(fach));
+  var teil=fach.teile?(pr&&fach.prTeil)||kTeilAkt(fach):null,wo=teil?" in "+kurzName(teil.name):"";
+  var fn=function(x){return schnittMit(fach,x,g,teil)};
+  if(r<6){var x=kMinNoteF(fn,r+0.5);if(x<=6)return "Mit einer "+f(x)+wo+" wird's eine "+f(r+0.5)+"."}
+  var y=kMinNoteF(fn,r);
   if(y<=1)return "Deine "+f(r)+" ist sicher.";
-  return "Mit einer "+f(y)+" bleibt's eine "+f(r)+".";
+  return "Mit einer "+f(y)+wo+" bleibt's eine "+f(r)+".";
 }
 function datTag(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");if(!m)return "";var t=new Date(+m[1],+m[2]-1,+m[3]);return ["So","Mo","Di","Mi","Do","Fr","Sa"][t.getDay()]+" "+(+m[3])+"."+(+m[2])+"."}
 function zeichneFach(fach,semOff,anim){
-  var offen=semOff&&!fach.zu,s=fSchnitt(fach.n),r=s==null?null:rund(s),fl=fachLauf(fach);
+  var offen=semOff&&!fach.zu,s=schnittF(fach),r=s==null?null:rund(s),fl=fachLauf(fach);
   var h='<button class="zurueck" data-akt="zurueck">← Alle Fächer</button>'+
     '<div class="fKopf"><h2>'+esc(fach.name)+'</h2>'+(fach.zu?'<span class="fStatus">🔒 abgeschlossen</span>':'')+'</div>'+
     '<div class="fZahlen"><div><b class="'+(r==null?'':stufe(r))+'">'+(r==null?'–':f(r))+'</b><span>Zeugnisnote</span></div><div><b>'+(s==null?'–':s.toFixed(2))+'</b><span>Schnitt genau</span></div><div><b>'+(r==null?'–':vz(pkt(r)))+'</b><span>Punkte</span></div></div>';
@@ -715,7 +727,7 @@ function kVorschau(){
   var zl=$("kVorZeile");
   if(v==null||isNaN(v)||v<1||v>6){el.innerHTML="";el.className="vorschau";if(zl)zl.hidden=true;return}
   if(zl){var gz=pz>0?pz:100;zl.innerHTML='<span class="pDat">'+datLang($("kDatum").value)+'</span><span class="pNote '+stufe(v)+'">'+f(v)+'</span><span class="pGew">'+(gz!==100?f(gz)+' %':'')+'</span><span class="neuTag">neu</span>';zl.hidden=false}
-  var g=pz>0?pz:100,s0=fSchnitt(fach.n),r0=s0==null?null:rund(s0),s1=fSchnitt(fach.n.concat([{n:v,g:g}])),r1=rund(s1),p1=pkt(r1);
+  var g=pz>0?pz:100,s0=schnittF(fach),r0=s0==null?null:rund(s0),s1=schnittMit(fach,v,g,kTeilAkt(fach)),r1=rund(s1),p1=pkt(r1);
   el.className="vorschau "+stufe(r1);
   el.innerHTML='Deine Note: <b>'+f(v)+'</b>'+(g!==100?' ('+f(g)+' %)':'')+' · Zeugnisnote '+(r0==null?'':f(r0)+' → ')+'<b>'+f(r1)+'</b> · '+vz(p1)+' Punkt'+(Math.abs(p1)===1?'':'e')+' <span>(Schnitt '+s1.toFixed(2)+')</span>';
 }
@@ -1031,9 +1043,9 @@ function zeichnePruef(){
     if(g!==grp){out+='<div class="pWoche">'+g+'</div>';grp=g}
     var o=pruefOrdner(x),fa=o.ord,name=fa?fa.name:(KUERZEL[impNorm(x.c).split(" ")[0]]||x.c.split("-")[0]);
     var gew=x.g!==1?(x.g===0.5?"zählt ½":"zählt "+f(x.g)+"×"):"";
-    var br="";if(fa&&fa.n&&fa.n.length){var r=rund(fSchnitt(fa.n)),gp=Math.round(x.g*100);
-      if(r<6){var z=kMinNote(fa.n,gp,r+0.5);if(z<=6)br='für '+f(r+0.5)+'<b>'+f(z)+'</b>';}
-      if(!br){var y=kMinNote(fa.n,gp,r);br=y<=1?'deine '+f(r)+'<b>sicher</b>':'für '+f(r)+'<b>'+f(y)+'</b>'}}
+    var br="";if(fa&&fa.n&&fa.n.length){var r=rund(schnittF(fa)),gp=Math.round(x.g*100),tl=fa.teile?o.fa:null,fn=function(v){return schnittMit(fa,v,gp,tl)};
+      if(r<6){var z=kMinNoteF(fn,r+0.5);if(z<=6)br='für '+f(r+0.5)+'<b>'+f(z)+'</b>';}
+      if(!br){var y=kMinNoteF(fn,r);br=y<=1?'deine '+f(r)+'<b>sicher</b>':'für '+f(r)+'<b>'+f(y)+'</b>'}}
     var tag=x.d===h?"heute":x.d===mo?"morgen":datTag(x.d);
     var zeit=x.z?x.z+(x.e?'–'+x.e:''):'';
     out+='<button class="pPr" '+(fa?'data-pord="'+esc(fa.id)+'"':'disabled')+'><span class="pTag'+(x.d<=mo?' bald':'')+'">'+tag+(x.z?'<small>'+x.z+'</small>':'')+'</span><span class="pWas"><b>'+esc(name)+'</b><span>'+esc(x.t||"Prüfung")+(gew?' · '+gew:'')+'</span>'+(zeit?'<span class="pZeit">🕘 '+zeit+'</span>':'')+'</span><span class="pBr">'+br+'</span></button>';

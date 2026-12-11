@@ -120,6 +120,32 @@ service cloud.firestore {
       allow delete: if id.matches('[A-Za-z0-9_-]{30,40}');
     }
 
+    // Notenretter: Freunde. Die Plus/Minus-Kurve (keine einzelnen Noten) kann lesen, wer den Code kennt.
+    // Auflisten ist verboten. Schreiben darf nur der Besitzer, geschützt über eine Hash-Kette:
+    // Jede Änderung zeigt das Geheimnis s, das zum gespeicherten h passt, und legt h für das nächste Mal fest.
+    match /notenfreunde/{code} {
+      function okFreund(d) {
+        return d.keys().hasOnly(['n', 'b', 'l', 't', 'k', 'h', 's', 'aus'])
+          && d.n is string && d.n.size() >= 1 && d.n.size() <= 20
+          && d.b is number && d.b > -100 && d.b < 100
+          && d.l is list && d.l.size() <= 150
+          && d.t is int && d.k is int
+          && d.h is bytes && d.h.size() == 32
+          && d.get('aus', false) is bool;
+      }
+      allow get: if true;
+      allow list: if false;
+      allow create: if code.matches('[A-Z2-9]{8}')
+        && okFreund(request.resource.data)
+        && request.resource.data.k == 0
+        && !('s' in request.resource.data);
+      allow update: if okFreund(request.resource.data)
+        && request.resource.data.k == resource.data.k + 1
+        && request.resource.data.s is string && request.resource.data.s.size() == 64
+        && hashing.sha256(request.resource.data.s) == resource.data.h;
+      allow delete: if false;
+    }
+
     // Alles andere ist gesperrt
     match /{document=**} {
       allow read, write: if false;

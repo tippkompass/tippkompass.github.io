@@ -1,20 +1,6 @@
 {
- "STAND": "2026-12-11T19:43:00+01:00",
+ "STAND": "2026-12-11T21:18:00+01:00",
  "SPIELE": [
-  {
-   "id": "o4535d59d66",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-04T19:30:00Z",
-   "h": "Bayern München",
-   "a": "SC Paderborn",
-   "p": {
-    "h": 82.4,
-    "u": 10.7,
-    "a": 6.9
-   },
-   "res": "h"
-  },
   {
    "id": "o5089643216",
    "sport": "fussball",
@@ -3513,6 +3499,20 @@
     "a": 20.4
    },
    "res": "u"
+  },
+  {
+   "id": "o4535d59d66",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-04T19:30:00Z",
+   "h": "Bayern München",
+   "a": "SC Paderborn",
+   "p": {
+    "h": 82.4,
+    "u": 10.7,
+    "a": 6.9
+   },
+   "res": "h"
   }
  ]
 }

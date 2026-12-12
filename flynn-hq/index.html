@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FLYNN HQ</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#05070F;color:#E8F0FF;font-family:system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  .box{max-width:520px;padding:32px;border-radius:18px;background:rgba(20,28,50,.55);border:1px solid rgba(120,200,255,.18);box-shadow:0 0 24px rgba(62,230,255,.25)}
+  h1{margin:0 0 8px;letter-spacing:.12em;color:#3EE6FF}
+  p{color:#8A9BC0;line-height:1.5}
+  .ok{color:#4DFFB0;font-weight:600}
+  .no{color:#FF9F43;font-weight:600}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>FLYNN HQ</h1>
+  <p>Das Kommandozentrum wird gerade gebaut. Bald geht es hier los.</p>
+  <p id="nr">Verbindung zum Notenretter wird geprüft …</p>
+</div>
+<script>
+  // Platzhalter: prüft nur, ob die Notenretter-Daten auf dieser Domain lesbar sind (nur lesen, nichts schreiben)
+  (function () {
+    var el = document.getElementById('nr');
+    try {
+      var d = JSON.parse(localStorage.getItem('notenretter_v3') || 'null');
+      var k = d && d.kanti;
+      var sem = k && k.sem && k.sem[k.akt || 0];
+      if (sem) {
+        el.className = 'ok';
+        el.textContent = 'Notenretter verbunden: ' + sem.f.length + ' Fächer im ' + sem.name + ' gefunden.';
+      } else {
+        el.className = 'no';
+        el.textContent = 'Noch keine Notenretter-Daten gefunden.';
+      }
+    } catch (e) {
+      el.className = 'no';
+      el.textContent = 'Notenretter-Daten konnten nicht gelesen werden.';
+    }
+  })();
+</script>
+</body>
+</html>

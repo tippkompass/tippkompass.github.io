@@ -1,20 +1,6 @@
 {
- "STAND": "2026-12-12T17:57:00+01:00",
+ "STAND": "2026-12-12T18:58:00+01:00",
  "SPIELE": [
-  {
-   "id": "o550c0c298d",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-05T17:30:00Z",
-   "h": "Eintracht Frankfurt",
-   "a": "Werder Bremen",
-   "p": {
-    "h": 46.5,
-    "u": 24.3,
-    "a": 29.2
-   },
-   "res": "h"
-  },
   {
    "id": "ocd4d6b19f7",
    "sport": "fussball",
@@ -42,32 +28,6 @@
     "a": 48.2
    },
    "res": "h"
-  },
-  {
-   "id": "oe9cb2da1dc",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-12-05T17:00:00Z",
-   "h": "FC Vaduz",
-   "a": "Young Boys",
-   "p": {
-    "h": 19.4,
-    "u": 19,
-    "a": 61.6
-   }
-  },
-  {
-   "id": "odcd1254399",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-12-05T17:00:00Z",
-   "h": "FC Thun",
-   "a": "FC Luzern",
-   "p": {
-    "h": 38.9,
-    "u": 23.8,
-    "a": 37.3
-   }
   },
   {
    "id": "o85c1782488",
@@ -332,20 +292,6 @@
    "res": "h"
   },
   {
-   "id": "odfaf905afe",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-05T17:30:00Z",
-   "h": "Nottingham Forest",
-   "a": "Brighton",
-   "p": {
-    "h": 29.8,
-    "u": 28.7,
-    "a": 41.5
-   },
-   "res": "u"
-  },
-  {
    "id": "o0914c4bf6d",
    "sport": "fussball",
    "liga": "Premier League",
@@ -478,9 +424,9 @@
    "h": "Arsenal",
    "a": "Bournemouth",
    "p": {
-    "h": 58.9,
-    "u": 23.4,
-    "a": 17.7
+    "h": 59.3,
+    "u": 23.2,
+    "a": 17.5
    }
   },
   {
@@ -491,9 +437,9 @@
    "h": "Brighton",
    "a": "Everton",
    "p": {
-    "h": 56.1,
+    "h": 56,
     "u": 23.9,
-    "a": 20
+    "a": 20.1
    }
   },
   {
@@ -504,9 +450,9 @@
    "h": "Sunderland",
    "a": "Nottingham Forest",
    "p": {
-    "h": 25.6,
+    "h": 25.5,
     "u": 30.3,
-    "a": 44.1
+    "a": 44.2
    }
   },
   {
@@ -544,9 +490,9 @@
    "h": "FSV Mainz",
    "a": "SC Freiburg",
    "p": {
-    "h": 39.3,
+    "h": 39.4,
     "u": 26.7,
-    "a": 34
+    "a": 33.9
    }
   },
   {
@@ -557,9 +503,9 @@
    "h": "TSG Hoffenheim",
    "a": "Bayern München",
    "p": {
-    "h": 25,
+    "h": 24.8,
     "u": 22.1,
-    "a": 52.9
+    "a": 53.1
    }
   },
   {
@@ -570,9 +516,9 @@
    "h": "Werder Bremen",
    "a": "Bayer Leverkusen",
    "p": {
-    "h": 25.8,
-    "u": 22.8,
-    "a": 51.4
+    "h": 26,
+    "u": 22.9,
+    "a": 51.1
    }
   },
   {
@@ -609,9 +555,9 @@
    "h": "Young Boys",
    "a": "Lausanne-Sport",
    "p": {
-    "h": 68,
-    "u": 18.1,
-    "a": 13.9
+    "h": 68.7,
+    "u": 17.9,
+    "a": 13.4
    }
   },
   {
@@ -622,8 +568,8 @@
    "h": "Coventry City",
    "a": "Aston Villa",
    "p": {
-    "h": 25.8,
-    "u": 26.6,
+    "h": 25.7,
+    "u": 26.7,
     "a": 47.6
    }
   },
@@ -661,9 +607,9 @@
    "h": "FC Sion",
    "a": "FC Basel",
    "p": {
-    "h": 56.9,
+    "h": 57,
     "u": 21.8,
-    "a": 21.3
+    "a": 21.2
    }
   },
   {
@@ -674,9 +620,9 @@
    "h": "FC Lugano",
    "a": "FC Thun",
    "p": {
-    "h": 60.4,
+    "h": 60.2,
     "u": 20.2,
-    "a": 19.4
+    "a": 19.6
    }
   },
   {
@@ -701,8 +647,8 @@
    "a": "Werder Bremen",
    "p": {
     "h": 73.3,
-    "u": 14.8,
-    "a": 11.9
+    "u": 14.9,
+    "a": 11.8
    }
   },
   {
@@ -797,9 +743,9 @@
    "h": "Brentford",
    "a": "Newcastle",
    "p": {
-    "h": 52.4,
-    "u": 23.4,
-    "a": 24.2
+    "h": 50.8,
+    "u": 23.8,
+    "a": 25.4
    }
   },
   {
@@ -810,9 +756,9 @@
    "h": "Bournemouth",
    "a": "Coventry City",
    "p": {
-    "h": 65.5,
-    "u": 20,
-    "a": 14.5
+    "h": 65.6,
+    "u": 20.1,
+    "a": 14.3
    }
   },
   {
@@ -823,9 +769,9 @@
    "h": "FSV Mainz",
    "a": "1. FC Köln",
    "p": {
-    "h": 53.4,
+    "h": 53.3,
     "u": 23.6,
-    "a": 23
+    "a": 23.1
    }
   },
   {
@@ -836,9 +782,9 @@
    "h": "FC Augsburg",
    "a": "SC Paderborn",
    "p": {
-    "h": 53,
-    "u": 22.7,
-    "a": 24.3
+    "h": 54.3,
+    "u": 22.4,
+    "a": 23.3
    }
   },
   {
@@ -849,9 +795,126 @@
    "h": "Bayer Leverkusen",
    "a": "Eintracht Frankfurt",
    "p": {
-    "h": 62.7,
-    "u": 19,
-    "a": 18.3
+    "h": 62.6,
+    "u": 18.9,
+    "a": 18.5
+   }
+  },
+  {
+   "id": "o66284619d2",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-19T15:00:00Z",
+   "h": "Leeds United",
+   "a": "Fulham",
+   "p": {
+    "h": 51.8,
+    "u": 26,
+    "a": 22.2
+   }
+  },
+  {
+   "id": "o071f9e0e91",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-19T15:00:00Z",
+   "h": "Manchester City",
+   "a": "Hull City",
+   "p": {
+    "h": 79.6,
+    "u": 12.6,
+    "a": 7.8
+   }
+  },
+  {
+   "id": "o6a21bda9a4",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-19T17:30:00Z",
+   "h": "Liverpool",
+   "a": "Tottenham",
+   "p": {
+    "h": 52.8,
+    "u": 23.7,
+    "a": 23.5
+   }
+  },
+  {
+   "id": "oe659a79df5",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-20T14:00:00Z",
+   "h": "Brighton",
+   "a": "Ipswich Town",
+   "p": {
+    "h": 68.5,
+    "u": 18.7,
+    "a": 12.8
+   }
+  },
+  {
+   "id": "o49b6a52e56",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-19T14:30:00Z",
+   "h": "Elversberg",
+   "a": "Hamburger SV",
+   "p": {
+    "h": 49.5,
+    "u": 24.7,
+    "a": 25.8
+   }
+  },
+  {
+   "id": "o97932228df",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-19T17:30:00Z",
+   "h": "RB Leipzig",
+   "a": "Borussia Dortmund",
+   "p": {
+    "h": 44,
+    "u": 23.7,
+    "a": 32.3
+   }
+  },
+  {
+   "id": "oee0009f28c",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-20T14:30:00Z",
+   "h": "SC Freiburg",
+   "a": "VfB Stuttgart",
+   "p": {
+    "h": 45.1,
+    "u": 24.6,
+    "a": 30.3
+   }
+  },
+  {
+   "id": "o2e23939423",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-20T16:30:00Z",
+   "h": "Union Berlin",
+   "a": "TSG Hoffenheim",
+   "p": {
+    "h": 26.4,
+    "u": 23.2,
+    "a": 50.4
+   }
+  },
+  {
+   "id": "o005d267794",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-20T18:30:00Z",
+   "h": "Schalke 04",
+   "a": "Gladbach",
+   "p": {
+    "h": 42.7,
+    "u": 25.4,
+    "a": 31.9
    }
   }
  ],
@@ -877,14 +940,14 @@
    "text": "Bournemouth hat 2 der letzten 4 Spiele gewonnen, Coventry City nur 2 von 4. Dazu der Heimvorteil."
   },
   {
-   "id": "oab74bb13ea",
-   "wahl": "h",
-   "text": "FC St Gallen ist laut den Wettanbietern klarer Favorit. Dazu der Heimvorteil."
-  },
-  {
    "id": "o93366399c3",
    "wahl": "h",
    "text": "Bayer Leverkusen hat 3 der letzten 3 Spiele gewonnen, Eintracht Frankfurt nur 2 von 3. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o071f9e0e91",
+   "wahl": "h",
+   "text": "Manchester City hat 1 der letzten 4 Spiele gewonnen, Hull City nur 3 von 4. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -1820,7 +1883,7 @@
    "as": 1
   }
  ],
- "ODDS_AT": "2026-12-12T13:14:06.126Z",
+ "ODDS_AT": "2026-12-12T17:58:43.727Z",
  "ARCHIV": [
   {
    "id": "n1",
@@ -3548,6 +3611,62 @@
     "a": 13.8
    },
    "res": "h"
+  },
+  {
+   "id": "o550c0c298d",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-05T17:30:00Z",
+   "h": "Eintracht Frankfurt",
+   "a": "Werder Bremen",
+   "p": {
+    "h": 46.5,
+    "u": 24.3,
+    "a": 29.2
+   },
+   "res": "h"
+  },
+  {
+   "id": "oe9cb2da1dc",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-05T17:00:00Z",
+   "h": "FC Vaduz",
+   "a": "Young Boys",
+   "p": {
+    "h": 19.4,
+    "u": 19,
+    "a": 61.6
+   },
+   "res": "x"
+  },
+  {
+   "id": "odcd1254399",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-05T17:00:00Z",
+   "h": "FC Thun",
+   "a": "FC Luzern",
+   "p": {
+    "h": 38.9,
+    "u": 23.8,
+    "a": 37.3
+   },
+   "res": "x"
+  },
+  {
+   "id": "odfaf905afe",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-05T17:30:00Z",
+   "h": "Nottingham Forest",
+   "a": "Brighton",
+   "p": {
+    "h": 29.8,
+    "u": 28.7,
+    "a": 41.5
+   },
+   "res": "u"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-12T18:58:00+01:00",
+ "STAND": "2026-12-12T21:39:00+01:00",
  "SPIELE": [
   {
    "id": "ocd4d6b19f7",
@@ -156,19 +156,6 @@
    "res": "u"
   },
   {
-   "id": "o722f404a4b",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-12-05T19:30:00Z",
-   "h": "FC Zürich",
-   "a": "FC Lugano",
-   "p": {
-    "h": 28.9,
-    "u": 23.9,
-    "a": 47.2
-   }
-  },
-  {
    "id": "o4004aea3ca",
    "sport": "fussball",
    "liga": "Super League",
@@ -292,20 +279,6 @@
    "res": "h"
   },
   {
-   "id": "o0914c4bf6d",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-05T20:00:00Z",
-   "h": "Brentford",
-   "a": "Manchester City",
-   "p": {
-    "h": 29.4,
-    "u": 25.1,
-    "a": 45.5
-   },
-   "res": "u"
-  },
-  {
    "id": "ob8725d38e3",
    "sport": "fussball",
    "liga": "Premier League",
@@ -414,7 +387,8 @@
     "h": 57.6,
     "u": 22.2,
     "a": 20.2
-   }
+   },
+   "res": "u"
   },
   {
    "id": "o2c8e89da01",
@@ -480,7 +454,8 @@
     "h": 32.7,
     "u": 24.1,
     "a": 43.2
-   }
+   },
+   "res": "u"
   },
   {
    "id": "odba24353ff",
@@ -920,11 +895,6 @@
  ],
  "TOPS": [
   {
-   "id": "o6876137a77",
-   "wahl": "h",
-   "text": "Young Boys ist laut den Wettanbietern klarer Favorit. Dazu der Heimvorteil."
-  },
-  {
    "id": "o5f1e91629b",
    "wahl": "a",
    "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, TSG Hoffenheim nur 1 von 4. Ich setze trotzdem auf den Auswärtssieg."
@@ -948,6 +918,11 @@
    "id": "o071f9e0e91",
    "wahl": "h",
    "text": "Manchester City hat 1 der letzten 4 Spiele gewonnen, Hull City nur 3 von 4. Dazu der Heimvorteil."
+  },
+  {
+   "id": "oe659a79df5",
+   "wahl": "h",
+   "text": "Brighton hat 0 der letzten 4 Spiele gewonnen, Ipswich Town nur 0 von 4. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -1881,6 +1856,20 @@
    "a": "Union Berlin",
    "hs": 2,
    "as": 1
+  },
+  {
+   "d": "2026-12-12",
+   "h": "Manchester City",
+   "a": "Chelsea",
+   "hs": 3,
+   "as": 3
+  },
+  {
+   "d": "2026-12-12",
+   "h": "Gladbach",
+   "a": "Eintracht Frankfurt",
+   "hs": 2,
+   "as": 2
   }
  ],
  "ODDS_AT": "2026-12-12T17:58:43.727Z",
@@ -3665,6 +3654,34 @@
     "h": 29.8,
     "u": 28.7,
     "a": 41.5
+   },
+   "res": "u"
+  },
+  {
+   "id": "o722f404a4b",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-05T19:30:00Z",
+   "h": "FC Zürich",
+   "a": "FC Lugano",
+   "p": {
+    "h": 28.9,
+    "u": 23.9,
+    "a": 47.2
+   },
+   "res": "x"
+  },
+  {
+   "id": "o0914c4bf6d",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-05T20:00:00Z",
+   "h": "Brentford",
+   "a": "Manchester City",
+   "p": {
+    "h": 29.4,
+    "u": 25.1,
+    "a": 45.5
    },
    "res": "u"
   }

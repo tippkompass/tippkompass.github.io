@@ -1,76 +1,6 @@
 {
- "STAND": "2026-12-12T14:14:00+01:00",
+ "STAND": "2026-12-12T15:43:00+01:00",
  "SPIELE": [
-  {
-   "id": "o5089643216",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-05T14:30:00Z",
-   "h": "FC Augsburg",
-   "a": "1. FC Köln",
-   "p": {
-    "h": 47.9,
-    "u": 24.1,
-    "a": 28
-   },
-   "res": "h"
-  },
-  {
-   "id": "oa7ef7acc02",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-05T14:30:00Z",
-   "h": "Bayer Leverkusen",
-   "a": "Gladbach",
-   "p": {
-    "h": 71.2,
-    "u": 16.4,
-    "a": 12.4
-   },
-   "res": "h"
-  },
-  {
-   "id": "ocd71180a37",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-05T14:30:00Z",
-   "h": "RB Leipzig",
-   "a": "FSV Mainz",
-   "p": {
-    "h": 61.7,
-    "u": 20.2,
-    "a": 18.1
-   },
-   "res": "a"
-  },
-  {
-   "id": "o08bc048e18",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-05T14:30:00Z",
-   "h": "Union Berlin",
-   "a": "Hamburger SV",
-   "p": {
-    "h": 38.7,
-    "u": 27.9,
-    "a": 33.4
-   },
-   "res": "a"
-  },
-  {
-   "id": "o2d1c66b6eb",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-05T14:30:00Z",
-   "h": "SC Freiburg",
-   "a": "TSG Hoffenheim",
-   "p": {
-    "h": 52.9,
-    "u": 23.6,
-    "a": 23.5
-   },
-   "res": "u"
-  },
   {
    "id": "o550c0c298d",
    "sport": "fussball",
@@ -976,16 +906,6 @@
  ],
  "TOPS": [
   {
-   "id": "od8cb57580a",
-   "wahl": "h",
-   "text": "Borussia Dortmund hat 2 der letzten 4 Spiele gewonnen, FC Augsburg nur 2 von 3. Dazu der Heimvorteil."
-  },
-  {
-   "id": "o86f7326097",
-   "wahl": "h",
-   "text": "VfB Stuttgart hat 1 der letzten 4 Spiele gewonnen, Union Berlin nur 0 von 4. Dazu der Heimvorteil."
-  },
-  {
    "id": "o6876137a77",
    "wahl": "h",
    "text": "Young Boys ist laut den Wettanbietern klarer Favorit. Dazu der Heimvorteil."
@@ -1004,6 +924,16 @@
    "id": "of5e520d67f",
    "wahl": "h",
    "text": "Bournemouth hat 2 der letzten 4 Spiele gewonnen, Coventry City nur 2 von 4. Dazu der Heimvorteil."
+  },
+  {
+   "id": "oab74bb13ea",
+   "wahl": "h",
+   "text": "FC St Gallen ist laut den Wettanbietern klarer Favorit. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o93366399c3",
+   "wahl": "h",
+   "text": "Bayer Leverkusen hat 3 der letzten 3 Spiele gewonnen, Eintracht Frankfurt nur 2 von 3. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -3492,6 +3422,76 @@
     "a": 47.3
    },
    "res": "h"
+  },
+  {
+   "id": "o5089643216",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-05T14:30:00Z",
+   "h": "FC Augsburg",
+   "a": "1. FC Köln",
+   "p": {
+    "h": 47.9,
+    "u": 24.1,
+    "a": 28
+   },
+   "res": "h"
+  },
+  {
+   "id": "oa7ef7acc02",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-05T14:30:00Z",
+   "h": "Bayer Leverkusen",
+   "a": "Gladbach",
+   "p": {
+    "h": 71.2,
+    "u": 16.4,
+    "a": 12.4
+   },
+   "res": "h"
+  },
+  {
+   "id": "ocd71180a37",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-05T14:30:00Z",
+   "h": "RB Leipzig",
+   "a": "FSV Mainz",
+   "p": {
+    "h": 61.7,
+    "u": 20.2,
+    "a": 18.1
+   },
+   "res": "a"
+  },
+  {
+   "id": "o08bc048e18",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-05T14:30:00Z",
+   "h": "Union Berlin",
+   "a": "Hamburger SV",
+   "p": {
+    "h": 38.7,
+    "u": 27.9,
+    "a": 33.4
+   },
+   "res": "a"
+  },
+  {
+   "id": "o2d1c66b6eb",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-05T14:30:00Z",
+   "h": "SC Freiburg",
+   "a": "TSG Hoffenheim",
+   "p": {
+    "h": 52.9,
+    "u": 23.6,
+    "a": 23.5
+   },
+   "res": "u"
   }
  ]
 }

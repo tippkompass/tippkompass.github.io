@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-12T15:43:00+01:00",
+ "STAND": "2026-12-12T16:53:00+01:00",
  "SPIELE": [
   {
    "id": "o550c0c298d",
@@ -290,34 +290,6 @@
    "res": "a"
   },
   {
-   "id": "oc1b32a69a9",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-05T15:00:00Z",
-   "h": "Aston Villa",
-   "a": "Crystal Palace",
-   "p": {
-    "h": 57.3,
-    "u": 23.4,
-    "a": 19.3
-   },
-   "res": "u"
-  },
-  {
-   "id": "o88d3582162",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-05T15:00:00Z",
-   "h": "Bournemouth",
-   "a": "Hull City",
-   "p": {
-    "h": 69.4,
-    "u": 18.9,
-    "a": 11.7
-   },
-   "res": "a"
-  },
-  {
    "id": "odd58d91fd3",
    "sport": "fussball",
    "liga": "Bundesliga",
@@ -356,34 +328,6 @@
     "u": 20.7,
     "a": 19.1
    }
-  },
-  {
-   "id": "ofead8c029f",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-05T15:00:00Z",
-   "h": "Manchester United",
-   "a": "Coventry City",
-   "p": {
-    "h": 61,
-    "u": 21,
-    "a": 18
-   },
-   "res": "h"
-  },
-  {
-   "id": "od9b748c229",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-05T15:00:00Z",
-   "h": "Leeds United",
-   "a": "Ipswich Town",
-   "p": {
-    "h": 65.5,
-    "u": 20.7,
-    "a": 13.8
-   },
-   "res": "h"
   },
   {
    "id": "odfaf905afe",
@@ -3492,6 +3436,62 @@
     "a": 23.5
    },
    "res": "u"
+  },
+  {
+   "id": "oc1b32a69a9",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-05T15:00:00Z",
+   "h": "Aston Villa",
+   "a": "Crystal Palace",
+   "p": {
+    "h": 57.3,
+    "u": 23.4,
+    "a": 19.3
+   },
+   "res": "u"
+  },
+  {
+   "id": "o88d3582162",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-05T15:00:00Z",
+   "h": "Bournemouth",
+   "a": "Hull City",
+   "p": {
+    "h": 69.4,
+    "u": 18.9,
+    "a": 11.7
+   },
+   "res": "a"
+  },
+  {
+   "id": "ofead8c029f",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-05T15:00:00Z",
+   "h": "Manchester United",
+   "a": "Coventry City",
+   "p": {
+    "h": 61,
+    "u": 21,
+    "a": 18
+   },
+   "res": "h"
+  },
+  {
+   "id": "od9b748c229",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-05T15:00:00Z",
+   "h": "Leeds United",
+   "a": "Ipswich Town",
+   "p": {
+    "h": 65.5,
+    "u": 20.7,
+    "a": 13.8
+   },
+   "res": "h"
   }
  ]
 }

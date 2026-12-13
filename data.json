@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-12T21:39:00+01:00",
+ "STAND": "2026-12-13T10:57:00+01:00",
  "SPIELE": [
   {
    "id": "ocd4d6b19f7",
@@ -398,9 +398,9 @@
    "h": "Arsenal",
    "a": "Bournemouth",
    "p": {
-    "h": 59.3,
-    "u": 23.2,
-    "a": 17.5
+    "h": 58.2,
+    "u": 23.9,
+    "a": 17.9
    }
   },
   {
@@ -411,9 +411,9 @@
    "h": "Brighton",
    "a": "Everton",
    "p": {
-    "h": 56,
-    "u": 23.9,
-    "a": 20.1
+    "h": 53.9,
+    "u": 25.3,
+    "a": 20.8
    }
   },
   {
@@ -424,9 +424,9 @@
    "h": "Sunderland",
    "a": "Nottingham Forest",
    "p": {
-    "h": 25.5,
-    "u": 30.3,
-    "a": 44.2
+    "h": 25,
+    "u": 30.4,
+    "a": 44.6
    }
   },
   {
@@ -465,8 +465,8 @@
    "h": "FSV Mainz",
    "a": "SC Freiburg",
    "p": {
-    "h": 39.4,
-    "u": 26.7,
+    "h": 38,
+    "u": 28.1,
     "a": 33.9
    }
   },
@@ -478,9 +478,9 @@
    "h": "TSG Hoffenheim",
    "a": "Bayern München",
    "p": {
-    "h": 24.8,
-    "u": 22.1,
-    "a": 53.1
+    "h": 27.8,
+    "u": 22.5,
+    "a": 49.7
    }
   },
   {
@@ -491,9 +491,9 @@
    "h": "Werder Bremen",
    "a": "Bayer Leverkusen",
    "p": {
-    "h": 26,
-    "u": 22.9,
-    "a": 51.1
+    "h": 26.3,
+    "u": 23.4,
+    "a": 50.3
    }
   },
   {
@@ -543,9 +543,9 @@
    "h": "Coventry City",
    "a": "Aston Villa",
    "p": {
-    "h": 25.7,
-    "u": 26.7,
-    "a": 47.6
+    "h": 23.6,
+    "u": 26.2,
+    "a": 50.2
    }
   },
   {
@@ -556,9 +556,9 @@
    "h": "Crystal Palace",
    "a": "Manchester United",
    "p": {
-    "h": 30.5,
-    "u": 25.1,
-    "a": 44.4
+    "h": 29.9,
+    "u": 25.3,
+    "a": 44.8
    }
   },
   {
@@ -569,9 +569,9 @@
    "h": "FC Luzern",
    "a": "Servette",
    "p": {
-    "h": 46.3,
-    "u": 25,
-    "a": 28.7
+    "h": 47.9,
+    "u": 24.3,
+    "a": 27.8
    }
   },
   {
@@ -582,9 +582,9 @@
    "h": "FC Sion",
    "a": "FC Basel",
    "p": {
-    "h": 57,
-    "u": 21.8,
-    "a": 21.2
+    "h": 59.2,
+    "u": 21.1,
+    "a": 19.7
    }
   },
   {
@@ -595,9 +595,9 @@
    "h": "FC Lugano",
    "a": "FC Thun",
    "p": {
-    "h": 60.2,
-    "u": 20.2,
-    "a": 19.6
+    "h": 60.4,
+    "u": 20.1,
+    "a": 19.5
    }
   },
   {
@@ -609,8 +609,8 @@
    "a": "Tottenham",
    "p": {
     "h": 21.2,
-    "u": 25.7,
-    "a": 53.1
+    "u": 26,
+    "a": 52.8
    }
   },
   {
@@ -621,9 +621,9 @@
    "h": "Bayern München",
    "a": "Werder Bremen",
    "p": {
-    "h": 73.3,
-    "u": 14.9,
-    "a": 11.8
+    "h": 73.5,
+    "u": 14.8,
+    "a": 11.7
    }
   },
   {
@@ -718,9 +718,9 @@
    "h": "Brentford",
    "a": "Newcastle",
    "p": {
-    "h": 50.8,
-    "u": 23.8,
-    "a": 25.4
+    "h": 50.3,
+    "u": 24.1,
+    "a": 25.6
    }
   },
   {
@@ -745,8 +745,8 @@
    "a": "1. FC Köln",
    "p": {
     "h": 53.3,
-    "u": 23.6,
-    "a": 23.1
+    "u": 23.5,
+    "a": 23.2
    }
   },
   {
@@ -757,9 +757,9 @@
    "h": "FC Augsburg",
    "a": "SC Paderborn",
    "p": {
-    "h": 54.3,
+    "h": 54.4,
     "u": 22.4,
-    "a": 23.3
+    "a": 23.2
    }
   },
   {
@@ -770,9 +770,9 @@
    "h": "Bayer Leverkusen",
    "a": "Eintracht Frankfurt",
    "p": {
-    "h": 62.6,
-    "u": 18.9,
-    "a": 18.5
+    "h": 61.8,
+    "u": 19.4,
+    "a": 18.8
    }
   },
   {
@@ -783,9 +783,9 @@
    "h": "Leeds United",
    "a": "Fulham",
    "p": {
-    "h": 51.8,
+    "h": 51.9,
     "u": 26,
-    "a": 22.2
+    "a": 22.1
    }
   },
   {
@@ -796,9 +796,9 @@
    "h": "Manchester City",
    "a": "Hull City",
    "p": {
-    "h": 79.6,
-    "u": 12.6,
-    "a": 7.8
+    "h": 78.9,
+    "u": 13.2,
+    "a": 7.9
    }
   },
   {
@@ -809,9 +809,9 @@
    "h": "Liverpool",
    "a": "Tottenham",
    "p": {
-    "h": 52.8,
-    "u": 23.7,
-    "a": 23.5
+    "h": 50.6,
+    "u": 24.4,
+    "a": 25
    }
   },
   {
@@ -835,9 +835,9 @@
    "h": "Elversberg",
    "a": "Hamburger SV",
    "p": {
-    "h": 49.5,
-    "u": 24.7,
-    "a": 25.8
+    "h": 50.1,
+    "u": 24.3,
+    "a": 25.6
    }
   },
   {
@@ -848,9 +848,9 @@
    "h": "RB Leipzig",
    "a": "Borussia Dortmund",
    "p": {
-    "h": 44,
+    "h": 42.5,
     "u": 23.7,
-    "a": 32.3
+    "a": 33.8
    }
   },
   {
@@ -862,8 +862,8 @@
    "a": "VfB Stuttgart",
    "p": {
     "h": 45.1,
-    "u": 24.6,
-    "a": 30.3
+    "u": 24.7,
+    "a": 30.2
    }
   },
   {
@@ -874,9 +874,9 @@
    "h": "Union Berlin",
    "a": "TSG Hoffenheim",
    "p": {
-    "h": 26.4,
-    "u": 23.2,
-    "a": 50.4
+    "h": 25.8,
+    "u": 23.1,
+    "a": 51.1
    }
   },
   {
@@ -888,8 +888,47 @@
    "a": "Gladbach",
    "p": {
     "h": 42.7,
-    "u": 25.4,
-    "a": 31.9
+    "u": 25.5,
+    "a": 31.8
+   }
+  },
+  {
+   "id": "o02a309d2f4",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-19T17:00:00Z",
+   "h": "Lausanne-Sport",
+   "a": "FC St Gallen",
+   "p": {
+    "h": 26.4,
+    "u": 24.6,
+    "a": 49
+   }
+  },
+  {
+   "id": "oc3b729d697",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-19T17:00:00Z",
+   "h": "Grasshopper Zürich",
+   "a": "FC Luzern",
+   "p": {
+    "h": 29.6,
+    "u": 23.7,
+    "a": 46.7
+   }
+  },
+  {
+   "id": "oa621ba7b00",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-19T19:30:00Z",
+   "h": "FC Basel",
+   "a": "FC Zürich",
+   "p": {
+    "h": 50.7,
+    "u": 23.2,
+    "a": 26.1
    }
   }
  ],
@@ -926,76 +965,6 @@
   }
  ],
  "RESULTATE": [
-  {
-   "d": "2026-11-12",
-   "h": "Seattle Kraken",
-   "a": "Carolina Hurricanes",
-   "hs": 1,
-   "as": 4
-  },
-  {
-   "d": "2026-11-12",
-   "h": "Boston Bruins",
-   "a": "Montreal Canadiens",
-   "hs": 2,
-   "as": 5
-  },
-  {
-   "d": "2026-11-12",
-   "h": "Toronto Maple Leafs",
-   "a": "Minnesota Wild",
-   "hs": 2,
-   "as": 5
-  },
-  {
-   "d": "2026-11-12",
-   "h": "New Jersey Devils",
-   "a": "Washington Capitals",
-   "hs": 5,
-   "as": 2
-  },
-  {
-   "d": "2026-11-12",
-   "h": "Columbus Blue Jackets",
-   "a": "Tampa Bay Lightning",
-   "hs": 1,
-   "as": 3
-  },
-  {
-   "d": "2026-11-12",
-   "h": "Ottawa Senators",
-   "a": "Colorado Avalanche",
-   "hs": 4,
-   "as": 3
-  },
-  {
-   "d": "2026-11-12",
-   "h": "Florida Panthers",
-   "a": "Detroit Red Wings",
-   "hs": 5,
-   "as": 4
-  },
-  {
-   "d": "2026-11-12",
-   "h": "Dallas Stars",
-   "a": "Winnipeg Jets",
-   "hs": 3,
-   "as": 8
-  },
-  {
-   "d": "2026-11-12",
-   "h": "Chicago Blackhawks",
-   "a": "Buffalo Sabres",
-   "hs": 3,
-   "as": 2
-  },
-  {
-   "d": "2026-11-12",
-   "h": "Utah Mammoth",
-   "a": "St. Louis Blues",
-   "hs": 0,
-   "as": 1
-  },
   {
    "d": "2026-11-13",
    "h": "Vancouver Canucks",
@@ -1872,7 +1841,7 @@
    "as": 2
   }
  ],
- "ODDS_AT": "2026-12-12T17:58:43.727Z",
+ "ODDS_AT": "2026-12-13T09:57:33.259Z",
  "ARCHIV": [
   {
    "id": "n1",

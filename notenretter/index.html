@@ -503,11 +503,11 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function vz(x){x=Math.round(x*100)/100;return(x>0?"+":x<0?"−":"±")+f(Math.abs(x))}
 function rund(x){return Math.round(x*2+1e-9)/2}
 function fSchnitt(n){var s=0,g=0;n.forEach(function(p){var w=p.g||100;s+=p.n*w;g+=w});return g?s/g:null}
-/* Zusammengelegte Fächer (BG+Musik, Wirtschaft): jedes Fach bekommt seine Zeugnisnote (auf halbe Noten gerundet),
-   dann der Schnitt dieser Zeugnisnoten; der wird wieder auf halbe Noten gerundet (4.75 → 5).
-   So rechnet der Kanton St. Gallen (Verwaltungsgericht SG, B 2012/89, Fall der Kanti Wattwil). */
+/* Zusammengelegte Fächer: BG + Musik = Mittelwert der auf Zehntel gerundeten Fach-Schnitte, dann auf halbe Noten gerundet. */
 /* Wirtschaft (BWL + FiBu): Schnitt der genauen Fach-Schnitte, ohne vorher zu runden. */
-function gMittel(listen,key){var s=0,a=0;listen.forEach(function(n){var x=fSchnitt(n);if(x!=null){s+=key==="wirt"?x:rund(x);a++}});return a?s/a:null}
+/* BG + Musik: jeder Fach-Schnitt zuerst auf Zehntel gerundet, dann der Mittelwert der beiden. */
+function zehntel(x){return Math.round(x*10+1e-9)/10}
+function gMittel(listen,key){var s=0,a=0;listen.forEach(function(n){var x=fSchnitt(n);if(x!=null){s+=key==="wirt"?x:zehntel(x);a++}});return a?s/a:null}
 function schnittF(fach){return fach.teile?gMittel(fach.teile.map(function(t){return t.n}),fach.gruppe):fSchnitt(fach.n)}
 function schnittMit(fach,x,g,teil){var neu={n:x,g:g};if(!fach.teile)return fSchnitt(fach.n.concat([neu]));
   return gMittel(fach.teile.map(function(t){return t===teil?t.n.concat([neu]):t.n}),fach.gruppe)}
@@ -541,7 +541,7 @@ function promListen(fs,listen){
   var R=regeln(),out=[],kunst=[],wirt=[];
   fs.forEach(function(fach,i){var n=listen[i];if(istOhne(fach.name))return;if(R.kunst&&istKunst(fach.name)){kunst.push(n);return}if(R.wirtschaft!==false&&istWirtschaft(fach.name)){wirt.push(n);return}out.push(n)});
   /* zusammengelegte Fächer: Zeugnisnote pro Fach, dann der gerundete Schnitt dieser Noten (jedes Fach zählt gleich) */
-  [[kunst,true],[wirt,false]].forEach(function(e){var t=e[0].filter(function(n){return n.length}).map(function(n){var x=fSchnitt(n);return{n:e[1]?rund(x):x,g:100}});if(t.length)out.push(t)});
+  [[kunst,true],[wirt,false]].forEach(function(e){var t=e[0].filter(function(n){return n.length}).map(function(n){var x=fSchnitt(n);return{n:e[1]?zehntel(x):x,g:100}});if(t.length)out.push(t)});
   return out;
 }
 function regelnHtml(knopf){
@@ -657,7 +657,7 @@ function zeichneKanti(anim){
     $("kOrdner").innerHTML=liste.map(function(e){
       if(e.f)return ordHtml(e.f);
       var g=e.g,offenG=kGruppe===g.key,alle=[],teile=[];
-      g.f.forEach(function(x){var sc=fSchnitt(x.n);alle=alle.concat(x.n);if(sc!=null)teile.push(kurzName(x.name)+' '+(g.key==='wirt'?sc.toFixed(2):f(rund(sc))))});
+      g.f.forEach(function(x){var sc=fSchnitt(x.n);alle=alle.concat(x.n);if(sc!=null)teile.push(kurzName(x.name)+' '+(g.key==='wirt'?sc.toFixed(2):zehntel(sc).toFixed(1)))});
       var gs=gMittel(g.f.map(function(x){return x.n}),g.key),r=gs==null?null:rund(gs),c=r==null?"leer":stufe(r),name=g.key==="kunst"?"BG & Musik":"Wirtschaft";
       var karte='<button class="ord gruppe '+c+'" data-gruppe="'+g.key+'" aria-expanded="'+offenG+'" aria-label="'+name+(r!=null?', Zeugnisnote '+f(r):', noch keine Noten')+'"><span class="oName">'+name+'</span>'+
         '<span class="oNote">'+(r==null?'–':f(r))+'</span><span class="oInfo">'+(gs!=null?'Schnitt <b>'+gs.toFixed(2)+'</b> · '+vz(pkt(r))+'<span class="oTag">'+esc(teile.join(' · '))+' · '+alle.length+' Prüfung'+(alle.length===1?'':'en')+'</span>':'noch leer')+'</span></button>';
@@ -708,7 +708,7 @@ function zeichneFach(fach,semOff,anim){
   var h='<button class="zurueck" data-akt="zurueck">← Alle Fächer</button>'+
     '<div class="fKopf"><h2>'+esc(fach.name)+'</h2>'+(fach.zu?'<span class="fStatus">🔒 abgeschlossen</span>':'')+'</div>'+
     '<div class="fZahlen"><div><b class="'+(r==null?'':stufe(r))+'">'+(r==null?'–':f(r))+'</b><span>Zeugnisnote</span></div><div><b>'+(s==null?'–':s.toFixed(2))+'</b><span>Schnitt genau</span></div><div><b>'+(r==null?'–':vz(pkt(r)))+'</b><span>Punkte</span></div></div>'+
-    (fach.teile&&s!=null?'<p class="gRech">'+fach.teile.map(function(t){var x=fSchnitt(t.n);return x==null?'':'<span><b>'+esc(kurzName(t.name))+'</b> '+x.toFixed(2)+(fach.gruppe==='wirt'?'':' → '+f(rund(x)))+'</span>'}).filter(Boolean).join('<i>+</i>')+'<i>→</i><span>Schnitt <b>'+s.toFixed(2)+'</b> → <b>'+f(r)+'</b></span></p>':'');
+    (fach.teile&&s!=null?'<p class="gRech">'+fach.teile.map(function(t){var x=fSchnitt(t.n);return x==null?'':'<span><b>'+esc(kurzName(t.name))+'</b> '+x.toFixed(2)+(fach.gruppe==='wirt'?'':' → '+zehntel(x).toFixed(1))+'</span>'}).filter(Boolean).join('<i>+</i>')+'<i>→</i><span>Schnitt <b>'+s.toFixed(2)+'</b> → <b>'+f(r)+'</b></span></p>':'');
   if(offen){var pr=kPrAktiv(fach),zt=kZielText(fach);
     if(pr)h+='<div class="naechste"><div><b>📅 Nächste Prüfung: '+datTag(pr.d)+(pr.g&&pr.g!==100?' · '+f(pr.g)+' %':'')+'</b><span>'+esc(zt||'Erste Prüfung in diesem Fach. Viel Erfolg!')+'</span></div><button class="del" data-akt="prweg" aria-label="Nächste Prüfung entfernen">×</button></div>';
     else if(zt)h+='<div class="naechste leer"><b>'+esc(zt)+'</b></div>';

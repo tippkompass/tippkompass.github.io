@@ -1,0 +1,24 @@
+{
+ "stand": "2026-12-14T10:10:56.423Z",
+ "tippkompass": {
+  "konten": 3,
+  "neu7": 1,
+  "aktivHeute": 1,
+  "aktiv7": 3,
+  "aktiv30": 3,
+  "spielstaende": 4,
+  "gruppen": 3
+ },
+ "notenretter": {
+  "erinnerungen": 0,
+  "teilen": 2
+ },
+ "verlauf": [
+  {
+   "d": "2026-12-14",
+   "konten": 3,
+   "aktiv7": 3,
+   "aktivHeute": 1
+  }
+ ]
+}

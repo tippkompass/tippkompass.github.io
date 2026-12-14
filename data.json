@@ -1,34 +1,6 @@
 {
- "STAND": "2026-12-13T10:57:00+01:00",
+ "STAND": "2026-12-14T02:39:00+01:00",
  "SPIELE": [
-  {
-   "id": "ocd4d6b19f7",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-06T14:30:00Z",
-   "h": "Schalke 04",
-   "a": "Borussia Dortmund",
-   "p": {
-    "h": 19.3,
-    "u": 23.1,
-    "a": 57.6
-   },
-   "res": "a"
-  },
-  {
-   "id": "oa1b1684ab8",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-06T16:30:00Z",
-   "h": "Elversberg",
-   "a": "VfB Stuttgart",
-   "p": {
-    "h": 28.6,
-    "u": 23.2,
-    "a": 48.2
-   },
-   "res": "h"
-  },
   {
    "id": "o85c1782488",
    "sport": "fussball",
@@ -156,45 +128,6 @@
    "res": "u"
   },
   {
-   "id": "o4004aea3ca",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-12-06T13:00:00Z",
-   "h": "FC Basel",
-   "a": "Servette",
-   "p": {
-    "h": 36.6,
-    "u": 26.9,
-    "a": 36.5
-   }
-  },
-  {
-   "id": "oc7be8d34f3",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-12-06T15:30:00Z",
-   "h": "Lausanne-Sport",
-   "a": "FC Sion",
-   "p": {
-    "h": 25.8,
-    "u": 24.3,
-    "a": 49.9
-   }
-  },
-  {
-   "id": "o88589c7ac8",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-12-06T15:30:00Z",
-   "h": "FC St Gallen",
-   "a": "Grasshopper Zürich",
-   "p": {
-    "h": 67.1,
-    "u": 18.6,
-    "a": 14.3
-   }
-  },
-  {
    "id": "o8742d72bd3",
    "sport": "fussball",
    "liga": "Champions League",
@@ -279,48 +212,6 @@
    "res": "h"
   },
   {
-   "id": "ob8725d38e3",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-06T14:00:00Z",
-   "h": "Everton",
-   "a": "Fulham",
-   "p": {
-    "h": 40.2,
-    "u": 29.2,
-    "a": 30.6
-   },
-   "res": "u"
-  },
-  {
-   "id": "oe6ead961d2",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-06T14:00:00Z",
-   "h": "Newcastle",
-   "a": "Sunderland",
-   "p": {
-    "h": 53.9,
-    "u": 26.2,
-    "a": 19.9
-   },
-   "res": "a"
-  },
-  {
-   "id": "ocd691e8b28",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-06T16:30:00Z",
-   "h": "Tottenham",
-   "a": "Arsenal",
-   "p": {
-    "h": 23.7,
-    "u": 27.3,
-    "a": 49
-   },
-   "res": "u"
-  },
-  {
    "id": "o801891db3e",
    "sport": "fussball",
    "liga": "Premier League",
@@ -401,7 +292,8 @@
     "h": 58.2,
     "u": 23.9,
     "a": 17.9
-   }
+   },
+   "res": "h"
   },
   {
    "id": "o4ca33aecfb",
@@ -414,7 +306,8 @@
     "h": 53.9,
     "u": 25.3,
     "a": 20.8
-   }
+   },
+   "res": "h"
   },
   {
    "id": "o34d1c7380c",
@@ -427,7 +320,8 @@
     "h": 25,
     "u": 30.4,
     "a": 44.6
-   }
+   },
+   "res": "u"
   },
   {
    "id": "o86f7326097",
@@ -468,7 +362,8 @@
     "h": 38,
     "u": 28.1,
     "a": 33.9
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o5f1e91629b",
@@ -481,7 +376,8 @@
     "h": 27.8,
     "u": 22.5,
     "a": 49.7
-   }
+   },
+   "res": "h"
   },
   {
    "id": "o142ab5c4e1",
@@ -494,7 +390,8 @@
     "h": 26.3,
     "u": 23.4,
     "a": 50.3
-   }
+   },
+   "res": "a"
   },
   {
    "id": "oab74bb13ea",
@@ -546,7 +443,8 @@
     "h": 23.6,
     "u": 26.2,
     "a": 50.2
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o547d4be268",
@@ -559,7 +457,8 @@
     "h": 29.9,
     "u": 25.3,
     "a": 44.8
-   }
+   },
+   "res": "h"
   },
   {
    "id": "ob38ec650f4",
@@ -934,11 +833,6 @@
  ],
  "TOPS": [
   {
-   "id": "o5f1e91629b",
-   "wahl": "a",
-   "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, TSG Hoffenheim nur 1 von 4. Ich setze trotzdem auf den Auswärtssieg."
-  },
-  {
    "id": "o026080c40e",
    "wahl": "h",
    "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, Werder Bremen nur 1 von 3. Dazu der Heimvorteil."
@@ -965,20 +859,6 @@
   }
  ],
  "RESULTATE": [
-  {
-   "d": "2026-11-13",
-   "h": "Vancouver Canucks",
-   "a": "New York Rangers",
-   "hs": 1,
-   "as": 5
-  },
-  {
-   "d": "2026-11-13",
-   "h": "Vegas Golden Knights",
-   "a": "Nashville Predators",
-   "hs": 2,
-   "as": 3
-  },
   {
    "d": "2026-11-14",
    "h": "Carolina Hurricanes",
@@ -1839,6 +1719,62 @@
    "a": "Eintracht Frankfurt",
    "hs": 2,
    "as": 2
+  },
+  {
+   "d": "2026-12-13",
+   "h": "Arsenal",
+   "a": "Bournemouth",
+   "hs": 4,
+   "as": 1
+  },
+  {
+   "d": "2026-12-13",
+   "h": "Brighton",
+   "a": "Everton",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "d": "2026-12-13",
+   "h": "Sunderland",
+   "a": "Nottingham Forest",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "d": "2026-12-13",
+   "h": "Coventry City",
+   "a": "Aston Villa",
+   "hs": 0,
+   "as": 6
+  },
+  {
+   "d": "2026-12-13",
+   "h": "Crystal Palace",
+   "a": "Manchester United",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "d": "2026-12-13",
+   "h": "FSV Mainz",
+   "a": "SC Freiburg",
+   "hs": 1,
+   "as": 4
+  },
+  {
+   "d": "2026-12-13",
+   "h": "TSG Hoffenheim",
+   "a": "Bayern München",
+   "hs": 3,
+   "as": 1
+  },
+  {
+   "d": "2026-12-13",
+   "h": "Werder Bremen",
+   "a": "Bayer Leverkusen",
+   "hs": 0,
+   "as": 3
   }
  ],
  "ODDS_AT": "2026-12-13T09:57:33.259Z",
@@ -3651,6 +3587,118 @@
     "h": 29.4,
     "u": 25.1,
     "a": 45.5
+   },
+   "res": "u"
+  },
+  {
+   "id": "ocd4d6b19f7",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-06T14:30:00Z",
+   "h": "Schalke 04",
+   "a": "Borussia Dortmund",
+   "p": {
+    "h": 19.3,
+    "u": 23.1,
+    "a": 57.6
+   },
+   "res": "a"
+  },
+  {
+   "id": "oa1b1684ab8",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-06T16:30:00Z",
+   "h": "Elversberg",
+   "a": "VfB Stuttgart",
+   "p": {
+    "h": 28.6,
+    "u": 23.2,
+    "a": 48.2
+   },
+   "res": "h"
+  },
+  {
+   "id": "o4004aea3ca",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-06T13:00:00Z",
+   "h": "FC Basel",
+   "a": "Servette",
+   "p": {
+    "h": 36.6,
+    "u": 26.9,
+    "a": 36.5
+   },
+   "res": "x"
+  },
+  {
+   "id": "oc7be8d34f3",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-06T15:30:00Z",
+   "h": "Lausanne-Sport",
+   "a": "FC Sion",
+   "p": {
+    "h": 25.8,
+    "u": 24.3,
+    "a": 49.9
+   },
+   "res": "x"
+  },
+  {
+   "id": "o88589c7ac8",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-06T15:30:00Z",
+   "h": "FC St Gallen",
+   "a": "Grasshopper Zürich",
+   "p": {
+    "h": 67.1,
+    "u": 18.6,
+    "a": 14.3
+   },
+   "res": "x"
+  },
+  {
+   "id": "ob8725d38e3",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-06T14:00:00Z",
+   "h": "Everton",
+   "a": "Fulham",
+   "p": {
+    "h": 40.2,
+    "u": 29.2,
+    "a": 30.6
+   },
+   "res": "u"
+  },
+  {
+   "id": "oe6ead961d2",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-06T14:00:00Z",
+   "h": "Newcastle",
+   "a": "Sunderland",
+   "p": {
+    "h": 53.9,
+    "u": 26.2,
+    "a": 19.9
+   },
+   "res": "a"
+  },
+  {
+   "id": "ocd691e8b28",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-06T16:30:00Z",
+   "h": "Tottenham",
+   "a": "Arsenal",
+   "p": {
+    "h": 23.7,
+    "u": 27.3,
+    "a": 49
    },
    "res": "u"
   }

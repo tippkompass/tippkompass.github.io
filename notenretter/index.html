@@ -144,6 +144,7 @@ footer{text-align:center;color:var(--grau);font-size:14px;padding:16px}
 .pTag{display:block;text-align:center;padding:6px 2px;border-radius:10px;background:#efebff;color:#4a3db8;font:700 13px var(--disp)}.pTag.bald{background:#ffe7dc;color:#b4441a}.pTag small{display:block;font:800 15px var(--disp);margin-top:1px}.pTag:not(.bald) small{display:none}.pWas .pZeit{color:#4a3db8;font-size:12.5px;margin-top:2px}
 .pWas b{display:block;font:700 15px var(--disp)}.pWas span{display:block;font-size:13px;color:var(--grau);margin-top:1px}
 .pBr{text-align:right;font-size:12.5px;color:var(--grau);line-height:1.25}.pBr b{display:block;font:800 17px var(--disp);color:#4a3db8}
+.pMehr{display:block;width:100%;margin-top:10px;padding:11px;border:2px dashed #d9d3f7;border-radius:12px;background:#faf9ff;color:var(--lila);font:700 14px var(--disp);cursor:pointer}
 .pStand{margin:14px 0 0;font-size:12.5px;color:var(--grau);text-align:center}
 .syncZeile{margin-top:14px;text-align:center}.syncZeile .handy{margin:0}.syncNeben{margin-top:8px;border:0;background:none;color:var(--grau);font:600 13.5px var(--disp);text-decoration:underline;cursor:pointer}
 .holen{display:grid;gap:4px;margin-bottom:14px;background:#efebff;border:2px solid #d9d3f7}.holen b{font:800 18px var(--disp)}.holen span{color:#4a3db8;font-size:14px}.holen .handy{margin-top:10px}.handy.hell{background:#fff;color:var(--lila);border:2px solid #d9d3f7}
@@ -1161,6 +1162,10 @@ function zeichnePruef(){
   if(!liste.length){el.innerHTML='<p style="margin:0 0 12px;font:700 17px var(--disp)">Noch keine Prüfungen</p><p class="klein" style="margin:0 0 14px">Hol deine Prüfungen am Laptop mit der NESA-Erweiterung. Sie bringt deine Noten und die Termine aus dem Prüfungsplan gleich mit.</p><button class="impStart" data-akt="nesaHilfe">💻 So holst du sie aus NESA</button>'+(S.pruefStand?'<p class="pStand">Zuletzt aus NESA geholt: '+pStandText()+'</p>':'');return}
   var wd=new Date().getDay(),bisSo=dPlus(wd===0?0:7-wd),bisSoN=dPlus((wd===0?0:7-wd)+7);
   var MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],grp="",out="";
+  /* Nur die nächsten 3 Wochen zeigen, spätere Termine sind eingeklappt */
+  var grenze=dPlus(21),spaeter=liste.filter(function(x){return x.d>grenze}).length;
+  if(!FR_PRUEF_ALLE)liste=liste.filter(function(x){return x.d<=grenze});
+  if(!liste.length)out+='<p class="klein" style="margin:0 0 6px">In den nächsten 3 Wochen steht keine Prüfung an. 🎉</p>';
   liste.forEach(function(x){
     var g=x.d<=bisSo?"Diese Woche":x.d<=bisSoN?"Nächste Woche":MON[+x.d.slice(5,7)-1]+(x.d.slice(0,4)!==h.slice(0,4)?" "+x.d.slice(0,4):"");
     if(g!==grp){out+='<div class="pWoche">'+g+'</div>';grp=g}
@@ -1173,10 +1178,13 @@ function zeichnePruef(){
     var zeit=x.z?x.z+(x.e?'–'+x.e:''):'';
     out+='<button class="pPr" '+(fa?'data-pord="'+esc(fa.id)+'"':'disabled')+'><span class="pTag'+(x.d<=mo?' bald':'')+'">'+tag+(x.z?'<small>'+x.z+'</small>':'')+'</span><span class="pWas"><b>'+esc(name)+'</b><span>'+esc(x.t||"Prüfung")+(gew?' · '+gew:'')+'</span>'+(zeit?'<span class="pZeit">🕘 '+zeit+'</span>':'')+'</span><span class="pBr">'+br+'</span></button>';
   });
+  if(spaeter)out+='<button class="pMehr" data-pmehr="1">'+(FR_PRUEF_ALLE?'Spätere Prüfungen ausblenden ▴':'Spätere Prüfungen anzeigen ('+spaeter+') ▾')+'</button>';
   el.innerHTML=out+'<p class="pStand">Aus dem NESA-Prüfungsplan · geholt '+pStandText()+'<br>Neue Termine? Einfach nochmals aus NESA holen.</p>';
 }
 function pStandText(){var d=new Date(S.pruefStand||0);if(!S.pruefStand||isNaN(d))return "–";return "am "+d.getDate()+"."+(d.getMonth()+1)+". um "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+var FR_PRUEF_ALLE=false;
 $("pListe").onclick=function(e){
+  if(e.target.closest("[data-pmehr]")){FR_PRUEF_ALLE=!FR_PRUEF_ALLE;zeichnePruef();return}
   if(e.target.closest('[data-akt="nesaHilfe"]')){modus("kanti");$("kNesaKnopf").click();return}
   var b=e.target.closest("[data-pord]");if(!b)return;kOffen=b.dataset.pord;kDatumMerk="";kProzMerk="";modus("kanti");
   setTimeout(function(){$("kFachKarte").scrollIntoView({behavior:"smooth",block:"start"})},60)};

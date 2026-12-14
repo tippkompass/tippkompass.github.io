@@ -1,0 +1,48 @@
+name: Nutzung zählen
+
+# Zählt einmal am Tag, wie viele Leute Tippkompass und Notenretter benutzen (nur Zahlen).
+on:
+  schedule:
+    - cron: "17 21 * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/nutzung.mjs
+      - .github/workflows/nutzung.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nutzung
+  cancel-in-progress: false
+
+jobs:
+  zaehlen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Zählen
+        run: |
+          npm install --no-save --no-audit --no-fund firebase-admin@12 >/dev/null
+          node scripts/nutzung.mjs
+      - name: Speichern
+        run: |
+          if git diff --quiet -- flynn-hq/nutzung.json && git ls-files --error-unmatch flynn-hq/nutzung.json >/dev/null 2>&1; then echo "Nichts zu speichern"; exit 0; fi
+          git config user.name "tippkompass-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flynn-hq/nutzung.json
+          git commit -m "Nutzung $(TZ=Europe/Zurich date '+%d.%m.')"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then echo "Gespeichert"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1

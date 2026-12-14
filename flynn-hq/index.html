@@ -2171,6 +2171,14 @@ details.archiv .pruefungs-liste { margin-top: 10px; opacity: 0.75; }
 .nr-hinweis { font-size: 12px; color: var(--text-gedaempft); margin-top: 10px; }
 .umschalter-quelle input[value]:checked + span { background: rgba(77, 139, 255, 0.16); box-shadow: inset 0 0 0 1px rgba(77, 139, 255, 0.55); }
 .umschalter-quelle input:disabled + span { opacity: 0.4; cursor: not-allowed; }
+.nutz-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: var(--a-m); }
+.nutz-zahl { padding: var(--a-m); border-radius: var(--radius-klein); background: rgba(77, 255, 176, 0.06); border: 1px solid rgba(77, 255, 176, 0.18); }
+.nutz-zahl b { display: block; font-family: var(--font-titel); font-weight: 900; font-size: 30px; line-height: 1.1; color: var(--c-gruen); text-shadow: 0 0 18px rgba(77, 255, 176, 0.45); }
+.nutz-zahl span { display: block; margin-top: 4px; font-size: 12.5px; color: var(--text-gedaempft); }
+.nutz-zahl.nr b { color: var(--c-blau); text-shadow: 0 0 18px rgba(77, 139, 255, 0.5); }
+.nutz-verlauf { margin-top: var(--a-m); }
+.nutz-verlauf svg { display: block; width: 100%; height: 70px; }
+.nutz-verlauf p, .nutz-hinweis { margin-top: 6px; font-size: 12.5px; color: var(--text-gedaempft); }
 .atlas-nr { display: flex; align-items: center; gap: var(--a-l); flex-wrap: wrap; }
 .atlas-nr-wert { font-family: var(--font-titel); font-weight: 900; font-size: 46px; line-height: 1; color: var(--c-blau); text-shadow: 0 0 22px rgba(77, 139, 255, 0.6); }
 .atlas-nr-wert.ungenuegend { color: var(--c-rot); text-shadow: 0 0 22px rgba(255, 84, 112, 0.6); }
@@ -2701,6 +2709,15 @@ kbd {
           <span class="live-status" id="atlas-nr-status"></span>
         </div>
         <div id="atlas-notenretter"></div>
+      </article>
+
+      <!-- Nutzer von Tippkompass und Notenretter (täglich von GitHub gezählt, nur Zahlen) -->
+      <article class="panel breite-12" style="--akzent: var(--c-gruen)">
+        <div class="panel-kopfzeile">
+          <h2 class="panel-titel">Nutzer</h2>
+          <span class="live-status" id="nutzung-stand"></span>
+        </div>
+        <div id="nutzung"></div>
       </article>
 
       <!-- Erfolge -->
@@ -4066,7 +4083,52 @@ function zeigeAtlas() {
   zeichneRinge();
   renderAtlasPruefung();
   renderAtlasNotenretter();
+  renderNutzung();
   renderErfolge();
+}
+
+/** Nutzer von Tippkompass und Notenretter: Zahlen aus nutzung.json (täglich vom Workflow «Nutzung zählen»). */
+let nutzungDaten = null, nutzungGeladen = 0;
+function renderNutzung() {
+  const box = byId('nutzung'), stand = byId('nutzung-stand');
+  if (!box) return;
+  const zeigen = function (d) {
+    if (!d) {
+      stand.textContent = '';
+      box.innerHTML = '<p class="nutz-hinweis">Noch keine Zahlen. GitHub zählt einmal am Tag (gegen 22 Uhr) und legt sie hier ab.</p>';
+      return;
+    }
+    const t = d.tippkompass || {}, n = d.notenretter || {};
+    const z = function (wert, text, klasse) {
+      return '<div class="nutz-zahl' + (klasse ? ' ' + klasse : '') + '"><b>' + (wert == null ? '–' : wert) + '</b><span>' + text + '</span></div>';
+    };
+    const v = (d.verlauf || []).slice(-30);
+    let kurve = '';
+    if (v.length > 1) {
+      const max = Math.max.apply(null, v.map(function (x) { return x.konten; }).concat([1]));
+      const pkt = v.map(function (x, i) { return (i * 300 / (v.length - 1)).toFixed(1) + ',' + (66 - x.konten / max * 60).toFixed(1); }).join(' ');
+      kurve = '<div class="nutz-verlauf"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-label="Verlauf der Konten"><polyline points="' + pkt +
+        '" fill="none" stroke="#4DFFB0" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><p>Konten in den letzten ' + v.length + ' Tagen</p></div>';
+    }
+    const datum = new Date(d.stand);
+    stand.textContent = 'Stand ' + datum.toLocaleDateString('de-CH') + ' ' + datum.toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' });
+    box.innerHTML = '<div class="nutz-raster">' +
+      z(t.konten, 'Tippkompass-Konten') +
+      z(t.aktivHeute, 'heute aktiv') +
+      z(t.aktiv7, 'aktiv letzte 7 Tage') +
+      z(t.neu7, 'neu diese Woche') +
+      z(t.gruppen, 'Tippgruppen') +
+      z(n.erinnerungen, 'Notenretter mit Erinnerungen', 'nr') +
+      z(n.teilen, 'Notenretter teilen mit Freunden', 'nr') +
+      '</div>' + kurve +
+      '<p class="nutz-hinweis">Nur Zahlen, keine Namen. Notenretter ohne Erinnerungen oder Freunde wird nicht gezählt, weil dort alles nur auf dem Gerät bleibt.</p>';
+  };
+  if (nutzungDaten !== null || Date.now() - nutzungGeladen < 60000) { zeigen(nutzungDaten || null); return; }
+  nutzungGeladen = Date.now();
+  fetch('nutzung.json?' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { nutzungDaten = d || false; zeigen(d); })
+    .catch(function () { nutzungDaten = false; zeigen(null); });
 }
 
 function initAtlas() {

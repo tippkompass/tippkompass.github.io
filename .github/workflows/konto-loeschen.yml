@@ -1,0 +1,27 @@
+name: Konto löschen (einmalig)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/konto-loeschen.mjs
+      - .github/workflows/konto-loeschen.yml
+
+permissions:
+  contents: read
+
+jobs:
+  loeschen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Löschen
+        run: |
+          npm install --no-save --no-audit --no-fund firebase-admin@12 >/dev/null
+          node scripts/konto-loeschen.mjs

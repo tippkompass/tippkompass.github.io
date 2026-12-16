@@ -146,6 +146,19 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Notenretter: verbundene Geräte. Inhalt ist verschlüsselt; nur wer die lange, zufällige ID kennt
+    // (steht im QR-Code der eigenen Geräte), kann lesen oder schreiben. Auflisten ist verboten.
+    match /notensync/{id} {
+      function okSyncId() { return id.matches('[A-Za-z0-9_-]{22,64}'); }
+      allow get: if okSyncId();
+      allow list: if false;
+      allow create, update: if okSyncId()
+        && request.resource.data.keys().hasOnly(['d', 't', 'v'])
+        && request.resource.data.d is string && request.resource.data.d.size() < 700000
+        && request.resource.data.t is int && request.resource.data.v is int;
+      allow delete: if okSyncId();
+    }
+
     // Alles andere ist gesperrt
     match /{document=**} {
       allow read, write: if false;

@@ -1,20 +1,6 @@
 {
- "STAND": "2026-12-16T18:46:00+01:00",
+ "STAND": "2026-12-17T00:45:00+01:00",
  "SPIELE": [
-  {
-   "id": "o90941f0ac4",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-09T20:00:00Z",
-   "h": "Arsenal",
-   "a": "Real Madrid",
-   "p": {
-    "h": 42.5,
-    "u": 25.1,
-    "a": 32.4
-   },
-   "res": "a"
-  },
   {
    "id": "odd58d91fd3",
    "sport": "fussball",
@@ -371,90 +357,6 @@
     "u": 15.6,
     "a": 12.7
    }
-  },
-  {
-   "id": "o30e9970879",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-09T20:00:00Z",
-   "h": "PSV Eindhoven",
-   "a": "Atlético Madrid",
-   "p": {
-    "h": 23.4,
-    "u": 23.5,
-    "a": 53.1
-   },
-   "res": "u"
-  },
-  {
-   "id": "oa0b196dc91",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-09T20:00:00Z",
-   "h": "RC Lens",
-   "a": "Bodø/Glimt",
-   "p": {
-    "h": 39.5,
-    "u": 25,
-    "a": 35.5
-   },
-   "res": "h"
-  },
-  {
-   "id": "o035ff956c7",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-09T20:00:00Z",
-   "h": "Borussia Dortmund",
-   "a": "Inter Mailand",
-   "p": {
-    "h": 34.6,
-    "u": 25.7,
-    "a": 39.7
-   },
-   "res": "h"
-  },
-  {
-   "id": "o1acb765b62",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-09T20:00:00Z",
-   "h": "LASK",
-   "a": "Fenerbahce",
-   "p": {
-    "h": 33.1,
-    "u": 25.3,
-    "a": 41.6
-   },
-   "res": "u"
-  },
-  {
-   "id": "o2de9daab88",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-09T20:00:00Z",
-   "h": "VfB Stuttgart",
-   "a": "Lille",
-   "p": {
-    "h": 46.2,
-    "u": 24.8,
-    "a": 29
-   },
-   "res": "a"
-  },
-  {
-   "id": "od4ac366d8f",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-09T20:00:00Z",
-   "h": "Liverpool",
-   "a": "Porto",
-   "p": {
-    "h": 56.3,
-    "u": 23.1,
-    "a": 20.6
-   },
-   "res": "a"
   },
   {
    "id": "ofc73f0c76c",
@@ -1548,6 +1450,13 @@
    "a": "Lille",
    "hs": 0,
    "as": 1
+  },
+  {
+   "d": "2026-12-09",
+   "h": "Slovan Bratislava",
+   "a": "Shakhtar Donetsk",
+   "hs": 0,
+   "as": 3
   },
   {
    "d": "2026-12-11",
@@ -3759,6 +3668,104 @@
     "h": 17.9,
     "u": 23.8,
     "a": 58.3
+   },
+   "res": "a"
+  },
+  {
+   "id": "o90941f0ac4",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "Arsenal",
+   "a": "Real Madrid",
+   "p": {
+    "h": 42.5,
+    "u": 25.1,
+    "a": 32.4
+   },
+   "res": "a"
+  },
+  {
+   "id": "o30e9970879",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "PSV Eindhoven",
+   "a": "Atlético Madrid",
+   "p": {
+    "h": 23.4,
+    "u": 23.5,
+    "a": 53.1
+   },
+   "res": "u"
+  },
+  {
+   "id": "oa0b196dc91",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "RC Lens",
+   "a": "Bodø/Glimt",
+   "p": {
+    "h": 39.5,
+    "u": 25,
+    "a": 35.5
+   },
+   "res": "h"
+  },
+  {
+   "id": "o035ff956c7",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "Borussia Dortmund",
+   "a": "Inter Mailand",
+   "p": {
+    "h": 34.6,
+    "u": 25.7,
+    "a": 39.7
+   },
+   "res": "h"
+  },
+  {
+   "id": "o1acb765b62",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "LASK",
+   "a": "Fenerbahce",
+   "p": {
+    "h": 33.1,
+    "u": 25.3,
+    "a": 41.6
+   },
+   "res": "u"
+  },
+  {
+   "id": "o2de9daab88",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "VfB Stuttgart",
+   "a": "Lille",
+   "p": {
+    "h": 46.2,
+    "u": 24.8,
+    "a": 29
+   },
+   "res": "a"
+  },
+  {
+   "id": "od4ac366d8f",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-09T20:00:00Z",
+   "h": "Liverpool",
+   "a": "Porto",
+   "p": {
+    "h": 56.3,
+    "u": 23.1,
+    "a": 20.6
    },
    "res": "a"
   }

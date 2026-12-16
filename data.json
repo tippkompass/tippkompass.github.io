@@ -1,132 +1,6 @@
 {
- "STAND": "2026-12-15T14:09:00+01:00",
+ "STAND": "2026-12-16T07:43:00+01:00",
  "SPIELE": [
-  {
-   "id": "o85c1782488",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-08T17:45:00Z",
-   "h": "Viking FK",
-   "a": "Feyenoord",
-   "p": {
-    "h": 45.1,
-    "u": 23.8,
-    "a": 31.1
-   },
-   "res": "h"
-  },
-  {
-   "id": "o0e4ac9baa8",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-08T17:45:00Z",
-   "h": "Villarreal",
-   "a": "Sabah FK",
-   "p": {
-    "h": 81.3,
-    "u": 11.6,
-    "a": 7.1
-   },
-   "res": "h"
-  },
-  {
-   "id": "o9aeb221243",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-08T20:00:00Z",
-   "h": "AEK Athen",
-   "a": "Galatasaray",
-   "p": {
-    "h": 38.8,
-    "u": 27.5,
-    "a": 33.7
-   },
-   "res": "u"
-  },
-  {
-   "id": "oc9c3058395",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-08T20:00:00Z",
-   "h": "AS Roma",
-   "a": "Sporting Lisbon",
-   "p": {
-    "h": 62,
-    "u": 20.6,
-    "a": 17.4
-   },
-   "res": "u"
-  },
-  {
-   "id": "oc37eddcccf",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-08T20:00:00Z",
-   "h": "Aston Villa",
-   "a": "Paris SG",
-   "p": {
-    "h": 26.8,
-    "u": 24.4,
-    "a": 48.8
-   },
-   "res": "u"
-  },
-  {
-   "id": "o2f13c5da1a",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-08T20:00:00Z",
-   "h": "FC Barcelona",
-   "a": "Manchester City",
-   "p": {
-    "h": 47.1,
-    "u": 22.7,
-    "a": 30.2
-   },
-   "res": "h"
-  },
-  {
-   "id": "o8763246408",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-08T20:00:00Z",
-   "h": "Bayern München",
-   "a": "Slavia Praha",
-   "p": {
-    "h": 80.6,
-    "u": 12,
-    "a": 7.4
-   },
-   "res": "a"
-  },
-  {
-   "id": "obe2b45def4",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-08T20:00:00Z",
-   "h": "SSC Napoli",
-   "a": "Club Brugge",
-   "p": {
-    "h": 51.8,
-    "u": 22.7,
-    "a": 25.5
-   },
-   "res": "h"
-  },
-  {
-   "id": "oafc6d69dfe",
-   "sport": "fussball",
-   "liga": "Champions League",
-   "zeit": "2026-12-08T20:00:00Z",
-   "h": "Manchester United",
-   "a": "RB Leipzig",
-   "p": {
-    "h": 46.9,
-    "u": 23,
-    "a": 30.1
-   },
-   "res": "u"
-  },
   {
    "id": "o8742d72bd3",
    "sport": "fussball",
@@ -956,62 +830,6 @@
   }
  ],
  "RESULTATE": [
-  {
-   "d": "2026-11-15",
-   "h": "Boston Bruins",
-   "a": "Minnesota Wild",
-   "hs": 2,
-   "as": 6
-  },
-  {
-   "d": "2026-11-15",
-   "h": "Toronto Maple Leafs",
-   "a": "Edmonton Oilers",
-   "hs": 0,
-   "as": 1
-  },
-  {
-   "d": "2026-11-15",
-   "h": "Montreal Canadiens",
-   "a": "Colorado Avalanche",
-   "hs": 1,
-   "as": 4
-  },
-  {
-   "d": "2026-11-15",
-   "h": "Tampa Bay Lightning",
-   "a": "Detroit Red Wings",
-   "hs": 0,
-   "as": 2
-  },
-  {
-   "d": "2026-11-15",
-   "h": "Pittsburgh Penguins",
-   "a": "Ottawa Senators",
-   "hs": 1,
-   "as": 4
-  },
-  {
-   "d": "2026-11-15",
-   "h": "Washington Capitals",
-   "a": "New Jersey Devils",
-   "hs": 4,
-   "as": 7
-  },
-  {
-   "d": "2026-11-15",
-   "h": "Columbus Blue Jackets",
-   "a": "Philadelphia Flyers",
-   "hs": 3,
-   "as": 4
-  },
-  {
-   "d": "2026-11-15",
-   "h": "St. Louis Blues",
-   "a": "Florida Panthers",
-   "hs": 1,
-   "as": 4
-  },
   {
    "d": "2026-11-20",
    "h": "Bayern München",
@@ -3789,6 +3607,132 @@
     "h": 23.7,
     "u": 27.3,
     "a": 49
+   },
+   "res": "u"
+  },
+  {
+   "id": "o85c1782488",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-08T17:45:00Z",
+   "h": "Viking FK",
+   "a": "Feyenoord",
+   "p": {
+    "h": 45.1,
+    "u": 23.8,
+    "a": 31.1
+   },
+   "res": "h"
+  },
+  {
+   "id": "o0e4ac9baa8",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-08T17:45:00Z",
+   "h": "Villarreal",
+   "a": "Sabah FK",
+   "p": {
+    "h": 81.3,
+    "u": 11.6,
+    "a": 7.1
+   },
+   "res": "h"
+  },
+  {
+   "id": "o9aeb221243",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-08T20:00:00Z",
+   "h": "AEK Athen",
+   "a": "Galatasaray",
+   "p": {
+    "h": 38.8,
+    "u": 27.5,
+    "a": 33.7
+   },
+   "res": "u"
+  },
+  {
+   "id": "oc9c3058395",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-08T20:00:00Z",
+   "h": "AS Roma",
+   "a": "Sporting Lisbon",
+   "p": {
+    "h": 62,
+    "u": 20.6,
+    "a": 17.4
+   },
+   "res": "u"
+  },
+  {
+   "id": "oc37eddcccf",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-08T20:00:00Z",
+   "h": "Aston Villa",
+   "a": "Paris SG",
+   "p": {
+    "h": 26.8,
+    "u": 24.4,
+    "a": 48.8
+   },
+   "res": "u"
+  },
+  {
+   "id": "o2f13c5da1a",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-08T20:00:00Z",
+   "h": "FC Barcelona",
+   "a": "Manchester City",
+   "p": {
+    "h": 47.1,
+    "u": 22.7,
+    "a": 30.2
+   },
+   "res": "h"
+  },
+  {
+   "id": "o8763246408",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-08T20:00:00Z",
+   "h": "Bayern München",
+   "a": "Slavia Praha",
+   "p": {
+    "h": 80.6,
+    "u": 12,
+    "a": 7.4
+   },
+   "res": "a"
+  },
+  {
+   "id": "obe2b45def4",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-08T20:00:00Z",
+   "h": "SSC Napoli",
+   "a": "Club Brugge",
+   "p": {
+    "h": 51.8,
+    "u": 22.7,
+    "a": 25.5
+   },
+   "res": "h"
+  },
+  {
+   "id": "oafc6d69dfe",
+   "sport": "fussball",
+   "liga": "Champions League",
+   "zeit": "2026-12-08T20:00:00Z",
+   "h": "Manchester United",
+   "a": "RB Leipzig",
+   "p": {
+    "h": 46.9,
+    "u": 23,
+    "a": 30.1
    },
    "res": "u"
   }

@@ -1,20 +1,6 @@
 {
- "STAND": "2026-12-18T19:15:00+01:00",
+ "STAND": "2026-12-18T23:17:00+01:00",
  "SPIELE": [
-  {
-   "id": "odd58d91fd3",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-11T19:30:00Z",
-   "h": "Hamburger SV",
-   "a": "Schalke 04",
-   "p": {
-    "h": 43.5,
-    "u": 26.7,
-    "a": 29.8
-   },
-   "res": "a"
-  },
   {
    "id": "o3baadc8302",
    "sport": "fussball",
@@ -356,7 +342,8 @@
     "h": 73.3,
     "u": 15.2,
     "a": 11.5
-   }
+   },
+   "res": "h"
   },
   {
    "id": "ofc73f0c76c",
@@ -698,11 +685,6 @@
   }
  ],
  "TOPS": [
-  {
-   "id": "o026080c40e",
-   "wahl": "h",
-   "text": "Bayern München hat 1 der letzten 4 Spiele gewonnen, Werder Bremen nur 1 von 3. Dazu der Heimvorteil."
-  },
   {
    "id": "of5e520d67f",
    "wahl": "h",
@@ -1609,6 +1591,13 @@
    "d": "2026-12-14",
    "h": "Hull City",
    "a": "Tottenham",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "d": "2026-12-18",
+   "h": "Bayern München",
+   "a": "Werder Bremen",
    "hs": 2,
    "as": 0
   }
@@ -3787,6 +3776,20 @@
     "h": 56.3,
     "u": 23.1,
     "a": 20.6
+   },
+   "res": "a"
+  },
+  {
+   "id": "odd58d91fd3",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-11T19:30:00Z",
+   "h": "Hamburger SV",
+   "a": "Schalke 04",
+   "p": {
+    "h": 43.5,
+    "u": 26.7,
+    "a": 29.8
    },
    "res": "a"
   }

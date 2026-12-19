@@ -1,20 +1,6 @@
 {
- "STAND": "2026-12-19T18:28:00+01:00",
+ "STAND": "2026-12-19T21:27:00+01:00",
  "SPIELE": [
-  {
-   "id": "o6f104e29ae",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-12T17:30:00Z",
-   "h": "Manchester City",
-   "a": "Chelsea",
-   "p": {
-    "h": 57.6,
-    "u": 22.2,
-    "a": 20.2
-   },
-   "res": "u"
-  },
   {
    "id": "o2c8e89da01",
    "sport": "fussball",
@@ -54,20 +40,6 @@
     "h": 25,
     "u": 30.4,
     "a": 44.6
-   },
-   "res": "u"
-  },
-  {
-   "id": "o0ee7d2de96",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-12T17:30:00Z",
-   "h": "Gladbach",
-   "a": "Eintracht Frankfurt",
-   "p": {
-    "h": 32.7,
-    "u": 24.1,
-    "a": 43.2
    },
    "res": "u"
   },
@@ -112,19 +84,6 @@
     "a": 50.3
    },
    "res": "a"
-  },
-  {
-   "id": "o6876137a77",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-12-12T19:30:00Z",
-   "h": "Young Boys",
-   "a": "Lausanne-Sport",
-   "p": {
-    "h": 68.7,
-    "u": 17.9,
-    "a": 13.4
-   }
   },
   {
    "id": "odf7807df6b",
@@ -330,7 +289,8 @@
     "h": 52.7,
     "u": 23.6,
     "a": 23.7
-   }
+   },
+   "res": "h"
   },
   {
    "id": "oe659a79df5",
@@ -370,7 +330,8 @@
     "h": 51.2,
     "u": 21.6,
     "a": 27.2
-   }
+   },
+   "res": "h"
   },
   {
    "id": "oee0009f28c",
@@ -1577,6 +1538,20 @@
    "a": "Hamburger SV",
    "hs": 1,
    "as": 1
+  },
+  {
+   "d": "2026-12-19",
+   "h": "Liverpool",
+   "a": "Tottenham",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "d": "2026-12-19",
+   "h": "RB Leipzig",
+   "a": "Borussia Dortmund",
+   "hs": 2,
+   "as": 0
   }
  ],
  "ODDS_AT": "2026-12-19T17:28:13.994Z",
@@ -3893,6 +3868,48 @@
     "h": 51.9,
     "u": 23.5,
     "a": 24.6
+   },
+   "res": "x"
+  },
+  {
+   "id": "o6f104e29ae",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-12T17:30:00Z",
+   "h": "Manchester City",
+   "a": "Chelsea",
+   "p": {
+    "h": 57.6,
+    "u": 22.2,
+    "a": 20.2
+   },
+   "res": "u"
+  },
+  {
+   "id": "o0ee7d2de96",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-12T17:30:00Z",
+   "h": "Gladbach",
+   "a": "Eintracht Frankfurt",
+   "p": {
+    "h": 32.7,
+    "u": 24.1,
+    "a": 43.2
+   },
+   "res": "u"
+  },
+  {
+   "id": "o6876137a77",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-12T19:30:00Z",
+   "h": "Young Boys",
+   "a": "Lausanne-Sport",
+   "p": {
+    "h": 68.7,
+    "u": 17.9,
+    "a": 13.4
    },
    "res": "x"
   }

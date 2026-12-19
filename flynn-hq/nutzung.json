@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-19T00:32:00.549Z",
+ "stand": "2026-12-19T23:53:40.234Z",
  "tippkompass": {
   "konten": 4,
-  "neu7": 3,
+  "neu7": 2,
   "aktivHeute": 1,
   "aktiv7": 4,
   "aktiv30": 4,
@@ -46,6 +46,12 @@
   },
   {
    "d": "2026-12-19",
+   "konten": 4,
+   "aktiv7": 4,
+   "aktivHeute": 1
+  },
+  {
+   "d": "2026-12-20",
    "konten": 4,
    "aktiv7": 4,
    "aktivHeute": 1

@@ -1,62 +1,6 @@
 {
- "STAND": "2026-12-20T09:34:00+01:00",
+ "STAND": "2026-12-20T16:02:00+01:00",
  "SPIELE": [
-  {
-   "id": "o2c8e89da01",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-13T14:00:00Z",
-   "h": "Arsenal",
-   "a": "Bournemouth",
-   "p": {
-    "h": 58.2,
-    "u": 23.9,
-    "a": 17.9
-   },
-   "res": "h"
-  },
-  {
-   "id": "o4ca33aecfb",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-13T14:00:00Z",
-   "h": "Brighton",
-   "a": "Everton",
-   "p": {
-    "h": 53.9,
-    "u": 25.3,
-    "a": 20.8
-   },
-   "res": "h"
-  },
-  {
-   "id": "o34d1c7380c",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-13T14:00:00Z",
-   "h": "Sunderland",
-   "a": "Nottingham Forest",
-   "p": {
-    "h": 25,
-    "u": 30.4,
-    "a": 44.6
-   },
-   "res": "u"
-  },
-  {
-   "id": "odba24353ff",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-13T14:30:00Z",
-   "h": "FSV Mainz",
-   "a": "SC Freiburg",
-   "p": {
-    "h": 38,
-    "u": 28.1,
-    "a": 33.9
-   },
-   "res": "a"
-  },
   {
    "id": "o5f1e91629b",
    "sport": "fussball",
@@ -112,19 +56,6 @@
     "a": 44.8
    },
    "res": "h"
-  },
-  {
-   "id": "ob38ec650f4",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-12-13T13:00:00Z",
-   "h": "FC Luzern",
-   "a": "Servette",
-   "p": {
-    "h": 47.9,
-    "u": 24.3,
-    "a": 27.8
-   }
   },
   {
    "id": "od195ea4807",
@@ -354,9 +285,9 @@
    "h": "Union Berlin",
    "a": "TSG Hoffenheim",
    "p": {
-    "h": 24.3,
-    "u": 22.4,
-    "a": 53.3
+    "h": 23.9,
+    "u": 22.6,
+    "a": 53.5
    }
   },
   {
@@ -367,9 +298,9 @@
    "h": "Schalke 04",
    "a": "Gladbach",
    "p": {
-    "h": 42.6,
-    "u": 25.9,
-    "a": 31.5
+    "h": 40.7,
+    "u": 26.2,
+    "a": 33.1
    }
   },
   {
@@ -432,9 +363,9 @@
    "h": "Servette",
    "a": "Young Boys",
    "p": {
-    "h": 23.8,
-    "u": 23.6,
-    "a": 52.6
+    "h": 20.6,
+    "u": 22.1,
+    "a": 57.3
    }
   },
   {
@@ -445,9 +376,9 @@
    "h": "FC Thun",
    "a": "FC Sion",
    "p": {
-    "h": 28.8,
-    "u": 23,
-    "a": 48.2
+    "h": 27.3,
+    "u": 22,
+    "a": 50.7
    }
   },
   {
@@ -484,9 +415,9 @@
    "h": "Arsenal",
    "a": "Manchester United",
    "p": {
-    "h": 69.4,
-    "u": 17.6,
-    "a": 13
+    "h": 69.5,
+    "u": 17.4,
+    "a": 13.1
    }
   },
   {
@@ -498,8 +429,8 @@
    "a": "Aston Villa",
    "p": {
     "h": 46.9,
-    "u": 24.9,
-    "a": 28.2
+    "u": 25,
+    "a": 28.1
    }
   },
   {
@@ -523,9 +454,9 @@
    "h": "Tottenham",
    "a": "Bournemouth",
    "p": {
-    "h": 45.1,
+    "h": 44.9,
     "u": 26.5,
-    "a": 28.4
+    "a": 28.6
    }
   },
   {
@@ -562,9 +493,9 @@
    "h": "Everton",
    "a": "Sunderland",
    "p": {
-    "h": 51.5,
-    "u": 27,
-    "a": 21.5
+    "h": 52.6,
+    "u": 26.7,
+    "a": 20.7
    }
   },
   {
@@ -575,9 +506,9 @@
    "h": "Hull City",
    "a": "Liverpool",
    "p": {
-    "h": 18.3,
-    "u": 22.2,
-    "a": 59.5
+    "h": 17.6,
+    "u": 21.8,
+    "a": 60.6
    }
   },
   {
@@ -588,22 +519,66 @@
    "h": "Newcastle",
    "a": "Manchester City",
    "p": {
-    "h": 25,
+    "h": 24.7,
     "u": 23.6,
-    "a": 51.4
+    "a": 51.7
+   }
+  },
+  {
+   "id": "o35e5fdddd9",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-27T14:00:00Z",
+   "h": "Coventry City",
+   "a": "Chelsea",
+   "p": {
+    "h": 21.9,
+    "u": 22.7,
+    "a": 55.4
+   }
+  },
+  {
+   "id": "o5b74cd66d0",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-27T16:30:00Z",
+   "h": "Manchester United",
+   "a": "Nottingham Forest",
+   "p": {
+    "h": 45.2,
+    "u": 26.2,
+    "a": 28.6
+   }
+  },
+  {
+   "id": "o66cb0f1b12",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-27T19:00:00Z",
+   "h": "Crystal Palace",
+   "a": "Arsenal",
+   "p": {
+    "h": 14.2,
+    "u": 20.4,
+    "a": 65.4
    }
   }
  ],
  "TOPS": [
   {
-   "id": "oe659a79df5",
-   "wahl": "h",
-   "text": "Brighton hat 0 der letzten 4 Spiele gewonnen, Ipswich Town nur 0 von 4. Dazu der Heimvorteil."
-  },
-  {
    "id": "o62a071dd8e",
    "wahl": "h",
    "text": "Arsenal hat 1 der letzten 4 Spiele gewonnen, Manchester United nur 1 von 4. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o66cb0f1b12",
+   "wahl": "a",
+   "text": "Arsenal hat 1 der letzten 4 Spiele gewonnen, Crystal Palace nur 1 von 4. Ich setze trotzdem auf den Auswärtssieg."
+  },
+  {
+   "id": "o680ffa7384",
+   "wahl": "a",
+   "text": "Liverpool hat 1 der letzten 4 Spiele gewonnen, Hull City nur 2 von 4. Ich setze trotzdem auf den Auswärtssieg."
   }
  ],
  "RESULTATE": [
@@ -1567,7 +1542,7 @@
    "as": 0
   }
  ],
- "ODDS_AT": "2026-12-20T08:34:34.973Z",
+ "ODDS_AT": "2026-12-20T15:02:25.463Z",
  "ARCHIV": [
   {
    "id": "n1",
@@ -3923,6 +3898,76 @@
     "h": 68.7,
     "u": 17.9,
     "a": 13.4
+   },
+   "res": "x"
+  },
+  {
+   "id": "o2c8e89da01",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-13T14:00:00Z",
+   "h": "Arsenal",
+   "a": "Bournemouth",
+   "p": {
+    "h": 58.2,
+    "u": 23.9,
+    "a": 17.9
+   },
+   "res": "h"
+  },
+  {
+   "id": "o4ca33aecfb",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-13T14:00:00Z",
+   "h": "Brighton",
+   "a": "Everton",
+   "p": {
+    "h": 53.9,
+    "u": 25.3,
+    "a": 20.8
+   },
+   "res": "h"
+  },
+  {
+   "id": "o34d1c7380c",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-13T14:00:00Z",
+   "h": "Sunderland",
+   "a": "Nottingham Forest",
+   "p": {
+    "h": 25,
+    "u": 30.4,
+    "a": 44.6
+   },
+   "res": "u"
+  },
+  {
+   "id": "odba24353ff",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-13T14:30:00Z",
+   "h": "FSV Mainz",
+   "a": "SC Freiburg",
+   "p": {
+    "h": 38,
+    "u": 28.1,
+    "a": 33.9
+   },
+   "res": "a"
+  },
+  {
+   "id": "ob38ec650f4",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-13T13:00:00Z",
+   "h": "FC Luzern",
+   "a": "Servette",
+   "p": {
+    "h": 47.9,
+    "u": 24.3,
+    "a": 27.8
    },
    "res": "x"
   }

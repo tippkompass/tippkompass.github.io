@@ -1,17 +1,342 @@
 {
- "stand": "2026-12-19T23:53:40.234Z",
+ "stand": "2026-12-20T15:26:42.786Z",
  "tippkompass": {
   "konten": 4,
+  "neuHeute": 0,
   "neu7": 2,
+  "gegangen": 0,
   "aktivHeute": 1,
   "aktiv7": 4,
   "aktiv30": 4,
   "spielstaende": 5,
-  "gruppen": 4
+  "gruppen": 4,
+  "besucherHeute": 0,
+  "besucherWoche": 0,
+  "neueBesucherHeute": 0,
+  "neueBesucherWoche": 0,
+  "besucherMonat": 0
  },
  "notenretter": {
+  "besucherHeute": 0,
+  "besucherWoche": 0,
+  "neueBesucherHeute": 0,
+  "neueBesucherWoche": 0,
+  "besucherMonat": 0,
   "erinnerungen": 0,
-  "teilen": 2
+  "teilen": 2,
+  "verbunden": 0
+ },
+ "sicherheit": {
+  "neueKontenHeute": 0,
+  "kontenOhneBestaetigung": 3,
+  "auffaelligeSpielstaende": 0,
+  "hinweise": []
+ },
+ "besucherTage": {
+  "tippkompass": [
+   {
+    "d": "2026-11-21",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-22",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-23",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-24",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-25",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-26",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-27",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-28",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-29",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-30",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-01",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-02",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-03",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-04",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-05",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-06",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-07",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-08",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-09",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-10",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-11",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-12",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-13",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-14",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-15",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-16",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-17",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-18",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-19",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-20",
+    "besuche": 0,
+    "neu": 0
+   }
+  ],
+  "notenretter": [
+   {
+    "d": "2026-11-21",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-22",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-23",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-24",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-25",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-26",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-27",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-28",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-29",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-11-30",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-01",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-02",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-03",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-04",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-05",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-06",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-07",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-08",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-09",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-10",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-11",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-12",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-13",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-14",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-15",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-16",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-17",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-18",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-19",
+    "besuche": 0,
+    "neu": 0
+   },
+   {
+    "d": "2026-12-20",
+    "besuche": 0,
+    "neu": 0
+   }
+  ]
  },
  "verlauf": [
   {
@@ -54,7 +379,11 @@
    "d": "2026-12-20",
    "konten": 4,
    "aktiv7": 4,
-   "aktivHeute": 1
+   "aktivHeute": 1,
+   "neu": 0,
+   "gegangen": 0,
+   "tkBesucher": 0,
+   "nrBesucher": 0
   }
  ]
 }

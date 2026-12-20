@@ -33,6 +33,7 @@ a { color: #8E4520; font-weight: 600; }
 <p>Für die Anmeldung nutzt Tippkompass Firebase von Google. Dabei werden gespeichert:</p>
 <ul>
   <li><b>Bei der Anmeldung (Firebase Authentication):</b> deine E-Mail-Adresse und ein verschlüsseltes Passwort, oder dein Google-Konto, wenn du dich mit Google anmeldest. Dazu das Datum der Erstellung und der letzten Anmeldung.</li>
+  <li><b>Anonyme Besucherzählung:</b> Pro Gerät wird höchstens einmal am Tag gezählt, dass die Seite geöffnet wurde (und ob es der erste Besuch war). Gespeichert wird nur die Anzahl pro Tag, ohne Cookies, Namen oder IP-Adresse.</li>
   <li><b>Dein Spielstand (Firestore, Rechenzentrum in Zürich):</b> Spitzname, Gruppe, Wetten mit Spielgeld, Joker und frühere Shop-Käufe, Stufe, Design und Lieblingsteam.</li>
 </ul>
 <p>Google kann Anmeldedaten auch ausserhalb der Schweiz verarbeiten. Weitere Infos: <a href="https://firebase.google.com/support/privacy">Datenschutz bei Firebase</a>.</p>

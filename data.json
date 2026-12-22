@@ -1,20 +1,6 @@
 {
- "STAND": "2026-12-21T19:05:00+01:00",
+ "STAND": "2026-12-22T01:56:00+01:00",
  "SPIELE": [
-  {
-   "id": "o3687b7421a",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-14T20:00:00Z",
-   "h": "Hull City",
-   "a": "Tottenham",
-   "p": {
-    "h": 22,
-    "u": 26.7,
-    "a": 51.3
-   },
-   "res": "h"
-  },
   {
    "id": "o026080c40e",
    "sport": "fussball",
@@ -356,7 +342,8 @@
     "h": 46.3,
     "u": 25.5,
     "a": 28.2
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o9b2b8f1670",
@@ -515,97 +502,6 @@
   }
  ],
  "RESULTATE": [
-  {
-   "d": "2026-11-21",
-   "h": "Manchester City",
-   "a": "Fulham",
-   "hs": 1,
-   "as": 1
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Union Berlin",
-   "a": "RB Leipzig",
-   "hs": 1,
-   "as": 5
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Bayer Leverkusen",
-   "a": "SC Paderborn",
-   "hs": 4,
-   "as": 0
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Gladbach",
-   "a": "Borussia Dortmund",
-   "hs": 0,
-   "as": 1
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Eintracht Frankfurt",
-   "a": "TSG Hoffenheim",
-   "hs": 1,
-   "as": 0
-  },
-  {
-   "d": "2026-11-21",
-   "h": "SV Elversberg",
-   "a": "SC Freiburg",
-   "hs": 0,
-   "as": 1
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Bournemouth",
-   "a": "Nottingham Forest",
-   "hs": 2,
-   "as": 0
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Aston Villa",
-   "a": "Sunderland",
-   "hs": 0,
-   "as": 0
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Chelsea",
-   "a": "Leeds United",
-   "hs": 1,
-   "as": 4
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Coventry City",
-   "a": "Crystal Palace",
-   "hs": 3,
-   "as": 2
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Tottenham",
-   "a": "Ipswich Town",
-   "hs": 2,
-   "as": 0
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Newcastle",
-   "a": "Arsenal",
-   "hs": 2,
-   "as": 2
-  },
-  {
-   "d": "2026-11-21",
-   "h": "Schalke 04",
-   "a": "VfB Stuttgart",
-   "hs": 0,
-   "as": 0
-  },
   {
    "d": "2026-11-22",
    "h": "Hull City",
@@ -1515,6 +1411,13 @@
    "a": "Gladbach",
    "hs": 2,
    "as": 1
+  },
+  {
+   "d": "2026-12-21",
+   "h": "Chelsea",
+   "a": "Aston Villa",
+   "hs": 0,
+   "as": 2
   }
  ],
  "ODDS_AT": "2026-12-21T18:05:04.449Z",
@@ -4029,6 +3932,20 @@
     "a": 19.5
    },
    "res": "x"
+  },
+  {
+   "id": "o3687b7421a",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-14T20:00:00Z",
+   "h": "Hull City",
+   "a": "Tottenham",
+   "p": {
+    "h": 22,
+    "u": 26.7,
+    "a": 51.3
+   },
+   "res": "h"
   }
  ]
 }

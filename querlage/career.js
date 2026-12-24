@@ -24,6 +24,7 @@ export const PARTS = {
   fahrwerk: { name: 'Tieferlegung', steps: ['Serie', 'Sportfedern', 'Gewindefahrwerk', 'Rennfahrwerk'], grip: .008, angle: .05 },
   auspuff: { name: 'Auspuff', steps: ['Serie', 'Doppelrohr', 'Vier Rohre, offen'], power: .025 },
   breitbau: { name: 'Breitbau', steps: ['Serie', 'Angeschraubte Backen'], grip: .025, cost: 2 },
+  innen: { name: 'Innenraum', steps: ['Serie', 'Schalensitze und Sportlenkrad', 'Leder und Alcantara', 'Rennausbau mit Käfig'], angle: .015, grip: .004 },
   fluegel: { name: 'Heckflügel', steps: ['Ohne', 'Bürzel', 'Doppelflügel'], grip: .012 },
 };
 export const partPrice = (car, part, step) => Math.round([400, 900, 1900][step] * (PARTS[part].cost || 1) * CARS[car].f / 50) * 50;

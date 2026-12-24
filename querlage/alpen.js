@@ -27,7 +27,7 @@ export function alpen(c) {
   // Plaetze zum Austoben: die Strasse wird links weit
   P.forEach((p, i) => { p.eL = p.eR = 0; }); for (const [f, b] of [[oben, 25], [unten, 21]]) { const id = P.map((p, i) => f(p) ? i : -1).filter(i => i >= 0), m = id.length, st = id.findIndex((v, k) => k && v !== id[k - 1] + 1), o = st > 0 ? [...id.slice(st), ...id.slice(0, st)] : id; o.forEach((i, k) => { P[i].eL = b * ss(0, 9, k) * ss(0, 9, m - 1 - k); }); }
   tr.zones = [];
-  let last = 0; const near = (x, z) => { let bi = last, bd = 1e12; for (let k = -36; k <= 36; k++) { const i = ((last + k) % n + n) % n, p = P[i], d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; bi = i; } } if (bd > 1600) for (let i = 0; i < n; i++) { const p = P[i], d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; bi = i; } } return bi; };
+  let last = 0; const near = (x, z) => { let bi = last, bd = 1e12; for (let k = -36; k <= 36; k++) { const i = ((last + k) % n + n) % n, p = P[i], d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; bi = i; } } if (bd > (15 + P[bi].eL) ** 2) for (let i = 0; i < n; i++) { const p = P[i], d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; bi = i; } } return bi; };
   const lerpY = (i, x, z) => { const p = P[i], t = ((x - p.x) * p.tx + (z - p.z) * p.tz) / tr.ds, q = at(i + (t > 0 ? 1 : -1)); return mix(p.y, q.y, Math.min(1, Math.abs(t))); };
   const gy = (x, z) => { last = near(x, z); return lerpY(last, x, z); };
 

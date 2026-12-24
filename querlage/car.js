@@ -1,6 +1,8 @@
 // Der Sportwagen: eigene Form, komplett aus Kurven berechnet.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { innen, INNEN, CARBON } from './innen.js';
+const SITZ = { rost: 'braun', kiste: 'braun', keil84: 'schwarz', rund: 'braun', rund80: 'cognac', rund94: 'grau', mitte98: 'rot', rundgt: 'schwarz', strom20: 'beige', rundrs24: 'schwarz', falke: 'rot', vision26: 'grau' };
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const sm = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -58,6 +60,9 @@ Object.assign(SPEC, {
   // 26: Elektro-Studie
   vision26: { ...SPEC.falke, k: 'hyper', W: at(SPEC.falke.W, (z, v) => [z, v + (Math.abs(z) > 1 ? .015 : -.03)]), S: at(SPEC.falke.S, (z, v) => [z, v + (z > 1 && z < 2 ? .03 : -.015)]), H: at(SPEC.falke.H, (z, v) => [z, v - (z < 0 ? .06 : .03)]), R: [[-1.95, .80], [-1.4, .95], [-.7, 1.075], [0, 1.135], [.4, 1.09], [.8, .93], [1.25, .70]], C: [[-1.95, .30], [-1.4, .46], [-.6, .64], [.1, .70], [.6, .66], [1.25, .44]], scoop: .12, bow: 1.2, sw: [-.70, 1.02], ws: .22, rg: [-1.75, -.80], tumble: .26, low: .02 },
 });
+for (const [k, a, h] of [['rund', .004, .004], ['rund80', .005, .006], ['rund94', .007, .012], ['mitte98', .009, .014], ['rundgt', .009, .016], ['rundrs24', .010, .020], ['strom20', .010, .018], ['keil84', .009, .010], ['falke', .006, .010], ['vision26', .008, .012]]) Object.assign(SPEC[k], { sik: a, hohl: h });
+// Vertiefte Lufteinlaesse: vier Ecken [z, u], Tiefe, Zahl der Lamellen
+{ const seit = [[-.93, .295], [-.66, .305], [-.58, .425], [-.85, .445]], ecke = [[1.97, .095], [2.19, .115], [2.19, .285], [1.99, .305]]; SPEC.rundgt.loch = [{ q: seit, d: .075, n: 3 }, { q: [[1.84, .13], [2.03, .15], [2.03, .25], [1.86, .27]], d: .05, n: 2 }]; SPEC.rund94.loch = [{ q: [[1.86, .14], [2.02, .155], [2.02, .225], [1.87, .235]], d: .04, n: 1 }]; SPEC.rundrs24.loch = [{ q: seit, d: .085, n: 3 }, { q: [[1.84, .10], [2.06, .13], [2.06, .27], [1.88, .31]], d: .07, n: 3 }, { q: [[1.34, .70], [1.62, .70], [1.57, .80], [1.29, .80]], d: .05, n: 3 }, { q: [[1.34, .84], [1.62, .84], [1.57, .93], [1.29, .93]], d: .05, n: 3 }]; SPEC.mitte98.loch = [{ q: [[1.82, .13], [1.99, .15], [1.99, .23], [1.84, .25]], d: .045, n: 2 }, { q: [[-.86, .17], [-.50, .22], [-.43, .35], [-.79, .40]], d: .10, n: 3 }]; SPEC.falke.loch = [{ q: [[-.88, .125], [-.40, .20], [-.33, .335], [-.80, .40]], d: .13, n: 3 }, { q: ecke, d: .07, n: 3 }, { q: [[1.16, .80], [1.42, .80], [1.35, .90], [1.09, .90]], d: .045, n: 3 }]; SPEC.strom20.loch = [{ q: [[1.96, .135], [2.16, .165], [2.13, .285], [1.93, .335]], d: .055, n: 2 }]; SPEC.vision26.loch = [{ q: [[-.90, .125], [-.40, .20], [-.33, .335], [-.80, .40]], d: .15, n: 0 }, { q: ecke, d: .08, n: 2 }, { q: [[1.12, .78], [1.42, .78], [1.32, .92], [1.02, .92]], d: .05, n: 0 }]; }
 SPEC.rund.k = 'rund'; SPEC.rund.y = 80; SPEC.rund80.k = 'rund'; SPEC.rund80.y = 88; SPEC.rundgt.k = 'rund'; SPEC.rundgt.y = 6;
 let Qn = 1; // Feinheit: 2 fuer das eigene Auto, 1 fuer Gegner
 let P, W, S, H, B, ROOF, CB, FRONT, REAR;
@@ -77,6 +82,7 @@ function body(z, u) {
   const scoop = P.scoop * Math.exp(-(((z + .62) / .34) ** 2));
   let [x, y] = spline(P.sec(w, b, d, s, h, scoop), u);
   if (u >= 1) x = 0;
+  if (P.sik) { const v = sm(-1.02, -.55, z) * sm(1.05, .62, z); x += P.sik * Math.exp(-(((u - .405) / .030) ** 2)) * sm(-2.0, -1.5, z) * sm(1.95, 1.5, z) - P.hohl * Math.exp(-(((u - .215) / .085) ** 2)) * v + P.sik * .9 * Math.exp(-(((u - .085) / .035) ** 2)) * v; }
   const f = clamp((z - (FRONT - .30)) / .30), r = clamp(((REAR + .13) - z) / .13);
   if (f > 0) { const k = 1 - Math.sqrt(1 - f * f); x *= 1 - k * P.fx; y = mix(y, P.ny, k * P.fy); }
   if (r > 0) { const k = 1 - Math.sqrt(1 - r * r); x *= 1 - k * P.rx; y = mix(y, P.rmy, k * P.ry); }
@@ -145,7 +151,16 @@ class Builder {
   }
 }
 
-function buildShell(mats) { const q2 = n => Math.round(n * Qn);
+const bil = (q, t, s, e = 0) => { const v = [0, 1].map(k => mix(mix(q[0][k], q[1][k], t), mix(q[3][k], q[2][k], t), s)); if (!e) return v; const c = [0, 1].map(k => (q[0][k] + q[1][k] + q[2][k] + q[3][k]) / 4), d = [v[0] - c[0], (v[1] - c[1]) * 1.5], l = Math.hypot(...d) || 1; return [v[0] + d[0] / l * e, v[1] + d[1] / l * e / 1.5]; };
+const drinQ = (q, z, u, e) => { const p = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([t, s]) => bil(q, t, s, e)); let sg = 0; for (let i = 0; i < 4; i++) { const a = p[i], b = p[(i + 1) % 4], c = (b[0] - a[0]) * (u - a[1]) - (b[1] - a[1]) * (z - a[0]); if (sg && c * sg < 0) return false; sg = c || sg; } return true; };
+function einlass(b, { q, d, n }) {
+  if (Qn < 1.5) { b.patch(body, 'dark', (t, s) => bil(q, t, s)[0], (t, s) => bil(q, t, s)[1], 8, 6, .004); return; }
+  const at = (t, s, e, o) => { const [z, u] = bil(q, t, s, e), p = body(z, u), m = normal(body, z, u); return [p.map((v, k) => v + m[k] * o), m]; }, rund = []; const K = 14; for (let i = 0; i < K; i++) rund.push([i / K, 0]); for (let i = 0; i < K; i++) rund.push([1, i / K]); for (let i = 0; i < K; i++) rund.push([1 - i / K, 1]); for (let i = 0; i < K; i++) rund.push([0, 1 - i / K]);
+  const ringe = [[.034, .0005], [.030, .0055], [.006, .0075], [0, .003], [-.004, -d]]; for (let i = 0; i < rund.length; i++) { const A = rund[i], B = rund[(i + 1) % rund.length]; for (let k = 0; k < 4; k++) { const v = [[A, k], [B, k], [B, k + 1], [A, k + 1]].map(([c, j]) => at(c[0], c[1], ...ringe[j])), P0 = v.map(x => x[0]), e1 = P0[1].map((x, j) => x - P0[0][j]), e2 = P0[3].map((x, j) => x - P0[0][j]); let m = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]; const l = Math.hypot(...m) || 1, c = bil(q, .5, .5), cp = body(...c), out = v[0][1]; m = m.map(x => x / l); const ref = k < 2 ? out : P0[0].map((x, j) => cp[j] - x); if (m[0] * ref[0] + m[1] * ref[1] + m[2] * ref[2] < 0) m = m.map(x => -x); b.quad(k < 3 ? 'trim' : 'well', P0, [m, m, m, m]); } }
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++) { const v = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([x, y]) => at(x / 8, y / 6, 0, -d * .92)); b.quad('dark', v.map(x => x[0]), v.map(x => x[1])); }
+  for (let i = 1; i <= n; i++) { const s0 = i / (n + 1), w = .035; for (let j = 0; j < 10; j++) { const v = [[j, 0], [j + 1, 0], [j + 1, 1], [j, 1]].map(([x, y]) => { const [p, m] = at(x / 10, s0 + (y - .5) * w * 2, -.004, y ? -.012 : -d * .5); return [p, m]; }); b.quad('trim', v.map(x => x[0]), v.map(x => x[1])); } }
+}
+function buildShell(mats, offen = false) { const q2 = n => Math.round(n * Qn);
   const b = new Builder(), zs = [];
   const add = (a, c, n) => { for (let i = 0; i < n; i++) zs.push(mix(a, c, i / n)); };
   const arch = zw => { for (let i = 0; i <= q2(28); i++) zs.push(zw - Math.cos(i / q2(28) * Math.PI) * ARCH * .99999); };
@@ -155,12 +170,12 @@ function buildShell(mats) { const q2 = n => Math.round(n * Qn);
   zs.sort((a, c) => a - c);
   const NU = q2(46), cols = zs.map(z => {
     const um = archU(z), c = [];
-    for (let j = 0; j <= NU; j++) { const u = Math.max(j / NU, um); c.push([body(z, u), normal(body, z, u)]); }
+    for (let j = 0; j <= NU; j++) { const u = Math.max(j / NU, um); const p = body(z, u), m = normal(body, z, u); if (Qn > 1.5 && P.loch) for (const o of P.loch) if (drinQ(o.q, z, u, .012)) { for (let k = 0; k < 3; k++) p[k] -= m[k] * (o.d + .015); break; } c.push([p, m]); }
     const e = c[0][0]; const top = X => { for (let j = NU; j > 0; j--) if (c[j][0][0] <= X && c[j - 1][0][0] >= X) return mix(c[j][0][1], c[j - 1][0][1], (X - c[j][0][0]) / Math.max(1e-5, c[j - 1][0][0] - c[j][0][0])); return 9; }; c.lip = [[e[0] - .05, Math.min(e[1] + .005, top(e[0] - .05) - .02), z], [e[0] - .30, Math.min(e[1] + .02, top(e[0] - .30) - .035), z]]; return c;
   });
   for (let i = 0; i < cols.length - 1; i++) {
     const a = cols[i], c = cols[i + 1]; if (zs[i + 1] - zs[i] < 1e-5) continue;
-    for (let j = 0; j < NU; j++) b.quad(j < P.trim && !archU(zs[i]) ? 'trim' : j / NU > .6 && zs[i] > P.R[0][0] + .12 && zs[i] < P.R[P.R.length - 1][0] - .27 && a[j][0][0] < CB(zs[i]) - .045 ? 'inner' : 'paint', [a[j][0], c[j][0], c[j + 1][0], a[j + 1][0]], [a[j][1], c[j][1], c[j + 1][1], a[j + 1][1]]);
+    for (let j = 0; j < NU; j++) { const drin = j / NU > .6 && zs[i] > P.R[0][0] + .12 && zs[i] < P.R[P.R.length - 1][0] - (offen ? .06 : .27) && a[j][0][0] < CB(zs[i]) - (offen ? .012 : .045); if (drin && offen) continue; b.quad(j < P.trim && !archU(zs[i]) ? 'trim' : drin ? 'inner' : 'paint', [a[j][0], c[j][0], c[j + 1][0], a[j + 1][0]], [a[j][1], c[j][1], c[j + 1][1], a[j + 1][1]]); }
     const dn = [0, -1, 0];
     b.quad('well', [a[0][0], c[0][0], c.lip[0], a.lip[0]], [dn, dn, dn, dn]);
     b.quad('dark', [a.lip[0], c.lip[0], c.lip[1], a.lip[1]], [dn, dn, dn, dn]);
@@ -187,6 +202,7 @@ function buildShell(mats) { const q2 = n => Math.round(n * Qn);
   }
   { const w0 = P.sw[0], w1 = P.sw[1], fr = boxy ? [[w1, .05], [w1, .45], [w0, .45], [w0, .05], [w1, .05]] : [[w1, .05], [w1, .30], [w1 - .19, .45], [w0 + .19, .45], [w0, .28], [w0, .05], [w1, .05]], chr = P.y >= 80 && P.y < 90; b.line(cabin, 'trim', fr, chr ? .014 : .011, .004); if (chr) { b.line(cabin, 'chrome', fr, .0065, .0085); b.line(body, 'chrome', [[.92, .078], [-.86, .078]], .010, .005); }
     const wsz = P.R[P.R.length - 1][0] - .012; b.line(cabin, 'trim', [[P.ws, 1], [P.ws, .53], [wsz, .53], [wsz, 1]], .010, .0045); b.line(cabin, 'trim', [[P.rg[1], 1], [P.rg[1], .50], [P.rg[0], .50], [P.rg[0], 1]], .010, .0045); if (P.k === 'rund' || P.k === 'limo') b.line(cabin, chr ? 'chrome' : 'trim', [[P.k === 'limo' ? -.24 : -.55, .05], [P.k === 'limo' ? -.24 : -.55, .45]], .011, .007); }
+  if (P.loch) P.loch.forEach(o => einlass(b, o));
   if (P !== SPEC.falke) { classic(b); return b; }
   const PA = (m, z0, z1, u0, u1, nz = 10, nu = 4, off) => b.patch(body, m, t => mix(z0, z1, t), (t, s) => mix(u0, u1, s), nz, nu, off);
   // Scheinwerfer: schmaler Keil mit LED-Linie
@@ -194,12 +210,9 @@ function buildShell(mats) { const q2 = n => Math.round(n * Qn);
   b.patch(body, 'led', (t, s) => mix(1.72, 2.15, t), (t, s) => mix(.507, .522, t) + s * .013, 14, 1, .008);
   b.patch(body, 'led', (t, s) => 2.085 + s * .05, (t, s) => mix(.53, .635, t), 6, 1, .008);
   // Lufteinlaesse
-  b.patch(body, 'dark', (t, s) => mix(-.90, -.42, t) + s * .10, (t, s) => mix(mix(.12, .20, t), mix(.40, .33, t), s), 12, 8, .003);
-  b.patch(body, 'trim', (t, s) => mix(-.44, -.40, t) + s * .10, (t, s) => mix(mix(.195, .19, t), mix(.335, .345, t), s), 3, 8, .012);
-  PA('dark', 1.98, 2.20, .10, .30, 8, 5, .003);
+
   // Haube: zwei Luftschlitze und Fugen
-  b.patch(body, 'dark', (t, s) => mix(1.16, 1.42, t) - s * .07, (t, s) => mix(.80, .90, s), 6, 6, .003);
-  for (let i = 0; i < 4; i++) b.patch(body, 'trim', (t, s) => 1.185 + i * .06 + t * .022 - s * .07, (t, s) => mix(.80, .90, s), 1, 5, .010);
+
   b.line(body, 'seam', [[1.02, .70], [1.30, .70], [1.70, .70], [2.05, .76], [2.08, 1]]);
   b.line(body, 'seam', [[.72, .60], [.74, .40], [.68, .12], [.0, .10], [-.30, .13], [-.36, .30], [-.40, .56]]);
   b.line(body, 'seam', [[-1.05, .70], [-1.75, .70], [-2.02, .74], [-2.05, 1]]);
@@ -230,26 +243,25 @@ function classic(b) {
     b.patch(body, 'paint', (t, s) => mix(.96, 1.90, t), (t, s) => mix(.955, 1, s), 14, 3, .010);
     for (let i = 0; i < 6; i++) b.patch(body, 'dark', (t, s) => -1.57 - i * .055 - t * .026, (t, s) => mix(.80, .97, s), 1, 6, .006);
     
-    if (P.y < 30) { b.patch(body, 'dark', (t, s) => mix(-.92, -.66, t) + s * .08, (t, s) => mix(.30, .44, s), 8, 6, .004); }
-    if (P.y === 24) { for (const [a, c] of [[.70, .80], [.84, .93]]) b.patch(body, 'dark', (t, s) => mix(1.34, 1.62, t) - s * .05, (t, s) => mix(a, c, s), 6, 5, .004); for (let i = 0; i < 5; i++) b.patch(body, 'dark', (t, s) => 1.18 + i * .075 + t * .035, (t, s) => mix(.515, .60, s), 1, 4, .005); }
+    if (P.y === 24) {  for (let i = 0; i < 5; i++) b.patch(body, 'dark', (t, s) => 1.18 + i * .075 + t * .035, (t, s) => mix(.515, .60, s), 1, 4, .005); }
   } else if (P.k === 'keil') {
     L(body, [[.98, .60], [1.5, .60], [2.0, .60], [2.06, 1]]); L(body, [[.70, .56], [.72, .12], [-.52, .11], [-.66, .30], [-.66, .56]]); L(body, [[-1.95, 1], [-1.95, .60]]); L(body, [[1.95, .30], [1.0, .30], [.72, .30], [-.66, .30], [-1.9, .32]]);
     b.patch(body, 'trim', (t, s) => mix(-.58, -.42, t), (t, s) => .46 + s * .02, 3, 1, .012); b.patch(body, 'trim', (t, s) => mix(-.62, .70, t), (t, s) => .285 + s * .03, 16, 1, .010); b.patch(body, 'trim', (t, s) => mix(-1.88, -1.74, t), (t, s) => .285 + s * .03, 3, 1, .010);
     b.patch(body, 'paint', (t, s) => mix(1.05, 1.9, t), (t, s) => mix(.80, .84, s), 10, 2, .010);
   } else if (P.k === 'mitte') {
     L(body, [[1.12, .62], [1.6, .62], [1.95, .74], [1.97, 1]]); L(body, [[.86, .58], [.88, .12], [-.30, .11], [-.42, .32], [-.40, .56]]); L(body, [[-1.36, 1], [-1.38, .66], [-1.92, .64], [-1.95, 1]]);
-    b.patch(body, 'dark', (t, s) => mix(-.86, -.50, t) + s * .07, (t, s) => mix(mix(.16, .22, t), mix(.40, .35, t), s), 10, 7, .004); for (let i = 0; i < 7; i++) b.patch(body, 'dark', (t, s) => -1.40 - i * .06 - t * .03, (t, s) => mix(.76, .98, s), 1, 7, .006); b.patch(body, 'trim', (t, s) => mix(-.32, -.17, t), (t, s) => .49 + s * .018, 3, 1, .012);
+    for (let i = 0; i < 7; i++) b.patch(body, 'dark', (t, s) => -1.40 - i * .06 - t * .03, (t, s) => mix(.76, .98, s), 1, 7, .006); b.patch(body, 'trim', (t, s) => mix(-.32, -.17, t), (t, s) => .49 + s * .018, 3, 1, .012);
   } else if (P.k === 'limo') {
     L(body, [[1.24, .62], [1.7, .62], [2.12, .72], [2.15, 1]]); L(body, [[.84, .58], [.86, .12], [-.12, .11], [-.14, .58]]); L(body, [[-.14, .11], [-.86, .12], [-1.02, .40], [-1.02, .58]]); L(body, [[-2.02, 1], [-2.04, .58]]);
     for (const z of [-.06, -.96]) b.patch(body, 'trim', (t, s) => mix(z, z + .15, t), (t, s) => .47 + s * .014, 3, 1, .006);
     b.patch(body, 'lens', (t, s) => mix(1.86, 2.16, t) - s * .04, (t, s) => mix(.50, mix(.60, .66, t), s), 10, 6, .005); b.patch(body, 'led', (t, s) => mix(1.88, 2.14, t), (t, s) => .508 + s * .012, 10, 1, .010); for (let i = 0; i < 4; i++) b.patch(body, 'led', (t, s) => 1.95 + i * .052 + t * .024, (t, s) => mix(.545, .575, s), 1, 1, .011);
-    b.patch(body, 'dark', (t, s) => mix(1.98, 2.17, t) - s * .05, (t, s) => mix(mix(.14, .18, t), mix(.36, .30, t), s), 8, 5, .004);
+    
   } else if (P.k === 'hyper') {
     L(body, [[.55, .58], [.60, .20], [-.20, .12], [-.40, .50]]); L(cabin, [[.95, .5], [.2, .52], [-.6, .47]]); L(body, [[1.36, .72], [1.8, .72], [2.1, 1]]);
-    b.patch(body, 'dark', (t, s) => mix(-.98, -.36, t) + s * .10, (t, s) => mix(mix(.10, .20, t), mix(.46, .34, t), s), 14, 9, .003); b.patch(body, 'trim', (t, s) => mix(-.9, .7, t), (t, s) => mix(.0, .10, s), 20, 3, .012);
+     b.patch(body, 'trim', (t, s) => mix(-.9, .7, t), (t, s) => mix(.0, .10, s), 20, 3, .012);
     // Lichtsignatur: je vier senkrechte Stege
     b.patch(body, 'lens', (t, s) => mix(1.66, 2.02, t) - s * .06, (t, s) => mix(.49, .64, s), 10, 8, .004); for (let i = 0; i < 4; i++) b.patch(body, 'led', (t, s) => 1.70 + i * .08 + t * .030 - s * .06, (t, s) => mix(.505, .625, s), 1, 6, .009);
-    b.patch(body, 'dark', (t, s) => mix(1.95, 2.24, t), (t, s) => mix(.10, .42, s), 8, 7, .003); b.patch(body, 'dark', (t, s) => mix(1.20, 1.56, t) - s * .06, (t, s) => mix(.74, .92, s), 8, 7, .003);
+     
     for (let i = 0; i < 6; i++) b.patch(body, 'trim', (t, s) => -1.78 - i * .055 - t * .02, (t, s) => mix(.62, .98, s), 1, 10, .012);
   } else {
     L(body, [[.94, .56], [1.5, .56], [2.0, .58], [2.02, 1]]); L(body, [[.70, .56], [.72, .10], [-.42, .10], [-.44, .56]]); L(body, [[-1.56, 1], [-1.58, .58], [-2.1, .58]]);
@@ -329,6 +341,7 @@ function wheel(style, mats) {
 
 let sT, dT;
 const sideM = () => { if (!sT) { const c = document.createElement('canvas'); c.width = 1024; c.height = 64; const x = c.getContext('2d'); x.font = 'italic 700 40px "Barlow Condensed",Impact,sans-serif'; x.fillStyle = 'rgba(150,149,145,.42)'; x.textBaseline = 'middle'; x.fillText('QUERLAGE', 60, 34); x.fillText('SEMI-SLICK', 560, 34); x.fillStyle = 'rgba(255,255,255,.10)'; x.fillRect(0, 3, 1024, 2); x.fillRect(0, 59, 1024, 2); sT = new THREE.CanvasTexture(c); sT.wrapS = THREE.RepeatWrapping; sT.colorSpace = THREE.SRGBColorSpace; sT.anisotropy = 8; } return new THREE.MeshStandardMaterial({ map: sT, transparent: true, roughness: .9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); };
+const TX = {}, schildT = (k, w, h, f) => TX[k] ||= (() => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
 const discT = () => { if (dT) return dT; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 90; i++) { x.strokeStyle = `rgba(60,60,64,${Math.random() * .25})`; x.beginPath(); x.arc(128, 128, 66 + Math.random() * 60, 0, 7); x.stroke(); } x.fillStyle = '#0a0a0b'; for (let i = 0; i < 24; i++) for (let k = 0; k < 3; k++) { const a = i * .2618 + k * .16, R = 80 + k * 17; x.beginPath(); x.arc(128 + Math.cos(a) * R, 128 + Math.sin(a) * R, 3.4, 0, 7); x.fill(); } x.beginPath(); x.arc(128, 128, 62, 0, 7); x.fill(); return dT = new THREE.CanvasTexture(c); };
 export const RIMS = ['Fünf Doppelspeichen', 'Zwölf Speichen', 'Turbine', 'Stahlfelge', 'Klassik poliert'];
 export const FINISH = { glanz: 'Glanz', metallic: 'Metallic', perl: 'Perleffekt', matt: 'Matt', chrom: 'Chrom' };
@@ -343,26 +356,28 @@ export function createCar(cfg, id = 'falke', up = {}, rival = false) {
   const M = {
     paint: phy({ clearcoat: 1, clearcoatRoughness: .03 }), roof: phy({ clearcoat: 1, clearcoatRoughness: .04, roughness: .4 }), stripe: phy({ clearcoat: 1, clearcoatRoughness: .04, roughness: .4 }),
     glass: phy(rival ? { color: 0x05070a, roughness: .03, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.3 } : { color: 0x0b1210, roughness: .02, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.5, transparent: true, opacity: .46, depthWrite: false }),
-    inner: std({ color: 0x0b0b0c, roughness: .92, side: THREE.DoubleSide }), seat: std({ color: { rund: 0x6e3a1e, rund80: 0x6e3a1e, keil84: 0x3a2a20, rund94: 0x8c8478, mitte98: 0x5b1f18, rundgt: 0x2a2220, strom20: 0xb9b2a4, falke: 0x7a1a12 }[id] || 0x1c1b1b, roughness: .52 }), belt: std({ color: 0xa3150c, roughness: .8 }), helm: phy({ color: 0xe9e6de, roughness: .3, clearcoat: 1 }), suit: std({ color: 0x23262b, roughness: .85 }), clear: phy({ color: 0xffffff, transparent: true, opacity: .20, roughness: .02, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false }), bowl: std({ color: 0xdfe3e6, metalness: 1, roughness: .16, side: THREE.DoubleSide }),
+    inner: std({ color: rival ? 0x0b0b0c : 0x232326, emissive: rival ? 0 : 0x08080a, roughness: .92, side: THREE.DoubleSide }), seat: std({ color: { rund: 0x6e3a1e, rund80: 0x6e3a1e, keil84: 0x3a2a20, rund94: 0x8c8478, mitte98: 0x5b1f18, rundgt: 0x2a2220, strom20: 0xb9b2a4, falke: 0x7a1a12 }[id] || 0x1c1b1b, roughness: .52 }), belt: std({ color: 0xa3150c, roughness: .8 }), helm: phy({ color: 0xe9e6de, roughness: .3, clearcoat: 1 }), suit: std({ color: 0x23262b, roughness: .85 }), clear: phy({ color: 0xffffff, transparent: true, opacity: .20, roughness: .02, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false }), bowl: std({ color: 0xdfe3e6, metalness: 1, roughness: .16, side: THREE.DoubleSide }),
     trim: std({ color: 0x0c0d0e, roughness: .42, metalness: .25 }), dark: std({ color: 0x030304, roughness: .85 }), seam: std({ color: 0x020202, roughness: 1 }),
     door: std({ color: 0x5f7480, roughness: .7, metalness: .1 }), rust: std({ color: 0x5a2c14, roughness: 1 }), chrome: std({ color: 0xe2e3e4, metalness: 1, roughness: .045, envMapIntensity: 1.15 }), amber: std({ color: 0xff8a1a, emissive: 0xff7a10, emissiveIntensity: .35, roughness: .3 }), glow: phy({ color: 0xf6f3e6, emissive: 0xfff0d0, emissiveIntensity: 1.7, roughness: .1, clearcoat: 1 }),
     side: sideM(), well: std({ color: 0x030304, roughness: 1, side: THREE.DoubleSide, envMapIntensity: .2 }),
-    lens: phy({ color: 0x15181c, roughness: .08, metalness: .4, clearcoat: 1 }), led: std({ color: 0xffffff, emissive: 0xeaf3ff, emissiveIntensity: 3 }), tail: std({ color: 0x400000, emissive: 0xff1408, emissiveIntensity: 1.6 }),
+    lens: phy({ color: 0x15181c, roughness: .08, metalness: .4, clearcoat: 1 }), led: std({ color: 0xffffff, emissive: 0xeaf3ff, emissiveIntensity: 3 }), rotglas: phy({ color: 0x4a0305, roughness: .10, metalness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: 0x2a0000, emissiveIntensity: .6 }), tail: std({ color: 0x400000, emissive: 0xff1408, emissiveIntensity: 1.6 }),
     tyre: std({ color: 0x131313, roughness: .78 }), rim: std({ metalness: .9, roughness: .28 }), disc: std({ color: 0x9a9c9f, metalness: .9, roughness: .34, map: discT() }), caliper: std({ roughness: .4 }), exhaust: std({ color: 0xb9bbbf, metalness: 1, roughness: .2, side: THREE.DoubleSide }),
   };
   const root = new THREE.Group(), shell = new THREE.Group(); root.add(shell);
   if (id === 'rost' || id === 'kiste') { const k = id === 'rost' ? .40 : .33; rusty(M.paint, k, 'p'); rusty(M.roof, k + .02, 'r'); rusty(M.door, k - .03, 'd'); rusty(M.chrome, .47, 'c'); rusty(M.rim, .50, 'f'); }
   if (id !== 'rost' && id !== 'kiste') flake(M.paint);
   const fahrer = new THREE.Group(); shell.add(fahrer);
-  const b = buildShell(M); if (id === 'rost') fenders(b, wide); const rivets = wide && id !== 'rost' ? flares(b, wide) : [];
+  const b = buildShell(M, !rival); if (id === 'rost') fenders(b, wide); const rivets = wide && id !== 'rost' ? flares(b, wide) : [];
   const haut = b.meshes(M); shell.add(...haut);
   const sb = new Builder();
   const st = (fn, z0, z1, u0, u1, n) => sb.patch(fn, 'stripe', t => mix(z0, z1, t), (t, s) => mix(u0, u1, s), n, 3, .0055);
   const F = id === 'falke'; st(body, F ? .86 : 1.0, FRONT - .05, .915, F ? .985 : .95, 26); if (F) st(body, -2.2, -1.72, .925, .985, 10); st(cabin, P.rg[1], P.ws, .80, .95, 16);
   const stripes = new THREE.Group(); haut.push(...sb.meshes(M)); stripes.add(...haut.slice(-Object.keys(sb.g).length)); shell.add(stripes);
 
+  // gebordelte Kante an den Radlaeufen
+  if (!rival && !wide && id !== 'rost') for (const zw of [ZF, ZR]) { const pts = [[], []]; for (let i = 0; i <= 44; i++) { const z = zw - Math.cos(i / 44 * Math.PI) * ARCH * .9985, p = body(z, archU(z)); pts[0].push(new THREE.Vector3(p[0] - .001, p[1] + .001, p[2])); pts[1].push(new THREE.Vector3(-p[0] + .001, p[1] + .001, p[2])); } for (const l of pts) shell.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(l), 88, .0085, 8), M.paint)); }
   // Anbauteile
-  shell.add(box(P.W[3][1] * 1.55, .10, 3.6, M.dark, 0, .24, 0), box(1.24, .5, 1.0, M.dark, 0, .55, 0));
+  shell.add(box(P.W[3][1] * 1.55, .10, 3.6, M.dark, 0, .24, 0), ...(rival ? [box(1.24, .5, 1.0, M.dark, 0, .55, 0)] : []));
   // Radhaeuser, damit man nicht durchs Auto sieht
   for (const s of [-1, 1]) for (const z of [ZF, ZR]) {
     const h = new THREE.Mesh(new THREE.CylinderGeometry(ARCH + .012, ARCH + .012, .27, 32, 1, true, 0, Math.PI), M.well); h.rotation.z = Math.PI / 2; h.position.set(s * ((z > 0 ? P.tf : P.tr) + (F ? 0 : .01)), WR, z); if (z > 0) h.scale.x = F ? .915 : .93; if (F && z > 0) { h.scale.y = .78; h.position.x += s * .03; }
@@ -377,26 +392,33 @@ export function createCar(cfg, id = 'falke', up = {}, rival = false) {
   // Kuehlergrill
   for (let i = 0; i < 4; i++) shell.add(box(1.24, .012, .02, M.trim, 0, .24 + i * .05, 2.325));
   for (const s of [-1, 1]) {
-    shell.add(box(.10, .035, 1.86, M.trim, s * .87, .135, .03), box(.012, .15, .22, M.trim, s * .90, .24, 1.93, 0, s * .12));
-    // Spiegel
-    const mir = new THREE.Mesh(new THREE.SphereGeometry(.1, 24, 14), M.roof); mir.scale.set(1.05, .55, .62); mir.position.set(s * .985, .92, .60); mir.castShadow = true;
-    shell.add(mir, box(.17, .02, .05, M.trim, s * .87, .865, .60, 0, 0, s * .35), box(.15, .075, .006, M.disc, s * .985, .92, .537));
+    shell.add(box(.10, .035, 1.86, M.trim, s * .87, .135, .03));
+    spiegel(s, .985, .92, .62, M.roof, false);
     // Endrohre
     for (const x of [.11, .24]) { const e = new THREE.Mesh(new THREE.CylinderGeometry(.052, .05, .2, 24, 1, true), M.exhaust); e.rotation.x = Math.PI / 2; e.position.set(s * x, .45, -2.24); const i = new THREE.Mesh(new THREE.CircleGeometry(.05, 24), M.dark); i.position.set(s * x, .45, -2.30); i.rotation.y = Math.PI; shell.add(e, i); }
   }
   } else details();
-  if (F) shell.add(box(.42, .11, .006, std({ color: 0xe9e9e4, roughness: .5 }), 0, .69, -2.262));
-  const wing = new THREE.Group(), af = new THREE.Shape(); af.moveTo(-.15, .025); af.quadraticCurveTo(0, .005, .15, .0); af.quadraticCurveTo(.02, -.035, -.15, .012);
-  const wg = new THREE.Mesh(new THREE.ExtrudeGeometry(af, { depth: 1.62, bevelEnabled: false }), M.trim); wg.rotation.y = -Math.PI / 2; wg.position.set(.81, 1.17, -2.05); if (!F) wing.position.set(0, { kiste: .06, rost: .10, keil84: .02, strom20: .04, vision26: -.06 }[id] ?? -.04, { strom20: -.02, vision26: 0, keil84: .08 }[id] ?? .16); wg.castShadow = true; wing.add(wg);
-  for (const s of [-1, 1]) wing.add(box(.016, .28, .13, M.trim, s * .46, 1.03, -2.03, .15), box(.012, .10, .30, M.trim, s * .815, 1.165, -2.05));
-  if (up.fluegel === 2 || (!F && up.fluegel === undefined && cfg.wing)) { const w2 = wg.clone(); w2.position.y += .17; w2.position.z -= .05; w2.scale.set(.6, 1, 1); wing.add(w2); for (const s of [-1, 1]) wing.add(box(.014, .20, .22, M.trim, s * .815, 1.26, -2.08)); if (!F) for (const s of [-1, 1]) wing.add(box(.016, .34, .12, M.trim, s * .46, .84, -2.0, .15)); }
+  if (F) { shell.add(box(.42, .11, .006, M.trim, 0, .69, -2.262)); details(1); }
+  const wing = new THREE.Group(), cb = new THREE.MeshPhysicalMaterial({ map: (() => { const t = CARBON().clone(); t.repeat.set(9, 9); t.needsUpdate = true; return t; })(), roughness: .38, clearcoat: 1, clearcoatRoughness: .08 }); {
+    const foil = (c, k) => { const f = new THREE.Shape(), n = 22, y = (t, o) => (o ? 1 : -.62) * k * (1.4845 * Math.sqrt(t) - .63 * t - 1.758 * t * t + 1.4215 * t ** 3 - .5075 * t ** 4) * c - .10 * c * Math.sin(Math.PI * Math.min(1, t * 1.05)) * 0; for (let i = 0; i <= n; i++) { const t = (i / n) ** 2, p = [c * (.5 - t), -y(t, 0) * -1 + Math.pow(t, 2.2) * c * .16]; i ? f.lineTo(...p) : f.moveTo(...p); } for (let i = n; i >= 0; i--) { const t = (i / n) ** 2; f.lineTo(c * (.5 - t), y(t, 1) * .75 + Math.pow(t, 2.2) * c * .16); } return f; }, blatt = (c, k, w, y, z, rx) => { const o = new THREE.Mesh(new THREE.ExtrudeGeometry(foil(c, k), { depth: w, bevelEnabled: false }), cb); o.rotation.set(0, -Math.PI / 2, 0); const g = new THREE.Group(); g.add(o); o.position.x = w / 2; g.position.set(0, y, z); g.rotation.x = rx; o.castShadow = true; wing.add(g); return g; };
+    const doppel = up.fluegel === 2 || (!F && up.fluegel === undefined && cfg.wing); if (!F) wing.position.set(0, { kiste: .06, rost: .10, keil84: .02, strom20: .04, vision26: -.06 }[id] ?? -.04, { strom20: -.02, vision26: 0, keil84: .08 }[id] ?? .16); blatt(.30, .11, 1.60, 1.185, -2.05, .10); if (doppel) blatt(.13, .11, 1.60, 1.245, -2.235, .42);
+    const ep = new THREE.Shape(); ep.moveTo(.17, -.10); ep.quadraticCurveTo(.20, -.10, .20, -.06); ep.lineTo(.17, .06); ep.quadraticCurveTo(.15, .10, .10, .105); ep.lineTo(-.22, .125); ep.quadraticCurveTo(-.27, .125, -.27, .08); ep.lineTo(-.24, -.05); ep.quadraticCurveTo(-.23, -.10, -.18, -.10); ep.closePath(); const sh2 = new THREE.Shape(); sh2.moveTo(.13, -.34); sh2.lineTo(-.02, -.34); sh2.bezierCurveTo(.02, -.12, .06, .02, .05, .055); sh2.bezierCurveTo(.04, .085, -.02, .075, -.05, .045); sh2.lineTo(-.08, .035); sh2.lineTo(-.075, .055); sh2.bezierCurveTo(-.03, .12, .08, .125, .105, .06); sh2.bezierCurveTo(.12, 0, .10, -.14, .13, -.34);
+    for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.ExtrudeGeometry(ep, { depth: .007, bevelEnabled: true, bevelSize: .002, bevelThickness: .002, bevelSegments: 2 }), cb); e.rotation.y = -Math.PI / 2; e.position.set(s * .803 + .0035, 1.185, -2.06); e.castShadow = true; const h = new THREE.Mesh(new THREE.ExtrudeGeometry(sh2, { depth: .010, bevelEnabled: true, bevelSize: .002, bevelThickness: .002, bevelSegments: 2, curveSegments: 16 }), M.trim); h.rotation.y = -Math.PI / 2; h.position.set(s * .42 + .005, 1.175, -2.03); h.castShadow = true; if (!F) h.scale.y = 1.25; wing.add(e, h); } }
   shell.add(wing);
-  const lip = new THREE.Mesh(new THREE.BoxGeometry(1.55, .02, .13), M.trim); lip.position.set(0, F ? .925 : id === 'kiste' ? .935 : id === 'rost' ? .90 : { keil84: .925, strom20: .915, vision26: .86, mitte98: .84 }[id] ?? .80, F ? -2.19 : id === 'kiste' ? -2.12 : id === 'rost' ? -1.84 : { keil84: -1.98, strom20: -2.1, vision26: -2.12, mitte98: -1.92 }[id] ?? -1.86); lip.rotation.x = F ? .28 : .42; if (!F) lip.scale.set(id === 'kiste' ? 1 : id === 'rost' ? .62 : .86, 1.3, 1.9); lip.castShadow = true; shell.add(lip);
+  const lip = new THREE.Mesh((() => { const f = new THREE.Shape(); f.moveTo(.10, -.012); f.quadraticCurveTo(-.02, .004, -.085, .052); f.lineTo(-.090, .046); f.lineTo(-.075, -.030); f.closePath(); const g = new THREE.ExtrudeGeometry(f, { depth: 1.55, bevelEnabled: true, bevelSize: .003, bevelThickness: .02, bevelSegments: 3, curveSegments: 12 }).rotateY(-Math.PI / 2).translate(.775, 0, 0); return g; })(), M.paint); lip.position.set(0, F ? .925 : id === 'kiste' ? .935 : id === 'rost' ? .90 : { keil84: .925, strom20: .915, vision26: .86, mitte98: .84 }[id] ?? .80, F ? -2.19 : id === 'kiste' ? -2.12 : id === 'rost' ? -1.84 : { keil84: -1.98, strom20: -2.1, vision26: -2.12, mitte98: -1.92 }[id] ?? -1.86); lip.rotation.x = 0; if (!F) lip.scale.set(id === 'kiste' ? 1 : id === 'rost' ? .62 : .80, 1.05, 1.1); lip.castShadow = true; shell.add(lip);
+  // Aussenspiegel: Klassiker rund und verchromt, sonst Gehaeuse mit Fuss
+  function spiegel(s, x, y, z, m, chr) {
+    if (chr) { const g = new THREE.SphereGeometry(.060, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2); g.rotateX(Math.PI / 2); g.scale(1.12, .92, .72); const o = new THREE.Mesh(g, m); o.position.set(s * x, y, z); const r = new THREE.Mesh(new THREE.TorusGeometry(.060, .0045, 10, 40).scale(1.12, .92, 1), m); r.position.copy(o.position); const gl = new THREE.Mesh(new THREE.CircleGeometry(.059, 32).rotateY(Math.PI).scale(1.12, .92, 1), M.bowl); gl.position.set(s * x, y, z - .001); const st = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(s * x, y - .035, z + .02), new THREE.Vector3(s * (x - .02), y - .085, z + .02), new THREE.Vector3(s * (x - .075), y - .115, z + .015)]), 14, .0075, 10), m); shell.add(o, r, gl, st); return; }
+    const g = new THREE.SphereGeometry(1, 36, 20, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Yy = p.getY(i), Z = p.getZ(i), q = Math.sqrt(Math.max(0, 1 - Z * Z)), a = Math.atan2(Yy, X), c = Math.cos(a), d = Math.sin(a); p.setXYZ(i, Math.sign(c) * Math.abs(c) ** .62 * q * .102 * (1 + .10 * s * Math.sign(c)), Math.sign(d) * Math.abs(d) ** .70 * q * .060 - (1 - q) * .006, Z * .105); } g.computeVertexNormals(); const o = new THREE.Mesh(g, m); o.position.set(s * x, y, z); const f = new THREE.Shape(); for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, c = Math.cos(a), d = Math.sin(a), v = [Math.sign(c) * Math.abs(c) ** .62 * .102 * (1 + .10 * s * Math.sign(c)), Math.sign(d) * Math.abs(d) ** .70 * .060]; i ? f.lineTo(...v) : f.moveTo(...v); } const bz = new THREE.Mesh(new THREE.ShapeGeometry(f).rotateY(Math.PI).scale(-1, 1, -1).rotateY(0), M.trim), gl = new THREE.Mesh(new THREE.ShapeGeometry(f).scale(.90, .88, 1), M.bowl); bz.geometry = new THREE.ShapeGeometry(f); bz.rotation.y = gl.rotation.y = Math.PI; bz.scale.x = gl.scale.x = 1; bz.position.set(s * x, y, z - .001); gl.position.set(s * x, y, z - .004);
+    const fu = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(s * (x - .045), y - .035, z + .035), new THREE.Vector3(s * (x - .085), y - .072, z + .035), new THREE.Vector3(s * (x - .17), y - .098, z + .030)]), 14, .013, 10).scale(1, 1, 1), M.trim); shell.add(o, bz, gl, fu); const bl = new THREE.Mesh(new RoundedBoxGeometry(.05, .006, .012, 2, .003), M.amber); bl.position.set(s * (x + .055), y + .004, z + .072); bl.rotation.y = s * .75; shell.add(bl);
+  }
   // Teile der Klassiker: Lampen, Stossstangen, Spiegel, Auspuff
-  function details() {
+  function details(nur) {
     const cyl = (r, l, m, x, y, z, rx = Math.PI / 2, seg = 28) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, seg), m); o.position.set(x, y, z); o.rotation.x = rx; o.castShadow = true; return o; }, ball = (r, m, x, y, z, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 26 * Math.min(2, Qn), 16 * Math.min(2, Qn)), m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; return o; }, ring = (R, r, m, x, y, z, rx) => { const o = new THREE.Mesh(new THREE.TorusGeometry(R, r, 10, 34), m); o.position.set(x, y, z); o.rotation.x = rx; return o; };
     const pill = (len, r, m, x, y, z, bend = 0) => { const pts = []; for (let i = 0; i <= 12; i++) { const t = i / 6 - 1; pts.push(new THREE.Vector3(x + t * len / 2, y, z - Math.sign(z) * bend * t * t * t * t)); } const o = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, r, 16), m); o.castShadow = true; return o; };
-    const plate = std({ color: 0xe9e9e4, roughness: .5 }), n = FRONT, q = REAR, Y = P.y, gt = P.k === 'rund' && Y < 60, e8 = Y === 88;
+    const schild = (x, y, z, rz = 0) => { const t = schildT('ks' + id, 512, 128, (c, w, h) => { c.fillStyle = '#f3f2ec'; c.fillRect(0, 0, w, h); c.strokeStyle = '#16171a'; c.lineWidth = 6; c.strokeRect(5, 5, w - 10, h - 10); c.fillStyle = '#c9211a'; c.beginPath(); c.moveTo(24, 30); c.lineTo(84, 30); c.lineTo(84, 74); c.quadraticCurveTo(82, 94, 54, 104); c.quadraticCurveTo(26, 94, 24, 74); c.fill(); c.fillStyle = '#fff'; c.fillRect(47, 42, 14, 42); c.fillRect(33, 56, 42, 14); c.fillStyle = '#141518'; c.font = '700 86px "Barlow Condensed",Impact,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('QL · ' + ({ rost: 1956, kiste: 1979, keil84: 1984, mitte98: 1998, strom20: 2020, falke: 2023, vision26: 2026, rund: 1980, rund80: 1988, rund94: 1994, rundgt: 2006, rundrs24: 2024 }[id]), 302, 68, 380); }); const o = new THREE.Mesh(new THREE.PlaneGeometry(.395, .097), std({ map: t, roughness: .45 })); o.position.set(x, y, z - .0042); o.rotation.set(0, Math.PI, -rz); o.userData.keep = 1; shell.add(o); };
+    if (nur) return schild(0, .69, -2.266);
+    const plate = std({ color: 0xe9e9e4, roughness: .5 }), n = FRONT, q = REAR, Y = P.y, gt = P.k === 'rund' && Y < 60, e8 = Y === 88, alt80 = Y >= 80 && Y < 90;
     // Scheinwerfer mit Reflektor, Linse und Glas
     // Lampe setzt sich selbst aufs Blech: Neigung suchen, bei der das Blech am flachsten hinter dem Ring liegt, dann so weit vor, dass nichts durch Glas oder Reflektor kommt
     const seat = (g, R, ov, tilt, yaw) => { const pts = [], c = g.position, X = Math.abs(c.x), E = R * 1.02; for (let i = 0; i <= 60; i++) for (let j = 0; j <= 80; j++) { const p = body(c.z - .32 + i / 60 * Math.min(.5, FRONT - c.z + .32), .2 + j / 100); if (Math.abs(p[0] - X) < .24 && Math.abs(p[1] - c.y) < .30) pts.push(new THREE.Vector3(p[0] - X, p[1] - c.y, p[2] - c.z)); }
@@ -419,11 +441,11 @@ export function createCar(cfg, id = 'falke', up = {}, rival = false) {
       // hoher, schmaler Kuehlergrill
       shell.add(box(.40, .40, .02, M.dark, 0, .62, n + .002)); for (let i = 0; i < 9; i++) shell.add(box(.014, .40 - Math.abs(i - 4) * .018, .024, M.chrome, (i - 4) * .046, .62, n + .012)); shell.add(box(.46, .03, .04, M.chrome, 0, .835, n + .006), box(.46, .03, .04, M.chrome, 0, .41, n + .006));
       const fb = pill(1.40, .036, M.chrome, .02, .40, n + .10, .20); fb.rotation.z = -.055; const rb = pill(1.36, .036, M.chrome, -.03, .37, q - .10, .20); rb.rotation.z = .085; shell.add(fb, rb); for (const s of [-1, 1]) shell.add(cyl(.026, .2, M.chrome, s * .36, .42 - s * .02, n + .125, .12, 12), cyl(.026, .2, M.chrome, s * .36, .39 + s * .03, q - .125, 0, 12));
-      shell.add(box(.40, .10, .008, plate, .03, .56, q - .012, 0, 0, .09), cyl(.004, .62, M.trim, -.58, 1.24, .66, -.5, 6));
+      shell.add((schild(.03, .56, q - .012, .09), box(.40, .10, .008, plate, .03, .56, q - .012, 0, 0, .09)), cyl(.004, .62, M.trim, -.58, 1.24, .66, -.5, 6));
     } else if (id === 'kiste') {
-      shell.add(box(1.36, .22, .02, M.dark, 0, .665, n + .002)); for (let i = 0; i < 5; i++) shell.add(box(.94, .012, .02, M.trim, 0, .585 + i * .04, n + .012));
-      for (const s of [-1, 1]) { shell.add(box(.25, .17, .03, s > 0 ? M.glow : M.lens, s * .60, .665, n + .008), box(.05, .15, .05, M.amber, s * .77, .665, n - .012)); shell.add(box(.26, .19, .03, M.tail, s * .62, .68, q - .006), box(.09, .19, .034, M.amber, s * .44, .68, q - .006)); shell.add(box(.15, .10, .05, M.trim, s * .93, .985, .60), box(.13, .08, .006, M.disc, s * .93, .985, .572)); }
-      shell.add(box(1.72, .10, .09, M.trim, 0, .43, n + .05, 0, 0, .025), box(1.70, .10, .09, M.trim, 0, .44, q - .05, 0, 0, -.018), box(.42, .11, .008, plate, .04, .55, q - .012, 0, 0, .05), box(.42, .10, .008, plate, 0, .43, n + .10));
+      shell.add(box(1.36, .22, .03, M.dark, 0, .665, n + .012)); for (let i = 0; i < 5; i++) shell.add(box(.92, .012, .02, M.chrome, 0, .585 + i * .04, n + .026));
+      for (const s of [-1, 1]) { shell.add(box(.25, .17, .03, s > 0 ? M.glow : M.lens, s * .60, .665, n + .020), box(.27, .19, .02, M.chrome, s * .60, .665, n + .014), box(.05, .15, .05, M.amber, s * .77, .665, n - .012)); shell.add(box(.26, .19, .03, M.tail, s * .62, .68, q - .006), box(.09, .19, .034, M.amber, s * .44, .68, q - .006)); shell.add(box(.15, .10, .05, M.trim, s * .93, .985, .60), box(.13, .08, .006, M.disc, s * .93, .985, .572)); }
+      shell.add(box(1.72, .10, .09, M.trim, 0, .43, n + .05, 0, 0, .025), box(1.70, .10, .09, M.trim, 0, .44, q - .05, 0, 0, -.018), (schild(.04, .55, q - .012, .05), box(.42, .11, .008, plate, .04, .55, q - .012, 0, 0, .05)), box(.42, .10, .008, plate, 0, .43, n + .10));
       const ant = cyl(.004, .7, M.trim, .70, 1.22, .86, .25, 6); shell.add(ant);
     } else {
       for (const s of [-1, 1]) {
@@ -431,35 +453,33 @@ export function createCar(cfg, id = 'falke', up = {}, rival = false) {
         if (P.k === 'mitte') { const lx = s * .655, lz = n - .30; lamp(lx, .672, lz + .05, .118, -.70, { oval: 1.28, ring: M.paint, yaw: .18 }); }
         if (P.k === 'keil') { shell.add(box(.27, .125, .16, M.paint, s * .56, .765, n - .40)); for (const o of [-.062, .062]) lamp(s * .56 + o, .768, n - .315, .048, -.04, { pod: false }); shell.add(box(.27, .008, .2, M.dark, s * .56, .700, n - .40)); shell.add(box(.24, .055, .02, M.amber, s * .60, .46, n + .078), ball(.045, M.glow, s * .36, .46, n + .080, 1.3, .8, .4)); }
         // Heckleuchten: stehende Kapseln
-        if (P.k === 'rund' || P.k === 'mitte') { const tx = s * (P.k === 'mitte' ? .62 : Y === 24 ? .74 : gt ? .67 : Y === 94 ? .60 : .55); for (const [m, k] of [[M.trim, 1.18], [M.tail, 1]]) { const tl = new THREE.Mesh(new THREE.CapsuleGeometry(.045 * k, .10, 8, 18), m); tl.position.set(tx, P.k === 'mitte' ? .64 : .575, q + (gt ? .035 : .03) + (k > 1 ? .012 : 0)); tl.rotation.z = s * (Y === 94 || P.k === 'mitte' ? -1.1 : -.18); tl.scale.z = .6; shell.add(tl); } }
+        if (P.k === 'rund' || P.k === 'mitte') { const tx = s * (P.k === 'mitte' ? .62 : Y === 24 ? .74 : gt ? .67 : Y === 94 ? .60 : .55); const ty = P.k === 'mitte' ? .64 : .575, tz = q + (gt ? .035 : .03), rz = s * (Y === 94 || P.k === 'mitte' ? -1.1 : -.18), T = new THREE.Group(); T.position.set(tx, ty, tz); T.rotation.z = rz; T.updateMatrix(); const an = (g, m, x = 0, y = 0, z = 0, sz = .6) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.scale.z = sz; o.updateMatrix(); o.applyMatrix4(T.matrix); shell.add(o); }; an(new THREE.CapsuleGeometry(.054, .105, 10, 28), alt80 ? M.chrome : M.trim, 0, 0, .012); an(new THREE.CapsuleGeometry(.047, .10, 10, 28), M.rotglas, 0, 0, 0); if (alt80) { an(new THREE.SphereGeometry(.026, 20, 14), M.tail, 0, -.028, -.004); an(new THREE.SphereGeometry(.022, 20, 14), M.amber, 0, .048, -.006); } else for (let k = 0; k < 3; k++) { const pts = []; for (let i = 0; i <= 30; i++) { const a = i / 30 * Math.PI * 2, R = .040 - k * .0125; pts.push(new THREE.Vector3(Math.cos(a) * R, Math.sin(a) * R + Math.sign(Math.sin(a)) * .05, 0)); } an(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 50, .0032, 6, true), M.tail, 0, 0, -.026 - k * .0012, 1); } }
         if (P.k === 'keil') { shell.add(box(.44, .13, .02, M.tail, s * .50, .66, q - .004), box(.10, .13, .024, M.amber, s * .70, .66, q - .004)); for (let i = 0; i < 4; i++) shell.add(box(.56, .008, .03, M.trim, s * .48, .61 + i * .034, q - .008)); }
         if (P.k === 'rund' && Y > 60 && Y !== 94) { const am = new THREE.Mesh(new THREE.SphereGeometry(.036, 16, 10), M.amber); am.position.set(s * .45, .555, q + .018); shell.add(am); }
-        { const mz = P.k === 'hyper' ? .72 : P.k === 'mitte' || P.k === 'limo' ? .78 : .56, my = S(mz) + .115, mx = W(mz) + .09, chr = Y > 60 && Y < 90; const h = ball(.082, chr ? M.chrome : Y === 94 ? M.paint : M.roof, s * mx, my, mz, 1.12, .74, .62); const gl = new THREE.Mesh(new THREE.CircleGeometry(.074, 24), M.bowl); gl.scale.set(1.08, .68, 1); gl.position.set(s * mx, my, mz - .034); gl.rotation.y = Math.PI; shell.add(h, gl, box(.13, .018, .035, chr ? M.chrome : M.trim, s * (mx - .085), my - .06, mz, 0, 0, s * .45)); }
+        { const mz = P.k === 'hyper' ? .72 : P.k === 'mitte' || P.k === 'limo' ? .78 : .56, my = S(mz) + .115, mx = W(mz) + .09, chr = Y > 60 && Y < 90; const mt = chr ? M.chrome : Y === 94 || Y < 60 ? M.paint : M.roof; spiegel(s, mx, my, mz, mt, chr); }
         if (P.k === 'rund' && Y > 60) shell.add(ball(.028, M.amber, s * .60, .43, n - .075));
       }
       const bm = e8 ? M.trim : M.chrome, rd = P.k === 'rund', im = Math.abs(1), low = (w, y, h) => { if (rd || P.k === 'mitte') y = noseY()[0] + h * .5 + .035; const band = (w, y, h, off, m) => { const g = new THREE.PlaneGeometry(w, h, 32, 6), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const X = a.getX(i), Yy = a.getY(i) + y; a.setXYZ(i, X, Yy, noseZ(X, Yy) + off); } g.computeVertexNormals(); shell.add(new THREE.Mesh(g, m)); }; if (P.sec === secBox || P.k === 'limo' || P.k === 'hyper' || P.k === 'keil') { shell.add(box(w, h, .05, M.dark, 0, y, n - .012)); for (let i = 0; i < 3; i++) shell.add(box(w * .96, .008, .02, M.trim, 0, y - h * .3 + i * h * .3, n + .014)); return; } band(w, y, h, .006, M.dark); for (let i = 0; i < 3; i++) band(w * .97, y - h * .3 + i * h * .3, .010, .013, M.trim); };
-      if (rd && Y > 60 && Y !== 94) { shell.add(pill(1.36, .034, bm, 0, .40, n + .035, .22), pill(1.36, .034, bm, 0, .42, q - .035, .22)); for (const s of [-1, 1]) shell.add(cyl(.035, .14, bm, s * .30, .41, n + .06, 0, 14), cyl(.035, .14, bm, s * .30, .43, q - .06, 0, 14)); }
+      if (rd && Y > 60 && Y !== 94) { shell.add(pill(1.36, .034, bm, 0, .40, n + .035, .22), pill(1.36, .034, bm, 0, .42, q - .035, .22)); for (const s of [-1, 1]) for (const [y, z] of [[.41, n + .062], [.43, q - .062]]) { const o = new THREE.Mesh(new THREE.CapsuleGeometry(.021, .085, 8, 18), bm); o.position.set(s * .30, y, z); o.castShadow = true; shell.add(o); } }
       if (rd || P.k === 'mitte') low(gt ? 1.04 : .72, .315, gt ? .13 : .07); if (P.k === 'keil') { low(.86, .33, .08); shell.add(box(1.66, .15, .15, M.trim, 0, .46, n + .005), box(1.62, .16, .07, M.trim, 0, .46, q + .01)); } if (P.k === 'limo') low(1.12, .27, .10); if (P.k === 'hyper') low(1.10, .30, .16);
       const split = (z, w) => slab([[0, z + .07], [w * .5, z + .05], [w * .86, z - .12], [w, z - .34], [w * .6, z - .4]], .150, .016, M.trim);
-      if (e8 || Y === 94) for (const s of [-1, 1]) lamp(s * .30, .33, n - .02, .045, 0, { ring: M.trim, pod: false }); if (e8 || gt || P.k === 'mitte' || P.k === 'limo') shell.add(split(n, .80)); if (P.k === 'hyper' || Y === 24) { shell.add(split(n + .03, .92)); for (const s of [-1, 1]) for (const y of [.26, .40]) { const zz = n - .26, w = box(.13, .010, .15, M.trim, s * (bwide(zz, y) - .012), y, zz, .10, 0, s * .12); shell.add(w); } }
+      if (e8 || Y === 94) for (const s of [-1, 1]) lamp(s * .30, .33, n - .02, .045, 0, { ring: M.trim, pod: false }); if (e8 || gt || P.k === 'mitte' || P.k === 'limo') shell.add(split(n, .80)); if (P.k === 'hyper' || Y === 24) { shell.add(split(n + .03, .92)); }
+      if (gt || P.k === 'limo' || P.k === 'mitte') for (const s of [-1, 1]) { const pts = [], L0 = ZR + ARCH + .06, L1 = ZF - ARCH - .05, f = new THREE.Shape(); f.moveTo(0, .035); f.lineTo(.045, .012); f.lineTo(.075, .010); f.lineTo(.075, 0); f.lineTo(0, -.012); f.closePath(); const g = new THREE.ExtrudeGeometry(f, { depth: L1 - L0, steps: 24, bevelEnabled: false }), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const z = L0 + p.getZ(i), e = body(z, 0); p.setXYZ(i, s * (e[0] - .012 + p.getX(i) * (Y === 24 ? 1.15 : .8)), e[1] - .004 + p.getY(i), z); } g.computeVertexNormals(); const o = new THREE.Mesh(g, M.skirt ||= std({ color: 0x0c0c0e, roughness: .45, side: THREE.DoubleSide })); o.castShadow = true; shell.add(o); }
       if (gt || P.k === 'limo' || P.k === 'mitte' || P.k === 'hyper') { const bw = P.k === 'hyper' ? 1.5 : 1.10; shell.add(box(bw, .16, .06, M.dark, 0, .37, q + .02)); for (let i = -2; i < 3; i++) shell.add(box(.012, P.k === 'hyper' ? .17 : .11, P.k === 'hyper' ? .42 : .26, M.trim, i * bw * .165, .27, q + .06)); }
       if (gt || P.k === 'limo') shell.add(box(P.k === 'limo' ? 1.46 : 1.0, .016, .02, M.tail, 0, P.k === 'limo' ? .70 : .60, q - (P.k === 'limo' ? .006 : -.008)));
       if (P.k === 'hyper') { shell.add(box(1.72, .20, .02, M.dark, 0, .66, q - .004)); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) shell.add(box(.115, .012, .02, M.tail, s * .74, .60 + i * .04, q - .014)); shell.add(box(1.2, .010, .02, M.tail, 0, .72, q - .014)); for (const s of [-1, 1]) shell.add(box(.014, .10, .9, M.trim, s * .55, .87, -1.75)); }
-      shell.add(box(.40, .10, .006, plate, 0, P.k === 'limo' || P.k === 'hyper' ? .50 : P.k === 'keil' ? .52 : gt ? .50 : .52, q - (P.k === 'limo' || P.k === 'hyper' ? .008 : P.k === 'keil' ? .03 : .006)));
+      { const py = P.k === 'limo' || P.k === 'hyper' ? .50 : P.k === 'keil' ? .52 : gt ? .50 : .52, pz = q - (P.k === 'limo' || P.k === 'hyper' ? .008 : P.k === 'keil' ? .03 : .006); shell.add(box(.40, .10, .006, plate, 0, py, pz)); schild(0, py, pz); }
     }
     const ex = up.auspuff || 0, py = id === 'rost' || id === 'kiste' ? .27 : .30; const pipe = (x, r) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.06, r, .26, 24, 1, true), ex ? M.exhaust : M.trim); o.rotation.x = Math.PI / 2; o.position.set(x, py, q - .03); const i = new THREE.Mesh(new THREE.CircleGeometry(r, 20), M.dark); i.rotation.y = Math.PI; i.position.set(x, py, q - .13); shell.add(o, i); };
     if (P.k === 'limo' || P.k === 'hyper') return; if (Y === 24 || P.k === 'mitte') { const e2 = ex ? .062 : .048; pipe(-e2 * 1.15, e2); pipe(e2 * 1.15, e2); if (ex === 2) { pipe(-.36, .05); pipe(.36, .05); } return; }
     if (ex === 2) for (const x of [-.34, -.21, .21, .34]) pipe(x, .052); else if (ex === 1) for (const x of [.30, .43]) pipe(x, .048); else pipe(.42, .028);
   }
-  // Innenraum: Sitze, Armaturen, Lenkrad, Fahrer
-  if (!rival) { const Y = P.y || 100, cz = (P.sw[0] + P.sw[1]) / 2 - .16, by = H(cz) - .34, rf = ROOF(cz), hy = Math.min(rf - .19, by + .78), rb = (w, h, d, m, x, y, z, rx = 0) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 5, Math.min(w, h, d) * .47), m); o.position.set(x, y, z); o.rotation.x = rx; o.castShadow = false; shell.add(o); return o; };
-    for (const s of [-1, 1]) { const x = s * .33; rb(.42, .52, .15, M.seat, x, by + .38, cz - .16, -.20); rb(.24, .17, .12, M.seat, x, Math.min(hy, by + .73), cz - .25, -.16); for (const k of [-1, 1]) { rb(.07, .42, .22, M.seat, x + k * .20, by + .36, cz - .10, -.20); if (Y < 60 || F || P.k === 'hyper' || up.motor === 3) shell.add(box(.045, .5, .012, M.belt, x + k * .075, by + .42, cz - .070, -.20)); } }
-    const dz = P.sw[1] - .14; rb(1.18, .17, .30, M.inner, 0, H(dz) + .01, dz); rb(.40, .09, .16, M.seat, .33, H(dz) + .11, dz - .04); const sw = new THREE.Mesh(new THREE.TorusGeometry(.165, .017, 10, 34), M.seat); sw.position.set(.33, H(dz) + .05, dz - .29); sw.rotation.x = -.38; shell.add(sw); for (const a of [0, 2.2, -2.2]) { const o = box(.02, .15, .012, M.disc, .33 + Math.sin(a) * .08, H(dz) + .05 - Math.cos(a) * .078, dz - .29 - Math.cos(a) * .03); o.rotation.set(-.38, 0, a); shell.add(o); }
-    // Fahrer
-    const hd = new THREE.Mesh(new THREE.SphereGeometry(.135, 26, 18), M.helm); hd.position.set(.33, hy - .02, cz - .06); hd.scale.set(.92, 1, 1.08); const vi = new THREE.Mesh(new THREE.SphereGeometry(.137, 24, 10, .55, 2.04, 1.12, .62), M.lens); vi.position.copy(hd.position); vi.scale.set(.94, 1.02, 1.10); fahrer.add(hd, vi, rb(.42, .34, .24, M.suit, .33, hy - .30, cz - .06, -.12)); for (const k of [-1, 1]) { const arm = new THREE.Mesh(new THREE.CapsuleGeometry(.045, .30, 6, 12), M.suit); arm.position.set(.33 + k * .19, H(dz) + .02, (cz + dz - .29) / 2 + .02); arm.rotation.set(1.35, 0, k * .22); fahrer.add(arm); }
-    if (Y === 24 || up.motor === 3) { const c = (a, b2) => { const A = new THREE.Vector3(...a), B2 = new THREE.Vector3(...b2), o = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, A.distanceTo(B2), 10), M.belt); o.position.copy(A).lerp(B2, .5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B2.sub(A).normalize()); shell.add(o); }, zb = cz - .46, t = ROOF(zb) - .06, w = CB(zb) - P.tumble * .8; c([-w, H(zb) - .1, zb], [-w + .04, t - .03, zb]); c([w, H(zb) - .1, zb], [w - .04, t - .03, zb]); c([-w + .04, t - .03, zb], [w - .04, t - .03, zb]); c([-w, H(zb) - .05, zb], [w - .04, t - .03, zb]); }
+  // Innenraum aus eigenem Modul, dazu der Fahrer mit Helm
+  let kabine = null;
+  if (!rival) { const Y = { rost: 56, kiste: 79, keil84: 84, mitte98: 98, strom20: 20, falke: 23, vision26: 26 }[id] || P.y || 80; kabine = innen({ P, id, H, ROOF, CB, cabin, stage: up.innen || 0, farbe: INNEN[cfg.innen] || INNEN[SITZ[id]], M, Y }); shell.add(kabine.g); const e = kabine.eye, rb = (w, h, d, m, x, y, z, rx = 0) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 5, Math.min(w, h, d) * .47), m); o.position.set(x, y, z); o.rotation.x = rx; o.castShadow = false; return o; };
+    const hd = new THREE.Mesh(new THREE.SphereGeometry(.128, 30, 22), M.helm); hd.position.set(e.x, e.y - .055, e.z - .06); hd.scale.set(.86, .93, 1.0); const vi = new THREE.Mesh(new THREE.SphereGeometry(.130, 26, 12, .55, 2.04, 1.12, .62), M.lens); vi.position.copy(hd.position); vi.scale.set(.88, .95, 1.02); fahrer.add(hd, vi, rb(.42, .40, .24, M.suit, e.x, e.y - .33, e.z - .04, -.16));
     // Scheibenwischer
-    const wz = P.R[P.R.length - 1][0]; for (const x of [.10, -.34]) { const w = box(.44, .010, .014, M.trim, x + .1, 0, 0); const p = cabin(wz - .12, .86); w.position.set(x + .06, p[1] + .022, p[2] + .02); w.rotation.set(.5, .10, .16); shell.add(w); } }
+    const wz = P.R[P.R.length - 1][0]; for (const x of [.30, -.16]) { const pts = []; for (let i = 0; i <= 8; i++) { const X = x + (i / 8 - .5) * .46; let a = .5, c = 1; for (let k = 0; k < 14; k++) { const m = (a + c) / 2; if (cabin(wz - .055 - i * .006, m)[0] > Math.abs(X)) a = m; else c = m; } const p = cabin(wz - .055 - i * .006, a); pts.push(new THREE.Vector3(X, p[1] + .012, p[2] + .010)); } shell.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, .0065, 6), M.trim)); } }
   if (F && up.auspuff === 2) for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.CylinderGeometry(.062, .058, .22, 24, 1, true), M.exhaust); o.rotation.x = Math.PI / 2; o.position.set(s * .40, .45, -2.25); shell.add(o); }
   if (rivets.length) { const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.0115, 8, 6), M.disc, rivets.length * 2), m = new THREE.Matrix4(); rivets.forEach((p, i) => { im.setMatrixAt(i * 2, m.makeTranslation(p[0], p[1], p[2])); im.setMatrixAt(i * 2 + 1, m.makeTranslation(-p[0], p[1], p[2])); }); im.frustumCulled = false; im.userData.keep = 1; shell.add(im); }
   if (!rival) { const hz = { limo: [-.02, -.92], keil: [-.52], mitte: [-.25], hyper: [] }[P.k] || (id === 'kiste' ? [-.30] : id === 'rost' ? [] : P.k === 'rund' ? [-.57] : [-.18]); for (const z of hz) for (const s of [-1, 1]) { let u = .50; const y = S(z) - .055, x = sideX(z, y), mt = (P.y || 0) >= 80 || P.k === 'keil' ? M.chrome : M.paint, pts = [[0, -.085], [.022, -.075], [.031, -.04], [.031, .02], [.022, .055], [0, .065]].map(([d, e]) => new THREE.Vector3(s * (x + d), y, z + e)); const o = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, .0068, 10), mt), k = new THREE.Mesh(new THREE.CylinderGeometry(.0095, .0095, .012, 18), M.chrome); k.rotation.z = Math.PI / 2; k.position.set(s * (x + .004), y - .022, z - .10); shell.add(o, k); } }
@@ -484,7 +504,7 @@ export function createCar(cfg, id = 'falke', up = {}, rival = false) {
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 6.4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5 })); glow.rotation.x = -Math.PI / 2; glow.position.y = .026; glow.renderOrder = 4; root.add(glow);
 
   const car = {
-    root, shell, wheels, fahrer, id, up, tf, tr, mats: M, glow, shadow: sh, style: -1,
+    root, shell, wheels, fahrer, kabine, id, up, tf, tr, mats: M, glow, shadow: sh, style: -1,
     apply(c) {
       const p = M.paint, col = new THREE.Color(c.paint); p.color.copy(col); p.iridescence = 0; p.clearcoat = 1; p.sheen = 0;
       const F = { glanz: [0, .30], metallic: [.62, .33], perl: [.40, .30], matt: [.15, .62], chrom: [1, .06] }[c.finish] || [.5, .3];

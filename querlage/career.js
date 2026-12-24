@@ -3,7 +3,8 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 const cfg = o => ({ finish: 'glanz', roof: 'paint', rim: '#c9ccd0', rimStyle: 2, caliper: '#d8210f', stripe: '', smoke: '#ffffff', glow: '', ...o });
 export const CARS = {
-  rost: { name: 'Rostlaube', text: 'Schrott, aber deiner.', price: 0, f: 1, power: .74, grip: .87, tone: 1.2, cfg: cfg({ paint: '#8b7a55', finish: 'matt', rim: '#6f7276', rimStyle: 3, caliper: '#111214' }) },
+  rost: { name: 'Rostlaube', text: 'Schrott, aber deiner.', price: 0, f: 1, power: .74, grip: .87, tone: 1.2, cfg: cfg({ paint: '#d3c29a', finish: 'matt', rim: '#6f7276', rimStyle: 3, caliper: '#111214' }) },
+  kiste: { name: 'Blechkiste', text: 'Eckig, laut, fährt geradeaus.', price: 2200, f: 1.3, power: .80, grip: .90, tone: 1.15, cfg: cfg({ paint: '#8b7a55', finish: 'matt', rim: '#6f7276', rimStyle: 3, caliper: '#111214' }) },
   rund: { name: 'Rundling 70', text: 'Heckmotor, runde Augen, viel Chrom.', price: 5000, f: 1.6, power: .86, grip: .93, tone: 1.1, cfg: cfg({ paint: '#3f7d6b' }) },
   rund80: { name: 'Rundling Turbo', text: 'Dickere Backen, giftiger Turbo.', price: 15000, f: 2.3, power: .97, grip: .97, tone: 1.04, cfg: cfg({ paint: '#c9c4b8', rim: '#8d9094' }) },
   rundgt: { name: 'Rundling GT', text: 'Der moderne Enkel, tief und breit.', price: 34000, f: 3.4, power: 1.06, grip: 1.01, tone: .98, cfg: cfg({ paint: '#1f6fd6', finish: 'metallic', rim: '#1b1c1e', rimStyle: 0 }) },
@@ -28,9 +29,9 @@ const liga = (name, track, boss, spruch, cars, bossCar, pace, plus, prize, laps)
   { id: track + '-g', art: 'gp', track, laps, pace: pace + .008, cars, prize: prize * 1.5, name: 'Grosser Preis' },
   { id: track + '-x', art: 'duell', track, laps, pace: pace + plus, cars: [bossCar], boss, spruch, prize: prize * 2.2, name: 'Duell gegen ' + boss } ] });
 export const LIGEN = [
-  liga('Schrottliga', 'hafen', 'Reto', 'Mit der Schüssel? Viel Glück.', ['rost', 'rost', 'rost', 'rost', 'rost'], 'rund', .668, .03, 1000, 2),
-  liga('Bergliga', 'pass', 'Nadja', 'Hier oben kenne ich jede Kurve.', ['rund', 'rost', 'rund', 'rost', 'rost'], 'rund', .737, .025, 2000, 1),
-  liga('Nachtliga', 'stadt', 'Kenji', 'Bei Regen fahre ich am liebsten.', ['rund80', 'rund', 'rund', 'rund', 'rost'], 'rund80', .775, .03, 3600, 1),
+  liga('Schrottliga', 'hafen', 'Reto', 'Mit der Schüssel? Viel Glück.', ['kiste', 'rost', 'rost', 'kiste', 'rost'], 'rund', .668, .03, 1000, 2),
+  liga('Bergliga', 'pass', 'Nadja', 'Hier oben kenne ich jede Kurve.', ['rund', 'kiste', 'rund', 'kiste', 'rost'], 'rund', .737, .025, 2000, 1),
+  liga('Nachtliga', 'stadt', 'Kenji', 'Bei Regen fahre ich am liebsten.', ['rund80', 'rund', 'rund', 'rund', 'kiste'], 'rund80', .775, .03, 3600, 1),
   liga('Canyonliga', 'wueste', 'Rosa', 'Schluck Staub, Kleiner.', ['rund80', 'rund80', 'rund', 'rund80', 'rund'], 'rundgt', .795, .035, 6000, 1),
   liga('Eisliga', 'winter', 'Aino', 'Eis verzeiht nichts. Ich auch nicht.', ['rundgt', 'rund80', 'rundgt', 'rund80', 'rund80'], 'rundgt', .85, .04, 9500, 1),
   liga('Königsliga', 'finale', 'Der Falke', 'Bis hierher hat es noch keiner geschafft.', ['falke', 'rundgt', 'falke', 'rundgt', 'rundgt'], 'falke', .895, .065, 16000, 2),

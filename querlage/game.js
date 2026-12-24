@@ -7,6 +7,7 @@ import { CarPhysics, buildTrack } from './physics.js';
 import { LEVELS, FREE } from './levels.js';
 import { createCar, DEFAULT, RIMS, FINISH } from './car.js';
 import { buildWorld, makeSky } from './world.js';
+import { Atmo, Spiegel } from './atmo.js';
 import { Sound } from './audio.js';
 import { CARS, PARTS, LIGEN, EVENTS, PAY, partPrice, tuneOf, Rival, bump } from './career.js';
 import * as RANK from './rank.js';
@@ -18,7 +19,7 @@ const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 // ---------- Spielstand ----------
 const KEY = 'querlage1', save = { car: { ...DEFAULT }, stars: {}, best: {}, sound: true, cam: 0, set: { gfx: 'auto', ctl: 'pad', power: '1.0', angle: '1.0', rear: '1.0', soft: '1.3' } };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { save.career = s.career; save.me = s.me; Object.assign(save.car, s.car); Object.assign(save.stars, s.stars); Object.assign(save.best, s.best); Object.assign(save.set, s.set); save.sound = s.sound !== false; save.cam = s.cam | 0; } } catch (e) { }
-const C = Object.assign({ money: 300, car: 'rost', own: { rost: { up: {}, cfg: { ...CARS.rost.cfg } } }, won: {}, intro: false }, save.career); save.career = C;
+const C = Object.assign({ money: 300, car: 'rost', own: { rost: { up: {}, cfg: { ...CARS.rost.cfg } } }, won: {}, intro: false }, save.career); save.career = C; if (C.own.rost?.cfg.paint === '#8b7a55') C.own.rost.cfg.paint = CARS.rost.cfg.paint;
 const ME = save.me = Object.assign({ nick: '', id: RANK.newId(), key: RANK.newId() + RANK.newId(), code: '', best: {} }, save.me);
 let play = 'career'; // career, week oder free: bestimmt, welches Auto in der Halle steht
 const curId = () => play === 'career' ? C.car : 'falke', curUp = () => play === 'career' ? C.own[C.car].up : {}, curCfg = () => play === 'career' ? C.own[C.car].cfg : save.car, fr = n => 'Fr. ' + fmt(n);
@@ -29,17 +30,18 @@ const open = i => i === 0 || starN(LEVELS[i - 1].id) > 0;
 
 // ---------- Renderer ----------
 const R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: false, powerPreference: 'high-performance' });
-R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
 const cam = new THREE.PerspectiveCamera(50, 1, .15, 2000);
-const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }), comp = new EffectComposer(R, rt);
+const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }), comp = new EffectComposer(R, rt);
 const rp = new RenderPass(new THREE.Scene(), cam), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .3, .55, 1.0);
-comp.addPass(rp); comp.addPass(bloom); comp.addPass(new OutputPass());
+const atmo = new Atmo(), mir = new Spiegel(); atmo.cam = cam;
+comp.addPass(rp); comp.addPass(atmo); comp.addPass(bloom); comp.addPass(new OutputPass());
 let ratio = Math.min(devicePixelRatio || 1, 1.75);
 let SW = innerWidth, SH = innerHeight, rot = false;
 function size() {
   const iw = innerWidth, ih = innerHeight, tch = document.body.classList.contains('touch'); rot = tch && ih > iw; SW = rot ? ih : iw; SH = rot ? iw : ih; const w = SW, h = SH, st = $('stage').style;
   st.width = w + 'px'; st.height = h + 'px'; st.transform = rot ? `translateX(${iw}px) rotate(90deg)` : ''; st.setProperty('--w', w + 'px'); const B = document.body.classList; B.toggle('rot', rot); B.toggle('narrow', w < 760 && h > w); B.toggle('small', h < 520);
-  R.setPixelRatio(ratio); R.setSize(w, h, false); comp.setPixelRatio(ratio); comp.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); sizeHud(); }
+  R.setPixelRatio(ratio); R.setSize(w, h, false); comp.setPixelRatio(ratio); comp.setSize(w, h); mir.setSize(w * ratio, h * ratio); cam.aspect = w / h; cam.updateProjectionMatrix(); sizeHud(); }
 const pm = new THREE.PMREMGenerator(R);
 let car = createCar(curCfg(), curId(), curUp()); let carKey = ''; const snd = new Sound(); snd.on = save.sound;
 
@@ -101,18 +103,18 @@ const GN = 700, grit = (() => {
 const ph = new CarPhysics(); let W = null, scene = null, sun, head, near = [], mode = 'menu', L = LEVELS[0], sky;
 const G = {};
 function load(level) {
-  if (W) W.dispose(); L = level; W = buildWorld(level); const T = W.theme; scene = new THREE.Scene(); scene.add(W.group); if (save.set.gfx === 'fast') W.group.traverse(o => { if (o.isInstancedMesh && o.count > 300) o.count = o.count * .5 | 0; }); sky = makeSky(T); scene.add(sky);
+  if (W) W.dispose(); L = level; W = buildWorld(level, save.set.gfx === 'fast' ? null : mir); const T = W.theme; scene = new THREE.Scene(); scene.add(W.group); if (save.set.gfx === 'fast') W.group.traverse(o => { if (o.isInstancedMesh && o.count > 300) o.count = o.count * .5 | 0; }); sky = makeSky(T); scene.add(sky);
   const es = new THREE.Scene(); es.add(makeSky(T)); const gr = new THREE.Mesh(new THREE.CircleGeometry(400, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color(...T.ground).multiplyScalar(T.night ? .25 : .75) })); gr.rotation.x = -Math.PI / 2; gr.position.y = -2; es.add(gr);
   if (T.night) for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, c = level.theme === 'city' ? [[1.0, .3, .5], [1, .65, .25], [.2, .75, 1]][i % 3] : [.9, .95, 1], b = new THREE.Mesh(new THREE.PlaneGeometry(26, 5), new THREE.MeshBasicMaterial({ color: new THREE.Color(...c).multiplyScalar(5), side: THREE.DoubleSide })); b.position.set(Math.cos(a) * 60, 22, Math.sin(a) * 60); b.lookAt(0, 0, 0); es.add(b); }
   scene.environment = pm.fromScene(es, .01, 1, 1000).texture; R.toneMappingExposure = T.exp; scene.fog = new THREE.FogExp2(new THREE.Color(...T.fog), T.fogD);
-  sun = new THREE.DirectionalLight(new THREE.Color(...T.sun), T.sunI); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, near: 1, far: 260 }); sun.shadow.bias = -.0005; sun.shadow.normalBias = .06; scene.add(sun, sun.target);
+  sun = new THREE.DirectionalLight(new THREE.Color(...T.sun), T.sunI); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, near: 1, far: 260 }); sun.shadow.bias = -.0005; sun.shadow.normalBias = .06; sun.shadow.radius = 2.4; atmo.mood(T, true); scene.add(sun, sun.target);
   head = null; near = [];
   if (T.night) { head = new THREE.SpotLight(0xe6f0ff, 260, 75, .52, .7, 1.5); scene.add(head, head.target); for (let i = 0; i < 3; i++) { const l = new THREE.PointLight(0xffffff, 0, 26, 1.6); near.push(l); scene.add(l); } }
   scene.add(smoke.o, skid.o, grit.o); skid.m.uniforms.snow.value = level.theme === 'snow' ? 1 : 0; skid.m.uniforms.lit.value.setRGB(.92, .92, .95); const day = T.night ? .35 : 1; smoke.m.uniforms.lit.value.setRGB(...T.hor.map((v, i) => T.night ? .30 : mix(v * .55, T.sun[i], .5) * .95));
   skid.m.uniforms.c.value.setRGB(...(level.theme === 'snow' ? [.22, .27, .34] : [.010, .010, .011])); bloom.strength = T.night ? .5 : .22; bloom.threshold = T.night ? .9 : 1.25;
-  mapBase = null;
+  mapBase = null; hideR = [W.road, W.ground, skid.o, car.glow].filter(Boolean); wetR = save.set.gfx !== 'fast' && (T.wet || level.theme === 'harbor');
 }
-let ev = null, opp = []; const COL = ['#1f6fd6', '#f2b705', '#36b34a', '#e84f9a', '#ff6a13'];
+let hideR = [], wetR = false, ev = null, opp = []; const COL = ['#1f6fd6', '#f2b705', '#36b34a', '#e84f9a', '#ff6a13'];
 function rivalCar(id, i, e) { const boss = e.art === 'duell', c = { ...CARS[id].cfg, paint: boss ? '#101113' : COL[i], caliper: '#f2b705', glow: boss && W.theme.night ? '#ff2a1a' : '' }; const up = boss ? { breitbau: 1, fahrwerk: 2, fluegel: 2, auspuff: 2 } : i % 2 ? { fluegel: 1, fahrwerk: 1 } : {}; const k = createCar(c, id, up, true); k.soft = 1.2; return { car: k, id }; }
 function restart() {
   skid.clear(); smoke.clear(); const tk = W.track, race = !!ev && ev.art, N = tk ? tk.N : 1, si = race ? (N - 4 - ev.cars.length * 4) : N - 3, p = tk ? tk.P[si % N] : { x: -110, z: -170, h: 0 }, side = race ? (ev.cars.length % 2 ? -2.3 : 2.3) : 0;
@@ -237,7 +239,7 @@ function effects(dt, t) {
   if (loose && sp > 3) { gm += dt * (snowy ? 40 + sl * 260 + sp * 3 : 90 * clamp(sp / 14)); while (gm > 1) { gm--; const [x, z] = at(Math.random() > .5 ? .83 : -.83, Math.random() > .3 ? -1.5 : 1.2), out = 1 + sl * 3.5, sg = -Math.sign(ph.slip || 1); grit.emit(x, .08, z, wx * .35 + c * sg * Math.random() * out * 1.6 + (Math.random() - .5) * 2, 1 + Math.random() * (1.6 + sl * 3.4), wz * .35 - s * sg * Math.random() * out * 1.6 + (Math.random() - .5) * 2, snowy ? .03 + Math.random() * .075 : .02 + Math.random() * .04, snowy ? [.80, .85, .93] : dirt, .5 + Math.random() * .6); } }
   if (W.theme.wet && sp > 9) { em += dt * sp * 1.6; }
   // Der Schrottkarre raucht der Motor
-  if (car.id === 'rost' && play === 'career' && Math.random() < dt * 9) { const [x, z] = at((Math.random() - .5) * .5, 1.6); smoke.emit(x, .95, z, wx * .55, wz * .55, .22, .16); }
+  if ((car.id === 'rost' || car.id === 'kiste') && play === 'career' && Math.random() < dt * 9) { const [x, z] = at((Math.random() - .5) * .5, 1.6); smoke.emit(x, .95, z, wx * .55, wz * .55, .22, .16); }
   opp.forEach((o, n) => { const a = o.ai, S = Math.sin(a.h), K = Math.cos(a.h), near = (a.x - ph.x) ** 2 + (a.z - ph.z) ** 2 < 6400; if (!near) { for (let i = 0; i < 2; i++) skid.lift(4 + n * 2 + i); return; } const sk = Math.abs(a.slip); for (let i = 0; i < 2; i++) { const l = i ? -.8 : .8, x = a.x - S * 1.32 + K * l, z = a.z - K * 1.32 - S * l; if (snowy || sk > .2) skid.add(4 + n * 2 + i, x, z, snowy ? .75 : clamp(sk * 1.6, 0, .6), snowy ? .24 : .15); else skid.lift(4 + n * 2 + i); if (a.v > 6 && Math.random() < dt * (snowy ? 22 : sk > .22 ? 14 : 0)) { smoke.emit(x, .18, z, S * a.v * .3, K * a.v * .3, .5, .22); if (snowy) grit.emit(x, .1, z, S * a.v * .4 + (Math.random() - .5) * 3, 1 + Math.random() * 2, K * a.v * .4 + (Math.random() - .5) * 3, .05, [.8, .85, .93], .6); } } });
   grit.up(dt); smoke.up(dt);
   const g = GR.findIndex(v => v > Math.abs(sp)); const ng = Math.max(1, g < 0 ? 6 : g); if (ng !== G.gear) { if (ng > G.gear && inp.throttle) { ph.cut = .13; snd.shift(); car.kick(0, .22, 0); } G.gear = ng; } const lo = GR[G.gear - 1], hi = GR[G.gear], tr = 1800 + (G.gear === 1 ? sp / hi : .45 + .55 * (sp - lo) / (hi - lo)) * 4900 + ph.spin * 1500 + (inp.throttle ? 250 : 0); if (!(G.count > .6)) G.rpm += (Math.min(7900, tr) - G.rpm) * Math.min(1, dt * 10);
@@ -252,20 +254,20 @@ function effects(dt, t) {
 function frame(now) {
   requestAnimationFrame(frame); const t = now / 1000; let dt = last ? Math.min(.05, (now - last) / 1000) : .016; const raw = last ? now - last : 16; last = now;
   if (mode === 'menu') {
-    if (!drag) { idleO += dt; if (idleO > 1.5) orbit += dt * .16; } R.toneMappingExposure = .92; bloom.strength = .1; bloom.threshold = 1.3;
+    if (!drag) { idleO += dt; if (idleO > 1.5) orbit += dt * .16; } atmo.enabled = false; R.toneMappingExposure = .92; bloom.strength = .1; bloom.threshold = 1.3;
     const tall = cam.aspect < .9, wide = !document.body.classList.contains('narrow'), d = tall ? 11.5 : 7.4; cam.fov = 34; cam.position.set(Math.sin(orbit) * d, 1.55, Math.cos(orbit) * d); cam.lookAt(0, .5, 0); if (wide) cam.setViewOffset(SW, SH, -Math.min(200, SW * .15), SH < 520 ? SH * .04 : 0, SW, SH); else cam.setViewOffset(SW, SH, 0, SH * .19, SW, SH); cam.updateProjectionMatrix(); rp.scene = studio; car.suspend(ph, dt, bumps); car.pose(ph, 0, false); car.wheels.forEach(w => { if (w.f) w.pivot.rotation.y = .38; });
   } else {
-    if (cam.view) cam.clearViewOffset(); R.toneMappingExposure = W.theme.exp; bloom.strength = W.theme.night ? .5 : .22; bloom.threshold = W.theme.night ? .9 : 1.25;
+    if (cam.view) cam.clearViewOffset(); atmo.enabled = save.set.gfx !== 'fast'; atmo.mFog.uniforms.t.value = t; R.toneMappingExposure = W.theme.exp; bloom.strength = W.theme.night ? .5 : .22; bloom.threshold = W.theme.night ? .9 : 1.25;
     if (mode === 'race') { acc += dt; while (acc >= DT) { tick(); acc -= DT; if (mode !== 'race') break; } effects(dt, t); chase(dt, t); hudT += dt; if (hudT > .033) { hudT = 0; hud(); } }
     else if (mode === 'done') { const a = t * .25; cam.position.set(ph.x + Math.sin(a) * 6.4, 1.5, ph.z + Math.cos(a) * 6.4); cam.fov = 45; cam.updateProjectionMatrix(); cam.lookAt(ph.x, .6, ph.z); smoke.up(dt); }
     car.pose(ph, mode === 'race' ? Math.sin(t * 57) * (.45 + (G.rpm || 900) / 9000) : 0, inp.brake > 0 || inp.handbrake); opp.forEach(o => o.car.pose(o.ai, 0, o.ai.ax < -3)); sky.position.copy(cam.position); sky.material.uniforms.time.value = t; W.update(t, cam);
     const d = W.theme.sunDir; V.set(...d).normalize(); const gx = Math.round((ph.x + Math.sin(ca) * 22) / 2) * 2, gz = Math.round((ph.z + Math.cos(ca) * 22) / 2) * 2; sun.target.position.set(gx, 0, gz); sun.position.set(gx + V.x * 130, V.y * 130, gz + V.z * 130);
     if (head) { const s = Math.sin(ph.h), c = Math.cos(ph.h); head.position.set(ph.x + s * 2.3, .75, ph.z + c * 2.3); head.target.position.set(ph.x + s * 20, 0, ph.z + c * 20); const l = W.lamps.map(o => [(o.x - ph.x) ** 2 + (o.z - ph.z) ** 2, o]).sort((a, b) => a[0] - b[0]); near.forEach((p, i) => { const q = l[i]; if (!q) return; p.position.set(q[1].x, q[1].y, q[1].z); p.color.set(q[1].color); p.intensity = 130 * clamp(1 - Math.sqrt(q[0]) / 34); }); }
-    rp.scene = scene;
+    rp.scene = scene; if (wetR) { cam.updateMatrixWorld(); const sh = car.shadow.visible; car.shadow.visible = false; mir.render(R, scene, cam, hideR); car.shadow.visible = sh; }
   }
   grit.m.uniforms.h.value = smoke.m.uniforms.h.value = SH * ratio / (2 * Math.tan(cam.fov * Math.PI / 360)); comp.render();
   // Bei schwacher Grafikkarte Aufloesung senken
-  if (save.set.gfx === 'auto' && mode !== 'pause' && raw < 400) { slow = slow * .97 + raw * .03; if (slow > 27 && ratio > .7 && t - lastQ > 2.5 && !window.__noq) { ratio = Math.max(.7, ratio * .8); lastQ = t; size(); if (ratio < 1 && sun && sun.shadow.mapSize.x > 1024) { sun.shadow.mapSize.set(1024, 1024); sun.shadow.map?.dispose(); sun.shadow.map = null; } } }
+  if (save.set.gfx === 'auto' && mode !== 'pause' && raw < 400) { slow = slow * .97 + raw * .03; if (slow > 27 && ratio > .7 && t - lastQ > 2.5 && !window.__noq) { if (wetR && ratio < 1.3 && L.theme === 'harbor') { wetR = false; mir.rt.clear?.(R, true, true, false); } ratio = Math.max(.7, ratio * .8); lastQ = t; size(); if (ratio < 1 && sun && sun.shadow.mapSize.x > 1024) { sun.shadow.mapSize.set(1024, 1024); sun.shadow.map?.dispose(); sun.shadow.map = null; } } }
 }
 let lastQ = 0;
 

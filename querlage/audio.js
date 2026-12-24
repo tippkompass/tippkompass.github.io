@@ -43,7 +43,7 @@ export class Sound {
     this.amb = { rain: ns('highpass', 2600, .3), crowd: ns('bandpass', 650, .7), breeze: ns('lowpass', 320, .3) };
   }
   set(on) { this.on = on; if (this.c) this.out.gain.setTargetAtTime(on ? 1 : 0, this.c.currentTime, .05); }
-  scene(theme) { if (!this.c) return; const t = this.c.currentTime, v = { city: [.035, 0, .05], stadium: [0, .085, .03], snow: [0, 0, .16], alps: [0, 0, .08], autumn: [.004, 0, .07], desert: [0, 0, .12], harbor: [0, 0, .10], airfield: [0, 0, .11] }[theme] || [0, 0, 0];['rain', 'crowd', 'breeze'].forEach((k, i) => this.amb[k].g.gain.setTargetAtTime(v[i], t, .6)); }
+  scene(theme) { if (!this.c) return; const t = this.c.currentTime, v = { city: [.035, 0, .05], stadium: [0, .085, .03], snow: [0, 0, .16], alps: [0, 0, .08], autumn: [.004, 0, .07], passo: [0, 0, .12], desert: [0, 0, .12], harbor: [0, 0, .10], airfield: [0, 0, .11] }[theme] || [0, 0, 0];['rain', 'crowd', 'breeze'].forEach((k, i) => this.amb[k].g.gain.setTargetAtTime(v[i], t, .6)); }
   cheer() { if (!this.c || this.amb.crowd.g.gain.value < .02) return; const g = this.amb.crowd.g.gain, t = this.c.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(.32, t, .12); g.setTargetAtTime(.085, t + 1.1, .8); }
   // rpm, Gas 0-1, Rutschen 0-1, Tempo m/s, Rumpeln 0-1 (Randstein, Dreck), Belag
   update(rpm, thr, slide, sp, rumble, surf) {

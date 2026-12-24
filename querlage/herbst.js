@@ -1,30 +1,32 @@
 // Herbstwald: fotoreal gerechnete Baeume und Laub, dazu Bodennebel, nasse Strasse, fallende Blaetter
 import * as THREE from 'three';
-const A = [[0, .51367, .10547, .48633, 6.581, 15.173, .03], [.10693, .51367, .09351, .48633, 5.835, 15.173, -.023], [.2019, .51367, .11768, .48633, 7.343, 15.173, 0], [.32104, .51367, .09375, .48633, 5.85, 15.173, -.137], [.41626, .66553, .16821, .33447, 8.411, 8.362, 1.251], [.58594, .66309, .16479, .33691, 8.24, 8.423, .262], [.7522, .6665, .16992, .3335, 8.496, 8.337, 1.416], [0, .18799, .1792, .32275, 8.96, 8.069, -.232], [.18066, .1875, .14868, .32324, 7.434, 8.081, -1.129], [.33081, .35693, .25, .15381, 4.6, 1.415, 0], [.58228, .36182, .25, .14893, 4.6, 1.37, 0]];
-let tw = null, tl = null, wait = [];
-const ready = f => tw && tl ? f() : wait.push(f), done = () => { if (tw && tl) { wait.forEach(f => f()); wait = []; } };
+export const BAUM = [[0, .51367, .10547, .48633, 6.581, 15.173, .03], [.10693, .51367, .09351, .48633, 5.835, 15.173, -.023], [.2019, .51367, .11768, .48633, 7.343, 15.173, 0], [.32104, .51367, .09375, .48633, 5.85, 15.173, -.137], [.41626, .66553, .16821, .33447, 8.411, 8.362, 1.251], [.58594, .66309, .16479, .33691, 8.24, 8.423, .262], [.7522, .6665, .16992, .3335, 8.496, 8.337, 1.416], [0, .18799, .1792, .32275, 8.96, 8.069, -.232], [.18066, .1875, .14868, .32324, 7.434, 8.081, -1.129], [.33081, .35693, .25, .15381, 4.6, 1.415, 0], [.58228, .36182, .25, .14893, 4.6, 1.37, 0]];
+const A = BAUM; let tw = null, tl = null, wait = [];
+export const baumbild = () => tw; export const ready = f => tw && tl ? f() : wait.push(f), done = () => { if (tw && tl) { wait.forEach(f => f()); wait = []; } };
 export function preload() {
   if (preload.on) return; preload.on = 1; const L = new THREE.TextureLoader();
   L.load('./wald.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tw = t; done(); }); L.load('./laub.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; tl = t; done(); });
 }
-const N = `float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float hn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}`;
+export const N = `float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float hn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}`;
 // Nebel: duenn ueberall, dicht in Bodennaehe weiter hinten, in Schwaden
 const MIST = `vec3 mist(vec3 c,vec3 w,vec3 cam,vec3 fc,float fd,float t){float d=length(w-cam),f=1.-exp(-fd*fd*d*d);float s=hn(w.xz*.013+vec2(t*.012,0.))*.65+hn(w.xz*.04+w.y*.03+vec2(t*.03,t*.01))*.35;float g=(1.-exp(-max(0.,d-38.)*.013))*smoothstep(.34,.72,s)*exp(-max(0.,w.y-3.)*.055);return mix(mix(c,fc,f),fc*1.12,clamp(g*.82,0.,1.));}`;
 
-export function herbst(c) {
-  const { L, T, tr, r, add, std, height, distTo, edge, vn, mat4, inst, ribbon, upd, ground, shoulders } = c;
-  preload(); const root = new THREE.Group(); root.visible = false; add(root); const time = { value: 0 }, fc = { value: new THREE.Color(...T.fog) }, fd = { value: T.fogD }; upd.push(t => { time.value = t; });
-  // ---------- Baeume: drehen sich zur Kamera
-  const mk = list => {
+  export function karten(list, { A, tex, ready, time, fc, fd, inst, root, px = [4096, 2048], dunst = 1 }) {
     const q = new THREE.PlaneGeometry(1, 1).translate(0, .5, 0), n = list.length, rc = new Float32Array(n * 4), dm = new Float32Array(n * 4), tn = new Float32Array(n * 4); list.sort((a, b) => a.d - b.d);
     list.forEach((o, i) => { const a = A[o.k]; rc.set(o.f < 0 ? [a[0] + a[2], a[1], -a[2], a[3]] : a.slice(0, 4), i * 4); dm.set([a[4], a[5], a[6] * o.f, o.s], i * 4); tn.set([...o.c, o.sh || 0], i * 4); });
     q.setAttribute('rc', new THREE.InstancedBufferAttribute(rc, 4)); q.setAttribute('dm', new THREE.InstancedBufferAttribute(dm, 4)); q.setAttribute('tn', new THREE.InstancedBufferAttribute(tn, 4));
     const m = new THREE.ShaderMaterial({ alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, side: THREE.DoubleSide, uniforms: { m: { value: null }, t: time, fc, fd }, vertexShader: `attribute vec4 rc,dm,tn;varying vec2 v;varying vec3 w,k;varying float hy;uniform float t;
 void main(){vec3 o=instanceMatrix[3].xyz;vec2 e=normalize(cameraPosition.xz-o.xz+vec2(1e-4));vec3 R=vec3(e.y,0.,-e.x);float y=position.y*dm.y*dm.w;hy=position.y;w=o+R*(position.x*dm.x+dm.z)*dm.w+vec3(0.,y,0.);float a=o.x*.21+o.z*.17;w+=R*(sin(t*1.1+a)+.5*sin(t*2.7+a*2.))*.006*y*position.y;v=rc.xy+uv*rc.zw;k=tn.rgb*mix(1.,.45+.55*smoothstep(0.,.5,position.y),tn.a);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
       fragmentShader: `uniform sampler2D m;uniform float t,fd;uniform vec3 fc;varying vec2 v;varying vec3 w,k;varying float hy;${N}${MIST}
-void main(){vec4 c=texture2D(m,v);vec2 g=fwidth(v*vec2(4096.,2048.));float lod=max(0.,log2(max(g.x,g.y)));float a=c.a*(1.+lod*.22);a=clamp((a-.42)/max(fwidth(a),.08)+.5,0.,1.);if(a<.12)discard;vec3 q=c.rgb*k;gl_FragColor=vec4(mist(q,w,cameraPosition,fc,fd,t),a);}` });
-    ready(() => { m.uniforms.m.value = tw; root.visible = true; }); const o = inst(q, m, list.map(p => mat4(p.x, p.y, p.z, 0, 1)), null, false); o.receiveShadow = false; root.add(o); return o;
-  };
+void main(){vec4 c=texture2D(m,v);vec2 g=fwidth(v*vec2(${px[0]}.,${px[1]}.));float lod=max(0.,log2(max(g.x,g.y)));float a=c.a*(1.+lod*.22);a=clamp((a-.42)/max(fwidth(a),.08)+.5,0.,1.);if(a<.12)discard;vec3 q=c.rgb*k;gl_FragColor=vec4(${dunst ? 'mist(q,w,cameraPosition,fc,fd,t)' : 'mix(q,fc,1.-exp(-fd*fd*dot(w-cameraPosition,w-cameraPosition)))'},a);}` });
+    ready(() => { m.uniforms.m.value = tex(); root.visible = true; }); const o = inst(q, m, list.map(p => new THREE.Matrix4().makeTranslation(p.x, p.y, p.z)), null, false); o.receiveShadow = false; root.add(o); return o;
+  }
+
+export function herbst(c) {
+  const { L, T, tr, r, add, std, height, distTo, edge, vn, mat4, inst, ribbon, upd, ground, shoulders } = c;
+  preload(); const root = new THREE.Group(); root.visible = false; add(root); const time = { value: 0 }, fc = { value: new THREE.Color(...T.fog) }, fd = { value: T.fogD }; upd.push(t => { time.value = t; });
+  // ---------- Baeume: drehen sich zur Kamera
+  const mk = list => karten(list, { A, tex: () => tw, ready, time, fc, fd, inst, root });
   const near = [], far = [], bush = [], shade = [], placed = new Map(), key = (x, z) => (x / 3.2 | 0) + '_' + (z / 3.2 | 0);
   const tree = (x, z, d, list, laub) => { const k0 = key(x, z); if (placed.has(k0)) return; placed.set(k0, 1);
     const w = vn(x * .024 + 7, z * .024 + 3), lf = r() < laub * (w > .56 ? 2.6 : .35), k = lf ? 4 + Math.min(4, (w * 13 + r() * 2.2 | 0) % 5) : r() * 4 | 0, s = lf ? .78 + r() * .62 : .85 + r() * .85, b = lf ? .62 + r() * .38 : .26 + r() * .26;

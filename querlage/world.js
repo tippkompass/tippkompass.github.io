@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildTrack } from './physics.js';
 import { herbst } from './herbst.js';
+import { alpen } from './alpen.js';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -14,6 +15,7 @@ export const THEMES = {
   harbor: { vol: .26, top: [.16, .27, .50], hor: [1.0, .62, .36], sun: [1, .60, .30], sunDir: [-.72, .26, .55], sunI: 4.2, amb: .75, fog: [.72, .52, .40], fogD: .0022, cloud: .55, ground: [.23, .225, .22], g2: [.17, .17, .172], hills: 0, exp: .85 },
   alps: { vol: 0.38, top: [.13, .31, .70], hor: [.62, .77, .95], sun: [1, .95, .84], sunDir: [.5, .62, -.42], sunI: 4.6, amb: .9, fog: [.55, .68, .84], fogD: .0009, cloud: .5, ground: [.14, .22, .055], g2: [.20, .24, .08], hills: 1, exp: .8 },
   autumn: { con: 1.16, vol: .16, top: [.40, .46, .51], hor: [.66, .71, .74], sun: [.85, .88, .88], sunDir: [.42, .74, -.38], sunI: 1.0, amb: .95, fog: [.43, .48, .50], fogD: .0032, cloud: .75, ground: [.10, .07, .03], g2: [.07, .07, .03], hills: 1, wet: 1, dull: 1, sat: 1.04, exp: .95 },
+  passo: { vol: .10, top: [.07, .20, .56], hor: [.46, .68, .96], sun: [1, .93, .80], sunDir: [-.55, .50, .45], sunI: 4.3, amb: .9, fog: [.40, .57, .84], fogD: .00080, cloud: .62, ground: [.14, .19, .07], g2: [.14, .19, .07], hills: 0, exp: .82 },
   city: { vol: 0.55, top: [.008, .010, .022], hor: [.055, .040, .065], sun: [.45, .55, .85], sunDir: [.4, .7, .3], sunI: .35, amb: .8, fog: [.030, .026, .042], fogD: .0042, cloud: .3, ground: [.075, .075, .08], g2: [.06, .06, .065], hills: 0, night: 1, wet: 1, exp: 1.15 },
   desert: { vol: .3, top: [.20, .22, .42], hor: [1.15, .50, .24], sun: [1, .50, .22], sunDir: [.62, .20, .62], sunI: 4.6, amb: .75, fog: [.80, .42, .27], fogD: .0018, cloud: .45, ground: [.50, .24, .115], g2: [.42, .18, .085], hills: .45, exp: .85 },
   snow: { vol: 0.5, top: [.30, .42, .62], hor: [.80, .80, .86], sun: [1, .86, .74], sunDir: [-.5, .36, -.5], sunI: 2.8, amb: .9, fog: [.70, .74, .82], fogD: .0040, cloud: .8, ground: [.80, .84, .90], g2: [.70, .76, .86], hills: .8, exp: .72 },
@@ -50,8 +52,8 @@ const roadTex = kind => tex('road' + kind, 1024, 1024, (x, w, h) => {
   for (let i = 0; i < 90; i++) { const X = r() * w, Y = r() * h, R = 40 + r() * 130, g = x.createRadialGradient(X, Y, 0, X, Y, R), c = ice ? '120,140,165' : r() > .5 ? '20,20,22' : '105,104,102'; g.addColorStop(0, `rgba(${c},.13)`); g.addColorStop(1, `rgba(${c},0)`); for (const o of [-h, 0, h]) { x.setTransform(1, 0, 0, 1, 0, o); x.fillStyle = g; x.fillRect(X - R, Y - R, R * 2, R * 2); } x.setTransform(1, 0, 0, 1, 0, 0); }
   for (const c of [.24, .33, .67, .76]) { const g = x.createLinearGradient((c - .05) * w, 0, (c + .05) * w, 0), q = ice ? '96,112,136' : '16,16,18'; g.addColorStop(0, `rgba(${q},0)`); g.addColorStop(.5, `rgba(${q},.34)`); g.addColorStop(1, `rgba(${q},0)`); x.fillStyle = g; x.fillRect((c - .05) * w, 0, w * .1, h); }
   if (!ice) {
-    x.strokeStyle = 'rgba(18,18,20,.75)'; for (let i = 0; i < 9; i++) { let X = r() * w, Y = 60 + r() * (h - 420); x.lineWidth = 1 + r() * 2.5; x.beginPath(); x.moveTo(X, Y); for (let k = 0; k < 14; k++) x.lineTo(X += (r() - .5) * 38, Y += r() * 24); x.stroke(); }
-    x.globalAlpha = .82; x.fillStyle = '#dcdad2'; x.fillRect(w * .035, 0, w * .012, h); x.fillRect(w * .953, 0, w * .012, h); if (kind === 'dash') { x.fillRect(w * .4945, 0, w * .011, h * .28); x.fillRect(w * .4945, h * .5, w * .011, h * .28); } x.globalAlpha = 1;
+    x.strokeStyle = 'rgba(18,18,20,.75)'; for (let i = 0; i < (kind === 'alp' ? 2 : 9); i++) { let X = r() * w, Y = 60 + r() * (h - 420); x.lineWidth = 1 + r() * 2.5; x.beginPath(); x.moveTo(X, Y); for (let k = 0; k < 14; k++) x.lineTo(X += (r() - .5) * 38, Y += r() * 24); x.stroke(); }
+    x.globalAlpha = .82; x.fillStyle = '#dcdad2'; x.fillRect(w * .035, 0, w * .012, h); x.fillRect(w * .953, 0, w * .012, h); if (kind === 'dash' || kind === 'alp') { x.fillRect(w * .4945, 0, w * .011, h * .28); x.fillRect(w * .4945, h * .5, w * .011, h * .28); } x.globalAlpha = 1;
     x.globalCompositeOperation = 'destination-out'; x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(60,60,62,.5)'; for (let i = 0; i < 1500; i++) x.fillRect((r() > .5 ? .033 : .951) * w + r() * 18, r() * h, 1 + r() * 4, 1 + r() * 3);
   }
 });
@@ -113,7 +115,7 @@ function leafyGeo(seed) { const r = rng(seed), l = [], blobs = []; for (let i = 
 const windU = { value: 0 };
 const sway = (m, k) => { m.onBeforeCompile = s => { s.uniforms.wT = windU; s.vertexShader = 'uniform float wT;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat wp=instanceMatrix[3][0]*.21+instanceMatrix[3][2]*.17;float wa=position.y*position.y*${k.toFixed(4)};transformed.x+=(sin(wT*1.3+wp)+.5*sin(wT*3.1+wp*2.+position.z*9.))*wa;transformed.z+=cos(wT*1.1+wp*1.3)*wa*.7;\n#endif`); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0')); }; m.customProgramCacheKey = () => 'laub' + k; return m; };
 
-export function buildWorld(L, mirror = null) {
+export function buildWorld(L, mirror = null, B = null) {
   const T = THEMES[L.theme], g = new THREE.Group(), r = rng(L.id.length * 977 + L.name.charCodeAt(0)), upd = [], lamps = [], solids = [], cones = [];
   const std = o => new THREE.MeshStandardMaterial(o), add = o => (g.add(o), o);
   const tr = L.free ? null : buildTrack(L.pts, L.hw), lim = L.free ? L.size : L.hw + 2.2;
@@ -122,6 +124,7 @@ export function buildWorld(L, mirror = null) {
   const clearD = tr ? L.hw + 5 : 10;
   const height = (x, z, d) => { const f = clamp((d - clearD) / 60), far = clamp((d - 90) / 260); const st = L.theme === 'autumn' ? (q => q * q * (3 - 2 * q) * 74 * (.30 + vn(x * .007 + 3, z * .007) * 1.1))(clamp((d - 26) / 170)) : 0; return st + T.hills * (f * f * (fbm(x * .018 + 9, z * .018) * 13 - 2) + far * far * fbm(x * .006, z * .006 + 4) * 150) - .06; };
 
+  if (L.theme === 'passo') { const o = alpen({ L, T, tr, r, g, add, std, vn, fbm, mat4, inst, upd, roadTex, nTex, noiseTex, B, fast: !mirror }), dim = []; g.traverse(q => { if (q.isInstancedMesh && q.count > 1200) dim.push(q); }); return { dim, ...o, group: g, track: tr, lim, theme: T, lamps, solids, zoneM: { visible: false }, update: (t, cam) => upd.forEach(f => f(t, cam)), dispose() { g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } }; }
   // Boden
   const S = 1500, seg = 190, gg = new THREE.PlaneGeometry(S, S, seg, seg); gg.rotateX(-Math.PI / 2);
   const gp = gg.attributes.position, col = new Float32Array(gp.count * 3);

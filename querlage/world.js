@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildTrack } from './physics.js';
+import { herbst } from './herbst.js';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -12,6 +13,7 @@ const fbm = (x, y) => vn(x, y) * .5 + vn(x * 2.1, y * 2.1) * .27 + vn(x * 4.3, y
 export const THEMES = {
   harbor: { vol: .26, top: [.16, .27, .50], hor: [1.0, .62, .36], sun: [1, .60, .30], sunDir: [-.72, .26, .55], sunI: 4.2, amb: .75, fog: [.72, .52, .40], fogD: .0022, cloud: .55, ground: [.23, .225, .22], g2: [.17, .17, .172], hills: 0, exp: .85 },
   alps: { vol: 0.38, top: [.13, .31, .70], hor: [.62, .77, .95], sun: [1, .95, .84], sunDir: [.5, .62, -.42], sunI: 4.6, amb: .9, fog: [.55, .68, .84], fogD: .0009, cloud: .5, ground: [.14, .22, .055], g2: [.20, .24, .08], hills: 1, exp: .8 },
+  autumn: { con: 1.16, vol: .16, top: [.40, .46, .51], hor: [.66, .71, .74], sun: [.85, .88, .88], sunDir: [.42, .74, -.38], sunI: 1.0, amb: .95, fog: [.43, .48, .50], fogD: .0032, cloud: .75, ground: [.10, .07, .03], g2: [.07, .07, .03], hills: 1, wet: 1, dull: 1, sat: 1.04, exp: .95 },
   city: { vol: 0.55, top: [.008, .010, .022], hor: [.055, .040, .065], sun: [.45, .55, .85], sunDir: [.4, .7, .3], sunI: .35, amb: .8, fog: [.030, .026, .042], fogD: .0042, cloud: .3, ground: [.075, .075, .08], g2: [.06, .06, .065], hills: 0, night: 1, wet: 1, exp: 1.15 },
   desert: { vol: .3, top: [.20, .22, .42], hor: [1.15, .50, .24], sun: [1, .50, .22], sunDir: [.62, .20, .62], sunI: 4.6, amb: .75, fog: [.80, .42, .27], fogD: .0018, cloud: .45, ground: [.50, .24, .115], g2: [.42, .18, .085], hills: .45, exp: .85 },
   snow: { vol: 0.5, top: [.30, .42, .62], hor: [.80, .80, .86], sun: [1, .86, .74], sunDir: [-.5, .36, -.5], sunI: 2.8, amb: .9, fog: [.70, .74, .82], fogD: .0040, cloud: .8, ground: [.80, .84, .90], g2: [.70, .76, .86], hills: .8, exp: .72 },
@@ -23,7 +25,7 @@ export function makeSky(T) {
   const d = new THREE.Vector3(...T.sunDir).normalize();
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { top: { value: new THREE.Vector3(...T.top) }, hor: { value: new THREE.Vector3(...T.hor) }, sun: { value: new THREE.Vector3(...T.sun) }, d: { value: d }, cl: { value: T.cloud }, night: { value: T.night || 0 }, fg: { value: new THREE.Vector3(...T.fog) }, time: { value: 0 } },
+    uniforms: { top: { value: new THREE.Vector3(...T.top) }, hor: { value: new THREE.Vector3(...T.hor) }, sun: { value: new THREE.Vector3(...T.sun).multiplyScalar(T.dull ? .08 : 1) }, d: { value: d }, cl: { value: T.cloud }, night: { value: T.night || 0 }, fg: { value: new THREE.Vector3(...T.fog) }, time: { value: 0 } },
     vertexShader: 'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.99999;}',
     fragmentShader: `varying vec3 v;uniform vec3 top,hor,sun,d,fg;uniform float cl,night,time;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -118,7 +120,7 @@ export function buildWorld(L, mirror = null) {
   // Abstand zur Strecke
   const distTo = (x, z) => { if (!tr) return Math.max(Math.abs(x), Math.abs(z)) - L.size; let b = 1e9; for (let i = 0; i < tr.N; i += 2) { const p = tr.P[i], d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < b) b = d; } return Math.sqrt(b); };
   const clearD = tr ? L.hw + 5 : 10;
-  const height = (x, z, d) => { const f = clamp((d - clearD) / 60), far = clamp((d - 90) / 260); return T.hills * (f * f * (fbm(x * .018 + 9, z * .018) * 13 - 2) + far * far * fbm(x * .006, z * .006 + 4) * 150) - .06; };
+  const height = (x, z, d) => { const f = clamp((d - clearD) / 60), far = clamp((d - 90) / 260); const st = L.theme === 'autumn' ? (q => q * q * (3 - 2 * q) * 74 * (.30 + vn(x * .007 + 3, z * .007) * 1.1))(clamp((d - 26) / 170)) : 0; return st + T.hills * (f * f * (fbm(x * .018 + 9, z * .018) * 13 - 2) + far * far * fbm(x * .006, z * .006 + 4) * 150) - .06; };
 
   // Boden
   const S = 1500, seg = 190, gg = new THREE.PlaneGeometry(S, S, seg, seg); gg.rotateX(-Math.PI / 2);
@@ -135,10 +137,10 @@ export function buildWorld(L, mirror = null) {
 
   // Gebirge am Horizont
   if (T.hills) {
-    const n = 520, RG = 26, p = [], id = [], c = [], uv = [], snowy = L.theme !== 'desert', hi = L.theme === 'airfield' ? 80 : snowy ? 205 : 120; const rid = (x, y) => { let s = 0, a = .55, f = 1; for (let i = 0; i < 5; i++) { s += a * Math.pow(1 - Math.abs(vn(x * f + i * 13, y * f + i * 7) * 2 - 1), 1.7); a *= .48; f *= 2.05; } return s; };
+    const n = 520, RG = 26, p = [], id = [], c = [], uv = [], snowy = L.theme !== 'desert', fall = L.theme === 'autumn', hi = L.theme === 'airfield' ? 80 : snowy ? 205 : 120; const rid = (x, y) => { let s = 0, a = .55, f = 1; for (let i = 0; i < 5; i++) { s += a * Math.pow(1 - Math.abs(vn(x * f + i * 13, y * f + i * 7) * 2 - 1), 1.7); a *= .48; f *= 2.05; } return s; };
     for (let k = 0; k < RG; k++) for (let i = 0; i <= n; i++) { const a = (i % n) / n * 6.28318, ca = Math.cos(a), sa = Math.sin(a), f = k / (RG - 1), R = 470 + f * 380, X = ca * R, Z = sa * R; let h = rid(X * .0052 + 20, Z * .0052 + 20) * (.35 + fbm(X * .0024 + 5, Z * .0024 + 9) * 1.5); if (!snowy) { const st = h * 5, q = Math.floor(st); h = (q + Math.pow(st - q, 5)) / 5; } p.push(X, Math.pow(f, .8) * hi * h - 14, Z); uv.push(i / n * 150, f * 15); if (k && i) { const q = k * (n + 1) + i; id.push(q, q - 1, q - n - 1, q - 1, q - n - 2, q - n - 1); } }
     const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); mg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); mg.setIndex(id); mg.computeVertexNormals(); const nn = mg.attributes.normal;
-    for (let i = 0; i < nn.count; i++) { const y = p[i * 3 + 1], ny = Math.abs(nn.getY(i)), v = vn(p[i * 3] * .05, p[i * 3 + 2] * .05), sn = snowy ? clamp((y - 62 + (v - .5) * 50) / 26) * clamp((ny - .42) / .26) : 0, gr = snowy ? clamp((58 - y + v * 26) / 34) * clamp((ny - .5) / .25) : 0, rk = snowy ? [.23, .225, .23] : [.44 + v * .1, .185, .10]; const gn = L.theme === 'snow' ? [.62, .67, .74] : [.075, .125, .055]; c.push(...rk.map((q, j) => mix(mix(q * (.75 + v * .5), gn[j], gr), .90, sn))); }
+    for (let i = 0; i < nn.count; i++) { const y = p[i * 3 + 1], ny = Math.abs(nn.getY(i)), v = vn(p[i * 3] * .05, p[i * 3 + 2] * .05), sn = snowy && !fall ? clamp((y - 62 + (v - .5) * 50) / 26) * clamp((ny - .42) / .26) : 0, gr = snowy ? clamp((58 - y + v * 26) / 34) * clamp((ny - .5) / .25) : 0, rk = snowy ? [.23, .225, .23] : [.44 + v * .1, .185, .10]; const gn = L.theme === 'snow' ? [.62, .67, .74] : [.075, .125, .055]; c.push(...rk.map((q, j) => mix(mix(q * (.75 + v * .5), gn[j], gr), .90, sn))); }
     mg.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); add(new THREE.Mesh(mg, std({ vertexColors: true, roughness: 1, normalMap: nTex('rock', 9), normalScale: NS(snowy ? .55 : 1.1), side: THREE.DoubleSide })));
   }
 
@@ -147,15 +149,16 @@ export function buildWorld(L, mirror = null) {
   upd.push(t => { zoneM.opacity = .42 + Math.sin(t * 3) * .1; });
   const metal = std({ color: 0xa9adb0, metalness: .75, roughness: .45, side: THREE.DoubleSide });
 
+  const shoulders = [];
   if (tr) {
-    const rd = g.userData.road = add(new THREE.Mesh(ribbon(tr, L.hw, -L.hw, 0, 0, 16), roadM(L.theme === 'snow' ? 'ice' : ['alps', 'desert', 'city'].includes(L.theme) ? 'dash' : 'plain'))); rd.receiveShadow = true;
+    const rd = g.userData.road = add(new THREE.Mesh(ribbon(tr, L.hw, -L.hw, 0, 0, 16), roadM(L.theme === 'snow' ? 'ice' : ['alps', 'autumn', 'desert', 'city'].includes(L.theme) ? 'dash' : 'plain'))); rd.receiveShadow = true;
     // Randstreifen neben der Strasse
     const shM = std({ map: noiseTex(), color: { alps: 0x6d675a, desert: 0x9b5a34, snow: 0xe8eef5, city: 0x4a4a50, harbor: 0x565452, stadium: 0x55575a }[L.theme], roughness: .95 });
-    for (const s of [1, -1]) { const a = s > 0 ? L.hw + 4.5 : -L.hw, b = s > 0 ? L.hw : -L.hw - 4.5; const m = add(new THREE.Mesh(ribbon(tr, a, b, -.012, -.012, 4, 0, tr.N, 1.2), shM)); m.receiveShadow = true; }
+    for (const s of [1, -1]) { const a = s > 0 ? L.hw + 4.5 : -L.hw, b = s > 0 ? L.hw : -L.hw - 4.5; const m = add(new THREE.Mesh(ribbon(tr, a, b, -.012, -.012, 4, 0, tr.N, 1.2), shM)); m.receiveShadow = true; shoulders.push(m); }
     // Randsteine und Drift-Zonen
     for (const z of tr.zones) {
       const a = Math.max(0, z.a - 5), b = z.b + 6;
-      for (const s of [z.side, -z.side]) { const m = add(new THREE.Mesh(s > 0 ? ribbon(tr, L.hw + 1.1, L.hw - .1, .012, .035, 2.6, a, b) : ribbon(tr, -L.hw + .1, -L.hw - 1.1, .035, .012, 2.6, a, b), std({ map: curbTex(), roughness: .7 }))); m.receiveShadow = true; }
+      if (L.theme !== 'autumn') for (const s of [z.side, -z.side]) { const m = add(new THREE.Mesh(s > 0 ? ribbon(tr, L.hw + 1.1, L.hw - .1, .012, .035, 2.6, a, b) : ribbon(tr, -L.hw + .1, -L.hw - 1.1, .035, .012, 2.6, a, b), std({ map: curbTex(), roughness: .7 }))); m.receiveShadow = true; }
       const s = -z.side, o = L.hw - .9, w = 3.4; add(new THREE.Mesh(s > 0 ? ribbon(tr, o, o - w, .014, .014, 3.4, z.a, z.b) : ribbon(tr, -o + w, -o, .014, .014, 3.4, z.a, z.b), zoneM)).renderOrder = 1; z.in = Math.min(s * o, s * (o - w)); z.out = Math.max(s * o, s * (o - w));
     }
     // Leitplanken bzw. Mauern
@@ -163,7 +166,7 @@ export function buildWorld(L, mirror = null) {
     for (const s of [1, -1]) {
       if (wall) {
         const wm = std({ color: L.theme === 'city' ? 0x77777c : 0xa8a59e, map: noiseTex(), roughness: .85, side: THREE.DoubleSide }), gs = [ribbon(tr, s * wd, s * (wd + .12), 0, .85, 4), ribbon(tr, s * (wd + .12), s * (wd + .36), .85, .85, 4), ribbon(tr, s * (wd + .36), s * (wd + .48), .85, 0, 4)]; gs.forEach(q => q.computeVertexNormals()); const m = add(new THREE.Mesh(mergeGeometries(gs), wm)); m.castShadow = m.receiveShadow = true;
-      } else {
+      } else if (L.theme !== 'autumn') {
         const ys = [.38, .46, .54, .62, .70, .74], xs = [0, .05, 0, 0, .05, 0], gs = []; for (let i = 0; i < 5; i++) { const q = ribbon(tr, s * (wd - xs[i]), s * (wd - xs[i + 1]), ys[i], ys[i + 1], 4); q.computeVertexNormals(); gs.push(q); } const m = add(new THREE.Mesh(mergeGeometries(gs), metal)); m.castShadow = true;
         const ps = []; for (let i = 0; i < tr.N; i += 2) { const p = tr.P[i]; ps.push(mat4(p.x + p.nx * s * (wd + .1), .35, p.z + p.nz * s * (wd + .1), p.h, 1)); } add(inst(new THREE.BoxGeometry(.09, .74, .14), metal, ps));
       }
@@ -175,7 +178,7 @@ export function buildWorld(L, mirror = null) {
     const bm = std({ map: bt, roughness: .6, emissive: 0xffffff, emissiveMap: bt, emissiveIntensity: T.night ? .5 : .05 }), bo = new THREE.Mesh(new THREE.BoxGeometry((wd + .9) * 2, 1.5, .4), [am, am, am, am, bm, bm]); bo.position.y = 6; bo.castShadow = true; arch.add(bo); add(arch);
     const ck = tex('check', 256, 32, (x, w, h) => { for (let i = 0; i < 32; i++) for (let j = 0; j < 4; j++) { x.fillStyle = (i + j) % 2 ? '#1b1b1c' : '#e4e2da'; x.fillRect(i * 8, j * 8, 8, 8); } }); const cl = new THREE.Mesh(new THREE.PlaneGeometry(L.hw * 2, 2), std({ map: ck, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 })); cl.rotation.x = -Math.PI / 2; cl.position.y = .013; cl.receiveShadow = true; arch.add(cl);
     // Werbebanden
-    const bands = [[], [], [], []]; for (let i = 14; i < tr.N; i += 23) { if (r() < .35) continue; const p = tr.P[i], s = r() > .5 ? 1 : -1, o = wd + 1.6; bands[r() * 4 | 0].push(mat4(p.x + p.nx * s * o, .95, p.z + p.nz * s * o, p.h + (s > 0 ? -Math.PI / 2 : Math.PI / 2), 1)); }
+    const bands = [[], [], [], []]; for (let i = 14; i < tr.N; i += 23) { if (r() < .35 || L.theme === 'autumn') continue; const p = tr.P[i], s = r() > .5 ? 1 : -1, o = wd + 1.6; bands[r() * 4 | 0].push(mat4(p.x + p.nx * s * o, .95, p.z + p.nz * s * o, p.h + (s > 0 ? -Math.PI / 2 : Math.PI / 2), 1)); }
     bands.forEach((l, i) => l.length && add(inst(new THREE.BoxGeometry(6.5, 1.15, .1), std({ map: boardTex(i), roughness: .6 }), l)));
   } else {
     // Flugplatz
@@ -220,6 +223,7 @@ export function buildWorld(L, mirror = null) {
 
   // Schneewall am Strassenrand
   const berms = () => { for (const s of [1, -1]) { const p = [], id = [], uv = [], M = 9; for (let i = 0; i <= tr.N; i++) { const q = tr.P[i % tr.N], ii = i % tr.N; for (let j = 0; j <= M; j++) { const t = j / M, o = s * (L.hw + .35 + t * 4.1), n = vn(ii * .37 + j * .5, s * 9 + j * .7), y = Math.sin(Math.pow(t, .75) * Math.PI) * (.20 + n * .30) + (t === 0 || t === 1 ? -.05 : 0); p.push(q.x + q.nx * o, y, q.z + q.nz * o); uv.push(t * 2, i * .4); } } for (let i = 0; i < tr.N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; s > 0 ? id.push(a, b, a + 1, a + 1, b, b + 1) : id.push(a, a + 1, b, a + 1, b + 1, b); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(id); g.computeVertexNormals(); const o = add(new THREE.Mesh(g, std({ color: 0xf0f5fc, map: noiseTex(), roughness: .8, side: THREE.DoubleSide }))); o.receiveShadow = o.castShadow = true; } };
+  if (L.theme === 'autumn') herbst({ L, T, tr, r, add, std, height, distTo, edge, vn, mat4, inst, ribbon, upd, ground, shoulders });
   if (L.theme === 'alps') { forest(640, false, .22, 1500); pines(700, false, L.hw + 95, 260); bushes(330, 0xb6c890, 0x8fae72); rocks(130, 0x8b8a86, L.hw + 6, 80, .4, 2.6);
     const gt = tex('grass', 128, 128, x => { const q = rng(4); for (let i = 0; i < 60; i++) { const X = 20 + q() * 88, v = 70 + q() * 80; x.strokeStyle = `rgb(${v * .7},${v},${v * .3})`; x.lineWidth = 2; x.beginPath(); x.moveTo(X, 128); x.quadraticCurveTo(X, 70, X + (q() - .5) * 50, 20 + q() * 60); x.stroke(); } }); const q = new THREE.PlaneGeometry(1.2, .6).translate(0, .26, 0), ge = mergeGeometries([q, q.clone().rotateY(1.57)]); for (let i = 0; i < 8; i++) ge.attributes.normal.setXYZ(i, 0, 1, 0); const l = []; for (let i = 0; i < 6500; i++) { const [x, z] = edge(r() * tr.N | 0, r() > .5 ? 1 : -1, L.hw + 4.6 + r() * r() * 26); if (distTo(x, z) > L.hw + 4) l.push(mat4(x, height(x, z, distTo(x, z)) - .02, z, r() * 6, .7 + r() * .7)); } add(inst(ge, sway(std({ map: gt, alphaTest: .4, side: THREE.DoubleSide, roughness: 1 }), .12), l, null, false));
     const fl = [], fc = []; for (let i = 0; i < 1500; i++) { const [x, z] = edge(r() * tr.N | 0, r() > .5 ? 1 : -1, L.hw + 5 + r() * 18), d = distTo(x, z); if (d < L.hw + 4.5 || vn(x * .11, z * .11) < .5) continue; fl.push(mat4(x, height(x, z, d) + .22 + r() * .16, z, r() * 6, .05 + r() * .04)); fc.push(new THREE.Color([0xfff4d8, 0xf2c230, 0xc95ad0, 0xff6a5a][r() * 4 | 0])); } add(inst(new THREE.IcosahedronGeometry(1, 0), std({ roughness: .8 }), fl, fc, false)); }

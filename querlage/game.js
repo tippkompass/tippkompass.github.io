@@ -5,6 +5,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { CarPhysics, buildTrack } from './physics.js';
 import { LEVELS, FREE } from './levels.js';
+import { preload } from './herbst.js';
 import { createCar, DEFAULT, RIMS, FINISH, fein } from './car.js';
 import { buildWorld, makeSky } from './world.js';
 import { Damage } from './damage.js';
@@ -346,6 +347,7 @@ function settings() { $('p-se').innerHTML = SET.map(([k, t, v]) => `<div class="
 function applySet() { const s = save.set; car.soft = +s.soft * (1 - (curUp().fahrwerk || 0) * .1); padX = padId = null; $('whl').hidden = s.ctl !== 'wheel'; $('pad').hidden = s.ctl !== 'pad'; $('tl').hidden = $('tr').hidden = s.ctl !== 'btn'; document.body.classList.toggle('wh', s.ctl === 'wheel'); const r = Math.min(devicePixelRatio || 1, s.gfx === 'fast' ? 1 : s.gfx === 'high' ? 2 : 1.75); bloom.enabled = s.gfx !== 'fast'; if (r !== ratio) { ratio = r; size(); } }
 $('p-se').onclick = e => { const b = e.target.closest('button'); if (!b) return; save.set[b.dataset.k] = b.dataset.v; applySet(); store(); const y = $('p-se').scrollTop; settings(); $('p-se').scrollTop = y; if (b.dataset.k === 'soft') car.kick(.9, -.3, .5); };
 const tab = n => { n = +n || 0; inGa = n === 1; pv = pt = aim = null; ['ca', 'ga', 'se'].forEach((k, i) => { $('p-' + k).hidden = i !== n; $('t-' + k).setAttribute('aria-pressed', i === n); }); show(); };['ca', 'ga', 'se'].forEach((k, i) => $('t-' + k).onclick = () => tab(i));
+setTimeout(preload, 1800);
 function menu() { bumps.fill(0); mode = 'menu'; car.reflect(null); snd.quiet(); $('hud').hidden = $('dlg').hidden = true; $('menu').hidden = false; ph.reset(0, 0, 0); car.settle(); inp.brake = 0; inp.handbrake = false; car.pose(ph, 0, false); car.wheels.forEach(w => { if (w.f) w.pivot.rotation.y = .38; }); hall.add(car.root); remirror(); if (!evOpen(evSel) || C.won[evSel.id]) evSel = EVENTS.find(e => evOpen(e) && !C.won[e.id]) || evSel; inGa = false; pv = pt = null; show(); settings(); }
 // Handy: wo der Browser es erlaubt, Vollbild und Querformat fest
 function wide() { if (!document.body.classList.contains('touch')) return; try { const p = document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); p?.then(() => screen.orientation?.lock?.('landscape')).catch(() => { }); } catch (e) { } }

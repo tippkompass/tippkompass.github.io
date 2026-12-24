@@ -2,7 +2,7 @@
 export const LEVELS = [
   { id: 'hafen', name: 'Hafen', place: 'Containerterminal, Abendsonne', theme: 'harbor', time: 75, goals: [3000, 9000], combo: 4000, grip: 1, hw: 8,
     pts: [[0,-95],[60,-100],[105,-70],[95,-20],[45,5],[50,50],[100,75],[85,120],[25,125],[-40,105],[-85,110],[-115,70],[-90,20],[-105,-35],[-60,-85]] },
-  { id: 'pass', name: 'Bergpass', place: 'Alpenstrasse, Nachmittag', theme: 'alps', time: 85, goals: [4500, 12000], combo: 5000, grip: 1, hw: 7.5,
+  { id: 'pass', name: 'Bergpass', place: 'Herbstwald im Nebel', theme: 'autumn', time: 85, goals: [4500, 12000], combo: 5000, grip: 1, hw: 7.5,
     pts: [[0,-140],[70,-135],[110,-95],[70,-60],[10,-65],[-15,-25],[25,5],[95,0],[130,40],[90,80],[25,65],[-20,90],[-15,140],[-75,155],[-115,110],[-85,55],[-90,0],[-125,-55],[-90,-120]] },
   { id: 'stadt', name: 'Neonviertel', place: 'Regennacht in der Stadt', theme: 'city', time: 85, goals: [6000, 15000], combo: 6500, grip: 0.92, hw: 8,
     pts: [[0,-120],[80,-120],[125,-105],[130,-55],[85,-35],[35,-40],[20,0],[60,30],[120,30],[135,80],[100,120],[40,115],[10,75],[-30,70],[-50,115],[-105,120],[-130,75],[-95,35],[-60,5],[-80,-40],[-130,-60],[-125,-110],[-70,-125]] },

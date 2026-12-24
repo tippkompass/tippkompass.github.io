@@ -7,7 +7,7 @@ export const CARS = {
   rost: auto('Rostlaube', '1956', 'Eine Tür klemmt, ein Licht fehlt.', 0, 1, .74, .87, 1.2, { paint: '#d3c29a', finish: 'matt', rim: '#6f7276', rimStyle: 3, caliper: '#111214' }),
   kiste: auto('Blechkiste', '1979', 'Eckig, laut, fährt geradeaus.', 2200, 1.3, .80, .90, 1.15, { paint: '#8b7a55', finish: 'matt', rim: '#6f7276', rimStyle: 3, caliper: '#111214' }),
   keil84: auto('Keil 84', '1984', 'Motor vorn, Klappaugen, gut ausbalanciert.', 4500, 1.5, .84, .93, 1.12, { paint: '#b01c14' }),
-  rund: auto('Rundling 80', '1980', 'Heckmotor, runde Augen, viel Chrom.', 8000, 1.7, .88, .94, 1.1, { paint: '#3f7d6b' }),
+  rund: auto('Rundling 80', '1980', 'Heckmotor, runde Augen, viel Chrom.', 8000, 1.7, .88, .94, 1.1, { paint: '#0c3f2a', rimStyle: 4 }),
   rund80: auto('Rundling Turbo', '1988', 'Dicke Backen, giftiger Turbo.', 15000, 2.2, .96, .965, 1.04, { paint: '#c9c4b8', rim: '#8d9094' }),
   rund94: auto('Rundling 94', '1994', 'Glatt gebügelt und handlich.', 22000, 2.6, .99, .985, 1.02, { paint: '#5b2a86', finish: 'metallic' }),
   mitte98: auto('Mittling 98', '1998', 'Motor in der Mitte, dreht sofort ein.', 28000, 2.9, .98, 1.01, 1.05, { paint: '#e0a818', rimStyle: 0 }),

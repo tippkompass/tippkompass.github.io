@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <link rel="canonical" href="https://tippkompass.github.io/querlage/">
 <title>Querlage – das Driftspiel im Browser</title>
-<meta name="description" content="Querlage: Lackiere deinen Sportwagen um und drifte durch sechs Level, vom Hafen bis ins Stadion, oder fahr frei herum. Gratis im Browser, auf PC und Handy.">
+<meta name="description" content="Querlage: Starte mit einer Schrottkarre, gewinne Rennen, tune klassische Sportcoupés und arbeite dich bis zum Traumwagen hoch. Dazu freies Driften und eine Wochen-Rangliste. Gratis im Browser, auf PC und Handy.">
 <meta property="og:title" content="Querlage – das Driftspiel im Browser">
-<meta property="og:description" content="Sportwagen umlackieren und quer durch sechs Level driften. Gratis im Browser.">
+<meta property="og:description" content="Von der Schrottkarre zum Traumwagen: Rennen gewinnen, tunen, driften. Gratis im Browser.">
 <meta property="og:image" content="https://tippkompass.github.io/querlage/og.jpg">
 <meta property="og:url" content="https://tippkompass.github.io/querlage/">
 <meta property="og:type" content="website">
@@ -48,7 +48,7 @@ header{grid-column:1/-1;display:flex;align-items:start;justify-content:space-bet
 header>*{pointer-events:auto}
 h1{font-size:clamp(46px,calc(var(--w)*.062),88px);line-height:.86;letter-spacing:-.02em}
 .tabs{display:flex;gap:4px}
-.tabs button{min-height:46px;padding:6px 22px;font-size:22px;font-weight:700;background:rgba(255,255,255,.6);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.tabs button{white-space:nowrap;min-height:46px;padding:6px 20px;font-size:22px;font-weight:700;background:rgba(255,255,255,.6);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
 .panel{grid-row:2/4;overflow-y:auto;align-self:stretch;scrollbar-width:thin;padding-right:6px;touch-action:pan-y}
 .lv{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:9px 14px 9px 8px;min-height:70px;background:rgba(255,255,255,.86);margin-bottom:6px}
@@ -73,6 +73,13 @@ h1{font-size:clamp(46px,calc(var(--w)*.062),88px);line-height:.86;letter-spacing
 .go p{max-width:44ch}
 .go .btn{font-size:clamp(26px,calc(var(--w)*.03),38px);padding:10px 44px}
 .goals{display:flex;gap:18px;flex-wrap:wrap;justify-content:end;font-weight:600;font-size:19px}
+#money{margin-left:auto;margin-right:14px;font-size:30px;line-height:46px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lh{display:flex;justify-content:space-between;align-items:baseline;padding:8px 14px 4px;gap:10px}.lh b{font-size:26px}.lh.off{opacity:.5}.lh:not(:first-child){margin-top:6px}
+.opt p{line-height:1.3}.kl{font-size:16px;color:#55565a;margin-top:8px}.opt label{display:block;font-weight:600;margin-bottom:8px}.opt label input{display:block;width:100%;height:46px;font:600 19px "Barlow Condensed",sans-serif;padding:0 12px;border:2px solid #b9b6ae;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+.br{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:8px;margin-top:5px}.br i{height:10px;background:#d6d3cb}.br u{display:block;height:100%;background:var(--ink)}
+.pt{display:flex;align-items:center;gap:10px;border-top:1px solid #d3d0c8;padding:7px 0}.pt span{flex:1}.pt b{display:block;font-size:20px;line-height:1.1}.pt small{font-size:16px;color:#55565a}.pt button{min-height:44px;padding:4px 14px;font-weight:700;background:var(--ink);color:#fff;white-space:nowrap}.pt button.ok{background:#e3e0d9;color:var(--ink)}.pt button[disabled]{background:#e3e0d9;color:#77756f;cursor:default}.pt em{font-style:normal;font-weight:700;color:#55565a}
+.rk{list-style:none;margin:0 0 10px;padding:0}.rk li{display:flex;gap:10px;padding:6px 8px;border-top:1px solid #d3d0c8;font-weight:600;font-size:20px}.rk em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums}.rk .me{background:var(--ink);color:#fff}
+#pts small{font-size:.5em}
 /* Im Rennen */
 #hud{position:absolute;inset:0;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65),0 0 14px rgba(0,0,0,.35);--l:max(24px,var(--sl));--r:max(24px,var(--sr));--t:max(16px,var(--st));--b:max(18px,var(--sb))}
 #hud>*{position:absolute}
@@ -128,9 +135,9 @@ kbd{font:inherit;font-weight:700}
 #load p{font-size:22px;padding:0 20px}
 .narrow #menu{grid-template:auto 1fr 40% auto/minmax(0,1fr);gap:8px;padding-left:14px;padding-right:14px}
 .narrow .panel{grid-row:3}.narrow .go{grid-row:4;grid-column:1;justify-self:stretch;justify-items:stretch}.narrow .go p,.narrow .goals{display:none}
-.narrow .tabs button{padding:6px 14px;font-size:19px}.narrow h1{font-size:40px}.narrow #time{left:auto;right:var(--r);transform:none}.narrow #top{top:calc(var(--t) + 60px)}.narrow #combo{top:24%}.narrow #pts b,.narrow #time{font-size:40px}.narrow #combo b{font-size:46px}
+.narrow header{flex-wrap:wrap}.narrow .tabs{width:100%;overflow-x:auto}.narrow .tabs button{flex:none;padding:6px 14px;font-size:19px}.narrow h1{font-size:40px}.narrow #time{left:auto;right:var(--r);transform:none}.narrow #top{top:calc(var(--t) + 60px)}.narrow #combo{top:24%}.narrow #pts b,.narrow #time{font-size:40px}.narrow #combo b{font-size:46px}
 .small #menu{gap:6px 14px;padding-top:max(10px,var(--st));padding-bottom:max(10px,var(--sb));grid-template-columns:minmax(0,340px) 1fr}
-.small h1{font-size:42px}.small .go p{display:none}.small .lv{min-height:56px;padding:5px 12px 5px 6px;margin-bottom:4px}.small .lv svg{width:50px;height:42px}.small .lv{grid-template-columns:50px 1fr auto}.small .lv b{font-size:22px}.small .lv small{font-size:15px}
+.small h1{font-size:42px}.small .go p{display:none}.small .tabs button{padding:4px 14px;font-size:19px;min-height:44px}.small #money{font-size:24px;line-height:44px}.small h1{line-height:1}.small .lv{min-height:56px;padding:5px 12px 5px 6px;margin-bottom:4px}.small .lv svg{width:50px;height:42px}.small .lv{grid-template-columns:50px 1fr auto}.small .lv b{font-size:22px}.small .lv small{font-size:15px}
 .small .go .btn{font-size:26px;padding:8px 34px}.small .goals{font-size:17px;gap:4px 14px}
 .small #pts b,.small #time{font-size:38px}.small #combo{top:62px}.small.touch #hud #spd{width:100px;height:84px;bottom:8px}.small #combo b{font-size:44px}.small #combo span{font-size:19px}.small #goal{font-size:16px}.small #combo u{margin-top:4px}
 .small #dlg{padding:8px}.small #dlg>div{padding:14px 22px 18px;width:min(620px,100%)}.small #dlg h2{font-size:34px}.small #dlg .big{font-size:44px}.small #dlg ul{margin:4px 0 10px}.small #dlg li{padding:3px 0;font-size:19px}.small #dlg li span{font-size:22px}.small #dlg .btn{font-size:21px;padding:6px 20px}
@@ -144,8 +151,10 @@ kbd{font:inherit;font-weight:700}
 <div id="load"><h1 class="it">Querlage</h1><p id="lt">Motor läuft warm …</p></div>
 
 <div id="menu" hidden>
-  <header><h1 class="it">Querlage</h1><div class="tabs"><button id="t-lv" aria-pressed="true">Level</button><button id="t-ga" aria-pressed="false">Garage</button><button id="t-se" aria-pressed="false">Einstellungen</button></div></header>
-  <div class="panel" id="p-lv"></div>
+  <header><h1 class="it">Querlage</h1><b id="money" class="it"></b><div class="tabs"><button id="t-ca" aria-pressed="true">Karriere</button><button id="t-ra" aria-pressed="false">Rangliste</button><button id="t-lv" aria-pressed="false">Frei fahren</button><button id="t-ga" aria-pressed="false">Garage</button><button id="t-se" aria-pressed="false">Optionen</button></div></header>
+  <div class="panel" id="p-ca"></div>
+  <div class="panel" id="p-ra" hidden></div>
+  <div class="panel" id="p-lv" hidden></div>
   <div class="panel" id="p-ga" hidden></div>
   <div class="panel" id="p-se" hidden></div>
   <div class="go"><div class="goals" id="goals"></div><p id="keys"><kbd>Pfeiltasten</kbd> oder <kbd>WASD</kbd> fahren, <kbd>Leertaste</kbd> Handbremse, <kbd>C</kbd> Kamera, <kbd>R</kbd> zurücksetzen</p><button class="btn main" id="go">Losfahren</button></div>

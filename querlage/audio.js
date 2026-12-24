@@ -49,8 +49,8 @@ export class Sound {
   update(rpm, thr, slide, sp, rumble, surf) {
     if (!this.c) return; const t = this.c.currentTime, w = x => Math.max(0, Math.min(1, x)), S = (p, v, k) => p.setTargetAtTime(v, t, k), wob = 1 + Math.sin(t * 31) * .0035 + Math.sin(t * 47.3) * .003;
     const h = w((rpm - 1700) / 1500), k = w((rpm - 3700) / 1800), mix = [1 - h, h * (1 - k), k * h];
-    this.eng.forEach((e, i) => { S(e.s.playbackRate, Math.max(.35, rpm / e.r * wob), .02); S(e.g.gain, Math.sqrt(mix[i]), .03); });
-    S(this.lp.frequency, 520 + thr * 5200 + rpm * .32, .05); S(this.eg.gain, .34 + thr * .52, .045); S(this.air.g.gain, thr * w(rpm / 7000) * .035, .05); S(this.air.f.frequency, 900 + rpm * .22, .05);
+    this.eng.forEach((e, i) => { S(e.s.playbackRate, Math.max(.35, rpm / e.r * wob * (this.tone || 1)), .02); S(e.g.gain, Math.sqrt(mix[i]), .03); });
+    S(this.lp.frequency, 520 + thr * 5200 + rpm * .32, .05); S(this.eg.gain, (.34 + thr * .52) * Math.min(1.35, this.loud || 1), .045); S(this.air.g.gain, thr * w(rpm / 7000) * .035, .05); S(this.air.f.frequency, 900 + rpm * .22, .05);
     const dry = surf === 'snow' ? .05 : surf === 'wet' ? .45 : 1, q = slide * dry; this.sq.forEach((n, i) => { S(n.f.frequency, n.b * (.84 + sp * .009 + slide * .1), .09); S(n.g.gain, q * [.95, .75, .32][i], .06); }); S(this.so.frequency, 560 + sp * 9 + slide * 120, .1); S(this.sog.gain, q * q * .11, .07);
     S(this.scrub.g.gain, slide * (surf === 'snow' ? .5 : .24), .06); S(this.scrub.f.frequency, surf === 'snow' ? 900 : 380 + sp * 8, .1); S(this.wind.g.gain, Math.min(.30, sp * sp * .00022), .1); S(this.roll.g.gain, Math.min(.35, sp * .010) + rumble * .9, .04); S(this.roll.f.frequency, 120 + sp * 5 + rumble * 90, .05);
     // Auspuffknallen beim Gaswegnehmen

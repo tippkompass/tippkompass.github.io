@@ -43,7 +43,7 @@ h1,h2,h3,p{margin:0}
 .btn:hover{filter:brightness(1.07)}
 /* Menue: dunkle, ruhige Flaechen ueber dem 3D-Bild */
 #menu{position:absolute;inset:0;pointer-events:none;padding:max(26px,var(--st)) max(34px,var(--sr)) max(26px,var(--sb)) max(34px,var(--sl));display:grid;grid-template:auto 1fr auto/minmax(0,430px) 1fr;gap:18px;color:#fff}
-#menu::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,9,11,.66) 0,rgba(7,9,11,.34) 34%,transparent 56%),linear-gradient(0deg,rgba(7,9,11,.62) 0,transparent 34%),linear-gradient(180deg,rgba(7,9,11,.86) 0,rgba(7,9,11,.55) 11%,transparent 24%)}
+#menu::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,9,11,.66) 0,rgba(7,9,11,.34) 34%,transparent 56%),linear-gradient(0deg,rgba(7,9,11,.62) 0,transparent 34%),linear-gradient(180deg,rgba(7,9,11,.94) 0,rgba(7,9,11,.80) 12%,transparent 26%)}
 #menu>*{pointer-events:auto}
 header{grid-column:1/-1;display:flex;align-items:center;gap:30px;pointer-events:none!important}
 header>*{pointer-events:auto}
@@ -94,7 +94,7 @@ h1 svg{width:.98em;height:.98em;flex:none}
 .narrow .goals{display:block!important;width:100%!important}.narrow #goals p{display:none}.narrow .bs{width:100%}
 .ga .kb{display:none}.ga.small #goals p{display:none}.ga.small .cn h2{font-size:30px}.ga.small .cn small{font-size:18px}.ga.small .br{font-size:16px;margin-top:0}.ga.small .bs{margin-top:0}
 #pts small{font-size:.5em}
-#vt{position:absolute;left:max(48px,var(--sl));bottom:calc(9% + 20px);color:#fff;display:none;text-shadow:0 2px 10px rgba(0,0,0,.7);pointer-events:none;z-index:4}#vt b{display:block;font-size:clamp(46px,calc(var(--w)*.075),104px);line-height:.92;letter-spacing:-.01em}#vt span{font-size:24px;font-weight:600}.vor #vt{display:block}.vor #hud{visibility:hidden}.vor #stage::before,.vor #stage::after{content:"";position:absolute;left:0;right:0;height:9%;background:#000;z-index:3}.vor #stage::before{top:0}.vor #stage::after{bottom:0;height:9%}
+#vt{position:absolute;left:max(48px,var(--sl));bottom:calc(9% + 20px);color:#fff;display:none;text-shadow:0 2px 10px rgba(0,0,0,.7);pointer-events:none;z-index:4}#vt b{display:block;font-size:clamp(46px,calc(var(--w)*.075),104px);line-height:.92;letter-spacing:-.01em}#vt span{font-size:24px;font-weight:600}.vor #vt{display:block}.vor #hud,.kauf #menu{visibility:hidden}.vor #stage::before,.vor #stage::after{content:"";position:absolute;left:0;right:0;height:9%;background:#000;z-index:3}.vor #stage::before{top:0}.vor #stage::after{bottom:0;height:9%}
 /* Im Rennen */
 #hud{position:absolute;inset:0;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65),0 0 14px rgba(0,0,0,.35);--l:max(24px,var(--sl));--r:max(24px,var(--sr));--t:max(16px,var(--st));--b:max(18px,var(--sb))}
 #hud>*{position:absolute}

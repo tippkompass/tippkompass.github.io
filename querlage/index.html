@@ -112,7 +112,8 @@ body{--gr:#1f9d55}
 #msg.on{animation:pop 1s ease-out}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}15%{opacity:1;transform:translate(-50%,-50%)}70%{opacity:1}100%{opacity:0}}
 #spd{right:var(--r);bottom:var(--b);width:210px;height:176px}
-#map{left:var(--l);bottom:var(--b);width:170px;height:170px}
+#map{left:var(--l);bottom:calc(var(--b) + 100px);width:170px;height:170px}
+#dmg{left:var(--l);bottom:var(--b);width:84px;height:92px}
 #top{right:var(--r);top:var(--t);display:flex;gap:6px;pointer-events:auto}
 #top button{min-width:46px;height:46px;padding:0 12px;background:rgba(15,16,18,.55);font-size:17px;font-weight:600;text-shadow:none}
 #touch{inset:0}
@@ -128,7 +129,8 @@ body{--gr:#1f9d55}
 #pad i::before{left:6px;border-right-color:#fff}#pad i::after{right:6px;border-left-color:#fff}
 #pad b{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #tl{left:var(--l);bottom:var(--b)}#tr{left:calc(var(--l) + 108px);bottom:var(--b)}
-body.touch #map{left:var(--l);bottom:auto;top:calc(var(--t) + 78px);width:92px;height:92px}
+body.touch #map{left:auto;right:calc(var(--r) + 104px);bottom:auto;top:calc(var(--t) + 54px);width:84px;height:84px}
+body.touch #dmg{bottom:calc(var(--b) + 92px)}
 .touch #spd{left:50%;right:auto;transform:translateX(-50%);width:140px;height:117px}
 /* Dialog */
 #dlg{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,12,14,.5);padding:20px;overflow:auto}
@@ -174,7 +176,7 @@ kbd{font:inherit;font-weight:700}
   <div id="time" class="it"></div>
   <div id="combo"><b class="it" id="cp"></b><span id="cx"></span><u id="cu"></u></div>
   <div id="msg" class="it" aria-live="polite"></div>
-  <canvas id="map"></canvas><canvas id="spd"></canvas>
+  <canvas id="map"></canvas><canvas id="dmg" aria-label="Zustand des Autos"></canvas><canvas id="spd"></canvas>
   <div id="top"><button id="b-cam">Kamera</button><button id="b-snd">Ton an</button><button id="b-pause">Pause</button></div>
   <div id="touch" hidden><div id="pad"><i><b></b></i></div><button id="tl" aria-label="Links">◀</button><button id="tr" aria-label="Rechts">▶</button><button id="tg">Gas</button><button id="th">Hand-<br>bremse</button><button id="tb">Bremse</button></div>
 </div>

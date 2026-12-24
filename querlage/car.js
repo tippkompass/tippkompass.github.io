@@ -62,6 +62,9 @@ SPEC.rund.k = 'rund'; SPEC.rund.y = 80; SPEC.rund80.k = 'rund'; SPEC.rund80.y = 
 let P, W, S, H, B, ROOF, CB, FRONT, REAR;
 function use(id) { P = SPEC[id]; [W, S, H, B, ROOF, CB] = [P.W, P.S, P.H, P.B, P.R, P.C].map(curve); FRONT = P.front; REAR = P.rear; }
 
+// Umriss von oben, fuer die Schadensanzeige
+export function outline(id) { use(id); const n = 28, o = { half: [], cab: [], front: FRONT, rear: REAR, tf: P.tf, tr: P.tr, sw: P.sw, rg: P.rg, ws: P.ws }; for (let i = 0; i <= n; i++) { const z = REAR + (FRONT - REAR) * i / n; let m = 0; for (let k = 0; k <= 12; k++) m = Math.max(m, body(z, k / 20)[0]); if (id === 'rost') for (const c of [ZF, ZR]) { const d = Math.abs(z - c); if (d < .56) m = Math.max(m, .46 + .375 * Math.sqrt(1 - (d / .56) ** 4)); } o.half.push([z, m]); } const c0 = P.R[0][0] + .12, c1 = P.R[P.R.length - 1][0]; for (let i = 0; i <= 12; i++) { const z = c0 + (c1 - c0) * i / 12; o.cab.push([z, CB(z) * .94]); } return o; }
+
 function body(z, u) {
   const w = W(z), s = S(z), h = H(z), b = B(z), d = s - b;
   // Einzug vor dem Hinterrad: dort sitzt der Lufteinlass

@@ -22,12 +22,14 @@ float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
 void main(){vec3 w=(cw*vec4(vp(u,min(dz(u),.99999)),1.)).xyz-cp;float L=length(w);vec3 r=w/L;L=min(L,190.);float T=1.,s=max(dot(r,sd),0.),ph=.16+.85*pow(s,5.)+1.6*pow(s,40.);vec3 c=vec3(0.);float j=ign(gl_FragCoord.xy);
 for(int i=0;i<10;i++){float a=(float(i)+j)/10.;float x=a*a*L,dx=(2.*a+.1)/10.*L;vec3 p=cp+r*x;float d=vol*.017*exp(-max(p.y,0.)*.10)*(.25+1.5*smoothstep(.25,.85,n3(p*.045+vec3(t*.10,0.,t*.05))));float k=exp(-d*dx);c+=T*(1.-k)*(fc*.75+sc*ph*.55);T*=k;}
 gl_FragColor=vec4(c,T);}`);
-    this.mMix = M({ tC: { value: null }, tA: { value: null }, tF: { value: null }, sp: { value: new THREE.Vector3() }, sc: { value: new THREE.Vector3() }, ray: { value: .5 }, hp: { value: new THREE.Vector2() }, on: { value: 1 } }, `uniform sampler2D tC,tA,tF;uniform vec3 sp,sc;uniform float ray,on;uniform vec2 hp;
-void main(){vec4 c=texture2D(tC,u);float d=dz(u),z=vp(u,d).z,W=0.,o=0.;vec4 f=vec4(0.);
+    this.mMix = M({ tC: { value: null }, tA: { value: null }, tF: { value: null }, sp: { value: new THREE.Vector3() }, sc: { value: new THREE.Vector3() }, ray: { value: .5 }, hp: { value: new THREE.Vector2() }, on: { value: 1 }, spd: { value: 0 }, sat: { value: 1.08 } }, `uniform sampler2D tC,tA,tF;uniform vec3 sp,sc;uniform float ray,on,spd,sat;uniform vec2 hp;
+vec3 S(vec2 q){return texture2D(tC,q).rgb;}
+void main(){vec4 c=texture2D(tC,u);{vec3 n=S(u+vec2(px.x,0.)),s=S(u-vec2(px.x,0.)),e=S(u+vec2(0.,px.y)),w=S(u-vec2(0.,px.y));vec3 bl=(n+s+e+w)*.25;c.rgb=max(min(n,min(s,min(e,w)))*.85,min(c.rgb+(c.rgb-bl)*.38,max(n,max(s,max(e,w)))*1.15));}
+vec2 bd=u-vec2(.5,.56);float ed=smoothstep(.22,.62,length(bd))*spd;if(ed>.01){vec3 a=c.rgb;float jt=ign(gl_FragCoord.xy);for(int i=1;i<7;i++)a+=S(u-bd*(float(i)-jt)*.006*ed);c.rgb=a/7.;}float d=dz(u),z=vp(u,d).z,W=0.,o=0.;vec4 f=vec4(0.);
 for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){vec2 q=u+(vec2(i,j)+.25)*hp*1.25;float w=1./(.04+abs(vp(q,dz(q)).z-z)/max(1.,-z*.12));o+=texture2D(tA,q).r*w;f+=texture2D(tF,q)*w;W+=w;}
 o=mix(1.,o/W,on);f/=W;float lum=dot(c.rgb,vec3(.3,.6,.1));c.rgb*=mix(o,1.,clamp(lum*.35,0.,.7));c.rgb=c.rgb*f.a+f.rgb;
 if(sp.z>0.&&ray>0.){vec2 s=(sp.xy-u)/18.,q=u+s*ign(gl_FragCoord.xy);float g=0.,k=1.;for(int i=0;i<18;i++){g+=step(.99995,dz(clamp(q,.001,.999)))*k;k*=.945;q+=s;}float r=length((u-sp.xy)*vec2(hp.y/hp.x,1.));c.rgb+=sc*g/18.*ray*sp.z*(.32*exp(-r*2.1));}
-vec2 v=u-.5;c.rgb*=1.-dot(v,v)*.42;gl_FragColor=c;}`);
+float g2=dot(c.rgb,vec3(.25,.65,.10));c.rgb=max(vec3(0.),mix(vec3(g2),c.rgb,sat));c.rgb*=mix(vec3(.96,.99,1.05),vec3(1.03,1.,.97),smoothstep(.02,.9,g2));vec2 v=u-.5;c.rgb*=1.-dot(v,v)*.38;gl_FragColor=c;}`);
   }
   setSize(w, h) { const x = Math.max(2, w >> 1), y = Math.max(2, h >> 1); this.a.setSize(x, y); this.b.setSize(x, y); for (const m of [this.mAo, this.mFog]) m.uniforms.px.value.set(1 / x, 1 / y); this.mMix.uniforms.hp.value.set(1 / x, 1 / y); this.mMix.uniforms.px.value.set(1 / w, 1 / h); }
   // T: Stimmung der Strecke

@@ -2,13 +2,20 @@
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 const cfg = o => ({ finish: 'glanz', roof: 'paint', rim: '#c9ccd0', rimStyle: 2, caliper: '#d8210f', stripe: '', smoke: '#ffffff', glow: '', ...o });
+const auto = (name, jahr, text, price, f, power, grip, tone, o) => ({ name, jahr, text, price, f, power, grip, tone, cfg: cfg(o) });
 export const CARS = {
-  rost: { name: 'Rostlaube', text: 'Schrott, aber deiner.', price: 0, f: 1, power: .74, grip: .87, tone: 1.2, cfg: cfg({ paint: '#d3c29a', finish: 'matt', rim: '#6f7276', rimStyle: 3, caliper: '#111214' }) },
-  kiste: { name: 'Blechkiste', text: 'Eckig, laut, fährt geradeaus.', price: 2200, f: 1.3, power: .80, grip: .90, tone: 1.15, cfg: cfg({ paint: '#8b7a55', finish: 'matt', rim: '#6f7276', rimStyle: 3, caliper: '#111214' }) },
-  rund: { name: 'Rundling 70', text: 'Heckmotor, runde Augen, viel Chrom.', price: 5000, f: 1.6, power: .86, grip: .93, tone: 1.1, cfg: cfg({ paint: '#3f7d6b' }) },
-  rund80: { name: 'Rundling Turbo', text: 'Dickere Backen, giftiger Turbo.', price: 15000, f: 2.3, power: .97, grip: .97, tone: 1.04, cfg: cfg({ paint: '#c9c4b8', rim: '#8d9094' }) },
-  rundgt: { name: 'Rundling GT', text: 'Der moderne Enkel, tief und breit.', price: 34000, f: 3.4, power: 1.06, grip: 1.01, tone: .98, cfg: cfg({ paint: '#1f6fd6', finish: 'metallic', rim: '#1b1c1e', rimStyle: 0 }) },
-  falke: { name: 'Falke V8', text: 'Der Traumwagen.', price: 70000, f: 5, power: 1.13, grip: 1.04, tone: .92, cfg: cfg({ paint: '#d8210f', finish: 'metallic', roof: '#0b0b0c', rim: '#8d9094', rimStyle: 0, caliper: '#f2b705' }) },
+  rost: auto('Rostlaube', '1956', 'Eine Tür klemmt, ein Licht fehlt.', 0, 1, .74, .87, 1.2, { paint: '#d3c29a', finish: 'matt', rim: '#6f7276', rimStyle: 3, caliper: '#111214' }),
+  kiste: auto('Blechkiste', '1979', 'Eckig, laut, fährt geradeaus.', 2200, 1.3, .80, .90, 1.15, { paint: '#8b7a55', finish: 'matt', rim: '#6f7276', rimStyle: 3, caliper: '#111214' }),
+  keil84: auto('Keil 84', '1984', 'Motor vorn, Klappaugen, gut ausbalanciert.', 4500, 1.5, .84, .93, 1.12, { paint: '#b01c14' }),
+  rund: auto('Rundling 80', '1980', 'Heckmotor, runde Augen, viel Chrom.', 8000, 1.7, .88, .94, 1.1, { paint: '#3f7d6b' }),
+  rund80: auto('Rundling Turbo', '1988', 'Dicke Backen, giftiger Turbo.', 15000, 2.2, .96, .965, 1.04, { paint: '#c9c4b8', rim: '#8d9094' }),
+  rund94: auto('Rundling 94', '1994', 'Glatt gebügelt und handlich.', 22000, 2.6, .99, .985, 1.02, { paint: '#5b2a86', finish: 'metallic' }),
+  mitte98: auto('Mittling 98', '1998', 'Motor in der Mitte, dreht sofort ein.', 28000, 2.9, .98, 1.01, 1.05, { paint: '#e0a818', rimStyle: 0 }),
+  rundgt: auto('Rundling GT', '2006', 'Tief, breit, vier LED-Augen.', 38000, 3.4, 1.05, 1.015, .98, { paint: '#1f6fd6', finish: 'metallic', rim: '#1b1c1e', rimStyle: 0 }),
+  strom20: auto('Stromer 20', '2020', 'Viertürer mit Strom, zieht wie verrückt.', 52000, 3.9, 1.14, .995, .55, { paint: '#eceae4', finish: 'perl', rim: '#1b1c1e' }),
+  rundrs24: auto('Rundling RS', '2024', 'Rennwagen mit Nummernschild.', 75000, 4.6, 1.12, 1.045, .95, { paint: '#2f8f4e', rim: '#b88a2c', rimStyle: 1 }),
+  falke: auto('Falke V8', '2023', 'Der Traumwagen.', 95000, 5, 1.16, 1.04, .92, { paint: '#d8210f', finish: 'metallic', roof: '#0b0b0c', rim: '#8d9094', rimStyle: 0, caliper: '#f2b705' }),
+  vision26: auto('Vision 26', '2026', 'Studie aus der Zukunft, tausend PS.', 160000, 6, 1.24, 1.06, .5, { paint: '#a9b4b8', finish: 'metallic', roof: '#0b0b0c', rim: '#1b1c1e', caliper: '#54ff9b', glow: '#ffffff' }),
 };
 // Tuning: Stufen mit Namen, Wirkung pro Stufe
 export const PARTS = {
@@ -29,12 +36,12 @@ const liga = (name, track, boss, spruch, cars, bossCar, pace, plus, prize, laps)
   { id: track + '-g', art: 'gp', track, laps, pace: pace + .008, cars, prize: prize * 1.5, name: 'Grosser Preis' },
   { id: track + '-x', art: 'duell', track, laps, pace: pace + plus, cars: [bossCar], boss, spruch, prize: prize * 2.2, name: 'Duell gegen ' + boss } ] });
 export const LIGEN = [
-  liga('Schrottliga', 'hafen', 'Reto', 'Mit der Schüssel? Viel Glück.', ['kiste', 'rost', 'rost', 'kiste', 'rost'], 'rund', .668, .03, 1000, 2),
-  liga('Bergliga', 'pass', 'Nadja', 'Hier oben kenne ich jede Kurve.', ['rund', 'kiste', 'rund', 'kiste', 'rost'], 'rund', .737, .025, 2000, 1),
-  liga('Nachtliga', 'stadt', 'Kenji', 'Bei Regen fahre ich am liebsten.', ['rund80', 'rund', 'rund', 'rund', 'kiste'], 'rund80', .775, .03, 3600, 1),
-  liga('Canyonliga', 'wueste', 'Rosa', 'Schluck Staub, Kleiner.', ['rund80', 'rund80', 'rund', 'rund80', 'rund'], 'rundgt', .795, .035, 6000, 1),
-  liga('Eisliga', 'winter', 'Aino', 'Eis verzeiht nichts. Ich auch nicht.', ['rundgt', 'rund80', 'rundgt', 'rund80', 'rund80'], 'rundgt', .85, .04, 9500, 1),
-  liga('Königsliga', 'finale', 'Der Falke', 'Bis hierher hat es noch keiner geschafft.', ['falke', 'rundgt', 'falke', 'rundgt', 'rundgt'], 'falke', .895, .065, 16000, 2),
+  liga('Schrottliga', 'hafen', 'Reto', 'Mit der Schüssel? Viel Glück.', ['kiste', 'rost', 'rost', 'kiste', 'rost'], 'keil84', .668, .03, 1000, 2),
+  liga('Bergliga', 'pass', 'Nadja', 'Hier oben kenne ich jede Kurve.', ['keil84', 'kiste', 'rund', 'kiste', 'rost'], 'rund', .737, .025, 2000, 1),
+  liga('Nachtliga', 'stadt', 'Kenji', 'Bei Regen fahre ich am liebsten.', ['rund80', 'rund', 'keil84', 'rund', 'kiste'], 'rund80', .775, .03, 3600, 1),
+  liga('Canyonliga', 'wueste', 'Rosa', 'Schluck Staub, Kleiner.', ['rund94', 'rund80', 'mitte98', 'rund80', 'rund'], 'rundgt', .795, .035, 6500, 1),
+  liga('Eisliga', 'winter', 'Aino', 'Eis verzeiht nichts. Ich auch nicht.', ['rundgt', 'mitte98', 'strom20', 'rund94', 'rund80'], 'rundrs24', .855, .045, 11000, 1),
+  liga('Königsliga', 'finale', 'Der Falke', 'Bis hierher hat es noch keiner geschafft.', ['falke', 'rundrs24', 'strom20', 'rundgt', 'rundrs24'], 'vision26', .905, .085, 18000, 2),
 ];
 export const EVENTS = LIGEN.flatMap((l, i) => l.events.map((e, k) => Object.assign(e, { liga: i, k })));
 

@@ -7,7 +7,7 @@ export class Damage {
   reset() { this.z = Array(8).fill(100); this.flash = Array(8).fill(0); this.dirty = true; this.told = false; }
   // f, l: Richtung zum Hindernis im Auto-System (vorne, links); v: Wucht in m/s
   hit(f, l, v) {
-    const n = Math.hypot(f, l) || 1; f /= n; l /= n; const d = clamp((v - 1.2) * 2.3, 0, 38); if (d < .4) return 0;
+    const n = Math.hypot(f, l) || 1; f /= n; l /= n; const d = clamp((v - 1.4) * 1.6, 0, 32); if (d < .4) return 0;
     // Das Auto ist laenger als breit, darum trifft es seitlich meist eine Ecke oder die ganze Flanke
     const i = Math.abs(l) > .95 ? (l > 0 ? 2 : 6) : Math.abs(f) > .95 ? (f > 0 ? 0 : 4) : l > 0 ? (f > 0 ? 1 : 3) : (f > 0 ? 7 : 5);
     for (const [k, w] of [[i, 1], [(i + 1) % 8, .32], [(i + 7) % 8, .32]]) { this.z[k] = Math.max(0, this.z[k] - d * w); this.flash[k] = Math.max(this.flash[k], w); } this.dirty = true; return d;

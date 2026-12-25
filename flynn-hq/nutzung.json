@@ -1,11 +1,11 @@
 {
- "stand": "2026-12-24T23:05:53.641Z",
+ "stand": "2026-12-25T23:03:54.681Z",
  "tippkompass": {
   "konten": 4,
   "neuHeute": 0,
   "neu7": 0,
   "gegangen": 0,
-  "aktivHeute": 1,
+  "aktivHeute": 0,
   "aktiv7": 2,
   "aktiv30": 4,
   "spielstaende": 5,
@@ -34,11 +34,6 @@
  },
  "besucherTage": {
   "tippkompass": [
-   {
-    "d": "2026-11-26",
-    "besuche": 0,
-    "neu": 0
-   },
    {
     "d": "2026-11-27",
     "besuche": 0,
@@ -183,14 +178,14 @@
     "d": "2026-12-25",
     "besuche": 0,
     "neu": 0
+   },
+   {
+    "d": "2026-12-26",
+    "besuche": 0,
+    "neu": 0
    }
   ],
   "notenretter": [
-   {
-    "d": "2026-11-26",
-    "besuche": 0,
-    "neu": 0
-   },
    {
     "d": "2026-11-27",
     "besuche": 0,
@@ -335,6 +330,11 @@
     "d": "2026-12-25",
     "besuche": 0,
     "neu": 0
+   },
+   {
+    "d": "2026-12-26",
+    "besuche": 0,
+    "neu": 0
    }
   ]
  },
@@ -420,6 +420,16 @@
    "konten": 4,
    "aktiv7": 2,
    "aktivHeute": 1,
+   "neu": 0,
+   "gegangen": 0,
+   "tkBesucher": 0,
+   "nrBesucher": 0
+  },
+  {
+   "d": "2026-12-26",
+   "konten": 4,
+   "aktiv7": 2,
+   "aktivHeute": 0,
    "neu": 0,
    "gegangen": 0,
    "tkBesucher": 0,

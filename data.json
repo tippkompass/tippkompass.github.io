@@ -1,20 +1,6 @@
 {
- "STAND": "2026-12-25T17:13:00+01:00",
+ "STAND": "2026-12-25T22:25:00+01:00",
  "SPIELE": [
-  {
-   "id": "o026080c40e",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-18T19:30:00Z",
-   "h": "Bayern München",
-   "a": "Werder Bremen",
-   "p": {
-    "h": 73.3,
-    "u": 15.2,
-    "a": 11.5
-   },
-   "res": "h"
-  },
   {
    "id": "ofc73f0c76c",
    "sport": "fussball",
@@ -3859,6 +3845,20 @@
     "h": 22,
     "u": 26.7,
     "a": 51.3
+   },
+   "res": "h"
+  },
+  {
+   "id": "o026080c40e",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-18T19:30:00Z",
+   "h": "Bayern München",
+   "a": "Werder Bremen",
+   "p": {
+    "h": 73.3,
+    "u": 15.2,
+    "a": 11.5
    },
    "res": "h"
   }

@@ -49,11 +49,13 @@ let ratio = Math.min(devicePixelRatio || 1, 1.75);
 // Sparsam rechnen, gleich aussehen: bei «Fluessig» immer, bei «Automatisch» auf Handy und Tablet
 const spars = () => save.set.gfx === 'fast' || save.set.gfx === 'auto' && matchMedia('(pointer:coarse)').matches, volle = () => Math.min(devicePixelRatio || 1, save.set.gfx === 'high' ? 2 : spars() ? 1.35 : 1.75);
 { const f = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => f(w / (spars() ? 2 : 1), h / (spars() ? 2 : 1)); }
-let SW = innerWidth, SH = innerHeight, rot = false;
+let SW = innerWidth, SH = innerHeight, rot = false, gross = '';
+// Das iPhone meldet beim Drehen manchmal kurz falsche Masse: darum in jedem Bild nachpruefen
+const passt = () => { const k = innerWidth + 'x' + innerHeight + (mode === 'menu' ? 'm' : ''); if (k !== gross && document.activeElement?.tagName !== 'INPUT') size(); };
 function size() {
-  const iw = innerWidth, ih = innerHeight, tch = document.body.classList.contains('touch'); rot = tch && ih > iw; SW = rot ? ih : iw; SH = rot ? iw : ih; const w = SW, h = SH, st = $('stage').style;
+  const iw = innerWidth, ih = innerHeight; gross = iw + 'x' + ih + (mode === 'menu' ? 'm' : ''); const rr = mode === 'menu' ? Math.max(ratio, Math.min(devicePixelRatio || 1, 2)) : ratio, tch = document.body.classList.contains('touch'); rot = tch && ih > iw; SW = rot ? ih : iw; SH = rot ? iw : ih; const w = SW, h = SH, st = $('stage').style;
   st.width = w + 'px'; st.height = h + 'px'; st.transform = rot ? `translateX(${iw}px) rotate(90deg)` : ''; st.setProperty('--w', w + 'px'); const B = document.body.classList; B.toggle('rot', rot); B.toggle('narrow', w < 760 && h > w); B.toggle('small', h < 520);
-  R.setPixelRatio(ratio); R.setSize(w, h, false); comp.setPixelRatio(ratio); comp.setSize(w, h); mir.setSize(w * ratio, h * ratio); cam.aspect = w / h; cam.updateProjectionMatrix(); sizeHud(); }
+  R.setPixelRatio(rr); R.setSize(w, h, false); comp.setPixelRatio(rr); comp.setSize(w, h); mir.setSize(w * ratio, h * ratio); cam.aspect = w / h; cam.updateProjectionMatrix(); sizeHud(); }
 const pm = new THREE.PMREMGenerator(R);
 let car = createCar(curCfg(), curId(), curUp()); let carKey = ''; const snd = new Sound(); snd.on = save.sound;
 
@@ -74,20 +76,20 @@ const studio = new THREE.Scene(); {
 function myCar() { const k = curId() + JSON.stringify([curUp().breitbau, curUp().fahrwerk, curUp().auspuff, curUp().fluegel, curUp().innen, curCfg().innen]); if (k !== carKey) { carKey = k; fein(spars() ? 1 : 2); const p = car.root.parent; car.root.removeFromParent(); car.root.traverse(o => o.geometry?.dispose()); car = createCar(curCfg(), curId(), curUp()); if (p) p.add(car.root); } else car.apply(curCfg()); car.soft = +save.set.soft * (1 - (curUp().fahrwerk || 0) * .1); }
 // Eigene Halle: gerechnetes 360-Grad-Bild, auf die Waende des Raums projiziert. Der Boden spiegelt je nach Blickwinkel.
 const halle = new THREE.Scene(); let hall = studio; {
-  const F = `varying vec3 w;uniform sampler2D t;uniform float k,al;
+  const F = `varying vec3 w;uniform sampler2D t;uniform float k,al,we;
 float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float hn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
 vec3 raum(vec3 o,vec3 d){vec3 q=mix(vec3(-9.,0.,-8.),vec3(9.,4.4,8.),step(0.,d));vec3 e=(q-o)/(d+step(abs(d),vec3(1e-5))*1e-5);return o+d*min(e.x,min(e.y,e.z));}
 vec2 uvv(vec3 p){vec3 r=normalize(p-vec3(0.,1.6,0.));return vec2(.5+atan(r.x,-r.z)/6.2831853,.5+asin(clamp(r.y,-1.,1.))/3.1415927);}
 vec3 de(vec3 c){return pow(c,vec3(2.6))*6.;}
-void main(){vec3 d=normalize(w-cameraPosition),p=raum(cameraPosition,d);vec2 u=uvv(p),gx=dFdx(u),gy=dFdy(u);gx.x-=floor(gx.x+.5);gy.x-=floor(gy.x+.5);vec3 c=de(textureGrad(t,u,gx*.6,gy*.6).rgb);float a=1.;
+void main(){vec3 d=normalize(w-cameraPosition),p=raum(cameraPosition,d);vec2 u=uvv(p),gx=dFdx(u),gy=dFdy(u);gx.x-=floor(gx.x+.5);gy.x-=floor(gy.x+.5);vec3 c=we>.5?de(textureLod(t,u,3.2).rgb)*.6+de(textureLod(t,u,4.4).rgb)*.4:de(textureGrad(t,u,gx*.6,gy*.6).rgb);float a=1.;
 if(p.y<.02){float n1=hn(p.xz*1.7)*.6+hn(p.xz*6.3)*.4;vec3 n=normalize(vec3((hn(p.xz*3.1)-.5)*.012,1.,(hn(p.zx*3.1+7.)-.5)*.012)),r=reflect(d,n);vec3 q=raum(p+vec3(0.,.003,0.),r);vec2 v=uvv(q);float l=2.0+n1*2.2;vec3 s=de(textureLod(t,v,l).rgb)*.6+de(textureLod(t,v,l+1.8).rgb)*.4;float fr=.045+.62*pow(1.-clamp(-d.y,0.,1.),3.2);fr*=.75+.5*n1;c=c*(1.-fr*.6)+s*fr;a=clamp(al+.10-fr*.30,0.,1.);}
 gl_FragColor=vec4(c*k,al<.999?a:1.);}`;
-  const U = { t: { value: null }, k: { value: 1 } }, mk = (al, o) => new THREE.ShaderMaterial({ ...o, uniforms: { ...U, al: { value: al } }, fragmentShader: F, vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;' + (al === 1 ? 'gl_Position.z=gl_Position.w*.99999;' : '') + '}' });
+  const U = { t: { value: null }, k: { value: 1 }, we: { value: 0 } }, mk = (al, o) => new THREE.ShaderMaterial({ ...o, uniforms: { ...U, al: { value: al } }, fragmentShader: F, vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;' + (al === 1 ? 'gl_Position.z=gl_Position.w*.99999;' : '') + '}' });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 32), mk(1, { side: THREE.BackSide, depthWrite: false })); dome.renderOrder = -5; dome.frustumCulled = false;
   const bod = new THREE.Mesh(new THREE.CircleGeometry(7, 48), mk(.80, { transparent: true, depthWrite: false })); bod.rotation.x = -Math.PI / 2; bod.renderOrder = 1; halle.add(bod);
   const sl = new THREE.DirectionalLight(0xfff4e6, 2.5); sl.position.set(-1.6, 9, 2.6); sl.castShadow = true; sl.shadow.mapSize.set(2048, 2048); Object.assign(sl.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: .5, far: 22 }); sl.shadow.bias = -.0004; sl.shadow.normalBias = .02; sl.shadow.radius = 9;
-  const fl = new THREE.Mesh(new THREE.CircleGeometry(7, 48), new THREE.ShadowMaterial({ opacity: .55 })); fl.rotation.x = -Math.PI / 2; fl.position.y = .003; fl.receiveShadow = true; fl.renderOrder = 2; halle.add(sl, fl);
-  new THREE.TextureLoader().load('./halle.jpg', t => { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; U.t.value = t; const e = new THREE.Scene(); e.add(dome); halle.environment = pm.fromScene(e, 0, .1, 100).texture; halle.add(dome); hall = halle; document.body.classList.add('wiese'); if (mode === 'menu') { hall.add(car.root); remirror(); } }, undefined, () => { });
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(7, 48), new THREE.ShadowMaterial({ opacity: .20 })); fl.rotation.x = -Math.PI / 2; fl.position.y = .003; fl.receiveShadow = true; fl.renderOrder = 2; halle.add(sl, fl, new THREE.HemisphereLight(0xfff6ea, 0x6a5a4c, .55));
+  new THREE.TextureLoader().load('./halle.jpg', t => { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; U.t.value = t; const e = new THREE.Scene(); e.add(dome); U.we.value = 1; halle.environment = pm.fromScene(e, .012, .1, 100).texture; U.we.value = 0; halle.add(dome); hall = halle; document.body.classList.add('wiese'); if (mode === 'menu') { hall.add(car.root); remirror(); } }, undefined, () => { });
 }
 let spar = 0, kaufT = 0, mirror = null, innenY = 0, innenZ = 0, innenH = 0, innenV = 0, dragY = 0, orbitH = 0; const drinnen = () => inGa && (gv === 'tuning' && pt === 'innen' || gv === 'lack' && lackInnen); let lackInnen = false; const schau = () => document.body.classList.contains('schau');
 function remirror() { if (mirror) mirror.removeFromParent(); mirror = null; const k = car.kabine?.g, kp = k?.parent; if (k) k.removeFromParent(); mirror = car.root.clone(); if (k) kp.add(k); mirror.traverse(o => { o.castShadow = o.receiveShadow = false; }); mirror.scale.y = -1; mirror.position.set(0, 0, 0); mirror.rotation.set(0, 0, 0); mirror.children.forEach(o => { if (o.renderOrder >= 3) o.visible = false; }); hall.add(mirror); }
@@ -357,6 +359,7 @@ function effects(dt, t) {
   snd.innen = save.cam === 3; snd.update(G.rpm, inp.throttle || 0, ph.luft > .05 ? 0 : sl, sp, G.rum + (staub ? Math.min(.10, sp * .004) : 0), snowy || staub ? 'snow' : W.theme.wet ? 'wet' : 'dry');
 }
 function frame(now) {
+  passt();
   requestAnimationFrame(frame); const t = now / 1000; let dt = last ? Math.min(.05, (now - last) / 1000) : .016; const raw = last ? now - last : 16; last = now;
   if (mode === 'menu') {
     if (drag === null) { if (aim !== null) orbit += wrap(aim - orbit) * Math.min(1, dt * 4); else { idleO += dt; if (idleO > 1.5) orbit -= dt * .12; } } atmo.enabled = false; R.toneMappingExposure = hall === halle ? (drinnen() ? 2.2 : 1.2) : .92; bloom.strength = .1; bloom.threshold = 1.3;
@@ -447,7 +450,7 @@ cv.onpointerup = cv.onpointercancel = e => { if (mode !== 'menu' && cv.dataset.p
 $('schau').onclick = () => { const an = document.body.classList.toggle('schau'); $('schau').textContent = an ? 'Zurück' : drinnen() ? 'Umsehen' : 'Auto ansehen'; if (!an) { innenZ = innenY = innenH = 0; orbitH = 0; } };
 addEventListener('touchstart', touchOn, { once: true, passive: true }); if (matchMedia('(pointer:coarse)').matches) touchOn(); addEventListener('resize', () => { if (document.activeElement?.tagName !== 'INPUT') size(); }); addEventListener('focusout', () => setTimeout(size, 300)); addEventListener('pointerdown', () => { if (snd.c) snd.start(); }, true); document.addEventListener('visibilitychange', () => { if (snd.c) document.hidden ? snd.c.suspend() : snd.start(); });
 
-look(); applySet(); size(); menu(); tab(0); if (!C.intro && play === 'career') { C.intro = true; store(); dialog(`<h2 class="it">Ganz unten</h2><p style="margin:10px 0 18px;font-size:20px">Du hast eine Schrottkarre und ${fr(C.money)}. Fahr Rennen, hol Preisgeld, kauf Teile und bessere Autos. Schlag in jeder Liga den Chef. Der letzte ist fast nicht zu schlagen.</p><button class="btn main" data-a="los">Los geht’s</button>`); } document.fonts?.load('italic 800 40px "Barlow Condensed"').catch(() => { }).finally(() => { $('load').hidden = true; });
+look(); applySet(); size(); menu(); tab(0); const willkommen = () => { if (C.intro || play !== 'career') return; C.intro = true; store(); dialog(`<h2 class="it">Ganz unten</h2><p style="margin:10px 0 18px;font-size:20px">Du hast eine Schrottkarre und ${fr(C.money)}. Fahr Rennen, hol Preisgeld, kauf Teile und bessere Autos. Schlag in jeder Liga den Chef. Der letzte ist fast nicht zu schlagen.</p><button class="btn main" data-a="los">Los geht’s</button>`); }; Promise.race([Promise.all(['italic 800', 'italic 700', '700', '600', '500'].map(w => document.fonts?.load(w + ' 40px "Barlow Condensed"'))).catch(() => { }), new Promise(r => setTimeout(r, 4000))]).then(() => { size(); $('load').hidden = true; willkommen(); });
 requestAnimationFrame(frame);
 let frei = null;
 addEventListener('pointerdown', () => { if (mode === 'film' && film.t > .8) filmEnde(); if (kaufT > 0 && kaufT < 3) kaufT = .001; if (mode === 'race' && G.vor > 0 && G.vor < 4.3) vorEnde(); }, true); addEventListener('keydown', () => { if (mode === 'race' && G.vor > 0 && G.vor < 4.3) vorEnde(); });

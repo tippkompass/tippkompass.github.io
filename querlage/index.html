@@ -153,6 +153,8 @@ body.touch.wh.narrow #dmg{left:var(--l);bottom:calc(var(--b) + 164px)}
 kbd{font:inherit;font-weight:700}
 #load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(0deg,rgba(8,10,12,.92),rgba(8,10,12,.30) 45%,rgba(8,10,12,.55)),url(./titel.webp) center/cover,#0c0e11;z-index:9}
 #load{place-content:end start!important;text-align:left!important;padding:max(40px,var(--sb)) max(48px,var(--sr)) max(40px,var(--sb)) max(48px,var(--sl))}#load h1{font-size:clamp(56px,calc(var(--w)*.085),124px)}#load p{font-size:22px;margin-top:10px;max-width:46ch}#load .ld{width:min(420px,70vw);height:4px;margin-top:18px;background:rgba(255,255,255,.2);overflow:hidden;transform:skewX(-22deg)}#load .ld::after{content:"";display:block;width:38%;height:100%;background:var(--gelb);animation:ld 1.3s ease-in-out infinite}@keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(270%)}}
+#schau{position:absolute;right:max(34px,var(--sr));top:86px;min-height:48px;padding:6px 20px;background:rgba(12,14,17,.72);color:#fff;font-size:20px;font-weight:600;border-left:3px solid var(--gelb);text-shadow:none}#schau[hidden]{display:none}.small #schau{top:62px;right:max(16px,var(--sr));min-height:44px;font-size:18px}
+.schau #menu::before,.schau #menu>*:not(#schau){visibility:hidden!important}.schau #menu>* *{visibility:hidden}.schau #schau{visibility:visible;top:max(16px,var(--st))}
 .narrow #menu{grid-template:auto 1fr 40% auto/minmax(0,1fr);gap:8px;padding-left:14px;padding-right:14px}
 .narrow .panel{grid-row:3}.narrow .go{grid-row:4;grid-column:1;justify-self:stretch;justify-items:stretch}.narrow .go p,.narrow .goals{display:none}
 .narrow header{flex-wrap:wrap}.narrow .tabs{width:100%;overflow-x:auto}.narrow .tabs button{flex:none;padding:6px 14px;font-size:19px}.narrow h1{font-size:40px}.narrow #time{left:auto;right:var(--r);transform:none}.narrow #top{top:calc(var(--t) + 60px)}.narrow #combo{top:24%}.narrow #pts b,.narrow #time{font-size:40px}.narrow #combo b{font-size:46px}
@@ -176,6 +178,7 @@ kbd{font:inherit;font-weight:700}
   <div class="panel" id="p-ga" hidden></div>
   <div class="panel" id="p-se" hidden></div>
   <div class="panel" id="p-pa" hidden></div>
+  <button id="schau" hidden>Umsehen</button>
   <div class="go"><div class="goals" id="goals"></div><p id="keys" class="kb"><kbd>Pfeiltasten</kbd> oder <kbd>WASD</kbd> fahren, <kbd>Leertaste</kbd> Handbremse, <kbd>C</kbd> Kamera, <kbd>R</kbd> zurücksetzen</p><button class="btn main" id="go">Losfahren</button></div>
 </div>
 

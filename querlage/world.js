@@ -120,7 +120,7 @@ function leafyGeo(seed) { const r = rng(seed), l = [], blobs = []; for (let i = 
 const windU = { value: 0 };
 const sway = (m, k) => { m.onBeforeCompile = s => { s.uniforms.wT = windU; s.vertexShader = 'uniform float wT;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat wp=instanceMatrix[3][0]*.21+instanceMatrix[3][2]*.17;float wa=position.y*position.y*${k.toFixed(4)};transformed.x+=(sin(wT*1.3+wp)+.5*sin(wT*3.1+wp*2.+position.z*9.))*wa;transformed.z+=cos(wT*1.1+wp*1.3)*wa*.7;\n#endif`); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0')); }; m.customProgramCacheKey = () => 'laub' + k; return m; };
 
-export function buildWorld(L, mirror = null, B = null) {
+export function buildWorld(L, mirror = null, B = null, leicht = !mirror) {
   const T = THEMES[L.theme], g = new THREE.Group(), r = rng(L.id.length * 977 + L.name.charCodeAt(0)), upd = [], lamps = [], solids = [], cones = [];
   const std = o => new THREE.MeshStandardMaterial(o), add = o => (g.add(o), o);
   const tr = L.free ? null : buildTrack(L.pts, L.hw), lim = L.free ? L.size : L.hw + 2.2;
@@ -129,7 +129,7 @@ export function buildWorld(L, mirror = null, B = null) {
   const clearD = tr ? L.hw + 5 : 10;
   const height = (x, z, d) => { const f = clamp((d - clearD) / 60), far = clamp((d - 90) / 260); const st = L.theme === 'autumn' || L.theme === 'snow' ? (q => q * q * (3 - 2 * q) * 74 * (.30 + vn(x * .007 + 3, z * .007) * 1.1))(clamp((d - 26) / 170)) : 0; return st + T.hills * (f * f * (fbm(x * .018 + 9, z * .018) * 13 - 2) + far * far * fbm(x * .006, z * .006 + 4) * 150) - .06; };
 
-  if (L.theme === 'passo') { const o = alpen({ L, T, tr, r, g, add, std, vn, fbm, mat4, inst, upd, roadTex, nTex, noiseTex, B, fast: !mirror }), dim = []; g.traverse(q => { if (q.isInstancedMesh && q.count > 1200) dim.push(q); }); return { dim, ...o, group: g, track: tr, lim, theme: T, lamps, solids, zoneM: { visible: false }, update: (t, cam) => upd.forEach(f => f(t, cam)), dispose() { g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } }; }
+  if (L.theme === 'passo') { const o = alpen({ L, T, tr, r, g, add, std, vn, fbm, mat4, inst, upd, roadTex, nTex, noiseTex, B, fast: leicht }), dim = []; g.traverse(q => { if (q.isInstancedMesh && q.count > 1200) dim.push(q); }); return { dim, ...o, group: g, track: tr, lim, theme: T, lamps, solids, zoneM: { visible: false }, update: (t, cam) => upd.forEach(f => f(t, cam)), dispose() { g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } }; }
   // Boden
   const S = 1500, seg = 190, gg = new THREE.PlaneGeometry(S, S, seg, seg); gg.rotateX(-Math.PI / 2);
   const gp = gg.attributes.position, col = new Float32Array(gp.count * 3);

@@ -31,20 +31,29 @@ o=mix(1.,o/W,on);f/=W;float lum=dot(c.rgb,vec3(.3,.6,.1));c.rgb*=mix(o,1.,clamp(
 if(sp.z>0.&&ray>0.){vec2 s=(sp.xy-u)/18.,q=u+s*ign(gl_FragCoord.xy);float g=0.,k=1.;for(int i=0;i<18;i++){g+=step(.99995,dz(clamp(q,.001,.999)))*k;k*=.945;q+=s;}float r=length((u-sp.xy)*vec2(hp.y/hp.x,1.));c.rgb+=sc*g/18.*ray*sp.z*(.32*exp(-r*2.1));}
 float g2=dot(c.rgb,vec3(.25,.65,.10));c.rgb=max(vec3(0.),mix(vec3(g2),c.rgb,sat));c.rgb*=pow(max(g2,.0005)/.22,con-1.);c.rgb*=mix(vec3(.96,.99,1.05),vec3(1.03,1.,.97),smoothstep(.02,.9,g2));vec2 v=u-.5;c.rgb*=1.-dot(v,v)*.38;gl_FragColor=c;}`);
   }
-  setSize(w, h) { const x = Math.max(2, w >> 1), y = Math.max(2, h >> 1); this.a.setSize(x, y); this.b.setSize(x, y); for (const m of [this.mAo, this.mFog]) m.uniforms.px.value.set(1 / x, 1 / y); this.mMix.uniforms.hp.value.set(1 / x, 1 / y); this.mMix.uniforms.px.value.set(1 / w, 1 / h); }
+  // Sparsam: Dunst als Formel statt in zehn Schritten, Schatten in Ecken mit weniger Proben, weniger Abtastungen
+  leicht(on) { if (on === !!this.li) return; this.li = on; if (on && !this.mAoL) { const c = (m, f) => { const o = m.clone(); o.uniforms = m.uniforms; o.fragmentShader = f(m.fragmentShader); return o; };
+      this.mAoL = c(this.mAo, f => f.replace('i<12', 'i<7').replace('/12.,w=', '/7.,w=').replace('o/12.*2.3', 'o/7.*2.3').replace('-p.z>70.', '-p.z>45.'));
+      this.mMixL = c(this.mMix, f => f.replace('uniform vec2 hp;', 'uniform vec2 hp;uniform mat4 cw;uniform vec3 cp,sd,fc,fs;uniform float vol;')
+        .replace('for(int i=1;i<7;i++)a+=S', 'for(int i=1;i<5;i++)a+=S').replace('(float(i)-jt)*.006*ed);c.rgb=a/7.;', '(float(i)-jt)*.009*ed);c.rgb=a/5.;')
+        .replace(/for\(int i=-1;i<2;i\+\+\)for\(int j=-1;j<2;j\+\+\)\{vec2 q=u\+\(vec2\(i,j\)\+\.25\)\*hp\*1\.25;(.*?)f\+=texture2D\(tF,q\)\*w;W\+=w;\}/s, 'for(int i=0;i<2;i++)for(int j=0;j<2;j++){vec2 q=u+(vec2(i,j)-.5)*hp*1.1;$1W+=w;}')
+        .replace('f/=W;', '{vec3 w=(cw*vec4(vp(u,min(d,.99999)),1.)).xyz-cp;float L=length(w);vec3 r=w/L;L=min(L,190.);float s=max(dot(r,sd),0.),ph=.16+.85*pow(s,5.)+1.6*pow(s,40.),k=.10*r.y;float ta=vol*.017*.74*exp(-max(cp.y,0.)*.10)*(abs(k)<1e-3?L:(1.-exp(-clamp(k*L,-3.,40.)))/k);float T=exp(-ta);f=vec4((1.-T)*(fc*.75+fs*ph*.55),T);}')
+        .replace('/18.,q=u', '/9.,q=u').replace('i<18', 'i<9').replace('k*=.945', 'k*=.893').replace('sc*g/18.', 'sc*g/9.'));
+      const F = this.mFog.uniforms, M = this.mMix.uniforms; for (const k of ['cw', 'cp', 'sd', 'fc', 'vol']) M[k] = F[k]; M.fs = F.sc; this.mMixL.uniforms = M; } if (this.gw) this.setSize(this.gw, this.gh); }
+  setSize(w, h) { this.gw = w; this.gh = h; const te = this.li ? 3 : 2, x = Math.max(2, w / te | 0), y = Math.max(2, h / te | 0); this.a.setSize(x, y); this.b.setSize(x, y); for (const m of [this.mAo, this.mFog]) m.uniforms.px.value.set(1 / x, 1 / y); this.mMix.uniforms.hp.value.set(1 / x, 1 / y); this.mMix.uniforms.px.value.set(1 / w, 1 / h); }
   // T: Stimmung der Strecke
   mood(T, on) { this.T = T; const u = this.mFog.uniforms, nt = T.night && !T.dusk, k = nt ? .6 : 1; u.vol.value = T.vol ?? .4; u.fc.value.set(...T.fog).multiplyScalar(k); u.sc.value.set(...T.sun).multiplyScalar(nt ? .10 : 1); u.sd.value.set(...T.sunDir).normalize(); this.mMix.uniforms.sc.value.set(...T.sun); this.mMix.uniforms.ray.value = nt || T.dull ? 0 : T.ray ?? 1; this.mMix.uniforms.sat.value = T.sat || 1.08; this.mMix.uniforms.con.value = T.con || 1; this.mMix.uniforms.on.value = on ? 1 : 0; }
   render(R, write, read) {
     const c = this.cam, d = read.depthTexture; for (const m of [this.mAo, this.mFog, this.mMix]) { m.uniforms.tD.value = d; m.uniforms.pi.value.copy(c.projectionMatrixInverse); }
     const go = (m, t) => { this.q.material = m; R.setRenderTarget(t); this.q.render(R); }; this.mAo.uniforms.foc.value = .5 / Math.tan(c.fov * Math.PI / 360); const F = this.mFog.uniforms; F.cw.value.copy(c.matrixWorld); F.cp.value.setFromMatrixPosition(c.matrixWorld);
-    go(this.mAo, this.b); go(this.mFog, this.a); const p = F.sd.value.clone().multiplyScalar(500).add(F.cp.value), v = p.clone().applyMatrix4(c.matrixWorldInverse); p.project(c); this.mMix.uniforms.sp.value.set(p.x * .5 + .5, p.y * .5 + .5, v.z < 0 ? Math.max(0, 1 - Math.max(0, Math.max(Math.abs(p.x), Math.abs(p.y)) - 1) * 1.4) : 0);
-    this.mMix.uniforms.tC.value = read.texture; this.mMix.uniforms.tA.value = this.b.texture; this.mMix.uniforms.tF.value = this.a.texture; go(this.mMix, this.renderToScreen ? null : write);
+    go(this.li ? this.mAoL : this.mAo, this.b); if (!this.li) go(this.mFog, this.a); const p = F.sd.value.clone().multiplyScalar(500).add(F.cp.value), v = p.clone().applyMatrix4(c.matrixWorldInverse); p.project(c); this.mMix.uniforms.sp.value.set(p.x * .5 + .5, p.y * .5 + .5, v.z < 0 ? Math.max(0, 1 - Math.max(0, Math.max(Math.abs(p.x), Math.abs(p.y)) - 1) * 1.4) : 0);
+    this.mMix.uniforms.tC.value = read.texture; this.mMix.uniforms.tA.value = this.b.texture; this.mMix.uniforms.tF.value = this.a.texture; go(this.li ? this.mMixL : this.mMix, this.renderToScreen ? null : write);
   }
 }
 // Echte Spiegelung der Szene auf nasser Strasse
 export class Spiegel {
   constructor() { this.rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }); this.cam = new THREE.PerspectiveCamera(); this.m = { value: new THREE.Matrix4() }; this.tex = { value: this.rt.texture }; }
-  setSize(w, h) { this.rt.setSize(Math.max(2, w >> 1), Math.max(2, h >> 1)); }
+  setSize(w, h) { const t = this.teil || 2; this.rt.setSize(Math.max(2, w / t | 0), Math.max(2, h / t | 0)); }
   // Material der Strasse: Pfuetzen spiegeln klar, der Rest nur matt
   patch(mat, amount, pf = 0, mx = 6) {
     mat.onBeforeCompile = s => { s.uniforms.rT = this.tex; s.uniforms.rM = this.m; s.vertexShader = 'uniform mat4 rM;varying vec4 rU;varying vec3 rW;\n' + s.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\nrW=(modelMatrix*vec4(transformed,1.)).xyz;rU=rM*vec4(rW,1.);');

@@ -39,7 +39,7 @@ const liga = (name, track, boss, spruch, cars, bossCar, pace, plus, prize, laps)
 export const LIGEN = [
   liga('Schrottliga', 'hafen', 'Reto', 'Mit der Schüssel? Viel Glück.', ['kiste', 'rost', 'rost', 'kiste', 'rost'], 'keil84', .668, .03, 1000, 2),
   liga('Bergliga', 'pass', 'Nadja', 'Hier oben kenne ich jede Kurve.', ['keil84', 'kiste', 'rund', 'kiste', 'rost'], 'rund', .737, .025, 2000, 1),
-  liga('Nachtliga', 'stadt', 'Kenji', 'Bei Regen fahre ich am liebsten.', ['rund80', 'rund', 'keil84', 'rund', 'kiste'], 'rund80', .775, .03, 3600, 1),
+  liga('Stadtliga', 'stadt', 'Kenji', 'Hier kenne ich jede Ampel.', ['rund80', 'rund', 'keil84', 'rund', 'kiste'], 'rund80', .775, .03, 3600, 1),
   liga('Canyonliga', 'wueste', 'Rosa', 'Schluck Staub, Kleiner.', ['rund94', 'rund80', 'mitte98', 'rund80', 'rund'], 'rundgt', .795, .035, 6500, 1),
   liga('Eisliga', 'winter', 'Aino', 'Eis verzeiht nichts. Ich auch nicht.', ['rundgt', 'mitte98', 'strom20', 'rund94', 'rund80'], 'rundrs24', .855, .045, 11000, 1),
   liga('Königsliga', 'finale', 'Der Falke', 'Bis hierher hat es noch keiner geschafft.', ['falke', 'rundrs24', 'strom20', 'rundgt', 'rundrs24'], 'vision26', .905, .085, 18000, 2),

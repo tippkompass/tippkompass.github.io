@@ -26,13 +26,16 @@ const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, '’');
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 // ---------- Spielstand ----------
-const KEY = 'querlage1', save = { car: { ...DEFAULT }, stars: {}, best: {}, sound: true, cam: 0, set: { gfx: 'auto', ctl: 'wheel', wheel1: true, power: '1.0', angle: '1.0', rear: '1.0', soft: '1.3' } };
+// Mit ?test in der Adresse: eigener Spielstand, alle Autos, alle Rennen offen, Teile gratis
+const TEST = /[?&]test\b/.test(location.search), KEY = TEST ? 'querlage1-test' : 'querlage1', save = { car: { ...DEFAULT }, stars: {}, best: {}, sound: true, cam: 0, set: { gfx: 'auto', ctl: 'wheel', wheel1: true, power: '1.0', angle: '1.0', rear: '1.0', soft: '1.3' } };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { save.career = s.career;  Object.assign(save.car, s.car); Object.assign(save.stars, s.stars); Object.assign(save.best, s.best); Object.assign(save.set, { wheel1: false }, s.set); if (!save.set.wheel1) { save.set.ctl = 'wheel'; save.set.wheel1 = true; } save.sound = s.sound !== false; save.cam = s.cam | 0; } } catch (e) { }
 const C = Object.assign({ money: 300, car: 'rost', own: { rost: { up: {}, cfg: { ...CARS.rost.cfg } } }, won: {}, intro: false }, save.career); save.career = C; if (C.own.rost?.cfg.paint === '#8b7a55') C.own.rost.cfg.paint = CARS.rost.cfg.paint;
+if (TEST) { const neu = !save.career?.test && !C.test; C.test = true; C.intro = true; C.money = 999999; for (const id in CARS) C.own[id] ||= { up: {}, cfg: { ...CARS[id].cfg } }; if (neu) { for (const id in CARS) Object.assign(C.own[id].up, { motor: 3, reifen: 3, fahrwerk: 3 }, id === 'vision26' ? {} : { innen: 1 }); C.car = 'rundrs24'; } }
+const teilPreis = (c, p, n) => TEST ? 0 : partPrice(c, p, n);
 let play = 'career'; // career, week oder free: bestimmt, welches Auto in der Halle steht
 let gv = 'autos', pv = null, pt = null, inGa = false; // Garage: Ansicht, Auto in der Vorschau, Teil in der Vorschau
 let inPa = false, probe_ = ''; const prev = () => (inGa && gv === 'autos' && pv && pv !== C.car && pv) || (inPa && probe_ && probe_ !== C.car && probe_) || '', curId = () => prev() || C.car, own = id => C.own[id], curUp = () => { const u = own(curId())?.up || {}; if (inGa && gv === 'tuning' && pt && (u[pt] || 0) < PARTS[pt].steps.length - 1) return { ...u, [pt]: (u[pt] || 0) + 1 }; return u; }, curCfg = () => own(curId())?.cfg || CARS[curId()].cfg, fr = n => 'Fr. ' + fmt(n);
-const evOpen = e => e.k === 2 ? !!(C.won[EVENTS[e.liga * 3].id] && C.won[EVENTS[e.liga * 3 + 1].id]) && ligaOpen(e.liga) : ligaOpen(e.liga), ligaOpen = i => i === 0 || !!C.won[LIGEN[i - 1].events[2].id];
+const evOpen = e => TEST ? true : e.k === 2 ? !!(C.won[EVENTS[e.liga * 3].id] && C.won[EVENTS[e.liga * 3 + 1].id]) && ligaOpen(e.liga) : ligaOpen(e.liga), ligaOpen = i => TEST || i === 0 || !!C.won[LIGEN[i - 1].events[2].id];
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { } };
 const starN = id => (save.stars[id] || []).filter(Boolean).length;
 const open = i => i === 0 || starN(LEVELS[i - 1].id) > 0;
@@ -398,12 +401,12 @@ const EFF = { motor: 'Mehr Leistung', reifen: 'Mehr Haftung', fahrwerk: 'Tiefer,
 function shop() {
   const nav = `<div class="gn">${[['autos', 'Autos'], ['tuning', 'Tuning'], ['lack', 'Lack']].map(([k, n]) => `<button data-gv="${k}" aria-pressed="${gv === k}">${n}</button>`).join('')}</div>`;
   if (gv === 'autos') return nav + Object.entries(CARS).map(([id, c]) => `<button class="ca" data-pv="${id}" aria-pressed="${curId() === id}"><img src="./autos/${id}.webp" alt="" width="142" height="67" loading="lazy"><span><b class="it">${c.name}</b><small>${c.jahr}</small></span><em>${C.car === id ? 'Fährst du' : own(id) ? 'Gehört dir' : fr(c.price)}</em></button>`).join('');
-  if (gv === 'tuning') return nav + Object.entries(PARTS).filter(([k]) => k !== 'auspuff' || CARS[C.car].tone > .6).map(([k, p]) => { const n = own(C.car).up[k] || 0, mx = p.steps.length - 1; return `<button class="ca tu" data-pt="${k}" aria-pressed="${pt === k}"><span><b>${p.name}</b><small>${n < mx ? 'Als Nächstes: ' + p.steps[n + 1] : 'Fertig ausgebaut: ' + p.steps[n]}</small><q>${p.steps.slice(1).map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</q></span><em>${n < mx ? fr(partPrice(C.car, k, n)) : 'Voll'}</em></button>`; }).join('');
+  if (gv === 'tuning') return nav + Object.entries(PARTS).filter(([k]) => k !== 'auspuff' || CARS[C.car].tone > .6).map(([k, p]) => { const n = own(C.car).up[k] || 0, mx = p.steps.length - 1; return `<button class="ca tu" data-pt="${k}" aria-pressed="${pt === k}"><span><b>${p.name}</b><small>${n < mx ? 'Als Nächstes: ' + p.steps[n + 1] : 'Fertig ausgebaut: ' + p.steps[n]}</small><q>${p.steps.slice(1).map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</q></span><em>${n < mx ? (TEST ? 'Gratis' : fr(teilPreis(C.car, k, n))) : 'Voll'}</em></button>`; }).join('');
   return nav;
 }
 function buy() { const y = $('p-ga').scrollTop;
   if (gv === 'autos') { const id = curId(); if (own(id)) C.car = id; else { if (C.money < CARS[id].price) return; C.money -= CARS[id].price; C.own[id] = { up: {}, cfg: { ...CARS[id].cfg } }; C.car = id; snd.start(); snd.beep(990, .4); kaufT = 3.4; $('vt').innerHTML = `<b class="it">${CARS[id].name}</b><span>Gehört jetzt dir</span>`; document.body.classList.add('vor', 'kauf'); } pv = null; }
-  else if (gv === 'tuning' && pt) { const o = own(C.car), n = o.up[pt] || 0, p = partPrice(C.car, pt, n); if (n >= PARTS[pt].steps.length - 1 || C.money < p) return; C.money -= p; o.up[pt] = n + 1; snd.start(); snd.pop(1); }
+  else if (gv === 'tuning' && pt) { const o = own(C.car), n = o.up[pt] || 0, p = teilPreis(C.car, pt, n), voll = n >= PARTS[pt].steps.length - 1; if (voll && !TEST || C.money < p) return;  C.money -= p; o.up[pt] = voll ? 0 : n + 1; snd.start(); snd.pop(1); }
   store(); show(); $('p-ga').scrollTop = y; car.kick(.7, -.5, .8); }
 // Beschriftung und Knopf unten rechts, je nach Ansicht
 function info() {
@@ -413,7 +416,7 @@ function info() {
   if (!inGa) { const e = evSel, u = base, st = e.pace / Math.sqrt(u.grip) * (1 + Math.max(0, .95 - u.power) * .12), t = st < .73 ? 'gut machbar' : st < .79 ? 'offen' : st < .84 ? 'schwer' : st < .90 ? 'sehr schwer' : 'fast unmöglich'; G.innerHTML = head + `<p>Mit diesem Auto: ${t}</p>`; go.textContent = e.art === 'duell' ? 'Herausfordern' : 'Rennen fahren'; return; }
   const bars = `<div class="bs">${ST.map(([n, k, a, b]) => bar(n, ref[k], now[k], a, b)).join('')}</div>`;
   if (gv === 'autos') { G.innerHTML = head + `<p>${c.text}</p>` + bars; if (C.car === id) go.hidden = true; else if (own(id)) go.textContent = 'Nehmen'; else { go.textContent = C.money < c.price ? `Es fehlen ${fr(c.price - C.money)}` : `Kaufen für ${fr(c.price)}`; go.disabled = C.money < c.price; } }
-  else if (gv === 'tuning') { const n = pt ? own(C.car).up[pt] || 0 : 0, full = pt && n >= PARTS[pt].steps.length - 1; G.innerHTML = (pt ? `<div class="cn"><h2 class="it">${full ? PARTS[pt].steps[n] : PARTS[pt].steps[n + 1]}</h2></div><p>${EFF[pt]}</p>` : head + '<p>Tipp ein Teil an, dann siehst du es am Auto.</p>') + bars; if (!pt) go.hidden = true; else if (full) { go.textContent = 'Fertig ausgebaut'; go.disabled = true; } else { const p = partPrice(C.car, pt, n); go.textContent = C.money < p ? `Es fehlen ${fr(p - C.money)}` : `Einbauen für ${fr(p)}`; go.disabled = C.money < p; } }
+  else if (gv === 'tuning') { const n = pt ? own(C.car).up[pt] || 0 : 0, full = pt && n >= PARTS[pt].steps.length - 1; G.innerHTML = (pt ? `<div class="cn"><h2 class="it">${full ? PARTS[pt].steps[n] : PARTS[pt].steps[n + 1]}</h2></div><p>${EFF[pt]}</p>` : head + '<p>Tipp ein Teil an, dann siehst du es am Auto.</p>') + bars; if (!pt) go.hidden = true; else if (full) { go.textContent = TEST ? 'Zurück auf Serie' : 'Fertig ausgebaut'; go.disabled = !TEST; } else { const p = teilPreis(C.car, pt, n); go.textContent = TEST ? 'Gratis einbauen' : C.money < p ? `Es fehlen ${fr(p - C.money)}` : `Einbauen für ${fr(p)}`; go.disabled = C.money < p; } }
   else { G.innerHTML = head + '<p>Umlackieren kostet nichts.</p>'; go.hidden = true; }
 }
 // Halle neu einrichten

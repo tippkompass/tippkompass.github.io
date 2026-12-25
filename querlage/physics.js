@@ -96,31 +96,32 @@ export class CarPhysics {
 }
 
 // Geschlossene Strecke aus Kontrollpunkten, alle 2 m abgetastet
-export function buildTrack(points, halfWidth) {
+export function buildTrack(points, halfWidth, offen = false) {
   const pts = points.map(p => [p[0] * 1.2, p[1] * 1.2]);
   const n = pts.length, raw = [];
   const cr = (a, b, c, d, t) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
-  for (let i = 0; i < n; i++) for (let k = 0; k < 60; k++) {
-    const p = [pts[(i + n - 1) % n], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]], t = k / 60;
+  const wi = (i, m) => offen ? Math.max(0, Math.min(m - 1, i)) : ((i % m) + m) % m;
+  for (let i = 0; i < (offen ? n - 1 : n); i++) for (let k = 0; k < 60; k++) {
+    const p = [pts[wi(i - 1, n)], pts[i], pts[wi(i + 1, n)], pts[wi(i + 2, n)]], t = k / 60;
     raw.push([cr(p[0][0], p[1][0], p[2][0], p[3][0], t), cr(p[0][1], p[1][1], p[2][1], p[3][1], t)]);
   }
   const cum = [0];
-  for (let i = 1; i <= raw.length; i++) { const a = raw[i - 1], b = raw[i % raw.length]; cum.push(cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
-  const len = cum[raw.length], N = Math.round(len / 2), P = [];
+  if (offen) raw.push([...pts[n - 1]]); for (let i = 1; i <= raw.length - (offen ? 1 : 0); i++) { const a = raw[i - 1], b = raw[i % raw.length]; cum.push(cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+  const len = cum[cum.length - 1], N = Math.round(len / 2), P = [];
   let j = 0;
   for (let i = 0; i < N; i++) {
-    const s = i * len / N; while (cum[j + 1] < s) j++;
+    const s = i * len / (offen ? N - 1 : N); while (cum[j + 1] < s && j < cum.length - 2) j++;
     const t = (s - cum[j]) / (cum[j + 1] - cum[j]), a = raw[j], b = raw[(j + 1) % raw.length];
     P.push({ x: a[0] + (b[0] - a[0]) * t, z: a[1] + (b[1] - a[1]) * t });
   }
   // glaetten, damit Kurven rund laufen
-  for (let k = 0; k < 6; k++) { const q = P.map(p => ({ ...p })); for (let i = 0; i < N; i++) { const a = q[(i + N - 1) % N], b = q[(i + 1) % N]; P[i].x = (a.x + b.x + 2 * q[i].x) / 4; P[i].z = (a.z + b.z + 2 * q[i].z) / 4; } }
+  for (let k = 0; k < 6; k++) { const q = P.map(p => ({ ...p })); for (let i = 0; i < N; i++) { const a = q[wi(i - 1, N)], b = q[wi(i + 1, N)]; P[i].x = (a.x + b.x + 2 * q[i].x) / 4; P[i].z = (a.z + b.z + 2 * q[i].z) / 4; } }
   for (let i = 0; i < N; i++) {
-    const a = P[(i + N - 1) % N], b = P[(i + 1) % N], l = Math.hypot(b.x - a.x, b.z - a.z), p = P[i];
+    const a = P[wi(i - 1, N)], b = P[wi(i + 1, N)], l = Math.hypot(b.x - a.x, b.z - a.z), p = P[i];
     p.tx = (b.x - a.x) / l; p.tz = (b.z - a.z) / l; p.nx = p.tz; p.nz = -p.tx; // n zeigt nach links
     p.h = Math.atan2(p.tx, p.tz);
   }
-  for (let i = 0; i < N; i++) { const a = P[(i + N - 2) % N].h, b = P[(i + 2) % N].h; P[i].k = Math.atan2(Math.sin(b - a), Math.cos(b - a)) / (4 * len / N); }
+  for (let i = 0; i < N; i++) { const a = P[wi(i - 2, N)].h, b = P[wi(i + 2, N)].h; P[i].k = Math.atan2(Math.sin(b - a), Math.cos(b - a)) / (4 * len / N); }
   // Drift-Zonen: dort, wo es eng wird
   const zones = []; let cur = null;
   for (let i = 0; i < N; i++) {
@@ -128,7 +129,7 @@ export function buildTrack(points, halfWidth) {
     if (Math.abs(k) > 0.013) { if (!cur || cur.side !== Math.sign(k)) { cur = { a: i, b: i, side: Math.sign(k) }; zones.push(cur); } cur.b = i; } else cur = null;
   }
   return {
-    P, N, len, ds: len / N, hw: halfWidth, zones: zones.filter(z => z.b - z.a > 7),
+    P, N, len, offen, ds: len / N, hw: halfWidth, zones: zones.filter(z => z.b - z.a > 7),
     nearest(x, z) {
       let bi = 0, bd = 1e12;
       for (let i = 0; i < N; i++) { const p = P[i], d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; bi = i; } }

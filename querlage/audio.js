@@ -55,7 +55,7 @@ export class Sound {
   // Motorklang des gewaehlten Autos
   typ(art) { if (!this.c || this.art === art) return; this.art = art; const c = this.c; this.eng.forEach((e, i) => { const [r, b] = [[1300, .1], [2900, .45], [5600, .95]][i], a = engineLoop(c.sampleRate, r, b, i + 3, art), B = c.createBuffer(1, a.length, c.sampleRate); B.copyToChannel(a, 0); const s = c.createBufferSource(); s.buffer = B; s.loop = true; s.connect(e.g); s.start(); try { e.s.stop(); } catch (x) { } e.s = s; }); }
   set(on) { this.on = on; if (this.c) this.out.gain.setTargetAtTime(on ? 1 : 0, this.c.currentTime, .05); }
-  scene(theme) { if (!this.c) return; const t = this.c.currentTime, v = { city: [.003, 0, .07], stadium: [0, .085, .03], snow: [0, 0, .16], alps: [0, 0, .08], autumn: [.004, 0, .07], passo: [0, 0, .12], desert: [0, 0, .12], harbor: [0, 0, .10], airfield: [0, 0, .11] }[theme] || [0, 0, 0];['rain', 'crowd', 'breeze'].forEach((k, i) => this.amb[k].g.gain.setTargetAtTime(v[i], t, .6)); }
+  scene(theme, T = {}) { this.luft0 = 0; if (!this.c) return; const t = this.c.currentTime, v = { city: [.003, 0, .07], stadium: [0, .085, .03], snow: [0, 0, .16], alps: [0, 0, .08], autumn: [.004, 0, .07], passo: [0, 0, .12], desert: [0, 0, .12], harbor: [0, 0, .10], airfield: [0, 0, .11] }[theme] || [0, 0, 0]; if (T.regen) { v[0] = .085; v[2] += .05; } if (T.schnee) v[2] += .12; this.luft0 = v[2]; ['rain', 'crowd', 'breeze'].forEach((k, i) => this.amb[k].g.gain.setTargetAtTime(v[i], t, .6)); }
   cheer() { if (!this.c || this.amb.crowd.g.gain.value < .02) return; const g = this.amb.crowd.g.gain, t = this.c.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(.32, t, .12); g.setTargetAtTime(.085, t + 1.1, .8); }
   // rpm, Gas 0-1, Rutschen 0-1, Tempo m/s, Rumpeln 0-1 (Randstein, Dreck), Belag
   update(rpm, thr, slide, sp, rumble, surf) {
@@ -65,6 +65,8 @@ export class Sound {
     const inn = this.innen ? .38 : 1, el = this.art === 'strom'; S(this.lp.frequency, (520 + (el ? 5000 : thr * 5200) + rpm * .32) * inn, .05); S(this.eg.gain, (el ? .10 + thr * .55 + Math.min(.2, sp * .006) : .34 + thr * .52) * Math.min(1.35, this.loud || 1) * (this.innen ? .92 : 1), .045); S(this.air.g.gain, thr * w(rpm / 7000) * .035, .05); S(this.air.f.frequency, 900 + rpm * .22, .05);
     const dry = surf === 'snow' ? .05 : surf === 'wet' ? .45 : 1, q = slide * dry; this.sq.forEach((n, i) => { S(n.f.frequency, n.b * (.84 + sp * .009 + slide * .1), .09); S(n.g.gain, q * [.95, .75, .32][i], .06); }); S(this.so.frequency, 560 + sp * 9 + slide * 120, .1); S(this.sog.gain, q * q * .11, .07);
     S(this.scrub.g.gain, slide * (surf === 'snow' ? .5 : .24), .06); S(this.scrub.f.frequency, surf === 'snow' ? 900 : 380 + sp * 8, .1); S(this.wind.g.gain, Math.min(.30, sp * sp * .00022) * (this.innen ? .6 : 1), .1); S(this.roll.g.gain, Math.min(.35, sp * .010) + rumble * .9, .04); S(this.roll.f.frequency, 120 + sp * 5 + rumble * 90, .05);
+    // Wind kommt in Boeen, im Wald und auf der Wiese rauscht es dazu
+    if (this.luft0) { const b = Math.max(0, Math.sin(t * .42) * .6 + Math.sin(t * .97 + 1) * .4); S(this.amb.breeze.g.gain, this.luft0 * (.7 + b * 1.6), .4); S(this.amb.breeze.f.frequency, 300 + b * 900, .5); }
     // Auspuffknallen beim Gaswegnehmen
     if (!el && this.lastThr > .5 && thr < .2 && rpm > 3600) this.popT = t + .75; if (t < this.popT && thr < .3 && Math.random() < .16) this.pop(.25 + Math.random() * .4); this.lastThr = thr;
   }

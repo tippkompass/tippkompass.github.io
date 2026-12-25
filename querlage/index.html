@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <link rel="canonical" href="https://tippkompass.github.io/querlage/">
 <title>Querlage – das Driftspiel im Browser</title>
-<meta name="description" content="Querlage: Starte mit einer Schrottkarre, gewinne Rennen und arbeite dich bis zum Traumwagen hoch. Zwölf Autos mit Cockpit, Tuning innen und aussen, freie Fahrt auf dem Bergpass. Gratis im Browser, auch offline.">
+<meta name="description" content="Querlage: Starte mit einer Schrottkarre, gewinne Rennen und arbeite dich bis zum Traumwagen hoch. Zwölf Autos mit Cockpit, Tuning innen und aussen, 18 Rennen bei jedem Wetter, freie Fahrt über den Bergpass. Gratis im Browser, auch offline.">
 <meta property="og:title" content="Querlage – das Driftspiel im Browser">
-<meta property="og:description" content="Von der Schrottkarre zum Traumwagen: Rennen gewinnen, tunen, driften. Gratis im Browser.">
+<meta property="og:description" content="Von der Schrottkarre zum Traumwagen: 18 Rennen bei Tag, Nacht, Regen und Schnee. Gratis im Browser.">
 <meta property="og:image" content="https://tippkompass.github.io/querlage/og.jpg">
 <meta property="og:url" content="https://tippkompass.github.io/querlage/">
 <meta property="og:type" content="website">
@@ -43,7 +43,7 @@ h1,h2,h3,p{margin:0}
 .btn:hover{filter:brightness(1.07)}
 /* Menue: dunkle, ruhige Flaechen ueber dem 3D-Bild */
 #menu{position:absolute;inset:0;pointer-events:none;padding:max(26px,var(--st)) max(34px,var(--sr)) max(26px,var(--sb)) max(34px,var(--sl));display:grid;grid-template:auto 1fr auto/minmax(0,430px) 1fr;gap:18px;color:#fff}
-#menu::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,9,11,.66) 0,rgba(7,9,11,.34) 34%,transparent 56%),linear-gradient(0deg,rgba(7,9,11,.62) 0,transparent 34%),linear-gradient(180deg,rgba(7,9,11,.94) 0,rgba(7,9,11,.80) 12%,transparent 26%)}
+#menu::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,9,11,.66) 0,rgba(7,9,11,.34) 34%,transparent 56%),linear-gradient(0deg,rgba(7,9,11,.62) 0,transparent 34%),linear-gradient(180deg,rgba(7,9,11,.97) 0,rgba(7,9,11,.88) 13%,transparent 28%)}
 #menu>*{pointer-events:auto}
 header{grid-column:1/-1;display:flex;align-items:center;gap:30px;pointer-events:none!important}
 header>*{pointer-events:auto}
@@ -153,7 +153,7 @@ body.touch.wh.narrow #dmg{left:var(--l);bottom:calc(var(--b) + 164px)}
 kbd{font:inherit;font-weight:700}
 #load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(0deg,rgba(8,10,12,.92),rgba(8,10,12,.30) 45%,rgba(8,10,12,.55)),url(./titel.webp) center/cover,#0c0e11;z-index:9}
 #load{place-content:end start!important;text-align:left!important;padding:max(40px,var(--sb)) max(48px,var(--sr)) max(40px,var(--sb)) max(48px,var(--sl))}#load h1{font-size:clamp(56px,calc(var(--w)*.085),124px)}#load p{font-size:22px;margin-top:10px;max-width:46ch}#load .ld{width:min(420px,70vw);height:4px;margin-top:18px;background:rgba(255,255,255,.2);overflow:hidden;transform:skewX(-22deg)}#load .ld::after{content:"";display:block;width:38%;height:100%;background:var(--gelb);animation:ld 1.3s ease-in-out infinite}@keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(270%)}}
-#schau{position:absolute;right:max(34px,var(--sr));top:86px;min-height:48px;padding:6px 20px;background:rgba(12,14,17,.72);color:#fff;font-size:20px;font-weight:600;border-left:3px solid var(--gelb);text-shadow:none}#schau[hidden]{display:none}.small #schau{top:62px;right:max(16px,var(--sr));min-height:44px;font-size:18px}
+#blende{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:4}#blende.an{opacity:1}#schau{position:absolute;right:max(34px,var(--sr));top:86px;min-height:48px;padding:6px 20px;background:rgba(12,14,17,.72);color:#fff;font-size:20px;font-weight:600;border-left:3px solid var(--gelb);text-shadow:none}#schau[hidden]{display:none}.small #schau{top:62px;right:max(16px,var(--sr));min-height:44px;font-size:18px}
 .schau #menu::before,.schau #menu>*:not(#schau){visibility:hidden!important}.schau #menu>* *{visibility:hidden}.schau #schau{visibility:visible;top:max(16px,var(--st))}
 .narrow #menu{grid-template:auto 1fr 40% auto/minmax(0,1fr);gap:8px;padding-left:14px;padding-right:14px}
 .narrow .panel{grid-row:3}.narrow .go{grid-row:4;grid-column:1;justify-self:stretch;justify-items:stretch}.narrow .go p,.narrow .goals{display:none}
@@ -178,7 +178,7 @@ kbd{font:inherit;font-weight:700}
   <div class="panel" id="p-ga" hidden></div>
   <div class="panel" id="p-se" hidden></div>
   <div class="panel" id="p-pa" hidden></div>
-  <button id="schau" hidden>Umsehen</button>
+  <div id="blende"></div><button id="schau" hidden>Umsehen</button>
   <div class="go"><div class="goals" id="goals"></div><p id="keys" class="kb"><kbd>Pfeiltasten</kbd> oder <kbd>WASD</kbd> fahren, <kbd>Leertaste</kbd> Handbremse, <kbd>C</kbd> Kamera, <kbd>R</kbd> zurücksetzen</p><button class="btn main" id="go">Losfahren</button></div>
 </div>
 

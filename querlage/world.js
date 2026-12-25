@@ -4,8 +4,10 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildTrack } from './physics.js';
 import { herbst } from './herbst.js';
 import { alpen } from './alpen.js';
-import { winterwald, hafen, publikum } from './kulissen.js';
+import { winterwald, hafen } from './kulissen.js';
 import { stadt } from './stadt.js';
+import { canyon, piste } from './canyon.js';
+import { rennstrecke } from './gp.js';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -19,9 +21,9 @@ export const THEMES = {
   autumn: { con: 1.16, vol: .16, top: [.40, .46, .51], hor: [.66, .71, .74], sun: [.85, .88, .88], sunDir: [.42, .74, -.38], sunI: 1.0, amb: .95, fog: [.43, .48, .50], fogD: .0032, cloud: .75, ground: [.10, .07, .03], g2: [.07, .07, .03], hills: 1, wet: 1, dull: 1, sat: 1.04, exp: .95 },
   passo: { vol: .10, top: [.07, .20, .56], hor: [.46, .68, .96], sun: [1, .93, .80], sunDir: [-.55, .50, .45], sunI: 4.3, amb: .9, fog: [.40, .57, .84], fogD: .00080, cloud: .62, ground: [.14, .19, .07], g2: [.14, .19, .07], hills: 0, exp: .82 },
   city: { vol: .07, ray: .16, top: [.050, .060, .085], hor: [.62, .42, .30], sun: [1, .72, .50], sunDir: [.80, .21, .20], sunI: 2.1, amb: .9, fog: [.33, .29, .28], fogD: .0019, cloud: .6, sturm: 1, ground: [.075, .072, .07], g2: [.06, .06, .06], hills: 0, night: .5, dusk: 1, wet: 1, con: 1.04, sat: 1.08, exp: 1.28 },
-  desert: { vol: .3, top: [.20, .22, .42], hor: [1.15, .50, .24], sun: [1, .50, .22], sunDir: [.62, .20, .62], sunI: 4.6, amb: .75, fog: [.80, .42, .27], fogD: .0018, cloud: .45, ground: [.50, .24, .115], g2: [.42, .18, .085], hills: .45, exp: .85 },
+  desert: { vol: .05, ray: .30, sturm: 2, top: [.20, .17, .42], hor: [1.0, .50, .24], sun: [1, .60, .34], sunDir: [.62, .24, .62], sunI: 4.4, amb: .9, fog: [.60, .37, .36], fogD: .00135, cloud: .45, ground: [.44, .24, .14], g2: [.40, .20, .11], hills: 0, sat: 1.10, con: 1.06, exp: .95 },
   snow: { vol: 0.5, top: [.30, .42, .62], hor: [.80, .80, .86], sun: [1, .86, .74], sunDir: [-.5, .36, -.5], sunI: 2.8, amb: .9, fog: [.70, .74, .82], fogD: .0040, cloud: .8, ground: [.80, .84, .90], g2: [.70, .76, .86], hills: .8, exp: .72 },
-  stadium: { vol: 0.4, top: [.010, .014, .035], hor: [.06, .07, .12], sun: [.85, .92, 1], sunDir: [.3, .85, .35], sunI: 1.7, amb: .7, fog: [.035, .045, .075], fogD: .0022, cloud: .2, ground: [.07, .13, .04], g2: [.06, .11, .035], hills: 0, night: .7, exp: 1.05 },
+  stadium: { vol: .06, ray: .35, top: [.10, .26, .62], hor: [.62, .74, .90], sun: [1, .92, .78], sunDir: [-.52, .46, -.42], sunI: 4.3, amb: .9, fog: [.55, .67, .80], fogD: .0011, cloud: .58, ground: [.15, .165, .12], g2: [.15, .165, .12], hills: 0, sat: 1.06, exp: .82 },
   airfield: { vol: 0.25, top: [.15, .33, .68], hor: [.80, .82, .85], sun: [1, .90, .74], sunDir: [-.55, .42, .5], sunI: 4.4, amb: .85, fog: [.68, .74, .82], fogD: .0013, cloud: .6, ground: [.20, .24, .09], g2: [.26, .26, .12], hills: .5, exp: .8 },
 };
 
@@ -36,14 +38,18 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float f(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.07+3.1;a*=.5;}return s;}
 void main(){vec3 r=normalize(v);float y=max(r.y,0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.75,y),.55));
-float s=max(dot(r,d),0.);float day=1.-night;c+=sun*(pow(s,7.)*.32+pow(s,60.)*.5)*day;c+=sun*smoothstep(.99935,.9997,s)*mix(1.5,26.,day)*(1.-st*.8);
+float s=max(dot(r,d),0.);float day=1.-night;c+=sun*(pow(s,7.)*.32+pow(s,60.)*.5)*day;c+=sun*smoothstep(.99935,.9997,s)*mix(1.5,26.,day)*(1.-min(st,1.)*.8);
 if(r.y>.01){vec2 p=r.xz/(r.y+.16)*1.25+time*.004;float a=f(p),b=f(p+d.xz*.22);float k=smoothstep(.62-cl*.32,.86-cl*.2,a);
 vec3 lit=mix(hor*.55+top*.3,sun*1.25+hor*.25,clamp(.55+(a-b)*3.2,0.,1.));lit=mix(lit,hor*1.2,night);c=mix(c,lit,k*smoothstep(.01,.2,r.y)*.85);
 if(night>0.&&st<.5){vec2 q=floor(r.xz/(r.y+.4)*190.);c+=step(.9965,h(q))*h(q+7.)*(1.-k)*night*.9;}}
-if(st>.5){vec2 az=normalize(r.xz),p=r.xz/(r.y+.13);float w=pow(max(dot(az,normalize(d.xz)),0.),2.);c=mix(mix(vec3(.30,.31,.36),vec3(.98,.70,.50),.12+.88*w),mix(vec3(.11,.15,.23),vec3(.32,.32,.36),w),smoothstep(.02,.42,y));c+=sun*(pow(s,12.)*.34+pow(s,120.)*1.5);
+if(st>1.5){vec2 az=normalize(r.xz),p=r.xz/(r.y+.10);float w=pow(max(dot(az,normalize(d.xz)),0.),1.6),e=smoothstep(0.,.10,y),e2=smoothstep(.05,.45,y);
+c=mix(mix(vec3(1.05,.42,.20),vec3(1.9,.98,.30),w),mix(vec3(.62,.24,.34),vec3(1.25,.48,.26),w),e);c=mix(c,mix(vec3(.13,.13,.36),vec3(.30,.24,.46),w),e2);c+=sun*(pow(s,14.)*.42+pow(s,140.)*2.4);
+vec2 q=p*vec2(.34,.95)+vec2(time*.004,0.);float g=f(q*.7),a=f(q+g*.9),b=f(q+d.xz*.22+g*.9),h1=f(q*3.3+a*2.);float k=smoothstep(.36,.62,a+(h1-.5)*.24);float ed=clamp((a-b)*5.+.42+(h1-.5)*.6,0.,1.);
+vec3 un=mix(vec3(.26,.13,.34),vec3(.50,.17,.26),smoothstep(.45,.03,y)),li=mix(mix(vec3(.95,.34,.36),vec3(1.9,.72,.24),w),vec3(.72,.42,.72),e2*.75);c=mix(c,mix(un,li,ed),k*smoothstep(.012,.09,r.y)*.90);}
+else if(st>.5){vec2 az=normalize(r.xz),p=r.xz/(r.y+.13);float w=pow(max(dot(az,normalize(d.xz)),0.),2.);c=mix(mix(vec3(.30,.31,.36),vec3(.98,.70,.50),.12+.88*w),mix(vec3(.11,.15,.23),vec3(.32,.32,.36),w),smoothstep(.02,.42,y));c+=sun*(pow(s,12.)*.34+pow(s,120.)*1.5);
 vec2 q=p*vec2(.85,1.15)+time*.006;float a=f(q+f(q*.8)*.9),b=f(q+d.xz*.35+f(q*.8)*.9),e=f(q*3.1+a*2.),k=smoothstep(.34,.62,a+(e-.5)*.16+smoothstep(.10,.6,y)*.16),dk=smoothstep(.36,.66,a+(e-.5)*.12+smoothstep(.12,.5,y)*.10);
 vec3 un=mix(vec3(.17,.16,.18),vec3(.030,.034,.044),dk),li=mix(vec3(.38,.37,.40),vec3(1.2,.80,.56),w);float ed=clamp((a-b)*4.5+.12,0.,1.)*(1.-dk*.75);c=mix(c,mix(un,li,ed*(1.-smoothstep(.15,.75,y)*.7)),k*smoothstep(.015,.14,r.y)*.96);}
-c=mix(fg,c,smoothstep(-.02,mix(.13,.05,st),r.y));gl_FragColor=vec4(c,1.);}`
+c=mix(fg,c,smoothstep(-.02,mix(.13,st>1.5?.012:.05,min(st,1.)),r.y));gl_FragColor=vec4(c,1.);}`
   });
   const o = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), m); o.scale.setScalar(900); o.frustumCulled = false; o.renderOrder = -10; return o;
 }
@@ -152,29 +158,29 @@ export function buildWorld(L, mirror = null, B = null, leicht = !mirror) {
     mg.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); add(new THREE.Mesh(mg, std({ vertexColors: true, roughness: 1, normalMap: nTex('rock', 9), normalScale: NS(snowy ? .55 : 1.1), side: THREE.DoubleSide })));
   }
 
-  const roadM = kind => { const t = roadTex(kind); const wetM = std({ map: t, normalMap: L.theme === 'snow' ? nTex('snow', 6) : nTex('road', 5), normalScale: NS(T.wet ? .05 : .10), roughnessMap: rTex(), roughness: L.theme === 'city' ? 1.15 : T.wet ? .42 : L.theme === 'snow' ? .8 : 1.15, metalness: 0, envMapIntensity: L.theme === 'city' ? .7 : T.wet ? 1.2 : 1 }); if (mirror && (T.wet || L.theme === 'harbor')) L.theme === 'city' ? mirror.patch(wetM, .50, .12, 1.3) : mirror.patch(wetM, T.wet ? 1 : .8); return wetM; };
+  const roadM = kind => { const t = roadTex(kind); const wetM = std({ map: t, normalMap: L.theme === 'snow' ? nTex('snow', 6) : nTex('road', 5), normalScale: NS(T.wet ? .05 : .10), roughnessMap: rTex(), roughness: L.theme === 'city' ? 1.15 : T.wet ? .42 : L.theme === 'snow' ? .8 : 1.15, metalness: 0, envMapIntensity: L.theme === 'city' ? .7 : L.theme === 'stadium' ? .55 : T.wet ? 1.2 : 1 }); if (mirror && (T.wet || L.theme === 'harbor')) L.theme === 'city' ? mirror.patch(wetM, .50, .12, 1.3) : mirror.patch(wetM, T.wet ? 1 : .8); return wetM; };
   const zoneM = new THREE.MeshBasicMaterial({ map: zoneTex(), transparent: true, opacity: .5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
   upd.push(t => { zoneM.opacity = .42 + Math.sin(t * 3) * .1; });
   const metal = std({ color: 0xa9adb0, metalness: .75, roughness: .45, side: THREE.DoubleSide });
 
   const shoulders = [];
   if (tr) {
-    const rd = g.userData.road = add(new THREE.Mesh(ribbon(tr, L.hw, -L.hw, 0, 0, 16), roadM(L.theme === 'snow' ? 'ice' : ['alps', 'autumn', 'desert', 'city'].includes(L.theme) ? 'dash' : 'plain'))); rd.receiveShadow = true;
+    const rd = g.userData.road = add(new THREE.Mesh(ribbon(tr, L.hw, -L.hw, 0, 0, 16), roadM(L.theme === 'snow' ? 'ice' : ['alps', 'autumn', 'desert', 'city'].includes(L.theme) ? 'dash' : 'plain'))); rd.receiveShadow = true; if (L.theme === 'desert') { rd.geometry.dispose(); rd.geometry = ribbon(tr, L.hw + 1.4, -L.hw - 1.4, 0, 0, 19); rd.material = std({ map: piste(), transparent: true, depthWrite: false, roughness: 1, envMapIntensity: .8, normalMap: nTex('earth', 6), normalScale: NS(.16), polygonOffset: true, polygonOffsetFactor: -1 }); rd.renderOrder = -1; }
     // Randstreifen neben der Strasse
     const shM = std({ map: noiseTex(), color: { alps: 0x6d675a, autumn: 0x5a4a38, desert: 0x9b5a34, snow: 0xe8eef5, city: 0x4a4a50, harbor: 0x565452, stadium: 0x55575a }[L.theme], roughness: .95 });
-    if (L.theme !== 'city') for (const s of [1, -1]) { const a = s > 0 ? L.hw + 4.5 : -L.hw, b = s > 0 ? L.hw : -L.hw - 4.5; const m = add(new THREE.Mesh(ribbon(tr, a, b, -.012, -.012, 4, 0, tr.N, 1.2), shM)); m.receiveShadow = true; shoulders.push(m); }
+    if (L.theme !== 'city' && L.theme !== 'desert' && L.theme !== 'stadium') for (const s of [1, -1]) { const a = s > 0 ? L.hw + 4.5 : -L.hw, b = s > 0 ? L.hw : -L.hw - 4.5; const m = add(new THREE.Mesh(ribbon(tr, a, b, -.012, -.012, 4, 0, tr.N, 1.2), shM)); m.receiveShadow = true; shoulders.push(m); }
     // Randsteine und Drift-Zonen
     for (const z of tr.zones) {
       const a = Math.max(0, z.a - 5), b = z.b + 6;
-      if (L.theme !== 'autumn' && L.theme !== 'city') for (const s of [z.side, -z.side]) { const m = add(new THREE.Mesh(s > 0 ? ribbon(tr, L.hw + 1.1, L.hw - .1, .012, .035, 2.6, a, b) : ribbon(tr, -L.hw + .1, -L.hw - 1.1, .035, .012, 2.6, a, b), std({ map: curbTex(), roughness: .7 }))); m.receiveShadow = true; }
+      if (L.theme !== 'autumn' && L.theme !== 'city' && L.theme !== 'desert' && L.theme !== 'stadium') for (const s of [z.side, -z.side]) { const m = add(new THREE.Mesh(s > 0 ? ribbon(tr, L.hw + 1.1, L.hw - .1, .012, .035, 2.6, a, b) : ribbon(tr, -L.hw + .1, -L.hw - 1.1, .035, .012, 2.6, a, b), std({ map: curbTex(), roughness: .7 }))); m.receiveShadow = true; }
       const s = -z.side, o = L.hw - .9, w = 3.4; add(new THREE.Mesh(s > 0 ? ribbon(tr, o, o - w, .014, .014, 3.4, z.a, z.b) : ribbon(tr, -o + w, -o, .014, .014, 3.4, z.a, z.b), zoneM)).renderOrder = 1; z.in = Math.min(s * o, s * (o - w)); z.out = Math.max(s * o, s * (o - w));
     }
     // Leitplanken bzw. Mauern
-    const wall = ['harbor', 'stadium'].includes(L.theme), wd = L.hw + 3.1;
+    const wall = L.theme === 'harbor', wd = L.hw + 3.1 + (L.aus || 0);
     for (const s of [1, -1]) {
       if (wall) {
         const wm = std({ color: L.theme === 'city' ? 0x77777c : 0xa8a59e, map: noiseTex(), roughness: .85, side: THREE.DoubleSide }), gs = [ribbon(tr, s * wd, s * (wd + .12), 0, .85, 4), ribbon(tr, s * (wd + .12), s * (wd + .36), .85, .85, 4), ribbon(tr, s * (wd + .36), s * (wd + .48), .85, 0, 4)]; gs.forEach(q => q.computeVertexNormals()); const m = add(new THREE.Mesh(mergeGeometries(gs), wm)); m.castShadow = m.receiveShadow = true;
-      } else if (L.theme !== 'autumn' && L.theme !== 'city') {
+      } else if (L.theme !== 'autumn' && L.theme !== 'city' && L.theme !== 'desert' && L.theme !== 'stadium') {
         const ys = [.38, .46, .54, .62, .70, .74], xs = [0, .05, 0, 0, .05, 0], gs = []; for (let i = 0; i < 5; i++) { const q = ribbon(tr, s * (wd - xs[i]), s * (wd - xs[i + 1]), ys[i], ys[i + 1], 4); q.computeVertexNormals(); gs.push(q); } const m = add(new THREE.Mesh(mergeGeometries(gs), metal)); m.castShadow = true;
         const ps = []; for (let i = 0; i < tr.N; i += 2) { const p = tr.P[i]; ps.push(mat4(p.x + p.nx * s * (wd + .1), .35, p.z + p.nz * s * (wd + .1), p.h, 1)); } add(inst(new THREE.BoxGeometry(.09, .74, .14), metal, ps));
       }
@@ -186,7 +192,7 @@ export function buildWorld(L, mirror = null, B = null, leicht = !mirror) {
     const bm = std({ map: bt, roughness: .6, emissive: 0xffffff, emissiveMap: bt, emissiveIntensity: T.night ? .5 : .05 }), bo = new THREE.Mesh(new THREE.BoxGeometry((wd + .9) * 2, 1.5, .4), [am, am, am, am, bm, bm]); bo.position.y = 6; bo.castShadow = true; arch.add(bo); add(arch);
     const ck = tex('check', 256, 32, (x, w, h) => { for (let i = 0; i < 32; i++) for (let j = 0; j < 4; j++) { x.fillStyle = (i + j) % 2 ? '#1b1b1c' : '#e4e2da'; x.fillRect(i * 8, j * 8, 8, 8); } }); const cl = new THREE.Mesh(new THREE.PlaneGeometry(L.hw * 2, 2), std({ map: ck, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 })); cl.rotation.x = -Math.PI / 2; cl.position.y = .013; cl.receiveShadow = true; arch.add(cl);
     // Werbebanden
-    const bands = [[], [], [], []]; for (let i = 14; i < tr.N; i += 23) { if (r() < .35 || L.theme === 'autumn' || L.theme === 'city') continue; const p = tr.P[i], s = r() > .5 ? 1 : -1, o = wd + 1.6; bands[r() * 4 | 0].push(mat4(p.x + p.nx * s * o, .95, p.z + p.nz * s * o, p.h + (s > 0 ? -Math.PI / 2 : Math.PI / 2), 1)); }
+    const bands = [[], [], [], []]; for (let i = 14; i < tr.N; i += 23) { if (r() < .35 || L.theme === 'autumn' || L.theme === 'city' || L.theme === 'desert' || L.theme === 'stadium') continue; const p = tr.P[i], s = r() > .5 ? 1 : -1, o = wd + 1.6; bands[r() * 4 | 0].push(mat4(p.x + p.nx * s * o, .95, p.z + p.nz * s * o, p.h + (s > 0 ? -Math.PI / 2 : Math.PI / 2), 1)); }
     bands.forEach((l, i) => l.length && add(inst(new THREE.BoxGeometry(6.5, 1.15, .1), std({ map: boardTex(i), roughness: .6 }), l)));
   } else {
     // Flugplatz
@@ -237,21 +243,10 @@ export function buildWorld(L, mirror = null, B = null, leicht = !mirror) {
     const fl = [], fc = []; for (let i = 0; i < 1500; i++) { const [x, z] = edge(r() * tr.N | 0, r() > .5 ? 1 : -1, L.hw + 5 + r() * 18), d = distTo(x, z); if (d < L.hw + 4.5 || vn(x * .11, z * .11) < .5) continue; fl.push(mat4(x, height(x, z, d) + .22 + r() * .16, z, r() * 6, .05 + r() * .04)); fc.push(new THREE.Color([0xfff4d8, 0xf2c230, 0xc95ad0, 0xff6a5a][r() * 4 | 0])); } add(inst(new THREE.IcosahedronGeometry(1, 0), std({ roughness: .8 }), fl, fc, false)); }
   if (L.theme === 'snow') { winterwald({ L, T, tr, r, add, height, distTo, edge, vn, inst, upd }); berms(); rocks(50, 0xc4ccd6, L.hw + 6, 70, .4, 2);
     const n = 2600, p = new Float32Array(n * 3); for (let i = 0; i < n * 3; i++) p[i] = Math.random(); const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(p, 3)); const sm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, c: { value: new THREE.Vector3() } }, vertexShader: 'uniform float t;uniform vec3 c;varying float a;void main(){vec3 b=vec3(44.,18.,44.);vec3 p=position*b+vec3(t*1.6+sin(t+position.x*40.)*.4,-t*2.6,t*.7);p=mod(p-c,b)+c-b*.5;vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(46./-m.z,9.);a=smoothstep(22.,10.,-m.z);}', fragmentShader: 'varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(.95),smoothstep(.5,.15,d)*.8*a);}' }); const s = add(new THREE.Points(sg, sm)); s.frustumCulled = false; upd.push((t, cam) => { sm.uniforms.t.value = t; sm.uniforms.c.value.copy(cam.position); }); }
-  if (L.theme === 'desert') { rocks(190, 0xb4562f, L.hw + 6, 150, .4, 5);
-    // Tafelberge und Felswaende: Schichten, Risse, Geroell am Fuss
-    const cliffM = std({ vertexColors: true, map: noiseTex(), normalMap: nTex('rock', 9), normalScale: NS(1.9), roughness: .96 }); cliffM.normalMap.repeat.set(1, 1);
-    const butte = (x0, z0, R, H, i, y0 = -3) => { const geo = new THREE.CylinderGeometry(R * .80, R * 1.12, H, 56, 34), p = geo.attributes.position, uv = geo.attributes.uv, c = new Float32Array(p.count * 3), ex = .8 + (i * .37 % 1) * .7; for (let k = 0; k < p.count; k++) { const x = p.getX(k), y = p.getY(k), z = p.getZ(k), a = Math.atan2(z, x), t = y / H + .5, ca = Math.cos(a), sa = Math.sin(a), lay = Math.floor(t * 7 + vn(ca * 2 + i, sa * 2) * 1.2), rid = Math.pow(1 - Math.abs(vn(ca * 5 + i * 7, sa * 5 + 3) * 2 - 1), 2), q = .72 + vn(ca * 2.2 + i * 7, sa * 2.2 + i) * .5 + (h2(lay, i) - .5) * .15 - rid * .16 + (vn(ca * 14 + i, sa * 14 + t * 3) - .5) * .09 + Math.pow(1 - t, 6) * .4, top = t > .999 ? (vn(x * .3 + i, z * .3) - .5) * H * .10 : 0; p.setXYZ(k, x * q * ex, y + top + (t > .9 ? (vn(ca * 3 + i, sa * 3) - .6) * H * .16 : 0), z * q); uv.setXY(k, uv.getX(k) * Math.max(2, Math.round(R / 2.6)), uv.getY(k) * H / 9); const b = .74 + (h2(lay, i * 3) - .5) * .5 + (vn(y * 1.7 + i, 1) - .5) * .35 + rid * -.22; c.set([.56 * b, .225 * b + .01, .108 * b + .008], k * 3); } geo.setAttribute('color', new THREE.BufferAttribute(c, 3)); geo.computeVertexNormals(); const o = add(new THREE.Mesh(geo, cliffM)); o.position.set(x0, H / 2 + y0, z0); o.rotation.y = i * 1.7; o.castShadow = o.receiveShadow = true; };
-    for (let i = 0; i < 24; i++) { const s = spot(58, 260); if (s) { const R = 11 + r() * 20; if (s[2] > L.hw + 8 + R * 1.5) butte(s[0], s[1], R, 20 + r() * 38, i); } }
-    let last = -99; for (let i = 0; i < tr.N; i += 5) { if (vn(i * .021, 5) < .36) continue; for (const sd of [1, -1]) { const R = 5 + r() * 5, o = L.hw + 7 + R * 1.45 + r() * 5, [x, z] = edge(i, sd, o); if (distTo(x, z) < L.hw + 5.5 + R * 1.3) continue; butte(x, z, R, 8 + r() * 15, i + sd * .5 + 40, -1.5); } }
-    const cap = (R, h) => new THREE.CapsuleGeometry(R, h, 6, 12), cg = mergeGeometries([cap(.24, 2.6).translate(0, 1.4, 0), cap(.15, .8).translate(.62, 1.9, 0), cap(.14, .4).rotateZ(1.57).translate(.34, 1.4, 0), cap(.14, .6).translate(-.55, 2.2, 0), cap(.13, .35).rotateZ(1.57).translate(-.3, 1.8, 0)]), l = []; for (let i = 0; i < 90; i++) { const s = spot(L.hw + 6, 90); if (s) l.push(mat4(s[0], height(...s), s[1], r() * 6, .7 + r() * .8)); } add(inst(cg, std({ color: 0x4d6236, roughness: .9 }), l)); }
+  if (L.theme === 'desert') canyon({ L, T, tr, r, add, std, distTo, edge, mat4, inst, upd, ground, B, leicht });
   if (L.theme === 'harbor') { hafen({ L, T, tr, r, add, std, distTo, vn, mat4, inst, contTex, nTex, upd }); lampRow(22, 0xffb060, 9); }
   if (L.theme === 'city') stadt({ L, T, tr, r, add, std, distTo, mat4, inst, edge, vn, upd, lamps, nTex, poolTex, ground });
-  if (L.theme === 'stadium') {
-    lampRow(16, 0xe8f0ff, 9); const st = [], roofs = []; for (let i = 8; i < tr.N; i += 17) for (const s of [1, -1]) { const [x, z, h] = edge(i, s, L.hw + 17); if (distTo(x, z) < L.hw + 15 || st.some(m => Math.hypot(m.elements[12] - x, m.elements[14] - z) < 27.5)) continue; st.push(mat4(x, 0, z, h + (s > 0 ? -Math.PI / 2 : Math.PI / 2), 1)); }
-    const sh = new THREE.BufferGeometry(), W = 13, D = 6; { const v = [[-W, 1.4, D], [W, 1.4, D], [W, 9, -D], [-W, 9, -D]], p = [], uv = []; for (const i of [0, 1, 2, 0, 2, 3]) { p.push(...v[i]); uv.push(i === 1 || i === 2 ? 1 : 0, i > 1 ? 2 : 0); } sh.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); sh.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); sh.computeVertexNormals(); }
-    const ct = publikum(); add(inst(sh, std({ map: ct, emissive: 0xffffff, emissiveMap: ct, emissiveIntensity: .35, roughness: 1, side: THREE.DoubleSide }), st)); const bx = (w, h, d, x, y, z, rx = 0) => new THREE.BoxGeometry(w, h, d).rotateX(rx).translate(x, y, z); add(inst(mergeGeometries([bx(26, 1.4, .3, 0, .7, 6), bx(26, 9, .3, 0, 4.5, -6.2), bx(.3, 5, 12, -13, 2.5, 0), bx(.3, 5, 12, 13, 2.5, 0), bx(26.5, .3, 11, 0, 14, -2, .1), bx(.4, 14, .4, -12, 7, -6), bx(.4, 14, .4, 12, 7, -6)]), std({ color: 0x8e9299, roughness: .7 }), st)); add(inst(bx(24, .12, .3, 0, 13.4, 3), std({ color: 0, emissive: 0xf2f6ff, emissiveIntensity: 5 }), st, null, false));
-    // Feuerwerk
-    const n = 700, p = new Float32Array(n * 3), v = new Float32Array(n * 4); for (let i = 0; i < n; i++) { const b = i / 100 | 0, a = Math.random() * 6.283, u = Math.random() * 2 - 1, q = Math.sqrt(1 - u * u); p.set([q * Math.cos(a), u, q * Math.sin(a)], i * 3); v.set([(h2(b, 1) - .5) * 460, 75 + h2(b, 2) * 45, (h2(b, 3) - .5) * 460, b], i * 4); } const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(p, 3)); fg.setAttribute('o', new THREE.BufferAttribute(v, 4)); const fm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 } }, vertexShader: 'uniform float t;attribute vec4 o;varying vec3 c;void main(){float k=mod(t*.42+o.w*.37,1.6);vec3 p=o.xyz+position*38.*(1.-exp(-k*4.));p.y-=k*k*13.;c=(.55+.45*cos(vec3(0.,2.1,4.2)+o.w*2.3))*3.*smoothstep(1.,.35,k);vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=clamp(900./-m.z,1.5,6.);}', fragmentShader: 'varying vec3 c;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c*smoothstep(.5,0.,d),1.);}' }); const o = add(new THREE.Points(fg, fm)); o.frustumCulled = false; upd.push(t => { fm.uniforms.t.value = t; }); }
+  if (L.theme === 'stadium') rennstrecke({ L, T, tr, r, add, std, distTo, edge, mat4, inst, upd, ground, boardTex, curbTex, nTex, vn, leicht });
   if (L.theme === 'airfield') { forest(170, false, .4); pines(380, false, 60, 230); }
 
   const dim = []; g.traverse(o => { if (o.isPoints || o.isLineSegments || o.isInstancedMesh && o.count > 1200) dim.push(o); });

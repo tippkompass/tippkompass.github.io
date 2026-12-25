@@ -11,7 +11,7 @@ export function preloadStadt() {
   if (on) return; on = 1; const L = new THREE.TextureLoader(), l = (n, srgb, a = 8) => { const t = B[n] = L.load(`./stadt/${n}.webp`, () => { if (n === 'linde') { linde = 1; wait.forEach(f => f()); wait = []; } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = a; if (srgb) t.colorSpace = THREE.SRGBColorSpace; };
   for (const s of ST) { l(s.n, true); l(s.n + '_n', false); } l('ziegel', true); l('ziegel_n', false); l('laeden', true); l('linde', true, 4);
 }
-let linde = 0, wait = [];
+let linde = 0, wait = []; export const lindenbild = () => B.linde, lindeBereit = f => { preloadStadt(); linde ? f() : wait.push(f); };
 
 // Fassadenmaterial: gerechnete Kachel, Fensterglas spiegelt, dahinter Zimmer mit echter Tiefe
 function fassade(i, std) {
@@ -87,7 +87,7 @@ const schildTex = () => tex('schilder', 2048, 2048, (x, W) => {
 const zelle = (i, w = 1, h = 1) => { const a = (i % N) / N, b = 1 - ((i / N | 0) + h) / N, c = a + w / N, d = b + h / N, e = .0012; return [[a + e, b + e], [c - e, b + e], [c - e, d - e], [a + e, d - e]]; };
 
 // ---------- Parkierte Autos: schlichte Form aus Querschnitten
-function wagen(kombi) {
+export function wagen(kombi) {
   const p = [], c = [], id = [], R = 16, S = kombi ? [[-2.15, .62, .42, .78, .78, .5], [-2.10, .80, .30, .92, 1.02, .66], [-1.95, .86, .22, .95, 1.42, .60], [-1.2, .88, .20, .94, 1.50, .62], [0, .88, .20, .92, 1.50, .62], [.45, .88, .20, .90, 1.40, .60], [1.05, .88, .20, .92, .96, .74], [1.75, .85, .22, .84, .88, .72], [2.08, .76, .30, .70, .74, .60], [2.18, .58, .42, .60, .62, .45]] : [[-2.1, .60, .42, .74, .76, .48], [-2.04, .80, .30, .90, .95, .68], [-1.62, .86, .22, .94, 1.02, .70], [-1.0, .88, .20, .93, 1.36, .58], [-.2, .88, .20, .92, 1.42, .59], [.35, .88, .20, .90, 1.36, .58], [1.0, .88, .20, .92, .97, .74], [1.7, .85, .22, .84, .88, .72], [2.03, .76, .30, .70, .74, .60], [2.13, .58, .42, .58, .62, .45]];
   const ring = ([z, w, y0, yb, yt, wt]) => [[-w * .9, y0], [-w, y0 + .12], [-w * 1.0, (y0 + yb) / 2], [-w * .985, yb - .06], [-w * .95, yb], [mix(-w * .95, -wt, .5), mix(yb, yt, .55)], [-wt - .02, yt - .07], [-wt * .72, yt], [wt * .72, yt], [wt + .02, yt - .07], [mix(w * .95, wt, .5), mix(yb, yt, .55)], [w * .95, yb], [w * .985, yb - .06], [w, (y0 + yb) / 2], [w, y0 + .12], [w * .9, y0]].map(q => [q[0], q[1], z]);
   const gl = [.012, .015, .018], q4 = (a, b, d, e, col) => { const k = p.length / 3; p.push(...a, ...b, ...d, ...e); for (let i = 0; i < 4; i++) c.push(...col); id.push(k, k + 2, k + 1, k, k + 3, k + 2); }, r = S.map(ring);

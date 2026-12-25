@@ -164,6 +164,24 @@ kbd{font:inherit;font-weight:700}
 .small #pts b,.small #time{font-size:38px}.small #combo{top:62px}.small.touch #hud #spd{width:100px;height:84px;bottom:8px}.small #combo b{font-size:44px}.small #combo span{font-size:19px}.small #goal{font-size:16px}.small #combo u{margin-top:4px}
 .small #dlg{padding:8px}.small #dlg>div{padding:14px 22px 18px;width:min(620px,100%)}.small #dlg h2{font-size:34px}.small #dlg .big{font-size:44px}.small #dlg ul{margin:4px 0 10px}.small #dlg li{padding:3px 0;font-size:19px}.small #dlg li span{font-size:22px}.small #dlg .btn{font-size:21px;padding:6px 20px}
 @media(prefers-reduced-motion:reduce){#msg.on{animation-timing-function:step-end}}
+
+/* aufgeraeumtes Menue */
+#menu{overflow:hidden}
+header{position:relative;isolation:isolate}header::before{content:"";position:absolute;z-index:-1;left:-120px;right:-120px;top:-60px;bottom:-10px;background:rgba(9,11,14,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.09)}
+.tabs{gap:6px}.tabs button{border-radius:999px;color:rgba(255,255,255,.72);text-shadow:none}.tabs button::after{display:none}.tabs button:hover{background:rgba(255,255,255,.08)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#money{color:var(--gelb);text-shadow:none;padding:0 4px}
+.lp{font-style:normal;margin-left:10px;font-weight:600;color:rgba(255,255,255,.85)}.lp i{font-style:normal;color:var(--gelb)}
+.lh.zu{width:100%;min-height:62px;align-items:center;text-align:left;cursor:pointer;background:linear-gradient(90deg,rgba(8,10,12,.80),rgba(8,10,12,.45)),var(--bild,none) center/cover;border-top:1px solid rgba(255,255,255,.08)}.lh.zu b{font-size:25px}.lh.zu s{text-decoration:none;font-size:30px;line-height:0;margin-left:12px;color:rgba(255,255,255,.7);display:inline-block;transform:translateY(2px)}.lh.zu:hover{filter:brightness(1.2)}
+.go{background:rgba(12,14,17,.70);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px 20px 20px;border-bottom:3px solid var(--gelb);text-shadow:none;align-self:end}
+.go p{color:rgba(255,255,255,.88)}.go .kb{font-size:15px;color:rgba(255,255,255,.6);max-width:34ch}
+#menu::before{background:linear-gradient(90deg,rgba(7,9,11,.5) 0,rgba(7,9,11,.2) 34%,transparent 56%),linear-gradient(0deg,rgba(7,9,11,.45) 0,transparent 30%)}
+.narrow .go{padding:10px 14px 14px}
+.go{max-width:min(400px,42vw);min-width:0;gap:8px}#goals{width:auto!important}.go .cn h2{font-size:clamp(30px,calc(var(--w)*.034),56px)}.go .cn small{font-size:20px}.go .btn{padding:9px 34px}
+.small .go{padding:10px 14px 12px;gap:6px}.small .go .cn h2{font-size:28px}.small .go .btn{font-size:24px;padding:6px 26px}.small #goals p{font-size:16px}
+.narrow .go{max-width:none}
+.go .cn h2,.go .btn,#goals p{white-space:nowrap}
+.tiny header h1{font-size:0;gap:0}.tiny header h1 svg{width:36px;height:36px}.tiny header{gap:8px}.tiny .tabs button{padding:4px 11px;font-size:17px}.tiny .go{max-width:calc(var(--w) - 400px)}.tiny .go .cn h2{font-size:24px}.tiny .go .cn small{font-size:16px}.tiny #goals p{font-size:15px}.tiny .go .btn{font-size:21px;padding:6px 20px}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 </head>

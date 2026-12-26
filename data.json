@@ -1,62 +1,6 @@
 {
- "STAND": "2026-12-26T15:40:00+01:00",
+ "STAND": "2026-12-26T20:16:00+01:00",
  "SPIELE": [
-  {
-   "id": "of5e520d67f",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-19T15:00:00Z",
-   "h": "Bournemouth",
-   "a": "Coventry City",
-   "p": {
-    "h": 67.6,
-    "u": 19.3,
-    "a": 13.1
-   },
-   "res": "u"
-  },
-  {
-   "id": "o66284619d2",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-19T15:00:00Z",
-   "h": "Leeds United",
-   "a": "Fulham",
-   "p": {
-    "h": 51.2,
-    "u": 27.2,
-    "a": 21.6
-   },
-   "res": "h"
-  },
-  {
-   "id": "o071f9e0e91",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-19T15:00:00Z",
-   "h": "Manchester City",
-   "a": "Hull City",
-   "p": {
-    "h": 78.5,
-    "u": 13.3,
-    "a": 8.2
-   },
-   "res": "h"
-  },
-  {
-   "id": "o6a21bda9a4",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-19T17:30:00Z",
-   "h": "Liverpool",
-   "a": "Tottenham",
-   "p": {
-    "h": 52.7,
-    "u": 23.6,
-    "a": 23.7
-   },
-   "res": "h"
-  },
   {
    "id": "oe659a79df5",
    "sport": "fussball",
@@ -68,20 +12,6 @@
     "h": 73.5,
     "u": 16.6,
     "a": 9.9
-   },
-   "res": "h"
-  },
-  {
-   "id": "o97932228df",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-19T17:35:00Z",
-   "h": "RB Leipzig",
-   "a": "Borussia Dortmund",
-   "p": {
-    "h": 51.2,
-    "u": 21.6,
-    "a": 27.2
    },
    "res": "h"
   },
@@ -126,32 +56,6 @@
     "a": 33.1
    },
    "res": "h"
-  },
-  {
-   "id": "o02a309d2f4",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-12-19T17:00:00Z",
-   "h": "Lausanne-Sport",
-   "a": "FC St Gallen",
-   "p": {
-    "h": 31.6,
-    "u": 24.4,
-    "a": 44
-   }
-  },
-  {
-   "id": "oc3b729d697",
-   "sport": "fussball",
-   "liga": "Super League",
-   "zeit": "2026-12-19T17:00:00Z",
-   "h": "Grasshopper Zürich",
-   "a": "FC Luzern",
-   "p": {
-    "h": 22.3,
-    "u": 21.1,
-    "a": 56.6
-   }
   },
   {
    "id": "oa621ba7b00",
@@ -286,7 +190,8 @@
     "h": 43.5,
     "u": 27,
     "a": 29.5
-   }
+   },
+   "res": "h"
   },
   {
    "id": "oa9308d1394",
@@ -299,7 +204,8 @@
     "h": 20.7,
     "u": 22.9,
     "a": 56.4
-   }
+   },
+   "res": "u"
   },
   {
    "id": "oe2a2fa09d2",
@@ -312,7 +218,8 @@
     "h": 20,
     "u": 24.7,
     "a": 55.3
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o7064340b12",
@@ -325,7 +232,8 @@
     "h": 52.7,
     "u": 27.1,
     "a": 20.2
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o680ffa7384",
@@ -348,9 +256,9 @@
    "h": "Newcastle",
    "a": "Manchester City",
    "p": {
-    "h": 27.2,
-    "u": 24.8,
-    "a": 48
+    "h": 25.5,
+    "u": 25.2,
+    "a": 49.3
    }
   },
   {
@@ -361,9 +269,9 @@
    "h": "Coventry City",
    "a": "Chelsea",
    "p": {
-    "h": 20.3,
-    "u": 22.2,
-    "a": 57.5
+    "h": 20.1,
+    "u": 22.1,
+    "a": 57.8
    }
   },
   {
@@ -374,9 +282,9 @@
    "h": "Manchester United",
    "a": "Nottingham Forest",
    "p": {
-    "h": 46.3,
-    "u": 25.4,
-    "a": 28.3
+    "h": 46.1,
+    "u": 25.5,
+    "a": 28.4
    }
   },
   {
@@ -387,9 +295,9 @@
    "h": "Crystal Palace",
    "a": "Arsenal",
    "p": {
-    "h": 12.5,
+    "h": 12.6,
     "u": 19.1,
-    "a": 68.4
+    "a": 68.3
    }
   },
   {
@@ -400,9 +308,9 @@
    "h": "Tottenham",
    "a": "Brighton",
    "p": {
-    "h": 37.4,
-    "u": 27.1,
-    "a": 35.5
+    "h": 35.1,
+    "u": 27.2,
+    "a": 37.7
    }
   },
   {
@@ -413,9 +321,9 @@
    "h": "Hull City",
    "a": "Leeds United",
    "p": {
-    "h": 19.8,
-    "u": 26,
-    "a": 54.2
+    "h": 20.5,
+    "u": 26.4,
+    "a": 53.1
    }
   },
   {
@@ -426,9 +334,74 @@
    "h": "Everton",
    "a": "Manchester City",
    "p": {
-    "h": 20.3,
+    "h": 20.2,
     "u": 22.9,
-    "a": 56.8
+    "a": 56.9
+   }
+  },
+  {
+   "id": "odd26c58d8d",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-30T19:30:00Z",
+   "h": "Fulham",
+   "a": "Arsenal",
+   "p": {
+    "h": 15.3,
+    "u": 21.4,
+    "a": 63.3
+   }
+  },
+  {
+   "id": "o614e16c3fe",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-30T19:30:00Z",
+   "h": "Crystal Palace",
+   "a": "Bournemouth",
+   "p": {
+    "h": 26.3,
+    "u": 25.1,
+    "a": 48.6
+   }
+  },
+  {
+   "id": "o59173e89b3",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-30T19:30:00Z",
+   "h": "Coventry City",
+   "a": "Brentford",
+   "p": {
+    "h": 24.5,
+    "u": 23.9,
+    "a": 51.6
+   }
+  },
+  {
+   "id": "of75d58e41a",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-30T19:30:00Z",
+   "h": "Manchester United",
+   "a": "Sunderland",
+   "p": {
+    "h": 58.1,
+    "u": 23.5,
+    "a": 18.4
+   }
+  },
+  {
+   "id": "o7173e03744",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-30T19:30:00Z",
+   "h": "Newcastle",
+   "a": "Nottingham Forest",
+   "p": {
+    "h": 44.9,
+    "u": 26.5,
+    "a": 28.6
    }
   }
  ],
@@ -439,9 +412,9 @@
    "text": "Arsenal hat 1 der letzten 4 Spiele gewonnen, Crystal Palace nur 1 von 4. Ich setze trotzdem auf den Auswärtssieg."
   },
   {
-   "id": "o680ffa7384",
+   "id": "odd26c58d8d",
    "wahl": "a",
-   "text": "Liverpool hat 1 der letzten 4 Spiele gewonnen, Hull City nur 2 von 4. Ich setze trotzdem auf den Auswärtssieg."
+   "text": "Arsenal hat 2 der letzten 4 Spiele gewonnen, Fulham nur 0 von 4. Ich setze trotzdem auf den Auswärtssieg."
   }
  ],
  "RESULTATE": [
@@ -1207,9 +1180,37 @@
    "a": "Leeds United",
    "hs": 2,
    "as": 0
+  },
+  {
+   "d": "2026-12-26",
+   "h": "Everton",
+   "a": "Sunderland",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "d": "2026-12-26",
+   "h": "Fulham",
+   "a": "Brighton",
+   "hs": 0,
+   "as": 4
+  },
+  {
+   "d": "2026-12-26",
+   "h": "Ipswich Town",
+   "a": "Brentford",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "d": "2026-12-26",
+   "h": "Tottenham",
+   "a": "Bournemouth",
+   "hs": 1,
+   "as": 0
   }
  ],
- "ODDS_AT": "2026-12-26T14:40:06.253Z",
+ "ODDS_AT": "2026-12-26T19:16:00.437Z",
  "ARCHIV": [
   {
    "id": "n1",
@@ -3819,6 +3820,104 @@
     "a": 21.2
    },
    "res": "u"
+  },
+  {
+   "id": "of5e520d67f",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-19T15:00:00Z",
+   "h": "Bournemouth",
+   "a": "Coventry City",
+   "p": {
+    "h": 67.6,
+    "u": 19.3,
+    "a": 13.1
+   },
+   "res": "u"
+  },
+  {
+   "id": "o66284619d2",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-19T15:00:00Z",
+   "h": "Leeds United",
+   "a": "Fulham",
+   "p": {
+    "h": 51.2,
+    "u": 27.2,
+    "a": 21.6
+   },
+   "res": "h"
+  },
+  {
+   "id": "o071f9e0e91",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-19T15:00:00Z",
+   "h": "Manchester City",
+   "a": "Hull City",
+   "p": {
+    "h": 78.5,
+    "u": 13.3,
+    "a": 8.2
+   },
+   "res": "h"
+  },
+  {
+   "id": "o6a21bda9a4",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-19T17:30:00Z",
+   "h": "Liverpool",
+   "a": "Tottenham",
+   "p": {
+    "h": 52.7,
+    "u": 23.6,
+    "a": 23.7
+   },
+   "res": "h"
+  },
+  {
+   "id": "o97932228df",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-19T17:35:00Z",
+   "h": "RB Leipzig",
+   "a": "Borussia Dortmund",
+   "p": {
+    "h": 51.2,
+    "u": 21.6,
+    "a": 27.2
+   },
+   "res": "h"
+  },
+  {
+   "id": "o02a309d2f4",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-19T17:00:00Z",
+   "h": "Lausanne-Sport",
+   "a": "FC St Gallen",
+   "p": {
+    "h": 31.6,
+    "u": 24.4,
+    "a": 44
+   },
+   "res": "x"
+  },
+  {
+   "id": "oc3b729d697",
+   "sport": "fussball",
+   "liga": "Super League",
+   "zeit": "2026-12-19T17:00:00Z",
+   "h": "Grasshopper Zürich",
+   "a": "FC Luzern",
+   "p": {
+    "h": 22.3,
+    "u": 21.1,
+    "a": 56.6
+   },
+   "res": "x"
   }
  ]
 }

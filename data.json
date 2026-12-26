@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-25T22:25:00+01:00",
+ "STAND": "2026-12-26T02:28:00+01:00",
  "SPIELE": [
   {
    "id": "ofc73f0c76c",
@@ -501,69 +501,6 @@
   }
  ],
  "RESULTATE": [
-  {
-   "d": "2026-11-25",
-   "h": "Sabah",
-   "a": "FC Barcelona",
-   "hs": 1,
-   "as": 4
-  },
-  {
-   "d": "2026-11-25",
-   "h": "Slavia Praha",
-   "a": "Villarreal",
-   "hs": 0,
-   "as": 1
-  },
-  {
-   "d": "2026-11-25",
-   "h": "Atlético Madrid",
-   "a": "Viking FK",
-   "hs": 2,
-   "as": 0
-  },
-  {
-   "d": "2026-11-25",
-   "h": "Club Brugge",
-   "a": "Liverpool",
-   "hs": 0,
-   "as": 3
-  },
-  {
-   "d": "2026-11-25",
-   "h": "Inter Mailand",
-   "a": "VfB Stuttgart",
-   "hs": 2,
-   "as": 0
-  },
-  {
-   "d": "2026-11-25",
-   "h": "Lille",
-   "a": "Bayern München",
-   "hs": 2,
-   "as": 1
-  },
-  {
-   "d": "2026-11-25",
-   "h": "Paris SG",
-   "a": "AS Roma",
-   "hs": 2,
-   "as": 2
-  },
-  {
-   "d": "2026-11-25",
-   "h": "Shakhtar Donetsk",
-   "a": "Fenerbahce",
-   "hs": 0,
-   "as": 1
-  },
-  {
-   "d": "2026-11-25",
-   "h": "Sporting Lisbon",
-   "a": "Manchester United",
-   "hs": 2,
-   "as": 2
-  },
   {
    "d": "2026-11-27",
    "h": "Werder Bremen",

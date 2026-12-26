@@ -1,11 +1,11 @@
 {
- "stand": "2026-12-25T23:03:54.681Z",
+ "stand": "2026-12-26T22:03:24.698Z",
  "tippkompass": {
   "konten": 4,
   "neuHeute": 0,
   "neu7": 0,
   "gegangen": 0,
-  "aktivHeute": 0,
+  "aktivHeute": 1,
   "aktiv7": 2,
   "aktiv30": 4,
   "spielstaende": 5,
@@ -429,7 +429,7 @@
    "d": "2026-12-26",
    "konten": 4,
    "aktiv7": 2,
-   "aktivHeute": 0,
+   "aktivHeute": 1,
    "neu": 0,
    "gegangen": 0,
    "tkBesucher": 0,

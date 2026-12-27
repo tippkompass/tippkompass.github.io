@@ -1,48 +1,6 @@
 {
- "STAND": "2026-12-27T17:28:00+01:00",
+ "STAND": "2026-12-27T21:54:00+01:00",
  "SPIELE": [
-  {
-   "id": "o2e23939423",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-20T16:30:00Z",
-   "h": "Union Berlin",
-   "a": "TSG Hoffenheim",
-   "p": {
-    "h": 23.9,
-    "u": 22.6,
-    "a": 53.5
-   },
-   "res": "a"
-  },
-  {
-   "id": "o005d267794",
-   "sport": "fussball",
-   "liga": "Bundesliga",
-   "zeit": "2026-12-20T18:30:00Z",
-   "h": "Schalke 04",
-   "a": "Gladbach",
-   "p": {
-    "h": 40.7,
-    "u": 26.2,
-    "a": 33.1
-   },
-   "res": "h"
-  },
-  {
-   "id": "o62a071dd8e",
-   "sport": "fussball",
-   "liga": "Premier League",
-   "zeit": "2026-12-20T16:30:00Z",
-   "h": "Arsenal",
-   "a": "Manchester United",
-   "p": {
-    "h": 69.5,
-    "u": 17.4,
-    "a": 13.1
-   },
-   "res": "h"
-  },
   {
    "id": "o99bda48fd8",
    "sport": "fussball",
@@ -180,7 +138,8 @@
     "h": 49.5,
     "u": 25,
     "a": 25.5
-   }
+   },
+   "res": "h"
   },
   {
    "id": "o66cb0f1b12",
@@ -193,7 +152,8 @@
     "h": 11.7,
     "u": 19,
     "a": 69.3
-   }
+   },
+   "res": "u"
   },
   {
    "id": "o7b8e9fbe2e",
@@ -204,8 +164,8 @@
    "a": "Brighton",
    "p": {
     "h": 34.8,
-    "u": 27.8,
-    "a": 37.4
+    "u": 27.7,
+    "a": 37.5
    }
   },
   {
@@ -216,9 +176,9 @@
    "h": "Hull City",
    "a": "Leeds United",
    "p": {
-    "h": 20.4,
+    "h": 20.5,
     "u": 26.3,
-    "a": 53.3
+    "a": 53.2
    }
   },
   {
@@ -229,9 +189,9 @@
    "h": "Everton",
    "a": "Manchester City",
    "p": {
-    "h": 19.8,
-    "u": 22.8,
-    "a": 57.4
+    "h": 19.7,
+    "u": 22.7,
+    "a": 57.6
    }
   },
   {
@@ -242,9 +202,9 @@
    "h": "Fulham",
    "a": "Arsenal",
    "p": {
-    "h": 15.2,
-    "u": 21.4,
-    "a": 63.4
+    "h": 15,
+    "u": 21.2,
+    "a": 63.8
    }
   },
   {
@@ -255,9 +215,9 @@
    "h": "Crystal Palace",
    "a": "Bournemouth",
    "p": {
-    "h": 26.2,
-    "u": 25.1,
-    "a": 48.7
+    "h": 26.3,
+    "u": 25.2,
+    "a": 48.5
    }
   },
   {
@@ -268,9 +228,9 @@
    "h": "Coventry City",
    "a": "Brentford",
    "p": {
-    "h": 24.2,
-    "u": 23.9,
-    "a": 51.9
+    "h": 24.1,
+    "u": 23.7,
+    "a": 52.2
    }
   },
   {
@@ -281,9 +241,9 @@
    "h": "Manchester United",
    "a": "Sunderland",
    "p": {
-    "h": 57.7,
-    "u": 23.2,
-    "a": 19.1
+    "h": 59.4,
+    "u": 22.3,
+    "a": 18.3
    }
   },
   {
@@ -294,9 +254,9 @@
    "h": "Newcastle",
    "a": "Nottingham Forest",
    "p": {
-    "h": 44.4,
-    "u": 26.6,
-    "a": 29
+    "h": 45.1,
+    "u": 26.7,
+    "a": 28.2
    }
   },
   {
@@ -307,9 +267,9 @@
    "h": "Aston Villa",
    "a": "Liverpool",
    "p": {
-    "h": 35.8,
+    "h": 35.7,
     "u": 24.5,
-    "a": 39.7
+    "a": 39.8
    }
   },
   {
@@ -321,17 +281,38 @@
    "a": "Chelsea",
    "p": {
     "h": 19,
-    "u": 21.6,
-    "a": 59.4
+    "u": 21.5,
+    "a": 59.5
+   }
+  },
+  {
+   "id": "o13207f9928",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2027-01-01T20:00:00Z",
+   "h": "Leeds United",
+   "a": "Everton",
+   "p": {
+    "h": 50.6,
+    "u": 27.1,
+    "a": 22.3
+   }
+  },
+  {
+   "id": "o463e4b62d1",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2027-01-02T12:30:00Z",
+   "h": "Brighton",
+   "a": "Manchester United",
+   "p": {
+    "h": 56.4,
+    "u": 22.8,
+    "a": 20.8
    }
   }
  ],
  "TOPS": [
-  {
-   "id": "o66cb0f1b12",
-   "wahl": "a",
-   "text": "Arsenal hat 1 der letzten 4 Spiele gewonnen, Crystal Palace nur 1 von 4. Ich setze trotzdem auf den Auswärtssieg."
-  },
   {
    "id": "odd26c58d8d",
    "wahl": "a",
@@ -1150,9 +1131,23 @@
    "a": "Chelsea",
    "hs": 1,
    "as": 3
+  },
+  {
+   "d": "2026-12-27",
+   "h": "Manchester United",
+   "a": "Nottingham Forest",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "d": "2026-12-27",
+   "h": "Crystal Palace",
+   "a": "Arsenal",
+   "hs": 1,
+   "as": 1
   }
  ],
- "ODDS_AT": "2026-12-27T16:28:06.637Z",
+ "ODDS_AT": "2026-12-27T20:54:17.150Z",
  "ARCHIV": [
   {
    "id": "n1",
@@ -3970,6 +3965,48 @@
     "h": 42.3,
     "u": 29.1,
     "a": 28.6
+   },
+   "res": "h"
+  },
+  {
+   "id": "o2e23939423",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-20T16:30:00Z",
+   "h": "Union Berlin",
+   "a": "TSG Hoffenheim",
+   "p": {
+    "h": 23.9,
+    "u": 22.6,
+    "a": 53.5
+   },
+   "res": "a"
+  },
+  {
+   "id": "o005d267794",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2026-12-20T18:30:00Z",
+   "h": "Schalke 04",
+   "a": "Gladbach",
+   "p": {
+    "h": 40.7,
+    "u": 26.2,
+    "a": 33.1
+   },
+   "res": "h"
+  },
+  {
+   "id": "o62a071dd8e",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2026-12-20T16:30:00Z",
+   "h": "Arsenal",
+   "a": "Manchester United",
+   "p": {
+    "h": 69.5,
+    "u": 17.4,
+    "a": 13.1
    },
    "res": "h"
   }

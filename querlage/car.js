@@ -208,7 +208,7 @@ function buildShell(mats, offen = false) { const q2 = n => Math.round(n * Qn);
     if (u > .53 && z > P.ws) m = 'glass';
     if (u > .50 && z < P.rg[1] && z > P.rg[0] && !(split && u > .96)) m = 'glass';
     if (EIG ? u > .575 && z <= P.ws - .062 && z >= P.rg[1] + .050 : u > .53 && z <= P.ws && z >= P.rg[1]) m = 'roof';
-    const q = [cc[i][j], cc[i + 1][j], cc[i + 1][j + 1], cc[i][j + 1]]; b.quad(m, q.map(a => a[0]), q.map(a => a[1])); if (m !== 'glass') b.quad('inner', q.map(a => a[0].map((v, k) => v - a[1][k] * .018)), q.map(a => a[1].map(v => -v)));
+    const q = [cc[i][j], cc[i + 1][j], cc[i + 1][j + 1], cc[i][j + 1]]; b.quad(m, q.map(a => a[0]), q.map(a => a[1])); if (offen && m === 'glass' && u > .53 && z > P.ws) b.quad('regen', q.map(a => a[0].map((v, k) => v - a[1][k] * .005)), q.map(a => a[1].map(v => -v))); if (m !== 'glass') b.quad('inner', q.map(a => a[0].map((v, k) => v - a[1][k] * .018)), q.map(a => a[1].map(v => -v)));
   }
   { const w0 = P.sw[0], w1 = P.sw[1], fr = boxy ? [[w1, .05], [w1, .45], [w0, .45], [w0, .05], [w1, .05]] : [[w1, .05], [w1, .30], [w1 - .19, .45], [w0 + .19, .45], [w0, .28], [w0, .05], [w1, .05]], chr = P.y >= 80 && P.y < 90; b.line(cabin, 'trim', fr, chr ? .014 : .011, .004); if (chr) { b.line(cabin, 'chrome', fr, .0065, .0085); b.line(body, 'chrome', [[.92, .078], [-.86, .078]], .010, .005); }
     const wsz = P.R[P.R.length - 1][0] - .012; b.line(cabin, 'trim', [[P.ws, 1], [P.ws, .53], [wsz, .53], [wsz, 1]], .010, .0045); b.line(cabin, 'trim', [[P.rg[1], 1], [P.rg[1], .50], [P.rg[0], .50], [P.rg[0], 1]], .010, .0045); if (P.k === 'rund' || P.k === 'limo') b.line(cabin, chr ? 'chrome' : 'trim', [[P.k === 'limo' ? -.24 : -.55, .05], [P.k === 'limo' ? -.24 : -.55, .45]], .011, .007); }
@@ -292,6 +292,17 @@ function fenders(b, wide) {
     const nr = (i, j) => { const A = G[Math.max(0, i - 1)][j], C = G[Math.min(N, i + 1)][j], D = G[i][Math.max(0, j - 1)], E = G[i][Math.min(M, j + 1)], p = A.map((v, k) => C[k] - v), q = D.map((v, k) => E[k] - v), n = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], out = [G[i][j][0] - .5, G[i][j][1] - WR, G[i][j][2] - zw], l = (Math.hypot(...n) || 1) * (n[0] * out[0] + n[1] * out[1] + n[2] * out[2] < 0 ? -1 : 1); return n.map(v => v / l); };
     for (let i = 0; i < N; i++) for (let j = 0; j < M + 2; j++) { const v = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]]; b.quad(j < M ? 'paint' : 'well', v.map(([a, c]) => G[a][c]), v.map(([a, c]) => j < M ? nr(a, c) : [0, -Math.sin(mix(-.16, Math.PI + .16, a / N)), -Math.cos(mix(-.16, Math.PI + .16, a / N))])); } }
 }
+// Regen auf der Scheibe: Tropfen sitzen fest, bei Tempo werden sie nach oben weggeblasen und ziehen Spuren
+export const RU = { t: { value: 0 }, sp: { value: 0 }, col: { value: new THREE.Color(.55, .58, .62) } };
+function regenMat() { const m = new THREE.ShaderMaterial({ uniforms: RU, transparent: true, depthWrite: false, visible: false,
+  vertexShader: 'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `varying vec3 vP;uniform float t,sp;uniform vec3 col;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec2 h2(vec2 p){float n=h1(p);return vec2(n,h1(p+n));}
+vec3 lage(vec2 uv,float sc,float sd){float s=clamp(sp/28.,0.,1.);vec2 p=uv*sc;p.y+=t*s*(2.2+sd);vec2 id=floor(p),f=fract(p)-.5;vec2 r=h2(id+sd);float life=fract(t*(.06+.05*r.x)+r.y);float rad=(.10+.20*r.x)*smoothstep(0.,.08,life)*(1.-smoothstep(.9,1.,life))*step(.5,h1(id*1.7+sd));vec2 o=(r-.5)*.55;vec2 d=f-o;d.y/=1.+s*2.2;float L=length(d);float m=smoothstep(rad,rad*.72,L);float tr=s*smoothstep(.05,0.,abs(f.x-o.x))*step(f.y,o.y)*smoothstep(-.5,o.y,f.y)*step(.0001,rad)*.45;vec2 n=d/max(rad,.001);return vec3(max(m,tr),n);}
+void main(){vec2 uv=vec2(vP.x,vP.y*.55-vP.z*.85);vec3 a=lage(uv,46.,0.),b=lage(uv,90.,3.7),c=lage(uv,22.,9.1);vec3 k=a.x>b.x?a:b;k=c.x>k.x*.9?c:k;float m=k.x;vec2 n=k.yz;
+float hi=smoothstep(.2,.9,-n.y)*smoothstep(.9,.3,length(n+vec2(.15,.35)));float rim=smoothstep(.55,1.,length(n));vec3 cc=mix(col*.9,col*1.5+.3,hi)*(1.-rim*.35);gl_FragColor=vec4(cc,m*(.20+.42*hi+.16*rim)+.03);}` });
+  return m; }
 // Metallic-Flitter: winzige, verschieden gekippte Plaettchen im Lack
 function flake(m) {
   m.userData.fl = { value: 0 }; m.onBeforeCompile = s => { s.uniforms.uF = m.userData.fl; s.vertexShader = 'varying vec3 rP;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nrP=position;');
@@ -350,10 +361,11 @@ export const DEFAULT = { paint: '#d8210f', finish: 'metallic', roof: '#0b0b0c', 
 let FEIN = 2; export const fein = q => { FEIN = q; };
 export const dbg = { get s() { return { S, W, H, body, P }; } };
 export function createCar(cfg, id = 'falke', up = {}, rival = false) {
-  Qn = rival ? 1 : FEIN; EIG = !rival; use(id); const wide = up.breitbau ? (id === 'rost' ? .06 : .075) : 0, lower = P.low + (up.fahrwerk || 0) * .019; WB = id === 'rost' ? 0 : wide;
+  Qn = rival ? 1 : FEIN; EIG = !rival; use(id); const wide = up.breitbau ? (id === 'rost' ? .06 : .115) : 0, lower = P.low + (up.fahrwerk || 0) * .019; WB = id === 'rost' ? 0 : wide;
   const std = o => new THREE.MeshStandardMaterial(o), phy = o => new THREE.MeshPhysicalMaterial(o);
   const M = {
     paint: phy({ clearcoat: 1, clearcoatRoughness: .03 }), roof: phy({ clearcoat: 1, clearcoatRoughness: .04, roughness: .4 }), stripe: phy({ clearcoat: 1, clearcoatRoughness: .04, roughness: .4 }),
+    regen: regenMat(),
     glass: phy(rival ? { color: 0x05070a, roughness: .03, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.3 } : { color: 0x0b1210, roughness: .02, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.5, transparent: true, opacity: .46, depthWrite: false }),
     inner: std({ color: rival ? 0x0b0b0c : 0x232326, emissive: rival ? 0 : 0x08080a, roughness: .92, side: THREE.DoubleSide }), seat: std({ color: { rund: 0x6e3a1e, rund80: 0x6e3a1e, keil84: 0x3a2a20, rund94: 0x8c8478, mitte98: 0x5b1f18, rundgt: 0x2a2220, strom20: 0xb9b2a4, falke: 0x7a1a12 }[id] || 0x1c1b1b, roughness: .52 }), belt: std({ color: 0xa3150c, roughness: .8 }), helm: phy({ color: 0xe9e6de, roughness: .3, clearcoat: 1 }), suit: std({ color: 0x23262b, roughness: .85 }), clear: phy({ color: 0xffffff, transparent: true, opacity: .20, roughness: .02, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false }), bowl: std({ color: 0xdfe3e6, metalness: 1, roughness: .16, side: THREE.DoubleSide }),
     trim: std({ color: 0x0c0d0e, roughness: .42, metalness: .25 }), dark: std({ color: 0x030304, roughness: .85 }), seam: std({ color: 0x020202, roughness: 1 }),
@@ -368,6 +380,9 @@ export function createCar(cfg, id = 'falke', up = {}, rival = false) {
   const fahrer = new THREE.Group(); shell.add(fahrer);
   const b = buildShell(M, !rival); if (id === 'rost') fenders(b, wide);
   const haut = b.meshes(M); shell.add(...haut);
+  // Breitbau sichtbar machen: Nieten entlang der verbreiterten Radlaeufe
+  if (wide && id !== 'rost') { const pts = []; for (const zw of [ZF, ZR]) for (let i = 0; i <= 12; i++) { const a = mix(.10, Math.PI - .10, i / 12), R = ARCH + .032, z = zw + Math.cos(a) * R, y = WR + Math.sin(a) * R; if (y > S(z) - .03) continue; pts.push([bwide(z, y) + .002, y, z]); } const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.0105, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), M.chrome, pts.length * 2), mt = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Vector3(1, 1, 1); pts.forEach((p, i) => { for (const sg of [1, -1]) { q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -sg * Math.PI / 2); mt.compose(new THREE.Vector3(sg * p[0], p[1], p[2]), q, e); im.setMatrixAt(i * 2 + (sg < 0 ? 1 : 0), mt); } }); im.userData.keep = true; im.castShadow = false; shell.add(im); }
+  for (const o of haut) if (o.material === M.regen) { o.userData.keep = true; o.renderOrder = 3; o.castShadow = o.receiveShadow = false; }
   const sb = new Builder();
   const st = (fn, z0, z1, u0, u1, n) => sb.patch(fn, 'stripe', t => mix(z0, z1, t), (t, s) => mix(u0, u1, s), n, 3, .0055);
   const F = id === 'falke'; st(body, F ? .86 : 1.0, FRONT - .05, .915, F ? .985 : .95, 26); if (F) st(body, -2.2, -1.72, .925, .985, 10); st(cabin, P.rg[1], P.ws, .80, .95, 16);
@@ -534,6 +549,7 @@ export function createCar(cfg, id = 'falke', up = {}, rival = false) {
       if (this.style !== c.rimStyle) { this.style = c.rimStyle; build(c.rimStyle); }
     },
     // Spiegelung: Umgebung der Strecke oder (null) die der Halle
+    regen(on) { M.regen.visible = on; },
     reflect(t) { for (const m of [M.paint, M.roof, M.stripe, M.glass, M.chrome, M.clear, M.rim, M.exhaust, M.bowl, M.lens]) { m.envMap = t; m.needsUpdate = true; } },
     // Federung: Wanken, Nicken und Heben als gedaempfte Federn
     sus: { r: 0, rv: 0, p: 0, pv: 0, y: 0, yv: 0, w: [0, 0, 0, 0], ay: 0, ax: 0 }, soft: 1,

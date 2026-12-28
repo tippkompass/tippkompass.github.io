@@ -10,7 +10,7 @@ import { preload, LICHT } from './herbst.js';
 import { PASS, laden } from './alpen.js';
 import { preloadWinter } from './kulissen.js';
 import { preloadStadt } from './stadt.js';
-import { createCar, DEFAULT, RIMS, FINISH, fein } from './car.js';
+import { RU, createCar, DEFAULT, RIMS, FINISH, fein } from './car.js';
 import { INNEN } from './innen.js';
 import { buildWorld, makeSky } from './world.js';
 import { Damage } from './damage.js';
@@ -359,6 +359,7 @@ function effects(dt, t) {
     if (q) { const o = Math.abs((x - q.p.x) * q.p.nx + (z - q.p.z) * q.p.nz) - L.hw, kerb = o > -.1 && o < 1.1 && W.track.zones.some(k => q.i >= k.a - 5 && q.i <= k.b + 6); if (kerb) { y += .024 + (Math.sin((q.i + ((x - q.p.x) * q.p.tx + (z - q.p.z) * q.p.tz) / 2) * 9.5) > 0 ? .016 : -.004); rum += .25; } else if (o > .9) { y += (Math.sin(x * 5.1) + Math.sin(z * 4.7)) * .013; rum += .14; } } bumps[i] = y * (.4 + .6 * a); }
   opp.forEach(o => o.car.suspend(o.ai, dt, [0, 1, 2, 3].map(i => (Math.sin(o.ai.x * 1.9 + i) + Math.sin(o.ai.z * 2.3 - i)) * .007)));
   car.suspend(ph, dt, bumps); G.rum = rum * clamp(sp / 8); if (rum) G.shake = Math.max(G.shake, .07 * rum);
+  { const rg = mode === 'race' && save.cam === 3 && !!W.theme.regen; car.regen?.(rg); if (rg) { RU.t.value = t; RU.sp.value = sp; const h = W.theme.hor || [.4, .43, .46]; RU.col.value.setRGB(h[0] + .12, h[1] + .12, h[2] + .12); } }
   snd.innen = save.cam === 3; snd.update(G.rpm, inp.throttle || 0, ph.luft > .05 ? 0 : sl, sp, G.rum + (staub ? Math.min(.10, sp * .004) : 0), snowy || staub ? 'snow' : W.theme.wet ? 'wet' : 'dry');
 }
 function frame(now) {

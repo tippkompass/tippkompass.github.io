@@ -360,6 +360,7 @@ function effects(dt, t) {
   opp.forEach(o => o.car.suspend(o.ai, dt, [0, 1, 2, 3].map(i => (Math.sin(o.ai.x * 1.9 + i) + Math.sin(o.ai.z * 2.3 - i)) * .007)));
   car.suspend(ph, dt, bumps); G.rum = rum * clamp(sp / 8); if (rum) G.shake = Math.max(G.shake, .07 * rum);
   { const rg = mode === 'race' && save.cam === 3 && !!W.theme.regen; car.regen?.(rg); if (rg) { RU.t.value = t; RU.sp.value = sp; const h = W.theme.hor || [.4, .43, .46]; RU.col.value.setRGB(h[0] + .12, h[1] + .12, h[2] + .12); } }
+  if (mode === 'race' && save.cam === 3 && W.track && car.kabine?.navi && t - (G.navT || 0) > .12) { G.navT = t; car.kabine.navi({ P: W.track.P, N: W.track.N - (W.track.offen ? 1 : 0), x: ph.x, z: ph.z, h: ph.h, k: 1.3, opp: opp.map((o, i) => ({ x: o.ai.x, z: o.ai.z, c: ev.art === 'duell' ? '#17181a' : COL[i] })), l: ev.name, r: ev.laps > 1 ? `Runde ${Math.min(ev.laps, Math.max(0, G.laps) + 1)}/${ev.laps}` : `${Math.round(sp * 3.6)} km/h` }); }
   snd.innen = save.cam === 3; snd.update(G.rpm, inp.throttle || 0, ph.luft > .05 ? 0 : sl, sp, G.rum + (staub ? Math.min(.10, sp * .004) : 0), snowy || staub ? 'snow' : W.theme.wet ? 'wet' : 'dry');
 }
 function frame(now) {

@@ -53,19 +53,36 @@ export function profile(tr, pace, grip) {
   for (let r = 0; r < 2; r++) for (let i = n - 1; i >= 0; i--) v[i] = Math.min(v[i], Math.sqrt(v[(i + 1) % n] ** 2 + 2 * brk * tr.ds));
   return v;
 }
+// Fahrer mit Charakter: Namen, Mut, Konstanz und Linie sind bei jedem Rennen anders
+const VORN = ['Lena', 'Marco', 'Nina', 'Jonas', 'Elif', 'Luca', 'Mia', 'Noah', 'Sara', 'Timo', 'Alina', 'Dario', 'Jana', 'Fabio', 'Leonie', 'Nico', 'Ayla', 'Sven', 'Chiara', 'Remo'];
+export const fahrer = (n, boss) => { const v = [...VORN].sort(() => Math.random() - .5); return Array.from({ length: n }, (_, i) => ({ name: boss || v[i], mut: boss ? .9 : .25 + Math.random() * .7, ruhe: boss ? .93 : .55 + Math.random() * .4, linie: (Math.random() - .5) * .8, spaet: Math.random() })); };
 export class Rival {
-  constructor(tr, pace, grip, start, lane) { Object.assign(this, { tr, pace, prof: profile(tr, pace, grip), s: start, v: 0, off: lane, bias: lane * .45, ov: 0, wheelF: 0, wheelR: 0, steer: 0, ax: 0, ay: 0, slip: 0, x: 0, z: 0, h: 0, time: 0, done: false }); this.place(); }
+  constructor(tr, pace, grip, start, lane, ch = null) { this.ch = ch || { name: '', mut: .5, ruhe: .8, linie: 0, spaet: .5 }; this.form = 1; this.formZ = 1; this.formT = 0; this.fehler = 0; this.fs = 0; this.druck = 0; Object.assign(this, { tr, pace, prof: profile(tr, pace, grip), s: start, v: 0, off: lane, bias: lane * .45, ov: 0, wheelF: 0, wheelR: 0, steer: 0, ax: 0, ay: 0, slip: 0, x: 0, z: 0, h: 0, time: 0, done: false }); this.place(); }
   place() { const { tr } = this, n = tr.N, s = ((this.s % n) + n) % n, i = Math.floor(s), f = s - i, a = tr.P[i], b = tr.P[(i + 1) % n], nx = a.nx + (b.nx - a.nx) * f, nz = a.nz + (b.nz - a.nz) * f; this.x = a.x + (b.x - a.x) * f + nx * this.off; this.z = a.z + (b.z - a.z) * f + nz * this.off; const dh = Math.atan2(Math.sin(b.h - a.h), Math.cos(b.h - a.h)); this.h = a.h + dh * f + this.slip; this.k = a.k; this.t = a; }
   step(dt, others, playerS, goal) {
     const { tr } = this, n = tr.N, i = ((Math.floor(this.s) % n) + n) % n; let km = 0; for (let j = 0; j < 16; j++) km += tr.P[(i + j) % n].k / 16;
     // Gummiband, damit es spannend bleibt
-    const gap = (this.s - playerS) * tr.ds, rb = clamp(1 - gap * .0007, .94, 1.05); let want = this.prof[i] * rb; if (this.done) want = 12;
-    let lane = clamp(km * 130, -(tr.hw - 2.4), tr.hw - 2.4) * .8 + this.bias;
-    for (const o of others) { if (o === this) continue; const d = (o.s - this.s) * tr.ds; if (d > -3 && d < 11 && Math.abs(o.off - this.off) < 2.3) { lane = o.off + (o.off > 0 ? -2.9 : 2.9); if (d > 0 && d < 5.5) want = Math.min(want, o.v * .97); } }
+    const gap = (this.s - playerS) * tr.ds, rb = clamp(1 - gap * .0007, .94, 1.05), ch = this.ch;
+    // Tagesform schwankt langsam, wie bei einem Menschen
+    this.formT -= dt; if (this.formT < 0) { this.formT = 3 + Math.random() * 5; this.formZ = 1 + (Math.random() - .5) * (1 - ch.ruhe) * .07; } this.form += (this.formZ - this.form) * Math.min(1, dt * .5);
+    let want = this.prof[i] * rb * this.form; if (this.done) want = 12;
+    // Fehler: in Kurven verbremst oder zu weit raus, dann wieder einfangen
+    if (!this.done && this.fehler <= 0 && Math.abs(km) > .006 && this.v > 12 && Math.random() < dt * (1 - ch.ruhe) * .09) { this.fehler = .9 + Math.random() * 1.1; this.fs = Math.sign(km) || 1; }
+    if (this.fehler > 0) { this.fehler -= dt; want *= .86; }
+    let lane = clamp(km * 130 * (1 + ch.linie * .3), -(tr.hw - 2.4), tr.hw - 2.4) * .8 + this.bias + (this.fehler > 0 ? -this.fs * 2.6 * Math.min(1, this.fehler) : 0);
+    const gerade = Math.abs(km) < .004; let hinter = false;
+    for (const o of others) { if (o === this) continue; const d = (o.s - this.s) * tr.ds, mensch = !o.tr;
+      // Windschatten auf der Geraden
+      if (gerade && d > 2 && d < 16 && Math.abs(o.off - this.off) < 1.6) want *= 1 + .035 * (1 - d / 16);
+      if (d > -3 && d < 11 && Math.abs(o.off - this.off) < 2.3) { hinter = d > 0; const seite = this.druck || (o.off > 0 ? -1 : 1); lane = o.off + seite * 2.9; if (d > 0 && d < 5.5) want = Math.min(want, o.v * (.96 + ch.mut * .05)); }
+      // Verteidigen: mutige Fahrer machen die Tuer zu, wenn du dicht dran bist
+      if (mensch && gerade && d < -2 && d > -14 && ch.mut > .45 && this.fehler <= 0) lane += clamp(o.off - lane, -1.6, 1.6) * (ch.mut - .4) * .9; }
+    // Beim Ueberholen fuer eine Seite entscheiden und dranbleiben
+    if (hinter) { if (!this.druck) this.druck = Math.random() < .5 ? -1 : 1; want *= 1 + ch.mut * .03; } else if (Math.random() < dt * .5) this.druck = 0;
     lane = clamp(lane, -(tr.hw - 1.4), tr.hw - 1.4);
     const a = this.v < want ? Math.min(7.6 * this.pace, 270 * this.pace / Math.max(this.v, 6)) : Math.max(-10, (want - this.v) * 5); this.v = Math.max(0, this.v + a * dt); this.ax = a;
-    this.ov += (clamp((lane - this.off) * 1.1, -4.5, 4.5) * Math.min(1, this.v / 8) - this.ov) * Math.min(1, dt * 3); this.off = clamp(this.off + this.ov * dt, -(tr.hw + 1.4), tr.hw + 1.4);
-    this.s += this.v * dt / (tr.ds * Math.max(.6, 1 - this.k * this.off)); const sl = clamp(this.k * 9, -.42, .42) * clamp(this.v / 14, 0, 1) + this.ov / Math.max(this.v, 8) * .6; this.slip += (sl - this.slip) * Math.min(1, dt * 4);
+    this.ov += (clamp((lane - this.off) * (1.1 + (this.fehler > 0 ? .5 : 0)), -4.5, 4.5) * Math.min(1, this.v / 8) - this.ov) * Math.min(1, dt * 3); this.off = clamp(this.off + this.ov * dt, -(tr.hw + 1.4), tr.hw + 1.4);
+    this.s += this.v * dt / (tr.ds * Math.max(.6, 1 - this.k * this.off)); const sl = clamp(this.k * 9, -.42, .42) * clamp(this.v / 14, 0, 1) + this.ov / Math.max(this.v, 8) * .6 + (this.fehler > 0 ? this.fs * .22 * Math.sin(this.fehler * 7) : 0); this.slip += (sl - this.slip) * Math.min(1, dt * 4);
     this.ay = this.v * this.v * this.k; this.steer = clamp(this.k * 2.7 - this.slip * .7, -.5, .5); this.wheelF += this.v / .345 * dt; this.wheelR = this.wheelF; if (!this.done) { this.time += dt; if (this.s >= goal) this.done = true; } this.place();
   }
 }

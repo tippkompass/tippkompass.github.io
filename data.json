@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-30T04:38:00+01:00",
+ "STAND": "2026-12-30T12:33:00+01:00",
  "SPIELE": [
   {
    "id": "o9b2b8f1670",
@@ -192,8 +192,8 @@
    "a": "Arsenal",
    "p": {
     "h": 14.6,
-    "u": 21.6,
-    "a": 63.8
+    "u": 22.8,
+    "a": 62.6
    }
   },
   {
@@ -204,9 +204,9 @@
    "h": "Crystal Palace",
    "a": "Bournemouth",
    "p": {
-    "h": 26.7,
-    "u": 25.4,
-    "a": 47.9
+    "h": 26.6,
+    "u": 26.2,
+    "a": 47.2
    }
   },
   {
@@ -217,9 +217,9 @@
    "h": "Coventry City",
    "a": "Brentford",
    "p": {
-    "h": 22.3,
+    "h": 21.6,
     "u": 23.4,
-    "a": 54.3
+    "a": 55
    }
   },
   {
@@ -230,9 +230,9 @@
    "h": "Manchester United",
    "a": "Sunderland",
    "p": {
-    "h": 60.4,
-    "u": 21.9,
-    "a": 17.7
+    "h": 60.5,
+    "u": 22.3,
+    "a": 17.2
    }
   },
   {
@@ -243,9 +243,9 @@
    "h": "Newcastle",
    "a": "Nottingham Forest",
    "p": {
-    "h": 45.1,
-    "u": 27,
-    "a": 27.9
+    "h": 47.3,
+    "u": 26.6,
+    "a": 26.1
    }
   },
   {
@@ -256,9 +256,9 @@
    "h": "Aston Villa",
    "a": "Liverpool",
    "p": {
-    "h": 37.3,
-    "u": 24.6,
-    "a": 38.1
+    "h": 38.4,
+    "u": 24.5,
+    "a": 37.1
    }
   },
   {
@@ -269,9 +269,9 @@
    "h": "Ipswich Town",
    "a": "Chelsea",
    "p": {
-    "h": 19.4,
-    "u": 22.2,
-    "a": 58.4
+    "h": 19,
+    "u": 23.7,
+    "a": 57.3
    }
   },
   {
@@ -282,9 +282,9 @@
    "h": "Leeds United",
    "a": "Everton",
    "p": {
-    "h": 50.6,
-    "u": 27,
-    "a": 22.4
+    "h": 53.3,
+    "u": 26.1,
+    "a": 20.6
    }
   },
   {
@@ -295,9 +295,61 @@
    "h": "Brighton",
    "a": "Manchester United",
    "p": {
-    "h": 56.4,
-    "u": 22.7,
-    "a": 20.9
+    "h": 56.5,
+    "u": 22.5,
+    "a": 21
+   }
+  },
+  {
+   "id": "ob8a1f873d3",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2027-01-02T15:00:00Z",
+   "h": "Arsenal",
+   "a": "Ipswich Town",
+   "p": {
+    "h": 79.9,
+    "u": 13,
+    "a": 7.1
+   }
+  },
+  {
+   "id": "o65fb374c98",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2027-01-02T15:00:00Z",
+   "h": "Brentford",
+   "a": "Crystal Palace",
+   "p": {
+    "h": 58.1,
+    "u": 22.4,
+    "a": 19.5
+   }
+  },
+  {
+   "id": "o0adfaae378",
+   "sport": "fussball",
+   "liga": "Premier League",
+   "zeit": "2027-01-02T15:00:00Z",
+   "h": "Liverpool",
+   "a": "Coventry City",
+   "p": {
+    "h": 75.5,
+    "u": 14.5,
+    "a": 10
+   }
+  },
+  {
+   "id": "o4c4858db14",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2027-01-08T19:30:00Z",
+   "h": "Borussia Dortmund",
+   "a": "FSV Mainz",
+   "p": {
+    "h": 57.8,
+    "u": 21.8,
+    "a": 20.4
    }
   }
  ],
@@ -316,6 +368,16 @@
    "id": "of75d58e41a",
    "wahl": "h",
    "text": "Manchester United hat 1 der letzten 4 Spiele gewonnen, Sunderland nur 2 von 4. Dazu der Heimvorteil."
+  },
+  {
+   "id": "ob8a1f873d3",
+   "wahl": "h",
+   "text": "Arsenal hat 2 der letzten 4 Spiele gewonnen, Ipswich Town nur 0 von 4. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o0adfaae378",
+   "wahl": "h",
+   "text": "Liverpool hat 1 der letzten 4 Spiele gewonnen, Coventry City nur 0 von 4. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -1034,7 +1096,7 @@
    "as": 0
   }
  ],
- "ODDS_AT": "2026-12-29T17:42:52.872Z",
+ "ODDS_AT": "2026-12-30T11:33:00.964Z",
  "ARCHIV": [
   {
    "id": "n1",

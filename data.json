@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-30T00:04:00+01:00",
+ "STAND": "2026-12-30T04:38:00+01:00",
  "SPIELE": [
   {
    "id": "o9b2b8f1670",
@@ -319,69 +319,6 @@
   }
  ],
  "RESULTATE": [
-  {
-   "d": "2026-11-29",
-   "h": "Everton",
-   "a": "Liverpool",
-   "hs": 1,
-   "as": 1
-  },
-  {
-   "d": "2026-11-29",
-   "h": "Brighton",
-   "a": "Newcastle",
-   "hs": 0,
-   "as": 1
-  },
-  {
-   "d": "2026-11-29",
-   "h": "Crystal Palace",
-   "a": "Hull City",
-   "hs": 2,
-   "as": 3
-  },
-  {
-   "d": "2026-11-29",
-   "h": "Fulham",
-   "a": "Bournemouth",
-   "hs": 1,
-   "as": 2
-  },
-  {
-   "d": "2026-11-29",
-   "h": "Sunderland",
-   "a": "Tottenham",
-   "hs": 0,
-   "as": 2
-  },
-  {
-   "d": "2026-11-29",
-   "h": "SC Freiburg",
-   "a": "RB Leipzig",
-   "hs": 2,
-   "as": 2
-  },
-  {
-   "d": "2026-11-29",
-   "h": "Arsenal",
-   "a": "Manchester City",
-   "hs": 2,
-   "as": 2
-  },
-  {
-   "d": "2026-11-29",
-   "h": "TSG Hoffenheim",
-   "a": "FC Augsburg",
-   "hs": 0,
-   "as": 4
-  },
-  {
-   "d": "2026-11-29",
-   "h": "Borussia Dortmund",
-   "a": "Bayer Leverkusen",
-   "hs": 1,
-   "as": 2
-  },
   {
    "d": "2026-12-01",
    "h": "Coventry City",

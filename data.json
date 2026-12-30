@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-30T12:33:00+01:00",
+ "STAND": "2026-12-30T20:01:00+01:00",
  "SPIELE": [
   {
    "id": "o9b2b8f1670",
@@ -191,9 +191,9 @@
    "h": "Fulham",
    "a": "Arsenal",
    "p": {
-    "h": 14.6,
-    "u": 22.8,
-    "a": 62.6
+    "h": 14.5,
+    "u": 23.3,
+    "a": 62.2
    }
   },
   {
@@ -204,9 +204,9 @@
    "h": "Crystal Palace",
    "a": "Bournemouth",
    "p": {
-    "h": 26.6,
-    "u": 26.2,
-    "a": 47.2
+    "h": 27.1,
+    "u": 26.5,
+    "a": 46.4
    }
   },
   {
@@ -217,9 +217,9 @@
    "h": "Coventry City",
    "a": "Brentford",
    "p": {
-    "h": 21.6,
-    "u": 23.4,
-    "a": 55
+    "h": 21.9,
+    "u": 23.9,
+    "a": 54.2
    }
   },
   {
@@ -230,9 +230,9 @@
    "h": "Manchester United",
    "a": "Sunderland",
    "p": {
-    "h": 60.5,
-    "u": 22.3,
-    "a": 17.2
+    "h": 63.1,
+    "u": 21.5,
+    "a": 15.4
    }
   },
   {
@@ -243,9 +243,9 @@
    "h": "Newcastle",
    "a": "Nottingham Forest",
    "p": {
-    "h": 47.3,
-    "u": 26.6,
-    "a": 26.1
+    "h": 50.1,
+    "u": 25.8,
+    "a": 24.1
    }
   },
   {
@@ -257,8 +257,8 @@
    "a": "Liverpool",
    "p": {
     "h": 38.4,
-    "u": 24.5,
-    "a": 37.1
+    "u": 25,
+    "a": 36.6
    }
   },
   {
@@ -269,9 +269,9 @@
    "h": "Ipswich Town",
    "a": "Chelsea",
    "p": {
-    "h": 19,
-    "u": 23.7,
-    "a": 57.3
+    "h": 18.9,
+    "u": 24.1,
+    "a": 57
    }
   },
   {
@@ -282,9 +282,9 @@
    "h": "Leeds United",
    "a": "Everton",
    "p": {
-    "h": 53.3,
+    "h": 53.1,
     "u": 26.1,
-    "a": 20.6
+    "a": 20.8
    }
   },
   {
@@ -321,8 +321,8 @@
    "h": "Brentford",
    "a": "Crystal Palace",
    "p": {
-    "h": 58.1,
-    "u": 22.4,
+    "h": 57.8,
+    "u": 22.7,
     "a": 19.5
    }
   },
@@ -335,8 +335,8 @@
    "a": "Coventry City",
    "p": {
     "h": 75.5,
-    "u": 14.5,
-    "a": 10
+    "u": 14.6,
+    "a": 9.9
    }
   },
   {
@@ -350,6 +350,84 @@
     "h": 57.8,
     "u": 21.8,
     "a": 20.4
+   }
+  },
+  {
+   "id": "oe89e1193e6",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2027-01-09T14:30:00Z",
+   "h": "1. FC Köln",
+   "a": "SC Freiburg",
+   "p": {
+    "h": 31.3,
+    "u": 26.6,
+    "a": 42.1
+   }
+  },
+  {
+   "id": "o4e3ad276c5",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2027-01-09T14:30:00Z",
+   "h": "VfB Stuttgart",
+   "a": "FC Augsburg",
+   "p": {
+    "h": 51.6,
+    "u": 21.2,
+    "a": 27.2
+   }
+  },
+  {
+   "id": "o3bdf7c83e4",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2027-01-09T14:30:00Z",
+   "h": "Eintracht Frankfurt",
+   "a": "Schalke 04",
+   "p": {
+    "h": 59.4,
+    "u": 21,
+    "a": 19.6
+   }
+  },
+  {
+   "id": "ob197bca851",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2027-01-09T14:30:00Z",
+   "h": "TSG Hoffenheim",
+   "a": "Elversberg",
+   "p": {
+    "h": 57.3,
+    "u": 20.8,
+    "a": 21.9
+   }
+  },
+  {
+   "id": "o3c4ae8f75f",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2027-01-09T14:30:00Z",
+   "h": "SC Paderborn",
+   "a": "RB Leipzig",
+   "p": {
+    "h": 17.3,
+    "u": 18.4,
+    "a": 64.3
+   }
+  },
+  {
+   "id": "o045554c6f8",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2027-01-09T17:30:00Z",
+   "h": "Gladbach",
+   "a": "Bayern München",
+   "p": {
+    "h": 12.7,
+    "u": 15.8,
+    "a": 71.5
    }
   }
  ],
@@ -378,6 +456,11 @@
    "id": "o0adfaae378",
    "wahl": "h",
    "text": "Liverpool hat 1 der letzten 4 Spiele gewonnen, Coventry City nur 0 von 4. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o045554c6f8",
+   "wahl": "a",
+   "text": "Bayern München hat 2 der letzten 4 Spiele gewonnen, Gladbach nur 0 von 3. Ich setze trotzdem auf den Auswärtssieg."
   }
  ],
  "RESULTATE": [
@@ -1096,7 +1179,7 @@
    "as": 0
   }
  ],
- "ODDS_AT": "2026-12-30T11:33:00.964Z",
+ "ODDS_AT": "2026-12-30T19:01:37.180Z",
  "ARCHIV": [
   {
    "id": "n1",

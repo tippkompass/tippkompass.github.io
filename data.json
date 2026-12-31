@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-31T08:41:00+01:00",
+ "STAND": "2026-12-31T16:58:00+01:00",
  "SPIELE": [
   {
    "id": "o9b2b8f1670",
@@ -289,9 +289,9 @@
    "h": "Leeds United",
    "a": "Everton",
    "p": {
-    "h": 52.9,
-    "u": 26.5,
-    "a": 20.6
+    "h": 52.7,
+    "u": 26.6,
+    "a": 20.7
    }
   },
   {
@@ -302,9 +302,9 @@
    "h": "Brighton",
    "a": "Manchester United",
    "p": {
-    "h": 52.4,
-    "u": 23.3,
-    "a": 24.3
+    "h": 52.6,
+    "u": 23.4,
+    "a": 24
    }
   },
   {
@@ -315,9 +315,9 @@
    "h": "Arsenal",
    "a": "Ipswich Town",
    "p": {
-    "h": 81.4,
-    "u": 12.3,
-    "a": 6.3
+    "h": 82,
+    "u": 11.9,
+    "a": 6.1
    }
   },
   {
@@ -341,9 +341,9 @@
    "h": "Liverpool",
    "a": "Coventry City",
    "p": {
-    "h": 76.4,
+    "h": 76.5,
     "u": 14.2,
-    "a": 9.4
+    "a": 9.3
    }
   },
   {
@@ -445,9 +445,9 @@
    "h": "Nottingham Forest",
    "a": "Fulham",
    "p": {
-    "h": 50.1,
-    "u": 27,
-    "a": 22.9
+    "h": 50.4,
+    "u": 26.8,
+    "a": 22.8
    }
   },
   {
@@ -458,9 +458,9 @@
    "h": "Sunderland",
    "a": "Hull City",
    "p": {
-    "h": 47.7,
+    "h": 47.5,
     "u": 28.5,
-    "a": 23.8
+    "a": 24
    }
   },
   {
@@ -484,9 +484,9 @@
    "h": "Chelsea",
    "a": "Newcastle",
    "p": {
-    "h": 53.3,
-    "u": 23.5,
-    "a": 23.2
+    "h": 53.8,
+    "u": 23.4,
+    "a": 22.8
    }
   },
   {
@@ -497,9 +497,9 @@
    "h": "Manchester City",
    "a": "Tottenham",
    "p": {
-    "h": 56.8,
+    "h": 56.9,
     "u": 22.6,
-    "a": 20.6
+    "a": 20.5
    }
   },
   {
@@ -510,9 +510,9 @@
    "h": "Arsenal",
    "a": "Brentford",
    "p": {
-    "h": 61.1,
-    "u": 21.3,
-    "a": 17.6
+    "h": 61.4,
+    "u": 21.4,
+    "a": 17.2
    }
   },
   {
@@ -523,9 +523,22 @@
    "h": "Everton",
    "a": "Aston Villa",
    "p": {
-    "h": 33.8,
-    "u": 26.8,
+    "h": 33.7,
+    "u": 26.9,
     "a": 39.4
+   }
+  },
+  {
+   "id": "o03534eab54",
+   "sport": "fussball",
+   "liga": "Bundesliga",
+   "zeit": "2027-01-10T14:30:00Z",
+   "h": "Werder Bremen",
+   "a": "Union Berlin",
+   "p": {
+    "h": 60.6,
+    "u": 21,
+    "a": 18.4
    }
   }
  ],
@@ -554,6 +567,11 @@
    "id": "oc2b760b9a1",
    "wahl": "h",
    "text": "Arsenal hat 3 der letzten 4 Spiele gewonnen, Brentford nur 2 von 4. Dazu der Heimvorteil."
+  },
+  {
+   "id": "o03534eab54",
+   "wahl": "h",
+   "text": "Werder Bremen hat 0 der letzten 3 Spiele gewonnen, Union Berlin nur 0 von 3. Dazu der Heimvorteil."
   }
  ],
  "RESULTATE": [
@@ -1321,7 +1339,7 @@
    "as": 4
   }
  ],
- "ODDS_AT": "2026-12-31T07:41:03.629Z",
+ "ODDS_AT": "2026-12-31T15:58:32.312Z",
  "ARCHIV": [
   {
    "id": "n1",

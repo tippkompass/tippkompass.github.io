@@ -1,5 +1,5 @@
 {
- "STAND": "2026-12-30T20:01:00+01:00",
+ "STAND": "2026-12-31T01:33:00+01:00",
  "SPIELE": [
   {
    "id": "o9b2b8f1670",
@@ -194,7 +194,8 @@
     "h": 14.5,
     "u": 23.3,
     "a": 62.2
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o614e16c3fe",
@@ -207,7 +208,8 @@
     "h": 27.1,
     "u": 26.5,
     "a": 46.4
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o59173e89b3",
@@ -220,7 +222,8 @@
     "h": 21.9,
     "u": 23.9,
     "a": 54.2
-   }
+   },
+   "res": "a"
   },
   {
    "id": "of75d58e41a",
@@ -233,7 +236,8 @@
     "h": 63.1,
     "u": 21.5,
     "a": 15.4
-   }
+   },
+   "res": "h"
   },
   {
    "id": "o7173e03744",
@@ -246,7 +250,8 @@
     "h": 50.1,
     "u": 25.8,
     "a": 24.1
-   }
+   },
+   "res": "u"
   },
   {
    "id": "o3a22512dcc",
@@ -259,7 +264,8 @@
     "h": 38.4,
     "u": 25,
     "a": 36.6
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o9c2249676e",
@@ -272,7 +278,8 @@
     "h": 18.9,
     "u": 24.1,
     "a": 57
-   }
+   },
+   "res": "a"
   },
   {
    "id": "o13207f9928",
@@ -433,21 +440,6 @@
  ],
  "TOPS": [
   {
-   "id": "odd26c58d8d",
-   "wahl": "a",
-   "text": "Arsenal hat 2 der letzten 4 Spiele gewonnen, Fulham nur 0 von 4. Ich setze trotzdem auf den Auswärtssieg."
-  },
-  {
-   "id": "o9c2249676e",
-   "wahl": "a",
-   "text": "Chelsea hat 2 der letzten 4 Spiele gewonnen, Ipswich Town nur 0 von 4. Ich setze trotzdem auf den Auswärtssieg."
-  },
-  {
-   "id": "of75d58e41a",
-   "wahl": "h",
-   "text": "Manchester United hat 1 der letzten 4 Spiele gewonnen, Sunderland nur 2 von 4. Dazu der Heimvorteil."
-  },
-  {
    "id": "ob8a1f873d3",
    "wahl": "h",
    "text": "Arsenal hat 2 der letzten 4 Spiele gewonnen, Ipswich Town nur 0 von 4. Dazu der Heimvorteil."
@@ -461,6 +453,11 @@
    "id": "o045554c6f8",
    "wahl": "a",
    "text": "Bayern München hat 2 der letzten 4 Spiele gewonnen, Gladbach nur 0 von 3. Ich setze trotzdem auf den Auswärtssieg."
+  },
+  {
+   "id": "o3c4ae8f75f",
+   "wahl": "a",
+   "text": "RB Leipzig hat 1 der letzten 4 Spiele gewonnen, SC Paderborn nur 0 von 3. Ich setze trotzdem auf den Auswärtssieg."
   }
  ],
  "RESULTATE": [
@@ -1177,6 +1174,55 @@
    "a": "Manchester City",
    "hs": 0,
    "as": 0
+  },
+  {
+   "d": "2026-12-30",
+   "h": "Coventry City",
+   "a": "Brentford",
+   "hs": 1,
+   "as": 3
+  },
+  {
+   "d": "2026-12-30",
+   "h": "Crystal Palace",
+   "a": "Bournemouth",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "d": "2026-12-30",
+   "h": "Fulham",
+   "a": "Arsenal",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "d": "2026-12-30",
+   "h": "Manchester United",
+   "a": "Sunderland",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "d": "2026-12-30",
+   "h": "Newcastle",
+   "a": "Nottingham Forest",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "d": "2026-12-30",
+   "h": "Aston Villa",
+   "a": "Liverpool",
+   "hs": 2,
+   "as": 5
+  },
+  {
+   "d": "2026-12-30",
+   "h": "Ipswich Town",
+   "a": "Chelsea",
+   "hs": 0,
+   "as": 4
   }
  ],
  "ODDS_AT": "2026-12-30T19:01:37.180Z",

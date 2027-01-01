@@ -9,6 +9,11 @@
 @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2"); }
 @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url(fonts/source-sans-3-latin-wght-normal.woff2) format("woff2"); }
 @font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 200 900; font-display: swap; src: url(fonts/source-sans-3-latin-wght-italic.woff2) format("woff2"); }
+.spiel { display: grid; grid-template-columns: 112px minmax(0,1fr) auto; align-items: center; gap: .9rem; margin: 1.6rem 0 0; padding-right: .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; color: var(--ink); text-decoration: none; font-size: .88rem; line-height: 1.35; }
+.spiel img { width: 100%; height: 100%; min-height: 92px; object-fit: cover; display: block; }
+.spiel span { padding: .7rem 0; }
+.spiel b { display: block; font-size: 1.05rem; }
+.spiel i { font-style: normal; font-weight: 700; background: var(--btn-bg); color: var(--btn-fg); border-radius: 3px; padding: .6rem .8rem; }
 .dslink { display: block; margin-top: .8rem; color: var(--soft); font-size: .88rem; }
 :root {
   --bg: #F3F2EF;
@@ -754,6 +759,8 @@ h3.turnier { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em
     <h2 class="h2klein">Einstellungen</h2>
     <div id="profilBox"></div>
   </section>
+
+  <a class="spiel" href="fairway-null/"><img src="fairway-null/ort-lake.jpg" alt="" width="960" height="600" loading="lazy"><span><b>Fairway Null</b>Bau dir deinen eigenen Golfclub auf. Gratis, direkt im Browser.</span><i>Spielen</i></a>
 
   <p class="foot">Tippkompass ist eine Tipp-Hilfe, in der App wird kein echtes Geld gesetzt. Wahrscheinlichkeiten: Durchschnitt mehrerer Wettanbieter (The Odds API), Resultate: ESPN. Die Quoten sind daraus berechnet und können bei Sporttip abweichen. Keine Garantie. Nur ab 18. Nicht mit Swisslos verbunden. <a href="datenschutz.html">Datenschutz</a></p>
   <p class="foot">Mehr von Tippkompass: <a href="blechschaden/">Blechschaden – Auto-Kampf-Arena</a>, gratis im Browser gegen Freunde oder Bots.</p>

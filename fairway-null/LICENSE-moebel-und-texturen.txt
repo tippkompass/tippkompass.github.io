@@ -1,0 +1,8 @@
+Clubhaus innen:
+- Chair: "Sheen Chair", (c) 2020 Wayfair LLC / Eric Chadwick, model CC0 1.0, parts CC BY 4.0, Khronos glTF Sample Assets. Simplified and recoloured.
+- Sofa: "Sheen Wood Leather Sofa", Khronos glTF Sample Assets, CC BY 4.0 and CC0 1.0. Simplified, textures merged.
+  https://github.com/KhronosGroup/glTF-Sample-Assets   https://creativecommons.org/licenses/by/4.0/
+- Wood and brick photos: three.js examples (MIT), edited.
+- Painting: Caravaggio, Canestra di frutta, around 1599, public domain.
+- Light of the rooms: calculated with Blender Cycles.
+Cars and driving physics: from the game Querlage.
